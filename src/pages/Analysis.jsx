@@ -1,0 +1,2146 @@
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { T } from "../styles/theme.js";
+import {
+  PLATFORMS,
+  SHOWDOWN,
+  SHOWDOWN_HEADLINES,
+  DEBT_TRAJECTORY,
+  SRA,
+  HOUSEHOLDS,
+  HORIZON_LABELS,
+  NET_WORTH_FINAL,
+  NET_WORTH_FINAL_BY_HORIZON,
+  INCOME_BY_HORIZON,
+  ANALYSIS_HEADLINE_STATS,
+  TREND_ATLAS,
+  TREND_HORIZONS,
+} from "../data/analysis.js";
+import {
+  BarGroup,
+  LineSeries,
+  ChartLegend,
+  DivergingBars,
+  CompareBars,
+  IncomeBars,
+} from "../components/charts.jsx";
+import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "../components/HorizonToggle.jsx";
+
+export default function Analysis() {
+  return (
+    <main
+      style={{
+        background: T.bg,
+        minHeight: "100vh",
+        paddingTop: 96,
+      }}
+    >
+      <Hero />
+      <HeadlineStats />
+      <TrendAtlas />
+      <PlatformShowdown />
+      <ShowdownHeadlines />
+      <FiscalSection />
+      <SRASection />
+      <HouseholdSection />
+      <NetWorthFinal />
+      <Methodology />
+    </main>
+  );
+}
+
+/* ---------- HERO ---------- */
+function Hero() {
+  return (
+    <section
+      style={{
+        padding: "80px 24px 60px",
+        textAlign: "center",
+        position: "relative",
+        background: `radial-gradient(ellipse at 50% 0%, ${T.bg2} 0%, ${T.bg} 70%)`,
+      }}
+    >
+      <div style={{ maxWidth: 1180, margin: "0 auto" }}>
+        <div
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "8px 14px",
+            border: `1px solid ${T.borderStrong}`,
+            borderRadius: 999,
+            fontSize: 12,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: T.gold,
+            fontWeight: 700,
+            background: "rgba(212,175,55,0.06)",
+            marginBottom: 32,
+          }}
+        >
+          <span
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: "50%",
+              background: T.gold,
+              boxShadow: `0 0 12px ${T.gold}`,
+            }}
+          />
+          How Reclaim Delivers · The Visual Analysis
+        </div>
+        <h1
+          style={{
+            margin: 0,
+            fontSize: "clamp(40px, 6vw, 80px)",
+            fontWeight: 900,
+            letterSpacing: "-0.03em",
+            lineHeight: 0.98,
+            color: T.text,
+          }}
+        >
+          How Reclaim Delivers.{" "}
+          <span style={{ color: T.gold }}>
+            A Policy-by-Policy Breakdown of Every Major Benefit.
+          </span>
+        </h1>
+        <p
+          style={{
+            margin: "28px auto 0",
+            maxWidth: 800,
+            color: T.textDim,
+            fontSize: 18,
+            lineHeight: 1.55,
+          }}
+        >
+          With Full Economic Scoreboards, Household Savings Projections &amp;
+          Chapter References Across the Full Platform. 6-Way Comparison · 22
+          Metrics · 4 Time Horizons. CBO Baseline vs Republican vs Democrat vs
+          Libertarian vs Socialist/DSA vs Reclaim.
+        </p>
+        <p
+          style={{
+            margin: "20px auto 0",
+            maxWidth: 800,
+            color: T.gold,
+            fontSize: 14,
+            fontFamily: T.fontMono,
+            letterSpacing: "0.06em",
+            fontWeight: 700,
+          }}
+        >
+          Reclaim wins 72 of 88 total scoreboard contests across all time
+          horizons — 2.6× all other platforms combined (28).
+        </p>
+        <div
+          style={{
+            marginTop: 28,
+            display: "flex",
+            gap: 12,
+            justifyContent: "center",
+            flexWrap: "wrap",
+          }}
+        >
+          <Link
+            to="/#impact"
+            style={{
+              padding: "12px 22px",
+              border: `1.5px solid ${T.borderStrong}`,
+              borderRadius: 4,
+              fontSize: 13,
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
+              color: T.text,
+            }}
+          >
+            ← Back to Home
+          </Link>
+          <a
+            href="#trend-atlas"
+            style={{
+              padding: "12px 22px",
+              background: T.gold,
+              color: T.bg,
+              borderRadius: 4,
+              fontSize: 13,
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
+            }}
+          >
+            Skip to the Scoreboards ↓
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- HEADLINE STATS ---------- */
+function HeadlineStats() {
+  return (
+    <section style={{ padding: "40px 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: 1,
+            background: T.border,
+            border: `1px solid ${T.border}`,
+            borderRadius: 8,
+            overflow: "hidden",
+          }}
+        >
+          {ANALYSIS_HEADLINE_STATS.map((s, i) => (
+            <div
+              key={i}
+              style={{
+                background: T.surface,
+                padding: "32px 24px",
+              }}
+            >
+              <div
+                style={{
+                  fontSize: "clamp(28px, 3.4vw, 44px)",
+                  fontWeight: 900,
+                  color: T.gold,
+                  letterSpacing: "-0.03em",
+                  fontFamily: T.fontMono,
+                  lineHeight: 1,
+                  marginBottom: 16,
+                }}
+              >
+                {s.v}
+              </div>
+              <div
+                style={{
+                  fontSize: 14,
+                  fontWeight: 700,
+                  color: T.text,
+                  marginBottom: 8,
+                  lineHeight: 1.4,
+                }}
+              >
+                {s.l}
+              </div>
+              <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>
+                {s.s}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- TREND ATLAS (16 small-multiple line charts, mirrors PDF p.1–4) ---------- */
+function TrendAtlas() {
+  const [activeId, setActiveId] = useState(TREND_ATLAS[0].id);
+  const group = TREND_ATLAS.find((g) => g.id === activeId) || TREND_ATLAS[0];
+
+  return (
+    <section
+      id="trend-atlas"
+      style={{
+        padding: "80px 24px 96px",
+        background: T.bg2,
+        borderTop: `1px solid ${T.border}`,
+        borderBottom: `1px solid ${T.border}`,
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="How Reclaim Delivers · Platform Showdown"
+          title="Wages, Earnings & Spending Power. Savings, Poverty & Dependency. Housing, Small Business & Growth. Fiscal Health, Trust & Freedom."
+          intro="Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO baseline. The Reclaim trajectory is the only one that delivers rising real wages, falling cost of living, surplus territory, and a declining debt-to-GDP curve simultaneously."
+        />
+
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 8,
+            marginTop: 32,
+            marginBottom: 8,
+          }}
+        >
+          {TREND_ATLAS.map((g) => (
+            <button
+              key={g.id}
+              onClick={() => setActiveId(g.id)}
+              style={{
+                padding: "12px 18px",
+                background: activeId === g.id ? T.gold : "transparent",
+                color: activeId === g.id ? T.bg : T.textDim,
+                border: `1px solid ${
+                  activeId === g.id ? T.gold : T.borderStrong
+                }`,
+                borderRadius: 4,
+                fontFamily: T.fontMono,
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+
+        <div
+          style={{
+            marginTop: 28,
+            display: "grid",
+            gridTemplateColumns: "1.1fr 2fr",
+            gap: 24,
+            alignItems: "start",
+          }}
+          className="atlas-shell"
+        >
+          <aside
+            style={{
+              position: "sticky",
+              top: 100,
+              padding: "26px 28px",
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderLeft: `3px solid ${T.gold}`,
+              borderRadius: 6,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                fontWeight: 700,
+                color: T.gold,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                marginBottom: 12,
+              }}
+            >
+              {group.label}
+            </div>
+            <p
+              style={{
+                margin: "0 0 18px",
+                color: T.textDim,
+                fontSize: 14,
+                lineHeight: 1.65,
+              }}
+            >
+              {group.summary}
+            </p>
+            <div
+              style={{
+                display: "grid",
+                gap: 8,
+                paddingTop: 16,
+                borderTop: `1px solid ${T.border}`,
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: T.fontMono,
+                  fontSize: 10,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: T.muted,
+                }}
+              >
+                Year-20 Headlines
+              </div>
+              {group.yr20Headlines.map((h, i) => (
+                <div
+                  key={i}
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 12,
+                    color: T.text,
+                    fontWeight: 700,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  <span style={{ color: T.gold }}>›</span> {h}
+                </div>
+              ))}
+            </div>
+            <AtlasLegend />
+          </aside>
+
+          <div
+            className="atlas-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 14,
+            }}
+          >
+            {group.metrics.map((m) => (
+              <TrendCard key={m.key} metric={m} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 980px) {
+          .atlas-shell { grid-template-columns: 1fr !important; }
+          .atlas-shell > aside { position: static !important; }
+          .atlas-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+function TrendCard({ metric }) {
+  const series = PLATFORMS.map((p, i) => ({
+    label: p.label,
+    color: p.color,
+    values: metric.byPlatform[i],
+    highlight: p.key === "rcl",
+    dashed: p.key !== "rcl",
+  }));
+  const reclaim = metric.byPlatform[5];
+  const cbo = metric.byPlatform[0];
+  const reclaimYr20 = reclaim[reclaim.length - 1];
+  const cboYr20 = cbo[cbo.length - 1];
+
+  return (
+    <div
+      style={{
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderRadius: 8,
+        padding: "20px 22px 22px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          gap: 12,
+          marginBottom: 14,
+        }}
+      >
+        <div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 10,
+              fontWeight: 800,
+              color: T.gold,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+            }}
+          >
+            {metric.label}
+          </div>
+          <div
+            style={{
+              color: T.muted,
+              fontFamily: T.fontMono,
+              fontSize: 10,
+              letterSpacing: "0.06em",
+            }}
+          >
+            {metric.unit ? `(${metric.unit})` : "\u00A0"}
+          </div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 9,
+              color: T.muted,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+            }}
+          >
+            Yr 20
+          </div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 14,
+              color: T.gold,
+              fontWeight: 900,
+            }}
+          >
+            {metric.format(reclaimYr20)}
+          </div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 10,
+              color: T.muted,
+            }}
+          >
+            CBO {metric.format(cboYr20)}
+          </div>
+        </div>
+      </div>
+
+      <LineSeries
+        xLabels={TREND_HORIZONS}
+        series={series}
+        height={180}
+        yMin={metric.yMin}
+        yMax={metric.yMax}
+        formatY={metric.format}
+        ariaLabel={`${metric.label} trajectory across six platforms`}
+      />
+    </div>
+  );
+}
+
+function AtlasLegend() {
+  return (
+    <div
+      style={{
+        marginTop: 18,
+        paddingTop: 16,
+        borderTop: `1px solid ${T.border}`,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: T.fontMono,
+          fontSize: 10,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: T.muted,
+          marginBottom: 10,
+        }}
+      >
+        Platforms
+      </div>
+      <div style={{ display: "grid", gap: 6 }}>
+        {PLATFORMS.map((p) => (
+          <div
+            key={p.key}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              color: p.key === "rcl" ? T.gold : T.textDim,
+              fontWeight: p.key === "rcl" ? 800 : 600,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              style={{
+                width: 18,
+                height: 3,
+                borderRadius: 2,
+                background: p.color,
+                opacity: p.key === "rcl" ? 1 : 0.85,
+                backgroundImage:
+                  p.key === "rcl"
+                    ? "none"
+                    : `repeating-linear-gradient(90deg, ${p.color} 0 4px, transparent 4px 8px)`,
+              }}
+            />
+            {p.label}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- PLATFORM SHOWDOWN (six-platform bar groups) ---------- */
+function PlatformShowdown() {
+  const [year, setYear] = useState("yr20");
+  const [metric, setMetric] = useState("earn");
+  const block = SHOWDOWN[year];
+  const m = block.metrics.find((mm) => mm.key === metric) || block.metrics[0];
+
+  const series = PLATFORMS.map((p, i) => ({
+    label: p.label,
+    value: m.values[i],
+    color: p.color,
+    highlight: p.key === "rcl",
+  }));
+
+  return (
+    <section
+      id="showdown"
+      style={{
+        padding: "80px 24px",
+        borderTop: `1px solid ${T.border}`,
+        background: T.bg2,
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="Full Scoreboard · 22 Metrics · 4 Time Horizons"
+          title="All six platforms, head-to-head. Year 1, Year 5, Year 10, Year 20."
+          intro="GREEN = WINNER for that metric at that time horizon. Year 1 Score: Reclaim 15 | Lib 6 | Soc 3 | GOP 2 | Dem 1 | CBO 0. Year 20 Score: Reclaim 19 | Lib 3 | Soc 2 | GOP 0 | Dem 0 | CBO 0."
+        />
+
+        <div
+          style={{
+            marginTop: 40,
+            display: "grid",
+            gridTemplateColumns: "1fr",
+            gap: 24,
+          }}
+        >
+          <YearTabs active={year} onChange={setYear} />
+          <MetricTabs
+            metrics={block.metrics}
+            active={metric}
+            onChange={setMetric}
+          />
+
+          <div
+            style={{
+              padding: "32px 28px 56px",
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "baseline",
+                marginBottom: 24,
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: T.fontMono,
+                    color: T.gold,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  {block.label} · {m.label}
+                </div>
+                <div
+                  style={{
+                    fontSize: 22,
+                    fontWeight: 800,
+                    color: T.text,
+                    marginTop: 6,
+                  }}
+                >
+                  {m.label} ({m.unit})
+                </div>
+              </div>
+              <ReclaimDelta metric={m} />
+            </div>
+
+            <BarGroup
+              series={series}
+              height={260}
+              unit={m.unit}
+              ariaLabel={`${block.label} ${m.label} comparison`}
+              formatValue={(v) =>
+                m.unit === "$T"
+                  ? `$${v}T`
+                  : m.unit === "$K"
+                  ? `$${v}K`
+                  : m.unit === "idx"
+                  ? `${v}`
+                  : `${v}${m.unit}`
+              }
+            />
+          </div>
+
+          <ShowdownTable block={block} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function YearTabs({ active, onChange }) {
+  const years = ["yr1", "yr5", "yr10", "yr20"];
+  return (
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      {years.map((y) => (
+        <button
+          key={y}
+          onClick={() => onChange(y)}
+          style={{
+            padding: "10px 18px",
+            background: active === y ? T.gold : "transparent",
+            color: active === y ? T.bg : T.textDim,
+            border: `1px solid ${active === y ? T.gold : T.borderStrong}`,
+            borderRadius: 4,
+            fontFamily: T.fontMono,
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+            cursor: "pointer",
+            transition: "all 0.2s",
+          }}
+        >
+          {SHOWDOWN[y].label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function MetricTabs({ metrics, active, onChange }) {
+  return (
+    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+      {metrics.map((m) => (
+        <button
+          key={m.key}
+          onClick={() => onChange(m.key)}
+          style={{
+            padding: "8px 14px",
+            background: active === m.key ? T.surface2 : "transparent",
+            color: active === m.key ? T.gold : T.muted,
+            border: `1px solid ${
+              active === m.key ? T.gold : T.border
+            }`,
+            borderRadius: 4,
+            fontSize: 12,
+            fontWeight: 700,
+            cursor: "pointer",
+            transition: "all 0.2s",
+          }}
+        >
+          {m.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ReclaimDelta({ metric }) {
+  const cbo = metric.values[0];
+  const rcl = metric.values[5];
+  if (!cbo || !rcl) return null;
+  const delta = rcl - cbo;
+  const pct = ((delta / Math.abs(cbo)) * 100).toFixed(1);
+  const positive =
+    metric.key === "debt" || metric.key === "col" || metric.key === "poverty"
+      ? delta < 0
+      : delta > 0;
+  return (
+    <div
+      style={{
+        textAlign: "right",
+        fontFamily: T.fontMono,
+      }}
+    >
+      <div style={{ fontSize: 11, color: T.muted, letterSpacing: "0.08em" }}>
+        RECLAIM vs CBO
+      </div>
+      <div
+        style={{
+          fontSize: 22,
+          fontWeight: 900,
+          color: positive ? T.sage : T.crimsonHi,
+        }}
+      >
+        {delta > 0 ? "+" : ""}
+        {pct}%
+      </div>
+    </div>
+  );
+}
+
+function ShowdownTable({ block }) {
+  return (
+    <div
+      style={{
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderRadius: 8,
+        overflow: "hidden",
+        overflowX: "auto",
+      }}
+    >
+      <div style={{ minWidth: 720 }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1.4fr repeat(6, 1fr)",
+            background: T.bg2,
+            borderBottom: `1px solid ${T.border}`,
+          }}
+        >
+          {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
+            <div
+              key={i}
+              style={{
+                padding: "14px 16px",
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                fontWeight: 800,
+                color: i === 6 ? T.gold : T.muted,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                textAlign: i === 0 ? "left" : "right",
+              }}
+            >
+              {h}
+            </div>
+          ))}
+        </div>
+        {block.metrics.map((m, ri) => (
+          <div
+            key={ri}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1.4fr repeat(6, 1fr)",
+              borderBottom:
+                ri < block.metrics.length - 1
+                  ? `1px solid ${T.border}`
+                  : "none",
+            }}
+          >
+            <div
+              style={{
+                padding: "12px 16px",
+                fontSize: 13,
+                color: T.text,
+                fontWeight: 700,
+              }}
+            >
+              {m.label}
+              <span
+                style={{
+                  marginLeft: 8,
+                  color: T.muted,
+                  fontFamily: T.fontMono,
+                  fontSize: 11,
+                  fontWeight: 600,
+                }}
+              >
+                ({m.unit})
+              </span>
+            </div>
+            {m.values.map((v, ci) => (
+              <div
+                key={ci}
+                style={{
+                  padding: "12px 16px",
+                  fontFamily: T.fontMono,
+                  fontSize: 13,
+                  fontWeight: ci === 5 ? 900 : 600,
+                  color: ci === 5 ? T.gold : T.textDim,
+                  textAlign: "right",
+                }}
+              >
+                {m.unit === "$T"
+                  ? `$${v}T`
+                  : m.unit === "$K"
+                  ? `$${v}K`
+                  : `${v}${m.unit === "%" ? "%" : ""}`}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- SHOWDOWN HEADLINES (4 themed groups) ---------- */
+function ShowdownHeadlines() {
+  return (
+    <section style={{ padding: "80px 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="Year 20 — Full Platform Maturity"
+          title="Cost of living cut by more than half. Every working American a capital owner through SRA."
+          intro="SWF at $2.8T generating $196B/yr. Income tax rates at 8–12%. Debt falling toward 55–78% of GDP. Each card is the Reclaim Year-20 result against the CBO baseline drawn from the same projection model."
+        />
+        <div
+          style={{
+            marginTop: 40,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: 20,
+          }}
+        >
+          {SHOWDOWN_HEADLINES.map((g, gi) => (
+            <div
+              key={gi}
+              style={{
+                background: T.surface,
+                border: `1px solid ${T.border}`,
+                borderRadius: 8,
+                padding: "24px 22px",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: T.fontMono,
+                  fontSize: 11,
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: T.gold,
+                  fontWeight: 700,
+                  marginBottom: 16,
+                }}
+              >
+                {g.group}
+              </div>
+              <div style={{ display: "grid", gap: 12 }}>
+                {g.items.map((it, ii) => (
+                  <div
+                    key={ii}
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "auto 1fr",
+                      gap: 14,
+                      alignItems: "baseline",
+                      padding: "10px 0",
+                      borderTop: ii > 0 ? `1px solid ${T.border}` : "none",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: T.fontMono,
+                        fontWeight: 900,
+                        color: T.gold,
+                        fontSize: 18,
+                        letterSpacing: "-0.02em",
+                        minWidth: 86,
+                      }}
+                    >
+                      {it.stat}
+                    </div>
+                    <div
+                      style={{
+                        color: T.textDim,
+                        fontSize: 13,
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {it.note}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- FISCAL: DEBT TRAJECTORY + SURPLUS ---------- */
+function FiscalSection() {
+  return (
+    <section
+      style={{
+        padding: "80px 24px",
+        background: T.bg2,
+        borderTop: `1px solid ${T.border}`,
+        borderBottom: `1px solid ${T.border}`,
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="Path to Surplus & National Debt Trajectory"
+          title="National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10 (midpoint)."
+          intro="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 13, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20."
+        />
+
+        <div
+          className="fiscal-grid"
+          style={{
+            marginTop: 40,
+            display: "grid",
+            gridTemplateColumns: "1.4fr 1fr",
+            gap: 20,
+          }}
+        >
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "28px 28px 36px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                color: T.gold,
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                marginBottom: 6,
+              }}
+            >
+              National Debt — % of GDP
+            </div>
+            <h4
+              style={{
+                margin: "0 0 20px 0",
+                color: T.text,
+                fontSize: 22,
+                fontWeight: 800,
+              }}
+            >
+              CBO baseline diverges. Reclaim curve declines.
+            </h4>
+            <LineSeries
+              xLabels={DEBT_TRAJECTORY.map((d) => d.year)}
+              series={[
+                {
+                  label: "CBO Baseline",
+                  color: T.muted,
+                  values: DEBT_TRAJECTORY.map((d) => d.cbo),
+                  dashed: true,
+                },
+                {
+                  label: "RECLAIM",
+                  color: T.gold,
+                  values: DEBT_TRAJECTORY.map((d) => d.rcl),
+                  highlight: true,
+                },
+              ]}
+              height={260}
+              yMin={50}
+              yMax={170}
+              formatY={(v) => `${Math.round(v)}%`}
+              ariaLabel="Debt-to-GDP trajectory"
+            />
+            <div style={{ marginTop: 20 }}>
+              <ChartLegend
+                series={[
+                  { label: "CBO Baseline 155%", color: T.muted, dashed: true },
+                  {
+                    label: "RECLAIM 66%",
+                    color: T.gold,
+                    highlight: true,
+                  },
+                ]}
+              />
+            </div>
+          </div>
+
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "28px 28px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontFamily: T.fontMono,
+                  color: T.gold,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Path to Surplus
+              </div>
+              <h4
+                style={{
+                  margin: "6px 0 0 0",
+                  color: T.text,
+                  fontSize: 22,
+                  fontWeight: 800,
+                }}
+              >
+                $1.4T deficit → +$300B surplus
+              </h4>
+            </div>
+
+            <SurplusBars />
+
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 12,
+                color: T.muted,
+                background: T.bg,
+                border: `1px solid ${T.border}`,
+                borderLeft: `3px solid ${T.gold}`,
+                padding: "14px 16px",
+                lineHeight: 1.65,
+              }}
+            >
+              <span style={{ color: T.gold }}># Year 20 fiscal target</span>
+              <br />
+              spending = 15–17% of GDP
+              <br />
+              deficit_to_gdp = −0.5%{" "}
+              <span style={{ color: T.sage }}>(surplus)</span>
+              <br />
+              debt_to_gdp = 66% (vs CBO 155%)
+              <br />
+              interest_savings = $40–50B per $1T paid down
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 980px) {
+          .fiscal-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+function SurplusBars() {
+  const data = [
+    { label: "Year 0",  value: -1400, neg: true },
+    { label: "Year 5",  value: -800,  neg: true },
+    { label: "Year 10", value: -200,  neg: true },
+    { label: "Year 15", value: 100,   neg: false },
+    { label: "Year 20", value: 300,   neg: false },
+  ];
+  const max = Math.max(...data.map((d) => Math.abs(d.value)));
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      {data.map((d, i) => {
+        const pct = (Math.abs(d.value) / max) * 50;
+        return (
+          <div
+            key={i}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "70px 1fr 90px",
+              gap: 10,
+              alignItems: "center",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                color: T.muted,
+                letterSpacing: "0.06em",
+              }}
+            >
+              {d.label}
+            </div>
+            <div
+              style={{
+                position: "relative",
+                height: 20,
+                background: T.bg,
+                borderRadius: 3,
+                border: `1px solid ${T.border}`,
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  top: 0,
+                  bottom: 0,
+                  width: 1,
+                  background: T.borderStrong,
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  height: "100%",
+                  left: d.neg ? `${50 - pct}%` : "50%",
+                  width: `${pct}%`,
+                  background: d.neg ? T.crimson : T.sage,
+                  borderRadius: d.neg ? "3px 0 0 3px" : "0 3px 3px 0",
+                  boxShadow: !d.neg
+                    ? "0 0 8px rgba(137,166,115,0.6)"
+                    : "none",
+                }}
+              />
+            </div>
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 12,
+                fontWeight: 800,
+                color: d.neg ? T.crimsonHi : T.sage,
+                textAlign: "right",
+              }}
+            >
+              {d.value > 0 ? "+" : ""}${d.value}B
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------- SRA CAPITAL INJECTION ---------- */
+function SRASection() {
+  return (
+    <section style={{ padding: "80px 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="S&amp;P 500 Market Impact & SRA Capital Injection"
+          title="$1.42T/yr redirected from SS IOUs into real market investments."
+          intro="Same 12.4% payroll deduction — yours instead of the government's. SRA projections use 10% blended returns (conservative for a diversified, age-targeted portfolio with $1.42T/yr structural market injection)."
+        />
+
+        <div
+          className="sra-grid"
+          style={{
+            marginTop: 40,
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: 20,
+          }}
+        >
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "28px 28px 36px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                color: T.gold,
+                fontSize: 11,
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                marginBottom: 6,
+              }}
+            >
+              Cumulative SRA Capital In Markets
+            </div>
+            <h4
+              style={{
+                margin: "0 0 20px 0",
+                color: T.text,
+                fontSize: 22,
+                fontWeight: 800,
+              }}
+            >
+              $0 → $40T over 20 years
+            </h4>
+            <LineSeries
+              xLabels={["Today", ...SRA.cumulative.map((d) => d.year)]}
+              series={[
+                {
+                  label: "Cumulative ($T)",
+                  color: T.gold,
+                  values: [0, ...SRA.cumulative.map((d) => d.value)],
+                  highlight: true,
+                },
+              ]}
+              height={260}
+              yMin={0}
+              yMax={45}
+              formatY={(v) => `$${Math.round(v)}T`}
+              ariaLabel="Cumulative SRA capital in markets"
+            />
+            <div
+              style={{
+                marginTop: 20,
+                display: "grid",
+                gridTemplateColumns: "repeat(4, 1fr)",
+                gap: 1,
+                background: T.border,
+                border: `1px solid ${T.border}`,
+                borderRadius: 6,
+                overflow: "hidden",
+              }}
+            >
+              {SRA.cumulative.map((d, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: T.bg,
+                    padding: "14px 12px",
+                    textAlign: "center",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 18,
+                      fontWeight: 900,
+                      color: T.gold,
+                    }}
+                  >
+                    ${d.value}T
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 10,
+                      color: T.muted,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      marginTop: 4,
+                    }}
+                  >
+                    {d.year}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "28px 28px",
+              display: "flex",
+              flexDirection: "column",
+              gap: 20,
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontFamily: T.fontMono,
+                  color: T.gold,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                }}
+              >
+                S&P 500 Market Impact
+              </div>
+              <h4
+                style={{
+                  margin: "6px 0 0 0",
+                  color: T.text,
+                  fontSize: 22,
+                  fontWeight: 800,
+                }}
+              >
+                S&amp;P 500 annual return Yr 20: 9–11% (Reclaim) vs 7% (CBO).
+              </h4>
+              <p
+                style={{
+                  marginTop: 12,
+                  color: T.textDim,
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                }}
+              >
+                Driven by Ch 30 SRA: $1.42T/yr structural market injection,
+                $40T cumulative in markets by Year 20. Corporate revenue from
+                wage-driven consumption (Ch 15/29), energy investment (Ch 38),
+                and consumption growth (Ch 24) reinforce the curve.
+              </p>
+            </div>
+
+            <div
+              style={{
+                background: T.bg,
+                border: `1px solid ${T.border}`,
+                borderRadius: 6,
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1.2fr repeat(4, 1fr)",
+                  background: T.bg2,
+                  borderBottom: `1px solid ${T.border}`,
+                  padding: "10px 12px",
+                  fontFamily: T.fontMono,
+                  fontSize: 10,
+                  fontWeight: 800,
+                  color: T.muted,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                <div>SRA Balance ($K)</div>
+                <div style={{ textAlign: "right" }}>Yr 1</div>
+                <div style={{ textAlign: "right" }}>Yr 5</div>
+                <div style={{ textAlign: "right" }}>Yr 10</div>
+                <div style={{ textAlign: "right", color: T.gold }}>Yr 20</div>
+              </div>
+              {SRA.byHousehold.map((b, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1.2fr repeat(4, 1fr)",
+                    padding: "12px 12px",
+                    borderBottom:
+                      i < SRA.byHousehold.length - 1
+                        ? `1px solid ${T.border}`
+                        : "none",
+                    fontSize: 12,
+                  }}
+                >
+                  <div style={{ color: T.text, fontWeight: 700 }}>
+                    {b.bracket}
+                  </div>
+                  <div
+                    style={{
+                      textAlign: "right",
+                      fontFamily: T.fontMono,
+                      color: T.textDim,
+                    }}
+                  >
+                    ${b.yr1}K
+                  </div>
+                  <div
+                    style={{
+                      textAlign: "right",
+                      fontFamily: T.fontMono,
+                      color: T.textDim,
+                    }}
+                  >
+                    ${b.yr5}K
+                  </div>
+                  <div
+                    style={{
+                      textAlign: "right",
+                      fontFamily: T.fontMono,
+                      color: T.textDim,
+                    }}
+                  >
+                    ${b.yr10}K
+                  </div>
+                  <div
+                    style={{
+                      textAlign: "right",
+                      fontFamily: T.fontMono,
+                      color: T.gold,
+                      fontWeight: 800,
+                    }}
+                  >
+                    ${b.yr20}K
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 12,
+                color: T.muted,
+                fontStyle: "italic",
+                lineHeight: 1.6,
+              }}
+            >
+              {SRA.payrollNote}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 980px) {
+          .sra-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+/* ---------- HOUSEHOLD DEEP-DIVES ---------- */
+function HouseholdSection() {
+  const [activeId, setActiveId] = useState(HOUSEHOLDS[0].id);
+  const h = HOUSEHOLDS.find((x) => x.id === activeId);
+
+  return (
+    <section
+      style={{
+        padding: "80px 24px",
+        background: T.bg2,
+        borderTop: `1px solid ${T.border}`,
+        borderBottom: `1px solid ${T.border}`,
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="What Real Families Actually Save · Household P&amp;L Analysis"
+          title="Every dollar traced to policy. Five income brackets. Twenty-year arc."
+          intro="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth — every household bracket ahead on every metric."
+        />
+
+        <div
+          style={{
+            display: "flex",
+            gap: 6,
+            flexWrap: "wrap",
+            marginTop: 32,
+            marginBottom: 24,
+          }}
+        >
+          {HOUSEHOLDS.map((hh) => (
+            <button
+              key={hh.id}
+              onClick={() => setActiveId(hh.id)}
+              style={{
+                padding: "12px 18px",
+                background: activeId === hh.id ? T.gold : "transparent",
+                color: activeId === hh.id ? T.bg : T.textDim,
+                border: `1px solid ${
+                  activeId === hh.id ? T.gold : T.borderStrong
+                }`,
+                borderRadius: 4,
+                fontSize: 13,
+                fontWeight: 800,
+                letterSpacing: "0.04em",
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+            >
+              {hh.bracket}
+            </button>
+          ))}
+        </div>
+
+        <HouseholdView h={h} />
+      </div>
+    </section>
+  );
+}
+
+function HouseholdView({ h }) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gap: 20,
+      }}
+    >
+      <div
+        style={{
+          background: T.surface,
+          border: `1px solid ${T.border}`,
+          borderLeft: `3px solid ${T.gold}`,
+          borderRadius: 8,
+          padding: "24px 28px",
+          display: "grid",
+          gridTemplateColumns: "1fr auto",
+          gap: 24,
+          alignItems: "center",
+        }}
+        className="hh-summary"
+      >
+        <div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              fontWeight: 700,
+              color: T.gold,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              marginBottom: 6,
+            }}
+          >
+            {h.profile}
+          </div>
+          <div
+            style={{
+              fontSize: 26,
+              fontWeight: 900,
+              color: T.text,
+              letterSpacing: "-0.02em",
+              marginBottom: 6,
+            }}
+          >
+            {h.bracket}
+          </div>
+          <div style={{ color: T.textDim, fontSize: 14, lineHeight: 1.55 }}>
+            {h.summary}
+          </div>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              color: T.muted,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+            }}
+          >
+            Yr 20 Net Worth Multiple
+          </div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 44,
+              fontWeight: 900,
+              color: T.gold,
+              letterSpacing: "-0.03em",
+              lineHeight: 1,
+              marginTop: 4,
+            }}
+          >
+            {h.multiple}
+          </div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 12,
+              color: T.textDim,
+              marginTop: 6,
+            }}
+          >
+            <span style={{ color: T.gold }}>{h.netWorthYr20.rcl}</span>
+            <span style={{ color: T.muted }}> vs {h.netWorthYr20.sq} SQ</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="hh-chart-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          gap: 20,
+        }}
+      >
+        <ChartCard title="Earnings ($K)" subtitle="Reclaim vs Status Quo">
+          <LineSeries
+            xLabels={HORIZON_LABELS}
+            series={[
+              {
+                label: "Status Quo",
+                color: T.muted,
+                values: h.earnings.sq,
+                dashed: true,
+              },
+              {
+                label: "RECLAIM",
+                color: T.gold,
+                values: h.earnings.rcl,
+                highlight: true,
+              },
+            ]}
+            height={220}
+            formatY={(v) => `$${Math.round(v)}K`}
+            ariaLabel={`${h.bracket} earnings`}
+          />
+          <ChartLegend
+            series={[
+              { label: "Status Quo", color: T.muted, dashed: true },
+              { label: "RECLAIM", color: T.gold, highlight: true },
+            ]}
+          />
+        </ChartCard>
+
+        <ChartCard title="Essential Costs ($K)" subtitle="Lower is better">
+          <LineSeries
+            xLabels={HORIZON_LABELS}
+            series={[
+              {
+                label: "Status Quo COL",
+                color: T.crimson,
+                values: h.essentials.sq,
+                dashed: true,
+              },
+              {
+                label: "RECLAIM COL",
+                color: T.gold,
+                values: h.essentials.rcl,
+                highlight: true,
+              },
+            ]}
+            height={220}
+            formatY={(v) => `$${Math.round(v)}K`}
+            ariaLabel={`${h.bracket} essential costs`}
+          />
+          <ChartLegend
+            series={[
+              { label: "Status Quo COL", color: T.crimson, dashed: true },
+              { label: "RECLAIM COL", color: T.gold, highlight: true },
+            ]}
+          />
+        </ChartCard>
+
+        <ChartCard
+          title="Discretionary Income ($K)"
+          subtitle="What's actually yours after essentials"
+        >
+          <LineSeries
+            xLabels={HORIZON_LABELS}
+            series={[
+              {
+                label: "Status Quo",
+                color: T.muted,
+                values: h.discretionary.sq,
+                dashed: true,
+              },
+              {
+                label: "RECLAIM",
+                color: T.sage,
+                values: h.discretionary.rcl,
+                highlight: true,
+              },
+            ]}
+            height={220}
+            formatY={(v) => `$${Math.round(v)}K`}
+            ariaLabel={`${h.bracket} discretionary income`}
+          />
+          <ChartLegend
+            series={[
+              { label: "Status Quo", color: T.muted, dashed: true },
+              { label: "RECLAIM", color: T.sage, highlight: true },
+            ]}
+          />
+        </ChartCard>
+
+        <ChartCard
+          title="Effective Tax Rate (%)"
+          subtitle="Reclaim vs Status Quo"
+        >
+          <LineSeries
+            xLabels={HORIZON_LABELS}
+            series={[
+              {
+                label: "Status Quo",
+                color: T.muted,
+                values: h.effRate.sq,
+                dashed: true,
+              },
+              {
+                label: "RECLAIM",
+                color: T.gold,
+                values: h.effRate.rcl,
+                highlight: true,
+              },
+            ]}
+            height={220}
+            formatY={(v) => `${v.toFixed(1)}%`}
+            ariaLabel={`${h.bracket} effective tax rate`}
+          />
+          <ChartLegend
+            series={[
+              { label: "Status Quo", color: T.muted, dashed: true },
+              { label: "RECLAIM", color: T.gold, highlight: true },
+            ]}
+          />
+        </ChartCard>
+      </div>
+
+      <div
+        className="hh-bottom-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "1.3fr 1fr",
+          gap: 20,
+        }}
+      >
+        <ChartCard
+          title="Annual Advantage vs Status Quo"
+          subtitle={`Year-by-year delta — Yr 20: +$${h.advantage[4]}K/year`}
+        >
+          <AdvantageBars values={h.advantage} />
+        </ChartCard>
+
+        <ChartCard
+          title="Year 20 Tax Snapshot"
+          subtitle={h.yr20Tax.net}
+        >
+          <DivergingBars
+            items={h.yr20Tax.breakdown}
+            ariaLabel={`${h.bracket} Year 20 tax snapshot`}
+          />
+          <div
+            style={{
+              marginTop: 14,
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              color: T.muted,
+              lineHeight: 1.6,
+            }}
+          >
+            Red = paid · Green = saved through Survival Deduction & Credits
+          </div>
+        </ChartCard>
+      </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .hh-summary { grid-template-columns: 1fr !important; }
+          .hh-chart-grid,
+          .hh-bottom-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function AdvantageBars({ values }) {
+  const labels = HORIZON_LABELS;
+  const max = Math.max(...values, 1);
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "flex-end",
+        gap: 8,
+        height: 220,
+        position: "relative",
+      }}
+    >
+      {values.map((v, i) => {
+        const h = (v / max) * 180;
+        return (
+          <div
+            key={i}
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              gap: 6,
+              position: "relative",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                color: i === values.length - 1 ? T.gold : T.textDim,
+                fontWeight: i === values.length - 1 ? 800 : 600,
+              }}
+            >
+              {v > 0 ? `+$${v}K` : "$0K"}
+            </div>
+            <div
+              style={{
+                width: "60%",
+                height: Math.max(2, h),
+                background:
+                  i === values.length - 1
+                    ? T.gold
+                    : `linear-gradient(180deg, ${T.gold} 0%, ${T.goldDim} 100%)`,
+                opacity: i === 0 ? 0.4 : 1,
+                borderRadius: "4px 4px 0 0",
+                boxShadow:
+                  i === values.length - 1
+                    ? "0 -2px 16px rgba(212,175,55,0.45)"
+                    : "none",
+              }}
+            />
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 10,
+                color: T.muted,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+              }}
+            >
+              {labels[i]}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ChartCard({ title, subtitle, children }) {
+  return (
+    <div
+      style={{
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderRadius: 8,
+        padding: "24px 26px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+      }}
+    >
+      <div>
+        <div
+          style={{
+            fontFamily: T.fontMono,
+            color: T.gold,
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            marginBottom: 4,
+          }}
+        >
+          {title}
+        </div>
+        {subtitle && (
+          <div style={{ color: T.textDim, fontSize: 13, lineHeight: 1.5 }}>
+            {subtitle}
+          </div>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/* ---------- HOUSEHOLD INCOME COMPARISON ---------- */
+function NetWorthFinal() {
+  const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
+  const horizonInfo = getHorizon(horizon);
+  const rows = INCOME_BY_HORIZON[horizon];
+  return (
+    <section style={{ padding: "80px 24px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow={`Household Income — Today → ${horizonInfo.long}`}
+          title={
+            horizon === "yr1"
+              ? "Year 1: WES, Survival Deduction, and CDCTC start raising every bracket — even before FCT and SRA fully kick in."
+              : horizon === "yr5"
+              ? "Year 5: WES raise credits, FCT, and tariff-funded reinvestment compound. Reclaim incomes are pulling away from the status quo."
+              : horizon === "yr10"
+              ? "Year 10: SWF generates $73–196B/yr. Wage-driven recovery in full effect. Reclaim incomes 25–35% above status quo across the board."
+              : "Year 20: Every bracket earns more under Reclaim — and the cost-side wins (FCT-free necessities, healthcare reform, tax cuts) push the Total Annual Advantage well beyond the raw income gap."
+          }
+          intro={`Read each row as: starting income today (grey), Status Quo at ${horizonInfo.long} (red), Reclaim at ${horizonInfo.long} (gold). The trailing badge is the Total Annual Advantage from "How Reclaim Delivers" — it includes income gains AND cost-side wins (FCT-free necessities, healthcare reform, tax reductions), so it is larger than the raw RCL − SQ income delta.`}
+        />
+        <div
+          style={{
+            marginTop: 28,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            gap: 24,
+            flexWrap: "wrap",
+          }}
+        >
+          <div
+            style={{
+              fontSize: 13,
+              color: T.muted,
+              fontStyle: "italic",
+              maxWidth: 580,
+              lineHeight: 1.5,
+            }}
+          >
+            {horizonInfo.long} · {horizonInfo.desc}
+          </div>
+          <HorizonToggle value={horizon} onChange={setHorizon} />
+        </div>
+        <div
+          style={{
+            marginTop: 24,
+            background: T.surface,
+            border: `1px solid ${T.border}`,
+            borderRadius: 8,
+            padding: "20px 28px 24px",
+          }}
+        >
+          <IncomeBars
+            rows={rows}
+            horizonLabel={horizonInfo.long}
+            ariaLabel={`Household income comparison at ${horizonInfo.long} — five brackets`}
+          />
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            display: "flex",
+            justifyContent: "center",
+            gap: 22,
+            flexWrap: "wrap",
+            fontSize: 12,
+            color: T.muted,
+            fontFamily: T.fontMono,
+          }}
+        >
+          <LegendDot color={T.muted} label="Today (baseline income)" />
+          <LegendDot color={T.crimsonHi} label="Status Quo at horizon" />
+          <LegendDot color={T.gold} label="Reclaim at horizon" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LegendDot({ color, label }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <span
+        style={{
+          width: 14,
+          height: 8,
+          background: color,
+          borderRadius: 2,
+          display: "inline-block",
+        }}
+      />
+      <span>{label}</span>
+    </div>
+  );
+}
+
+/* ---------- METHODOLOGY ---------- */
+function Methodology() {
+  return (
+    <section
+      style={{
+        padding: "60px 24px 100px",
+        borderTop: `1px solid ${T.border}`,
+      }}
+    >
+      <div style={{ maxWidth: 980, margin: "0 auto" }}>
+        <div
+          style={{
+            fontFamily: T.fontMono,
+            fontSize: 11,
+            fontWeight: 700,
+            color: T.gold,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            marginBottom: 12,
+          }}
+        >
+          The Defining Advantage · Methodology
+        </div>
+        <h3
+          style={{
+            margin: "0 0 16px 0",
+            fontSize: 24,
+            color: T.text,
+            fontWeight: 900,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          The platform works on BOTH sides of the ledger simultaneously: you earn more AND things cost less.
+        </h3>
+        <div
+          style={{
+            color: T.textDim,
+            fontSize: 15,
+            lineHeight: 1.7,
+            display: "grid",
+            gap: 14,
+          }}
+        >
+          <p style={{ margin: 0 }}>
+            Every household bracket sees massive improvement under Reclaim — from
+            low-income single parents to high earners. The gains compound over
+            time as structural reforms mature. Reclaim wins 72 of 88 scoreboard
+            contests — 2.6× all other platforms combined.
+          </p>
+          <p style={{ margin: 0 }}>
+            Household necessity spending anchored to BLS Consumer Expenditure
+            Survey 2023. Reclaim cost reductions applied per-chapter
+            trajectories with defensible CAGRs (2.5–3.5%). Status quo uses CBO
+            baseline assumptions (~1.0–1.5% real wage growth, 2.5–3.0%
+            inflation). Tax calculations trace to specific credits, deductions,
+            and rate schedules per chapter. SRA projections use 10% blended
+            returns (conservative for diversified, age-targeted portfolio with
+            $1.42T/yr structural market injection).
+          </p>
+          <p style={{ margin: 0 }}>
+            Every number in this document traces to a specific Reclaim chapter.
+            No benefit is asserted without architectural support.
+          </p>
+        </div>
+        <div style={{ marginTop: 32 }}>
+          <Link
+            to="/#platform"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "14px 22px",
+              border: `1.5px solid ${T.gold}`,
+              color: T.gold,
+              borderRadius: 4,
+              fontSize: 13,
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
+            }}
+          >
+            See the 54-chapter platform →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- SHARED ---------- */
+function SectionHead({ eyebrow, title, intro }) {
+  return (
+    <div style={{ maxWidth: 880 }}>
+      <div
+        style={{
+          fontFamily: T.fontMono,
+          color: T.gold,
+          fontSize: 11,
+          fontWeight: 700,
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          marginBottom: 14,
+        }}
+      >
+        — {eyebrow}
+      </div>
+      <h2
+        style={{
+          margin: "0 0 16px 0",
+          fontSize: "clamp(28px, 4vw, 44px)",
+          fontWeight: 900,
+          letterSpacing: "-0.02em",
+          lineHeight: 1.05,
+          color: T.text,
+        }}
+      >
+        {title}
+      </h2>
+      {intro && (
+        <p
+          style={{
+            margin: 0,
+            color: T.textDim,
+            fontSize: 17,
+            lineHeight: 1.6,
+          }}
+        >
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+}
