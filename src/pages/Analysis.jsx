@@ -5,7 +5,6 @@ import {
   PLATFORMS,
   SHOWDOWN,
   SHOWDOWN_HEADLINES,
-  DEBT_TRAJECTORY,
   SRA,
   HOUSEHOLDS,
   HORIZON_LABELS,
@@ -15,6 +14,9 @@ import {
   ANALYSIS_HEADLINE_STATS,
   TREND_ATLAS,
   TREND_HORIZONS,
+  FISCAL_METRICS,
+  FISCAL_METRIC_ORDER,
+  FISCAL_PLATFORMS,
 } from "../data/analysis.js";
 import {
   BarGroup,
@@ -25,6 +27,8 @@ import {
   IncomeBars,
 } from "../components/charts.jsx";
 import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "../components/HorizonToggle.jsx";
+import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import ShareBanner from "../components/ShareBanner.jsx";
 
 export default function Analysis() {
   return (
@@ -40,11 +44,12 @@ export default function Analysis() {
       <TrendAtlas />
       <PlatformShowdown />
       <ShowdownHeadlines />
-      <FiscalSection />
+      <FiscalTeaser />
       <SRASection />
       <HouseholdSection />
       <NetWorthFinal />
       <Methodology />
+      <ShareBanner />
     </main>
   );
 }
@@ -129,7 +134,7 @@ function Hero() {
             fontWeight: 700,
           }}
         >
-          Reclaim wins 72 of 88 total scoreboard contests across all time
+          Reclaim wins 75 of 88 total scoreboard contests across all time
           horizons — 2.6× all other platforms combined (28).
         </p>
         <div
@@ -142,7 +147,7 @@ function Hero() {
           }}
         >
           <Link
-            to="/#impact"
+            to="/impact"
             style={{
               padding: "12px 22px",
               border: `1.5px solid ${T.borderStrong}`,
@@ -199,6 +204,10 @@ function HeadlineStats() {
               style={{
                 background: T.surface,
                 padding: "32px 24px",
+                display: "grid",
+                gridTemplateRows: "subgrid",
+                gridRow: "span 3",
+                gap: 0,
               }}
             >
               <div
@@ -209,7 +218,8 @@ function HeadlineStats() {
                   letterSpacing: "-0.03em",
                   fontFamily: T.fontMono,
                   lineHeight: 1,
-                  marginBottom: 16,
+                  paddingBottom: 16,
+                  alignSelf: "start",
                 }}
               >
                 {s.v}
@@ -219,8 +229,9 @@ function HeadlineStats() {
                   fontSize: 14,
                   fontWeight: 700,
                   color: T.text,
-                  marginBottom: 8,
+                  paddingBottom: 8,
                   lineHeight: 1.4,
+                  alignSelf: "start",
                 }}
               >
                 {s.l}
@@ -237,9 +248,15 @@ function HeadlineStats() {
 }
 
 /* ---------- TREND ATLAS (16 small-multiple line charts, mirrors PDF p.1–4) ---------- */
+// Horizon key (yr1/yr5/yr10/yr20) → index into TREND_HORIZONS (Today=0).
+const HORIZON_TO_INDEX = { yr1: 1, yr5: 2, yr10: 3, yr20: 4 };
+
 function TrendAtlas() {
   const [activeId, setActiveId] = useState(TREND_ATLAS[0].id);
+  const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
   const group = TREND_ATLAS.find((g) => g.id === activeId) || TREND_ATLAS[0];
+  const horizonIdx = HORIZON_TO_INDEX[horizon] ?? 4;
+  const horizonInfo = getHorizon(horizon);
 
   return (
     <section
@@ -255,7 +272,7 @@ function TrendAtlas() {
         <SectionHead
           eyebrow="How Reclaim Delivers · Platform Showdown"
           title="Wages, Earnings & Spending Power. Savings, Poverty & Dependency. Housing, Small Business & Growth. Fiscal Health, Trust & Freedom."
-          intro="Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO baseline. The Reclaim trajectory is the only one that delivers rising real wages, falling cost of living, surplus territory, and a declining debt-to-GDP curve simultaneously."
+          intro="Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO baseline. Toggle the horizon to compare snapshots at Year 1, Year 5, Year 10, and Year 20. The Reclaim trajectory is the only one that delivers rising real wages, falling cost of living, surplus territory, and a declining debt-to-GDP curve simultaneously."
         />
 
         <div
@@ -291,6 +308,46 @@ function TrendAtlas() {
               {g.label}
             </button>
           ))}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 16,
+            marginTop: 18,
+            marginBottom: 4,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              color: T.muted,
+              textTransform: "uppercase",
+            }}
+          >
+            Horizon
+          </div>
+          <HorizonToggle
+            value={horizon}
+            onChange={setHorizon}
+            ariaLabel="Trend Atlas time horizon"
+            size="sm"
+          />
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              color: T.muted,
+              fontStyle: "italic",
+            }}
+          >
+            Snapshot: {horizonInfo.long} · {horizonInfo.desc}
+          </div>
         </div>
 
         <div
@@ -354,9 +411,12 @@ function TrendAtlas() {
                   color: T.muted,
                 }}
               >
-                Year-20 Headlines
+                {horizonInfo.long} Headlines
               </div>
-              {group.yr20Headlines.map((h, i) => (
+              {(horizon === "yr20"
+                ? group.yr20Headlines
+                : autoHeadlines(group, horizonIdx)
+              ).map((h, i) => (
                 <div
                   key={i}
                   style={{
@@ -383,7 +443,12 @@ function TrendAtlas() {
             }}
           >
             {group.metrics.map((m) => (
-              <TrendCard key={m.key} metric={m} />
+              <TrendCard
+                key={m.key}
+                metric={m}
+                horizonIdx={horizonIdx}
+                horizonShort={horizonInfo.short}
+              />
             ))}
           </div>
         </div>
@@ -400,7 +465,7 @@ function TrendAtlas() {
   );
 }
 
-function TrendCard({ metric }) {
+function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
   const series = PLATFORMS.map((p, i) => ({
     label: p.label,
     color: p.color,
@@ -410,8 +475,8 @@ function TrendCard({ metric }) {
   }));
   const reclaim = metric.byPlatform[5];
   const cbo = metric.byPlatform[0];
-  const reclaimYr20 = reclaim[reclaim.length - 1];
-  const cboYr20 = cbo[cbo.length - 1];
+  const reclaimAt = reclaim[horizonIdx];
+  const cboAt = cbo[horizonIdx];
 
   return (
     <div
@@ -465,7 +530,7 @@ function TrendCard({ metric }) {
               textTransform: "uppercase",
             }}
           >
-            Yr 20
+            {horizonShort}
           </div>
           <div
             style={{
@@ -475,7 +540,7 @@ function TrendCard({ metric }) {
               fontWeight: 900,
             }}
           >
-            {metric.format(reclaimYr20)}
+            {metric.format(reclaimAt)}
           </div>
           <div
             style={{
@@ -484,7 +549,7 @@ function TrendCard({ metric }) {
               color: T.muted,
             }}
           >
-            CBO {metric.format(cboYr20)}
+            CBO {metric.format(cboAt)}
           </div>
         </div>
       </div>
@@ -496,10 +561,21 @@ function TrendCard({ metric }) {
         yMin={metric.yMin}
         yMax={metric.yMax}
         formatY={metric.format}
-        ariaLabel={`${metric.label} trajectory across six platforms`}
+        highlightIdx={horizonIdx}
+        ariaLabel={`${metric.label} trajectory across six platforms (snapshot at ${horizonShort})`}
       />
     </div>
   );
+}
+
+// For non-Yr20 horizons we don't have curated headlines in the source, so
+// derive them from the metric values: "<Metric> <Reclaim val> vs CBO <CBO val>".
+function autoHeadlines(group, horizonIdx) {
+  return group.metrics.map((m) => {
+    const r = m.byPlatform[5][horizonIdx];
+    const c = m.byPlatform[0][horizonIdx];
+    return `${m.label} ${m.format(r)} vs CBO ${m.format(c)}`;
+  });
 }
 
 function AtlasLegend() {
@@ -586,7 +662,7 @@ function PlatformShowdown() {
         <SectionHead
           eyebrow="Full Scoreboard · 22 Metrics · 4 Time Horizons"
           title="All six platforms, head-to-head. Year 1, Year 5, Year 10, Year 20."
-          intro="GREEN = WINNER for that metric at that time horizon. Year 1 Score: Reclaim 15 | Lib 6 | Soc 3 | GOP 2 | Dem 1 | CBO 0. Year 20 Score: Reclaim 19 | Lib 3 | Soc 2 | GOP 0 | Dem 0 | CBO 0."
+          intro="GREEN = WINNER for that metric at that time horizon. Year 1: Reclaim 14 | Lib 3 | CBO 3 | GOP 1 | Soc 1 | Dem 0. Year 20: Reclaim 20 | Lib 2 | GOP 0 | Dem 0 | Soc 0 | CBO 0. Cumulative 75 of 88 contests won by Reclaim."
         />
 
         <div
@@ -654,15 +730,7 @@ function PlatformShowdown() {
               height={260}
               unit={m.unit}
               ariaLabel={`${block.label} ${m.label} comparison`}
-              formatValue={(v) =>
-                m.unit === "$T"
-                  ? `$${v}T`
-                  : m.unit === "$K"
-                  ? `$${v}K`
-                  : m.unit === "idx"
-                  ? `${v}`
-                  : `${v}${m.unit}`
-              }
+              formatValue={(v) => fmtShowdownValue(v, m.unit)}
             />
           </div>
 
@@ -734,13 +802,10 @@ function MetricTabs({ metrics, active, onChange }) {
 function ReclaimDelta({ metric }) {
   const cbo = metric.values[0];
   const rcl = metric.values[5];
-  if (!cbo || !rcl) return null;
+  if (cbo == null || rcl == null || (cbo === 0 && rcl === 0)) return null;
   const delta = rcl - cbo;
-  const pct = ((delta / Math.abs(cbo)) * 100).toFixed(1);
-  const positive =
-    metric.key === "debt" || metric.key === "col" || metric.key === "poverty"
-      ? delta < 0
-      : delta > 0;
+  const pct = cbo !== 0 ? ((delta / Math.abs(cbo)) * 100).toFixed(1) : delta > 0 ? "+∞" : "0";
+  const positive = metric.invert ? delta < 0 : delta > 0;
   return (
     <div
       style={{
@@ -765,6 +830,26 @@ function ReclaimDelta({ metric }) {
   );
 }
 
+function fmtShowdownValue(v, unit) {
+  if (unit === "$T") return `$${v}T`;
+  if (unit === "$K") return `$${v}K`;
+  if (unit === "$/yr") return `$${v.toLocaleString()}`;
+  if (unit === "idx") return String(v);
+  if (unit === "Δ") return `${v > 0 ? "+" : ""}${v}`;
+  if (unit === "M") return `${v}M`;
+  if (unit === "%") return `${v}%`;
+  return String(v);
+}
+
+function findWinnerIdx(values, invert) {
+  let best = invert ? Infinity : -Infinity;
+  let idx = -1;
+  values.forEach((v, i) => {
+    if (invert ? v < best : v > best) { best = v; idx = i; }
+  });
+  return idx;
+}
+
 function ShowdownTable({ block }) {
   return (
     <div
@@ -776,11 +861,11 @@ function ShowdownTable({ block }) {
         overflowX: "auto",
       }}
     >
-      <div style={{ minWidth: 720 }}>
+      <div style={{ minWidth: 840 }}>
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1.4fr repeat(6, 1fr)",
+            gridTemplateColumns: "1.6fr repeat(6, 1fr)",
             background: T.bg2,
             borderBottom: `1px solid ${T.border}`,
           }}
@@ -803,60 +888,72 @@ function ShowdownTable({ block }) {
             </div>
           ))}
         </div>
-        {block.metrics.map((m, ri) => (
-          <div
-            key={ri}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1.4fr repeat(6, 1fr)",
-              borderBottom:
-                ri < block.metrics.length - 1
-                  ? `1px solid ${T.border}`
-                  : "none",
-            }}
-          >
+        {block.metrics.map((m, ri) => {
+          const winIdx = findWinnerIdx(m.values, m.invert);
+          return (
             <div
+              key={ri}
               style={{
-                padding: "12px 16px",
-                fontSize: 13,
-                color: T.text,
-                fontWeight: 700,
+                display: "grid",
+                gridTemplateColumns: "1.6fr repeat(6, 1fr)",
+                borderBottom:
+                  ri < block.metrics.length - 1
+                    ? `1px solid ${T.border}`
+                    : "none",
               }}
             >
-              {m.label}
-              <span
-                style={{
-                  marginLeft: 8,
-                  color: T.muted,
-                  fontFamily: T.fontMono,
-                  fontSize: 11,
-                  fontWeight: 600,
-                }}
-              >
-                ({m.unit})
-              </span>
-            </div>
-            {m.values.map((v, ci) => (
               <div
-                key={ci}
                 style={{
                   padding: "12px 16px",
-                  fontFamily: T.fontMono,
                   fontSize: 13,
-                  fontWeight: ci === 5 ? 900 : 600,
-                  color: ci === 5 ? T.gold : T.textDim,
-                  textAlign: "right",
+                  color: T.text,
+                  fontWeight: 700,
                 }}
               >
-                {m.unit === "$T"
-                  ? `$${v}T`
-                  : m.unit === "$K"
-                  ? `$${v}K`
-                  : `${v}${m.unit === "%" ? "%" : ""}`}
+                {m.label}
+                {m.unit && (
+                  <span
+                    style={{
+                      marginLeft: 8,
+                      color: T.muted,
+                      fontFamily: T.fontMono,
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }}
+                  >
+                    ({m.unit})
+                  </span>
+                )}
               </div>
-            ))}
-          </div>
-        ))}
+              {m.values.map((v, ci) => {
+                const isWinner = ci === winIdx;
+                const isReclaim = ci === 5;
+                return (
+                  <div
+                    key={ci}
+                    style={{
+                      padding: "12px 16px",
+                      fontFamily: T.fontMono,
+                      fontSize: 13,
+                      fontWeight: isReclaim || isWinner ? 900 : 600,
+                      color: isWinner
+                        ? T.sage
+                        : isReclaim
+                        ? T.gold
+                        : T.textDim,
+                      textAlign: "right",
+                      background: isWinner
+                        ? "rgba(137,166,115,0.08)"
+                        : "transparent",
+                    }}
+                  >
+                    {fmtShowdownValue(v, m.unit)}
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -948,8 +1045,96 @@ function ShowdownHeadlines() {
   );
 }
 
+/* ---------- FISCAL: TEASER CARD (links to /fiscal) ---------- */
+function FiscalTeaser() {
+  return (
+    <section
+      style={{
+        padding: "60px 24px",
+        background: T.bg2,
+        borderTop: `1px solid ${T.border}`,
+        borderBottom: `1px solid ${T.border}`,
+      }}
+    >
+      <Link
+        to="/fiscal"
+        style={{
+          display: "block",
+          maxWidth: 960,
+          margin: "0 auto",
+          padding: "36px 32px",
+          background: T.surface,
+          border: `1px solid ${T.border}`,
+          borderRadius: 8,
+          textDecoration: "none",
+          transition: "border-color 0.2s, box-shadow 0.2s",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = T.gold;
+          e.currentTarget.style.boxShadow = `0 0 24px rgba(212,175,55,0.12)`;
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = T.border;
+          e.currentTarget.style.boxShadow = "none";
+        }}
+      >
+        <div
+          style={{
+            fontFamily: T.fontMono,
+            color: T.gold,
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            marginBottom: 8,
+          }}
+        >
+          Gov Spending · Debt · Path to Surplus
+        </div>
+        <h3
+          style={{
+            margin: 0,
+            color: T.text,
+            fontSize: 24,
+            fontWeight: 800,
+          }}
+        >
+          National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10.
+        </h3>
+        <p
+          style={{
+            margin: "12px 0 0",
+            color: T.textDim,
+            fontSize: 14,
+            lineHeight: 1.6,
+          }}
+        >
+          Five-metric toggle — National Debt, Healthcare Costs, Real Wages, Inflation, and Housing Affordability — with all six platform trajectories on a single axis.
+        </p>
+        <span
+          style={{
+            display: "inline-block",
+            marginTop: 16,
+            color: T.gold,
+            fontSize: 14,
+            fontWeight: 700,
+          }}
+        >
+          View Fiscal Analysis →
+        </span>
+      </Link>
+    </section>
+  );
+}
+
 /* ---------- FISCAL: DEBT TRAJECTORY + SURPLUS ---------- */
-function FiscalSection() {
+export function FiscalSection() {
+  // Default metric is National Debt — preserves the section's headline identity
+  // while opening the door to four additional toggle views (Healthcare, Wages,
+  // Inflation, Housing) all rendered in the same chart slot.
+  const [metricKey, setMetricKey] = useState("debt");
+  const metric = FISCAL_METRICS[metricKey];
+
   return (
     <section
       style={{
@@ -963,13 +1148,23 @@ function FiscalSection() {
         <SectionHead
           eyebrow="Path to Surplus & National Debt Trajectory"
           title="National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10 (midpoint)."
-          intro="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 13, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20."
+          intro={
+            <LinkifyChapters
+              text="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 14, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20. Toggle the chart below to see how the same divergence shows up in healthcare costs, wages, inflation, and housing affordability."
+              accent={T.gold}
+            />
+          }
+        />
+
+        <FiscalMetricToggle
+          active={metricKey}
+          onChange={setMetricKey}
         />
 
         <div
           className="fiscal-grid"
           style={{
-            marginTop: 40,
+            marginTop: 24,
             display: "grid",
             gridTemplateColumns: "1.4fr 1fr",
             gap: 20,
@@ -994,51 +1189,76 @@ function FiscalSection() {
                 marginBottom: 6,
               }}
             >
-              National Debt — % of GDP
+              {metric.eyebrow}
             </div>
             <h4
               style={{
-                margin: "0 0 20px 0",
+                margin: "0 0 12px 0",
                 color: T.text,
                 fontSize: 22,
                 fontWeight: 800,
               }}
             >
-              CBO baseline diverges. Reclaim curve declines.
+              {metric.headline}
             </h4>
+            <p
+              style={{
+                margin: "0 0 22px 0",
+                color: T.textDim,
+                fontSize: 14,
+                lineHeight: 1.6,
+              }}
+            >
+              <LinkifyChapters text={metric.intro} accent={T.gold} />
+            </p>
             <LineSeries
-              xLabels={DEBT_TRAJECTORY.map((d) => d.year)}
-              series={[
-                {
-                  label: "CBO Baseline",
-                  color: T.muted,
-                  values: DEBT_TRAJECTORY.map((d) => d.cbo),
-                  dashed: true,
-                },
-                {
-                  label: "RECLAIM",
-                  color: T.gold,
-                  values: DEBT_TRAJECTORY.map((d) => d.rcl),
-                  highlight: true,
-                },
-              ]}
-              height={260}
-              yMin={50}
-              yMax={170}
-              formatY={(v) => `${Math.round(v)}%`}
-              ariaLabel="Debt-to-GDP trajectory"
+              key={metric.key}
+              xLabels={metric.series.map((d) => d.year)}
+              series={FISCAL_PLATFORMS.map((pKey) => {
+                const platform = PLATFORMS.find((p) => p.key === pKey);
+                const isReclaim = pKey === "rcl";
+                const isBaseline = pKey === "cbo";
+                return {
+                  label:
+                    isBaseline && pKey === "cbo"
+                      ? metric.baselineLabel || platform.label
+                      : platform.label,
+                  color: platform.color,
+                  values: metric.series.map((d) => d[pKey]),
+                  dashed: isBaseline,
+                  highlight: isReclaim,
+                };
+              })}
+              height={280}
+              yMin={metric.yMin}
+              yMax={metric.yMax}
+              formatY={metric.formatY}
+              ariaLabel={`${metric.label} trajectory — all six platforms`}
             />
             <div style={{ marginTop: 20 }}>
               <ChartLegend
-                series={[
-                  { label: "CBO Baseline 155%", color: T.muted, dashed: true },
-                  {
-                    label: "RECLAIM 66%",
-                    color: T.gold,
-                    highlight: true,
-                  },
-                ]}
+                series={Object.keys(metric.legend).map((pKey) => {
+                  const platform = PLATFORMS.find((p) => p.key === pKey);
+                  return {
+                    label: metric.legend[pKey],
+                    color: platform.color,
+                    dashed: pKey === "cbo",
+                    highlight: pKey === "rcl",
+                  };
+                })}
               />
+            </div>
+            <div
+              style={{
+                marginTop: 18,
+                fontSize: 12,
+                color: T.muted,
+                lineHeight: 1.6,
+                borderTop: `1px solid ${T.border}`,
+                paddingTop: 14,
+              }}
+            >
+              <LinkifyChapters text={metric.note} accent={T.gold} />
             </div>
           </div>
 
@@ -1113,6 +1333,88 @@ function FiscalSection() {
         }
       `}</style>
     </section>
+  );
+}
+
+function FiscalMetricToggle({ active, onChange }) {
+  return (
+    <div
+      role="tablist"
+      aria-label="Fiscal metric selector"
+      style={{
+        marginTop: 32,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 8,
+        padding: 6,
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderRadius: 8,
+      }}
+    >
+      {FISCAL_METRIC_ORDER.map((key) => {
+        const m = FISCAL_METRICS[key];
+        const isActive = key === active;
+        return (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => onChange(key)}
+            style={{
+              flex: "1 1 160px",
+              minWidth: 140,
+              padding: "12px 14px",
+              background: isActive ? T.gold : "transparent",
+              color: isActive ? T.bg : T.text,
+              border: `1px solid ${isActive ? T.gold : T.border}`,
+              borderRadius: 4,
+              cursor: "pointer",
+              transition: "all 0.18s",
+              textAlign: "left",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 4,
+            }}
+            onMouseEnter={(e) => {
+              if (!isActive) {
+                e.currentTarget.style.borderColor = T.gold;
+                e.currentTarget.style.background = T.bg2;
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!isActive) {
+                e.currentTarget.style.borderColor = T.border;
+                e.currentTarget.style.background = "transparent";
+              }
+            }}
+          >
+            <span
+              style={{
+                fontWeight: 800,
+                fontSize: 13,
+                letterSpacing: "0.02em",
+              }}
+            >
+              {m.label}
+            </span>
+            <span
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 10,
+                color: isActive ? T.bg : T.muted,
+                letterSpacing: "0.06em",
+                opacity: isActive ? 0.85 : 1,
+              }}
+            >
+              {m.short}
+            </span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -1357,10 +1659,20 @@ function SRASection() {
                   lineHeight: 1.6,
                 }}
               >
-                Driven by Ch 30 SRA: $1.42T/yr structural market injection,
-                $40T cumulative in markets by Year 20. Corporate revenue from
-                wage-driven consumption (Ch 15/29), energy investment (Ch 38),
-                and consumption growth (Ch 24) reinforce the curve.
+                Driven by{" "}
+                <LinkifyChapters
+                  text="Ch 31 SRA"
+                  accent={T.gold}
+                />: $1.42T/yr structural market injection, $40T cumulative
+                in markets by Year 20. Corporate revenue from wage-driven
+                consumption (
+                <LinkifyChapters text="Ch 16" accent={T.gold} />,{" "}
+                <LinkifyChapters text="Ch 30" accent={T.gold} />), energy
+                investment (
+                <LinkifyChapters text="Ch 39" accent={T.gold} />), and
+                consumption growth (
+                <LinkifyChapters text="Ch 25" accent={T.gold} />) reinforce
+                the curve.
               </p>
             </div>
 
@@ -2057,7 +2369,7 @@ function Methodology() {
           <p style={{ margin: 0 }}>
             Every household bracket sees massive improvement under Reclaim — from
             low-income single parents to high earners. The gains compound over
-            time as structural reforms mature. Reclaim wins 72 of 88 scoreboard
+            time as structural reforms mature. Reclaim wins 75 of 88 scoreboard
             contests — 2.6× all other platforms combined.
           </p>
           <p style={{ margin: 0 }}>
@@ -2077,7 +2389,7 @@ function Methodology() {
         </div>
         <div style={{ marginTop: 32 }}>
           <Link
-            to="/#platform"
+            to="/platform"
             style={{
               display: "inline-flex",
               alignItems: "center",

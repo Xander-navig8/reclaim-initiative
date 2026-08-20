@@ -3,18 +3,59 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
 
-const links = [
-  { to: "/#four-pillar-test", label: "The Test" },
-  { to: "/#pillars", label: "Pillars" },
-  { to: "/#platform", label: "Platform" },
-  { to: "/#impact", label: "Impact" },
-  { to: "/analysis", label: "Analysis", route: true },
-  { to: "/favorability", label: "Favorability", route: true },
-  { to: "/implementation", label: "Reality", route: true },
-  { to: "/#donate", label: "Donate" },
-  { to: "/#contact", label: "Contact" },
+// ---------------------------------------------------------------------------
+// Nav model
+// ---------------------------------------------------------------------------
+// Single hamburger menu — the prior inline desktop nav had grown to 9 links
+// and was visually noisy. The menu is grouped so it reads like a sitemap
+// rather than a flat list.
+// ---------------------------------------------------------------------------
+const MENU_GROUPS = [
+  {
+    label: "Start Here",
+    items: [
+      { to: "/", label: "Home", route: true },
+      { to: "/five-pillar-test", label: "The Five-Pillar Law Test", route: true },
+      { to: "/reclamations", label: "The Twelve Reclamations", route: true },
+      { to: "/platform", label: "Complete Platform", route: true },
+    ],
+  },
+  {
+    label: "Impact",
+    items: [
+      { to: "/impact", label: "Household Impact", route: true },
+      { to: "/healthcare", label: "Healthcare", route: true },
+      { to: "/housing", label: "Housing", route: true },
+      { to: "/wages", label: "Wages", route: true },
+      { to: "/fiscal", label: "Gov Spending, Debt & Inflation", route: true },
+      { to: "/economy", label: "Economy & Markets", route: true },
+      { to: "/employment", label: "AI & Job Security", route: true },
+      { to: "/government-trust", label: "Government Trust", route: true },
+      { to: "/taxation", label: "Taxation", route: true },
+    ],
+  },
+  {
+    label: "Evidence",
+    items: [
+      { to: "/analysis", label: "Visual Analysis", route: true },
+      { to: "/favorability", label: "Favorability", route: true },
+      { to: "/novelty", label: "Novelty", route: true },
+      { to: "/implementation", label: "Implementation & Reality", route: true },
+    ],
+  },
+  {
+    label: "Engage",
+    items: [
+      { to: "/candidates", label: "For Candidates", route: true },
+      { to: "/scorecard", label: "Congressional Scorecard", route: true },
+      { to: "/#contact", label: "Contact" },
+    ],
+  },
 ];
 
+// ---------------------------------------------------------------------------
+// Component
+// ---------------------------------------------------------------------------
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -26,6 +67,33 @@ export default function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Lock body scroll when the menu is open so the page behind doesn't drift.
+  useEffect(() => {
+    if (open) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
+    }
+    return undefined;
+  }, [open]);
+
+  // Close on Escape.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Close the menu whenever the route or hash changes.
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.hash]);
 
   const handleLinkClick = (e, to) => {
     if (to.startsWith("/#")) {
@@ -44,159 +112,297 @@ export default function Nav() {
   };
 
   return (
-    <header
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        background: scrolled ? "rgba(11,18,32,0.88)" : "rgba(11,18,32,0.0)",
-        backdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: scrolled
-          ? `1px solid ${T.border}`
-          : "1px solid transparent",
-        transition: "all 0.3s ease",
-      }}
-    >
-      <TriBand height={3} />
-      <div
+    <>
+      <header
         style={{
-          maxWidth: 1280,
-          margin: "0 auto",
-          padding: "16px 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 16,
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 60,
+          background: scrolled || open
+            ? "rgba(11,18,32,0.92)"
+            : "rgba(11,18,32,0.0)",
+          backdropFilter: scrolled || open ? "blur(14px)" : "none",
+          borderBottom:
+            scrolled || open
+              ? `1px solid ${T.border}`
+              : "1px solid transparent",
+          transition: "background 0.3s ease, border-color 0.3s ease",
         }}
       >
-        <Link
-          to="/"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            fontWeight: 900,
-            letterSpacing: "0.04em",
-            fontSize: 14,
-            textTransform: "uppercase",
-          }}
-        >
-          <Mark />
-          <span style={{ color: T.text }}>The</span>
-          <span style={{ color: T.gold }}>Reclaim</span>
-          <span style={{ color: T.text }}>Party</span>
-        </Link>
-
-        <nav
-          className="nav-links"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 26,
-            fontSize: 14,
-            fontWeight: 600,
-            letterSpacing: "0.02em",
-          }}
-        >
-          {links.map((l) => {
-            const isActive =
-              l.route &&
-              l.to !== "/" &&
-              location.pathname.startsWith(l.to);
-            return (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={(e) => handleLinkClick(e, l.to)}
-                style={{
-                  color: isActive ? T.gold : T.textDim,
-                  transition: "color 0.2s",
-                  position: "relative",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = T.gold)}
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = isActive ? T.gold : T.textDim)
-                }
-              >
-                {l.label}
-              </Link>
-            );
-          })}
-          <Link
-            to="/#donate"
-            onClick={(e) => handleLinkClick(e, "/#donate")}
-            style={{
-              padding: "10px 18px",
-              background: T.gold,
-              color: T.bg,
-              borderRadius: 4,
-              fontWeight: 800,
-              letterSpacing: "0.03em",
-              textTransform: "uppercase",
-              fontSize: 13,
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = T.goldHi;
-              e.currentTarget.style.transform = "translateY(-1px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = T.gold;
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            Reclaim Together
-          </Link>
-        </nav>
-
-        <button
-          aria-label="Open menu"
-          onClick={() => setOpen((v) => !v)}
-          style={{
-            display: "none",
-            background: "transparent",
-            border: `1px solid ${T.border}`,
-            color: T.text,
-            padding: "8px 12px",
-            borderRadius: 4,
-          }}
-          className="nav-burger"
-        >
-          ☰
-        </button>
-      </div>
-
-      {open && (
+        <TriBand height={3} />
         <div
           style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            padding: "16px 24px",
             display: "flex",
-            flexDirection: "column",
-            background: T.bg,
-            borderTop: `1px solid ${T.border}`,
-            padding: 16,
-            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 16,
           }}
         >
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              onClick={(e) => handleLinkClick(e, l.to)}
+          <Link
+            to="/"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              fontWeight: 900,
+              letterSpacing: "0.04em",
+              fontSize: 14,
+              textTransform: "uppercase",
+              textDecoration: "none",
+            }}
+          >
+            <Mark />
+            <span style={{ color: T.text }}>The</span>
+            <span style={{ color: T.gold }}>Reclaim</span>
+            <span style={{ color: T.text }}>Initiative</span>
+          </Link>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <button
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
               style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 10,
+                background: open ? T.surface2 : "transparent",
+                border: `1px solid ${open ? T.borderStrong : T.border}`,
                 color: T.text,
-                padding: "10px 8px",
-                fontWeight: 600,
-                borderBottom: `1px solid ${T.border}`,
+                padding: "10px 14px 10px 12px",
+                borderRadius: 4,
+                cursor: "pointer",
+                fontFamily: T.fontMono,
+                fontSize: 12,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                fontWeight: 700,
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = T.borderStrong;
+                e.currentTarget.style.background = T.surface2;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = open
+                  ? T.borderStrong
+                  : T.border;
+                e.currentTarget.style.background = open
+                  ? T.surface2
+                  : "transparent";
               }}
             >
-              {l.label}
-            </Link>
+              <BurgerIcon open={open} />
+              <span>{open ? "Close" : "Menu"}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Overlay menu */}
+      <MenuOverlay
+        open={open}
+        onClose={() => setOpen(false)}
+        location={location}
+        onLinkClick={handleLinkClick}
+      />
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Overlay
+// ---------------------------------------------------------------------------
+function MenuOverlay({ open, onClose, location, onLinkClick }) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-hidden={!open}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 55,
+        background: "rgba(7,11,21,0.88)",
+        backdropFilter: "blur(18px)",
+        opacity: open ? 1 : 0,
+        pointerEvents: open ? "auto" : "none",
+        transition: "opacity 0.28s ease",
+        overflow: "auto",
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        style={{
+          minHeight: "100vh",
+          padding: "120px 24px 64px",
+          maxWidth: 1100,
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: 48,
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+            gap: 36,
+          }}
+        >
+          {MENU_GROUPS.map((group) => (
+            <MenuGroup
+              key={group.label}
+              group={group}
+              location={location}
+              onLinkClick={onLinkClick}
+            />
           ))}
         </div>
-      )}
-    </header>
+
+        <div
+          style={{
+            borderTop: `1px solid ${T.border}`,
+            paddingTop: 28,
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: 16,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              color: T.muted,
+            }}
+          >
+            — The Reclaim Initiative · 54 Chapters · 12 Reclamations
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MenuGroup({ group, location, onLinkClick }) {
+  return (
+    <div>
+      <div
+        style={{
+          fontFamily: T.fontMono,
+          fontSize: 11,
+          letterSpacing: "0.22em",
+          textTransform: "uppercase",
+          color: T.gold,
+          fontWeight: 800,
+          marginBottom: 18,
+        }}
+      >
+        — {group.label}
+      </div>
+      <ul
+        style={{
+          listStyle: "none",
+          padding: 0,
+          margin: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: 6,
+        }}
+      >
+        {group.items.map((item) => {
+          const isActive =
+            item.route && location.pathname.startsWith(item.to);
+          return (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                onClick={(e) => onLinkClick(e, item.to)}
+                style={{
+                  display: "block",
+                  padding: "10px 0",
+                  color: isActive ? T.gold : T.text,
+                  fontSize: 22,
+                  fontWeight: 700,
+                  letterSpacing: "-0.01em",
+                  textDecoration: "none",
+                  borderBottom: `1px solid transparent`,
+                  transition: "color 0.18s, border-color 0.18s",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = T.gold;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = isActive ? T.gold : T.text;
+                }}
+              >
+                {item.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Glyphs
+// ---------------------------------------------------------------------------
+function BurgerIcon({ open }) {
+  return (
+    <svg
+      width="18"
+      height="14"
+      viewBox="0 0 18 14"
+      aria-hidden
+      style={{ display: "block" }}
+    >
+      <line
+        x1="1"
+        y1={open ? "7" : "2"}
+        x2="17"
+        y2={open ? "7" : "2"}
+        stroke={T.text}
+        strokeWidth="2"
+        strokeLinecap="round"
+        transform={open ? "rotate(45 9 7)" : "none"}
+        style={{ transition: "transform 0.22s ease" }}
+      />
+      <line
+        x1="1"
+        y1="7"
+        x2="17"
+        y2="7"
+        stroke={T.text}
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity={open ? 0 : 1}
+        style={{ transition: "opacity 0.15s ease" }}
+      />
+      <line
+        x1="1"
+        y1={open ? "7" : "12"}
+        x2="17"
+        y2={open ? "7" : "12"}
+        stroke={T.text}
+        strokeWidth="2"
+        strokeLinecap="round"
+        transform={open ? "rotate(-45 9 7)" : "none"}
+        style={{ transition: "transform 0.22s ease" }}
+      />
+    </svg>
   );
 }
 

@@ -1,0 +1,338 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { T } from "../styles/theme.js";
+import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
+import { FiscalSection } from "./Analysis.jsx";
+
+const FISCAL_CHAPTERS = [
+  { ch: 14, title: "Path to Surplus — Fiscal Trajectory", desc: "Three-bucket model — new revenue, waste recovery, structural growth — closing the $1.9T deficit and reaching surplus in 6–10 years." },
+  { ch: 17, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Tariff-recycled domestic supply expansion. Sustained sub-2% inflation without rate-hike-induced recessions." },
+  { ch: 15, title: "The Sovereignty Revenue Model", desc: "Survival Deduction lets individuals write off the cost of staying alive — just like businesses write off operating costs. FCT, tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund." },
+  { ch: 11, title: "Government Efficiency — The Obligation Doctrine", desc: "Federal spending phased toward 15% of GDP through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits." },
+  { ch: 18, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, tariff-driven dollar demand, and confidence restoration." },
+  { ch: 19, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit. Money creation constrained to market-priced collateral. $16.1T in secret lending ended. Emergency lending disclosed within 12 months." },
+  { ch: 39, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
+  { ch: 23, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
+  { ch: 25, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
+  { ch: 26, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
+  { ch: 27, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: under 75% within 15 years." },
+];
+
+export default function Fiscal() {
+  return (
+    <main
+      style={{
+        background: T.bg,
+        minHeight: "100vh",
+        paddingTop: 96,
+      }}
+    >
+      <PageBreadcrumb label="Gov Spending, Debt & Inflation" />
+
+      <section
+        style={{
+          padding: "48px 24px 24px",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              color: T.gold,
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              marginBottom: 16,
+            }}
+          >
+            Gov Spending · Debt · Inflation · Path to Surplus
+          </div>
+          <h1
+            style={{
+              margin: 0,
+              fontSize: "clamp(32px, 4vw, 52px)",
+              fontWeight: 900,
+              color: T.text,
+              lineHeight: 1.1,
+              letterSpacing: "-0.025em",
+            }}
+          >
+            How Reclaim Eliminates the Deficit, Pays Down the Debt, and Kills Inflation
+          </h1>
+          <p
+            style={{
+              margin: "20px auto 0",
+              maxWidth: 720,
+              fontSize: 17,
+              lineHeight: 1.6,
+              color: T.textDim,
+            }}
+          >
+            Eleven chapters build the fiscal architecture — from the $1.9T
+            deficit to structural surplus, from 24% government spending to 15%
+            of GDP, from 100%+ debt-to-GDP to 66%, and from 3%+ inflation
+            to sub-1% by Year 20. National Debt and Inflation
+            projected across six platforms over twenty years.
+          </p>
+        </div>
+      </section>
+
+      <FiscalSection />
+
+      <section style={{ padding: "0 24px 0" }}>
+        <div
+          style={{
+            maxWidth: 1280,
+            margin: "0 auto",
+            padding: "40px 32px",
+            background: T.surface,
+            border: `1px solid ${T.border}`,
+            borderRadius: 8,
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: 48,
+            alignItems: "center",
+          }}
+          className="fiscal-efficiency"
+        >
+          <div>
+            <h3
+              style={{
+                margin: "0 0 12px 0",
+                fontSize: 28,
+                fontWeight: 900,
+                letterSpacing: "-0.02em",
+                color: T.text,
+                lineHeight: 1.15,
+              }}
+            >
+              Government Efficiency Is an Obligation, Not Austerity.
+            </h3>
+            <p
+              style={{
+                margin: 0,
+                color: T.textDim,
+                fontSize: 16,
+                lineHeight: 1.65,
+              }}
+            >
+              The federal government currently consumes roughly 24% of GDP. The
+              Reclaim Initiative holds that everything government needs to
+              accomplish can be achieved through reallocation and waste
+              elimination at a fraction of current consumption — targeting 15%
+              of GDP long-term. An estimated $400–700 billion in annual federal
+              spending is recoverable waste.
+            </p>
+          </div>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 13,
+              lineHeight: 1.9,
+              color: T.textDim,
+              padding: 24,
+              background: T.bg,
+              border: `1px solid ${T.border}`,
+              borderRadius: 6,
+              borderLeft: `3px solid ${T.gold}`,
+            }}
+          >
+            <span style={{ color: T.gold }}># Federal target — Year 20</span>
+            <br />
+            spending = 15–17% of GDP
+            <br />
+            deficit_to_gdp = -0.5% (surplus territory)
+            <br />
+            debt_to_gdp = 66% (vs CBO 155%)
+            <br />
+            inflation = 1.0% (vs CBO 3.2%)
+            <br />
+            interest_savings = $40–50B per $1T paid down
+            <br />
+            unfunded_liabilities = $0 (SRA transition complete)
+            <br />
+            <span style={{ color: T.gold }}># Result</span>
+            <br />
+            debt_trajectory.declining ={" "}
+            <span style={{ color: T.sage }}>true</span>
+          </div>
+        </div>
+        <style>{`
+          @media (max-width: 900px) {
+            .fiscal-efficiency {
+              grid-template-columns: 1fr !important;
+            }
+          }
+        `}</style>
+      </section>
+
+      <section style={{ padding: "64px 24px 80px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              color: T.gold,
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              marginBottom: 16,
+            }}
+          >
+            — Driving Chapters · The Fiscal & Inflation Architecture
+          </div>
+          <h3
+            style={{
+              margin: "0 0 32px 0",
+              fontSize: "clamp(24px, 3vw, 36px)",
+              fontWeight: 900,
+              letterSpacing: "-0.02em",
+              lineHeight: 1.1,
+              color: T.text,
+              maxWidth: 880,
+            }}
+          >
+            Eleven chapters that close the deficit, redesign revenue, compress inflation, and pay down the debt.
+          </h3>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {FISCAL_CHAPTERS.map((c) => (
+              <Link
+                key={c.ch}
+                to={`/chapter/${c.ch}`}
+                style={{
+                  background: T.surface,
+                  border: `1px solid ${T.border}`,
+                  borderLeft: `3px solid ${T.gold}`,
+                  borderRadius: 6,
+                  padding: "20px 22px",
+                  textDecoration: "none",
+                  color: "inherit",
+                  transition: "all 0.2s",
+                  display: "grid",
+                  gridTemplateRows: "subgrid",
+                  gridRow: "span 3",
+                  gap: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = T.surface2;
+                  e.currentTarget.style.borderColor = T.borderStrong;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = T.surface;
+                  e.currentTarget.style.borderColor = T.border;
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    color: T.muted,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    paddingBottom: 6,
+                    alignSelf: "start",
+                  }}
+                >
+                  Ch {c.ch}
+                </div>
+                <div
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 700,
+                    color: T.text,
+                    lineHeight: 1.3,
+                    paddingBottom: 8,
+                    alignSelf: "start",
+                  }}
+                >
+                  {c.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    color: T.textDim,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {c.desc}
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div
+            style={{
+              marginTop: 40,
+              display: "flex",
+              gap: 14,
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            <Link
+              to="/analysis"
+              style={{
+                display: "inline-block",
+                padding: "14px 28px",
+                border: `1.5px solid ${T.borderStrong}`,
+                borderRadius: 4,
+                color: T.text,
+                fontWeight: 800,
+                fontSize: 14,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                textDecoration: "none",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = T.gold;
+                e.currentTarget.style.color = T.gold;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = T.borderStrong;
+                e.currentTarget.style.color = T.text;
+              }}
+            >
+              ← Back to Visual Analysis
+            </Link>
+            <Link
+              to="/platform"
+              style={{
+                display: "inline-block",
+                padding: "14px 28px",
+                background: T.gold,
+                color: T.bg,
+                borderRadius: 4,
+                fontWeight: 800,
+                fontSize: 14,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                textDecoration: "none",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = T.goldHi;
+                e.currentTarget.style.transform = "translateY(-1px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = T.gold;
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              Read the Full Platform →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

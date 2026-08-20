@@ -14,6 +14,7 @@ import {
   OPENING_QUOTE,
   PART_AVERAGE,
 } from "../data/implementation.js";
+import LinkifyChapters from "../components/LinkifyChapters.jsx";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LAYOUT PRIMITIVES
@@ -276,7 +277,7 @@ function HelpsSection() {
         <SectionHead
           eyebrow="Chapter 53 · Who This Helps"
           title="Ten constituencies. Each gets named. Each gets a chapter list."
-          intro="The Reclaim Party exists because something was taken from working Americans — not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 54-chapter platform is an act of reclamation."
+          intro="The Reclaim Initiative exists because something was taken from working Americans — not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 54-chapter framework is an act of reclamation."
           accent={T.gold}
         />
 
@@ -293,14 +294,16 @@ function HelpsSection() {
               key={h.group}
               color={TRI[i % TRI.length]}
               padding={28}
+              style={{ display: "grid", gridTemplateRows: "subgrid", gridRow: "span 3", gap: 0 }}
             >
               <div
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  marginBottom: 12,
+                  paddingBottom: 12,
                   gap: 12,
+                  alignSelf: "start",
                 }}
               >
                 <h3
@@ -333,10 +336,11 @@ function HelpsSection() {
                   fontSize: 14.5,
                   lineHeight: 1.65,
                   color: T.textDim,
-                  margin: "0 0 16px 0",
+                  margin: 0,
+                  paddingBottom: 16,
                 }}
               >
-                {h.body}
+                <LinkifyChapters text={h.body} accent={T.green} />
               </p>
               <div
                 style={{
@@ -409,14 +413,15 @@ function ThreatsSection() {
           className="grid-2"
         >
           {THREATS.map((t, i) => (
-            <Card key={t.group} color={T.red} padding={28}>
+            <Card key={t.group} color={T.red} padding={28} style={{ display: "grid", gridTemplateRows: "subgrid", gridRow: "span 3", gap: 0 }}>
               <div
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "baseline",
-                  marginBottom: 12,
+                  paddingBottom: 12,
                   gap: 12,
+                  alignSelf: "start",
                 }}
               >
                 <h3
@@ -454,10 +459,11 @@ function ThreatsSection() {
                   fontSize: 14.5,
                   lineHeight: 1.65,
                   color: T.textDim,
-                  margin: "0 0 16px 0",
+                  margin: 0,
+                  paddingBottom: 16,
                 }}
               >
-                {t.body}
+                <LinkifyChapters text={t.body} accent={T.crimson} />
               </p>
               <div
                 style={{
@@ -550,7 +556,7 @@ function WhyTheyFight() {
                   margin: 0,
                 }}
               >
-                {f.s}
+                <LinkifyChapters text={f.s} accent={T.gold} />
               </p>
             </Card>
           ))}
@@ -699,7 +705,7 @@ function SequencingSection() {
                 margin: 0,
               }}
             >
-              {block.why}
+              <LinkifyChapters text={block.why} accent={accent} />
             </p>
           </div>
           <div
@@ -809,7 +815,7 @@ function ReclaimedSection() {
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Chapter 54 · A Government You Own"
-          title="The Reclaim Party exists because something was taken."
+          title="The Reclaim Initiative exists because something was taken."
           intro="Not by foreign armies or natural disasters — but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this platform is an act of reclamation. Not nostalgia. Forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results."
           accent={T.gold}
         />
@@ -867,7 +873,7 @@ function ReclaimedSection() {
                   lineHeight: 1.5,
                 }}
               >
-                {v}
+                <LinkifyChapters text={v} accent={TRI[i % TRI.length]} />
               </div>
             </div>
           ))}
@@ -948,7 +954,7 @@ function DeliversSection() {
                   margin: 0,
                 }}
               >
-                {d.s}
+                <LinkifyChapters text={d.s} accent={TRI[i % TRI.length]} />
               </p>
             </Card>
           ))}
@@ -1030,7 +1036,7 @@ function SpineSection() {
                     margin: 0,
                   }}
                 >
-                  {s.body}
+                  <LinkifyChapters text={s.body} accent={T.gold} />
                 </p>
               </div>
             </li>
@@ -1117,7 +1123,7 @@ function TestSection() {
                   fontWeight: 600,
                 }}
               >
-                {c}
+                <LinkifyChapters text={c} accent={TRI[i % TRI.length]} />
               </p>
             </div>
           ))}
@@ -1143,7 +1149,7 @@ function TestSection() {
               fontStyle: "italic",
             }}
           >
-            {CLOSING_PARAGRAPH}
+            <LinkifyChapters text={CLOSING_PARAGRAPH} accent={T.gold} />
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { T, SLOGAN } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
 
@@ -44,7 +45,7 @@ export default function Footer() {
               >
                 <span style={{ color: T.text }}>The </span>
                 <span style={{ color: T.gold }}>Reclaim </span>
-                <span style={{ color: T.text }}>Party</span>
+                <span style={{ color: T.text }}>Initiative</span>
               </span>
             </div>
             <p
@@ -67,43 +68,40 @@ export default function Footer() {
                 maxWidth: 360,
               }}
             >
-              The Reclaim Party · 54 Chapters · 9 Parts · 12 Pillars.
+              The Reclaim Initiative · 54 Chapters · 9 Parts · 12 Reclamations.
             </p>
           </div>
 
           <FooterCol
             title="Platform"
             links={[
-              ["I. First Principles", "#platform"],
-              ["II. Reclaiming Power", "#platform"],
-              ["III. The Economic Engine", "#platform"],
-              ["IV. Work, Health & Human Capital", "#platform"],
-              ["V. Energy, Infrastructure & Innovation", "#platform"],
-              ["VI. Borders, Rights & Security", "#platform"],
-              ["VII. Justice, Rights & Accountability", "#platform"],
-              ["VIII. Technology & the Future", "#platform"],
+              ["The Five-Pillar Law Test", "/five-pillar-test"],
+              ["The Twelve Reclamations", "/reclamations"],
+              ["Complete Platform · All 54 Chapters", "/platform"],
               ["IX. Implementation & Reality", "/implementation"],
+            ]}
+          />
+          <FooterCol
+            title="Impact"
+            links={[
+              ["Household Impact", "/impact"],
+              ["Healthcare", "/healthcare"],
+              ["Housing", "/housing"],
+              ["Wages", "/wages"],
+              ["Inflation", "/inflation"],
+              ["Gov Spending & Debt", "/fiscal"],
+              ["Visual Analysis", "/analysis"],
+              ["Contact", "/#contact"],
             ]}
           />
           <FooterCol
             title="Engage"
             links={[
-              ["Read the Platform", "#platform"],
-              ["How Reclaim Delivers", "/analysis"],
-              ["Favorability Analysis", "/favorability"],
-              ["Implementation & Reality", "/implementation"],
-              ["The Bottom Line", "#impact"],
-              ["Donate", "#donate"],
-              ["Contact", "#contact"],
-            ]}
-          />
-          <FooterCol
-            title="Transparency"
-            links={[
-              ["Donor Disclosure", "#donate"],
+              ["For Candidates", "/candidates"],
+              ["Congressional Scorecard", "/scorecard"],
+              ["Press Kit", "mailto:press@thereclaiminitiative.org"],
+              ["Contact", "/#contact"],
               ["Annual Audit", "#"],
-              ["Press Kit", "mailto:press@reclaimparty.org"],
-              ["FEC Filings", "#"],
             ]}
           />
         </div>
@@ -121,9 +119,9 @@ export default function Footer() {
           }}
         >
           <div>
-            © {new Date().getFullYear()} The Reclaim Party. Paid for by The
-            Reclaim Party. Not authorized by any candidate or candidate's
-            committee.
+            © {new Date().getFullYear()} The Reclaim Initiative. Published by
+            The Reclaim Initiative. A nonpartisan policy organization. Not
+            affiliated with any political party.
           </div>
           <div style={{ display: "flex", gap: 20 }}>
             <a href="#" style={{ color: T.muted }}>
@@ -182,22 +180,36 @@ function FooterCol({ title, links }) {
           gap: 10,
         }}
       >
-        {links.map(([label, href], i) => (
-          <li key={i}>
-            <a
-              href={href}
-              style={{
-                color: T.textDim,
-                fontSize: 14,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = T.gold)}
-              onMouseLeave={(e) => (e.currentTarget.style.color = T.textDim)}
-            >
-              {label}
-            </a>
-          </li>
-        ))}
+        {links.map(([label, href], i) => {
+          // Anchors that aren't routable (e.g. mailto:, raw #fragments, or
+          // /#donate) keep using a plain <a>; internal routes use <Link> so
+          // navigation stays SPA-fast and the scroll manager fires properly.
+          const isRoute =
+            href.startsWith("/") && !href.startsWith("/#");
+          const linkStyle = {
+            color: T.textDim,
+            fontSize: 14,
+            transition: "color 0.2s",
+            textDecoration: "none",
+          };
+          const handlers = {
+            onMouseEnter: (e) => (e.currentTarget.style.color = T.gold),
+            onMouseLeave: (e) => (e.currentTarget.style.color = T.textDim),
+          };
+          return (
+            <li key={i}>
+              {isRoute ? (
+                <Link to={href} style={linkStyle} {...handlers}>
+                  {label}
+                </Link>
+              ) : (
+                <a href={href} style={linkStyle} {...handlers}>
+                  {label}
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

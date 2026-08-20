@@ -1,0 +1,750 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { T } from "../styles/theme.js";
+import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
+import { LineSeries, BarGroup, ChartLegend } from "../components/charts.jsx";
+import { PLATFORMS, SHOWDOWN, SRA } from "../data/analysis.js";
+import {
+  ECONOMY_CHAPTERS,
+  POLICY_STACK,
+  SECTION_COPY,
+} from "../data/economy.js";
+
+const HORIZONS = ["yr1", "yr5", "yr10", "yr20"];
+const X_LABELS = ["Yr 1", "Yr 5", "Yr 10", "Yr 20"];
+
+function metricByPlatform(metricKey) {
+  return PLATFORMS.map((p) => {
+    const isReclaim = p.key === "rcl";
+    const isBaseline = p.key === "cbo";
+    return {
+      label: p.label,
+      color: p.color,
+      highlight: isReclaim,
+      dashed: isBaseline,
+      values: HORIZONS.map((h) => {
+        const row = SHOWDOWN[h].metrics.find((m) => m.key === metricKey);
+        return row ? row.values[PLATFORMS.indexOf(p)] : 0;
+      }),
+    };
+  });
+}
+
+function Eyebrow({ children }) {
+  return (
+    <div
+      style={{
+        fontFamily: T.fontMono,
+        color: T.gold,
+        fontSize: 12,
+        fontWeight: 700,
+        letterSpacing: "0.2em",
+        textTransform: "uppercase",
+        marginBottom: 16,
+      }}
+    >
+      — {children}
+    </div>
+  );
+}
+
+function SectionHeading({ children, maxWidth }) {
+  return (
+    <h3
+      style={{
+        margin: "0 0 12px 0",
+        fontSize: "clamp(24px, 3vw, 36px)",
+        fontWeight: 900,
+        letterSpacing: "-0.02em",
+        lineHeight: 1.1,
+        color: T.text,
+        maxWidth: maxWidth || 880,
+      }}
+    >
+      {children}
+    </h3>
+  );
+}
+
+function SectionBody({ children }) {
+  return (
+    <p
+      style={{
+        margin: "0 0 32px 0",
+        fontSize: 16,
+        lineHeight: 1.65,
+        color: T.textDim,
+        maxWidth: 800,
+      }}
+    >
+      {children}
+    </p>
+  );
+}
+
+function StatCallout({ value, label }) {
+  return (
+    <div
+      style={{
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderLeft: `3px solid ${T.gold}`,
+        borderRadius: 6,
+        padding: "18px 22px",
+        minWidth: 200,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: T.fontMono,
+          fontSize: 26,
+          fontWeight: 900,
+          color: T.gold,
+          letterSpacing: "-0.02em",
+        }}
+      >
+        {value}
+      </div>
+      <div
+        style={{
+          fontSize: 12,
+          color: T.muted,
+          marginTop: 4,
+          textTransform: "uppercase",
+          letterSpacing: "0.06em",
+        }}
+      >
+        {label}
+      </div>
+    </div>
+  );
+}
+
+export default function Economy() {
+  const c = SECTION_COPY;
+  const gdpSeries = metricByPlatform("gdp");
+  const smallbizSeries = metricByPlatform("smallbiz");
+  const sp500Series = metricByPlatform("sp500");
+
+  return (
+    <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
+      <PageBreadcrumb label="Economic Impact" />
+
+      {/* ── 1. Hero ── */}
+      <section style={{ padding: "48px 24px 24px", textAlign: "center" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <div
+            style={{
+              fontFamily: T.fontMono,
+              color: T.gold,
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              marginBottom: 16,
+            }}
+          >
+            {c.hero.eyebrow}
+          </div>
+          <h1
+            style={{
+              margin: 0,
+              fontSize: "clamp(32px, 4vw, 52px)",
+              fontWeight: 900,
+              color: T.text,
+              lineHeight: 1.1,
+              letterSpacing: "-0.025em",
+            }}
+          >
+            {c.hero.headline}
+          </h1>
+          <p
+            style={{
+              margin: "20px auto 0",
+              maxWidth: 720,
+              fontSize: 17,
+              lineHeight: 1.6,
+              color: T.textDim,
+            }}
+          >
+            {c.hero.body}
+          </p>
+        </div>
+      </section>
+
+      {/* ── 2. Capital Injection ── */}
+      <section style={{ padding: "64px 24px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>{c.capitalInjection.eyebrow}</Eyebrow>
+          <SectionHeading>{c.capitalInjection.headline}</SectionHeading>
+          <SectionBody>{c.capitalInjection.body}</SectionBody>
+
+          <div
+            className="econ-capital-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 24,
+              alignItems: "start",
+            }}
+          >
+            <div
+              style={{
+                background: T.surface,
+                border: `1px solid ${T.border}`,
+                borderRadius: 8,
+                padding: "24px 28px",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: T.fontMono,
+                  fontSize: 13,
+                  color: T.muted,
+                  marginBottom: 16,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.1em",
+                }}
+              >
+                Cumulative SRA Capital Entering U.S. Markets ($T)
+              </div>
+              <BarGroup
+                series={SRA.cumulative.map((d) => ({
+                  label: d.year,
+                  value: d.value,
+                  color: T.gold,
+                  highlight: d.year === "Yr 20",
+                }))}
+                height={200}
+                unit="$T"
+                formatValue={(v) => `$${v}T`}
+                ariaLabel="Cumulative SRA capital injection into U.S. equity markets"
+              />
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <StatCallout
+                value={SRA.annualInjection}
+                label="Annual structural equity demand"
+              />
+              <StatCallout
+                value={`$${SRA.cumulative[3].value}T`}
+                label="Cumulative market capital by Year 20"
+              />
+              <StatCallout
+                value={`${SRA.spProjection.yr20Reclaim}`}
+                label={`S&P 500 projected return (vs CBO ${SRA.spProjection.yr20Cbo})`}
+              />
+              <div
+                style={{
+                  background: T.surface,
+                  border: `1px solid ${T.border}`,
+                  borderRadius: 6,
+                  padding: "16px 20px",
+                  fontSize: 13,
+                  color: T.textDim,
+                  lineHeight: 1.6,
+                }}
+              >
+                <strong style={{ color: T.text }}>The wealth effect:</strong>{" "}
+                130 million Americans become direct equity market participants
+                through the unified Sovereign Retirement Account — Tier 1
+                mandatory contributions on top of voluntary Tier 2 and employer
+                Tier 3 match. This creates broad-based demand that doesn't
+                depend on corporate buybacks or Fed intervention. Because SRA
+                withdrawals are age-gated, this capital is structurally locked
+                in — it can't panic-sell during downturns, creating a
+                permanent floor of equity demand that reduces volatility and
+                shortens crash recoveries.
+              </div>
+            </div>
+          </div>
+        </div>
+        <style>{`
+          @media (max-width: 900px) {
+            .econ-capital-grid { grid-template-columns: 1fr !important; }
+          }
+        `}</style>
+      </section>
+
+      {/* ── 3. GDP Growth ── */}
+      <section style={{ padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>{c.gdp.eyebrow}</Eyebrow>
+          <SectionHeading>{c.gdp.headline}</SectionHeading>
+          <SectionBody>{c.gdp.body}</SectionBody>
+
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "24px 28px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 13,
+                color: T.muted,
+                marginBottom: 16,
+                textTransform: "uppercase",
+                letterSpacing: "0.1em",
+              }}
+            >
+              GDP Growth (%) · Six-Platform Comparison
+            </div>
+            <LineSeries
+              xLabels={X_LABELS}
+              series={gdpSeries}
+              height={220}
+              yUnit="%"
+              formatY={(v) => `${v}%`}
+              ariaLabel="GDP growth trajectory across six platforms"
+            />
+            <ChartLegend series={gdpSeries} />
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              gap: 16,
+              flexWrap: "wrap",
+              marginTop: 20,
+            }}
+          >
+            <StatCallout value="3.8%" label="Reclaim GDP growth · Yr 20" />
+            <StatCallout value="1.5%" label="CBO baseline · Yr 20" />
+            <StatCallout
+              value="$150–200B"
+              label="Federal revenue per +1% GDP"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. Small & Medium Business ── */}
+      <section style={{ padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>{c.smallBiz.eyebrow}</Eyebrow>
+          <SectionHeading>{c.smallBiz.headline}</SectionHeading>
+          <SectionBody>{c.smallBiz.body}</SectionBody>
+
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "24px 28px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 13,
+                color: T.muted,
+                marginBottom: 16,
+                textTransform: "uppercase",
+                letterSpacing: "0.1em",
+              }}
+            >
+              Small Business Growth (%) · Six-Platform Comparison
+            </div>
+            <LineSeries
+              xLabels={X_LABELS}
+              series={smallbizSeries}
+              height={220}
+              yUnit="%"
+              formatY={(v) => `${v}%`}
+              ariaLabel="Small business growth trajectory across six platforms"
+            />
+            <ChartLegend series={smallbizSeries} />
+          </div>
+
+          <div
+            className="econ-biz-drivers"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 16,
+              marginTop: 24,
+            }}
+          >
+            {[
+              {
+                title: "Tax Simplification",
+                desc: "FCT replaces the 74,000-page income tax code. Small businesses file one return, not twelve. Compliance costs drop by 60–80%.",
+                ch: 15,
+              },
+              {
+                title: "$2.1T Regulatory Burden Lifted",
+                desc: "Small firms pay 30% more per employee in compliance costs than large firms. Sunset + consolidation levels the playing field.",
+                ch: 9,
+              },
+              {
+                title: "Equal Emergency Credit",
+                desc: "In 2008, big banks got $700B in TARP while small businesses got nothing. Structured stabilization provides equal access to emergency credit.",
+                ch: 21,
+              },
+              {
+                title: "Wealthier Customer Base",
+                desc: "When households have 3–5× more discretionary income, they spend locally. $85K family goes from $31K to $150K in annual discretionary spending by Year 20.",
+                ch: null,
+              },
+            ].map((d, i) => (
+              <div
+                key={i}
+                style={{
+                  background: T.surface,
+                  border: `1px solid ${T.border}`,
+                  borderLeft: `3px solid ${T.gold}`,
+                  borderRadius: 6,
+                  padding: "18px 22px",
+                }}
+              >
+                <div
+                  style={{ fontWeight: 700, color: T.text, marginBottom: 6 }}
+                >
+                  {d.title}
+                  {d.ch && (
+                    <Link
+                      to={`/chapter/${d.ch}`}
+                      style={{
+                        marginLeft: 8,
+                        fontFamily: T.fontMono,
+                        fontSize: 11,
+                        color: T.muted,
+                        textDecoration: "none",
+                      }}
+                    >
+                      Ch {d.ch} →
+                    </Link>
+                  )}
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    color: T.textDim,
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {d.desc}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <style>{`
+          @media (max-width: 900px) {
+            .econ-biz-drivers { grid-template-columns: 1fr !important; }
+          }
+        `}</style>
+      </section>
+
+      {/* ── 5. S&P 500 / Stock Market ── */}
+      <section style={{ padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>{c.sp500.eyebrow}</Eyebrow>
+          <SectionHeading>{c.sp500.headline}</SectionHeading>
+          <SectionBody>{c.sp500.body}</SectionBody>
+
+          <div
+            style={{
+              background: T.surface,
+              border: `1px solid ${T.border}`,
+              borderRadius: 8,
+              padding: "24px 28px",
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 13,
+                color: T.muted,
+                marginBottom: 16,
+                textTransform: "uppercase",
+                letterSpacing: "0.1em",
+              }}
+            >
+              S&P 500 Annual Return (%) · Six-Platform Comparison
+            </div>
+            <LineSeries
+              xLabels={X_LABELS}
+              series={sp500Series}
+              height={220}
+              yUnit="%"
+              formatY={(v) => `${v}%`}
+              ariaLabel="S&P 500 return trajectory across six platforms"
+            />
+            <ChartLegend series={sp500Series} />
+          </div>
+
+          <div
+            style={{
+              marginTop: 20,
+              display: "flex",
+              gap: 16,
+              flexWrap: "wrap",
+            }}
+          >
+            <StatCallout value="10.5%" label="Reclaim S&P 500 Return · Yr 20" />
+            <StatCallout value="7.0%" label="CBO Baseline · Yr 20" />
+            <StatCallout value="130M" label="New direct market participants" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 6. Market Stability ── */}
+      <section style={{ padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>{c.stability.eyebrow}</Eyebrow>
+          <SectionHeading>{c.stability.headline}</SectionHeading>
+          <SectionBody>{c.stability.body}</SectionBody>
+
+          <div
+            style={{
+              display: "flex",
+              gap: 16,
+              flexWrap: "wrap",
+            }}
+          >
+            <StatCallout value="$1.42T/yr" label="Locked-in annual equity demand" />
+            <StatCallout value="59.5" label="Earliest tax-free withdrawal age" />
+            <StatCallout value="$2.8T" label="SWF countercyclical buyer · Yr 20" />
+          </div>
+        </div>
+      </section>
+
+      {/* ── 7. Business-Friendly Policy Stack ── */}
+      <section style={{ padding: "0 24px 64px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>Business-Friendly Policy Stack</Eyebrow>
+          <SectionHeading>
+            Six structural reforms that make the U.S. the best place on Earth
+            to start and grow a business.
+          </SectionHeading>
+
+          <div
+            className="econ-policy-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(380px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {POLICY_STACK.map((p, i) => (
+              <div
+                key={i}
+                style={{
+                  background: T.surface,
+                  border: `1px solid ${T.border}`,
+                  borderRadius: 8,
+                  padding: "24px 24px 20px",
+                  display: "grid",
+                  gridTemplateRows: "subgrid",
+                  gridRow: "span 3",
+                  gap: 0,
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    paddingBottom: 8,
+                    alignSelf: "start",
+                  }}
+                >
+                  <span style={{ fontSize: 22 }}>{p.icon}</span>
+                  <span
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 11,
+                      color: T.muted,
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    {p.chapter}
+                  </span>
+                </div>
+                <div
+                  style={{
+                    fontSize: 18,
+                    fontWeight: 800,
+                    color: T.text,
+                    lineHeight: 1.25,
+                    paddingBottom: 8,
+                    alignSelf: "start",
+                  }}
+                >
+                  {p.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: 14,
+                    color: T.textDim,
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {p.summary}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <style>{`
+          @media (max-width: 900px) {
+            .econ-policy-grid { grid-template-columns: 1fr !important; }
+          }
+        `}</style>
+      </section>
+
+      {/* ── 7. Driving Chapters ── */}
+      <section style={{ padding: "0 24px 80px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <Eyebrow>Driving Chapters · The Economic Architecture</Eyebrow>
+          <SectionHeading>
+            Eight chapters that collectively build a structurally pro-growth
+            economy.
+          </SectionHeading>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+              gap: 12,
+            }}
+          >
+            {ECONOMY_CHAPTERS.map((ch) => (
+              <Link
+                key={ch.ch}
+                to={`/chapter/${ch.ch}`}
+                style={{
+                  background: T.surface,
+                  border: `1px solid ${T.border}`,
+                  borderLeft: `3px solid ${T.gold}`,
+                  borderRadius: 6,
+                  padding: "20px 22px",
+                  textDecoration: "none",
+                  color: "inherit",
+                  transition: "all 0.2s",
+                  display: "grid",
+                  gridTemplateRows: "subgrid",
+                  gridRow: "span 3",
+                  gap: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = T.surface2;
+                  e.currentTarget.style.borderColor = T.borderStrong;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = T.surface;
+                  e.currentTarget.style.borderColor = T.border;
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    color: T.muted,
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    paddingBottom: 6,
+                    alignSelf: "start",
+                  }}
+                >
+                  Ch {ch.ch}
+                </div>
+                <div
+                  style={{
+                    fontSize: 16,
+                    fontWeight: 700,
+                    color: T.text,
+                    lineHeight: 1.3,
+                    paddingBottom: 8,
+                    alignSelf: "start",
+                  }}
+                >
+                  {ch.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: 13,
+                    color: T.textDim,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {ch.desc}
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div
+            style={{
+              marginTop: 40,
+              display: "flex",
+              gap: 14,
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            <Link
+              to="/analysis"
+              style={{
+                display: "inline-block",
+                padding: "14px 28px",
+                border: `1.5px solid ${T.borderStrong}`,
+                borderRadius: 4,
+                color: T.text,
+                fontWeight: 800,
+                fontSize: 14,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                textDecoration: "none",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = T.gold;
+                e.currentTarget.style.color = T.gold;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = T.borderStrong;
+                e.currentTarget.style.color = T.text;
+              }}
+            >
+              ← Back to Visual Analysis
+            </Link>
+            <Link
+              to="/platform"
+              style={{
+                display: "inline-block",
+                padding: "14px 28px",
+                background: T.gold,
+                color: T.bg,
+                borderRadius: 4,
+                fontWeight: 800,
+                fontSize: 14,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                textDecoration: "none",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = T.goldHi;
+                e.currentTarget.style.transform = "translateY(-1px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = T.gold;
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              Read the Full Platform →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

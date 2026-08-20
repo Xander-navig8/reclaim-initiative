@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { T } from "../styles/theme.js";
-import { SectionHeader } from "./Pillars.jsx";
+import { SectionHeader } from "./Reclamations.jsx";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -15,9 +15,9 @@ export default function Contact() {
     >
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <SectionHeader
-          eyebrow="Reach the Movement"
+          eyebrow="Get Involved"
           title="Above All — Reclaim Together."
-          intro="Volunteers, organizers, candidates, donors, and skeptics with hard questions are all welcome. Tell us how you want to be involved and we'll route your message to the right team."
+          intro="Citizens, candidates, legislators, organizations, and skeptics with hard questions are all welcome. Tell us how you want to engage and we'll route your message to the right team."
           align="center"
         />
 
@@ -63,7 +63,7 @@ export default function Contact() {
                 }}
               >
                 Demo form. In production this would route to the appropriate
-                Reclaim Party operations desk and you'd receive an
+                Reclaim Initiative operations desk and you'd receive an
                 acknowledgement within 24 hours.
               </p>
             </div>
@@ -77,6 +77,7 @@ export default function Contact() {
                 padding: 36,
                 background: T.surface,
                 border: `1px solid ${T.border}`,
+                borderTop: `3px solid ${T.gold}`,
                 borderRadius: 10,
                 display: "grid",
                 gap: 14,
@@ -99,8 +100,8 @@ export default function Contact() {
                   I'm reaching out as…
                 </option>
                 <option>A potential volunteer</option>
-                <option>A potential candidate</option>
-                <option>A potential donor</option>
+                <option>A current or prospective candidate</option>
+                <option>A sitting legislator or staffer</option>
                 <option>A journalist or media outlet</option>
                 <option>A policy partner / coalition</option>
                 <option>A skeptic with hard questions</option>
@@ -144,6 +145,7 @@ export default function Contact() {
               padding: 36,
               background: T.bg,
               border: `1px solid ${T.border}`,
+              borderTop: `3px solid ${T.borderStrong}`,
               borderRadius: 10,
               display: "flex",
               flexDirection: "column",
@@ -152,23 +154,23 @@ export default function Contact() {
           >
             <ContactLine
               label="General"
-              value="hello@reclaimparty.org"
-              href="mailto:hello@reclaimparty.org"
+              value="hello@thereclaiminitiative.org"
+              href="mailto:hello@thereclaiminitiative.org"
             />
             <ContactLine
               label="Press"
-              value="press@reclaimparty.org"
-              href="mailto:press@reclaimparty.org"
+              value="press@thereclaiminitiative.org"
+              href="mailto:press@thereclaiminitiative.org"
             />
             <ContactLine
               label="Volunteer Operations"
-              value="volunteer@reclaimparty.org"
-              href="mailto:volunteer@reclaimparty.org"
+              value="volunteer@thereclaiminitiative.org"
+              href="mailto:volunteer@thereclaiminitiative.org"
             />
             <ContactLine
               label="Candidate Inquiries"
-              value="candidates@reclaimparty.org"
-              href="mailto:candidates@reclaimparty.org"
+              value="candidates@thereclaiminitiative.org"
+              href="mailto:candidates@thereclaiminitiative.org"
             />
 
             <div
@@ -183,7 +185,7 @@ export default function Contact() {
             >
               All inquiries are logged and acknowledged within 24 hours.
               Sensitive disclosures may be sent encrypted — request a key
-              from press@reclaimparty.org.
+              from press@thereclaiminitiative.org.
             </div>
           </aside>
         </div>

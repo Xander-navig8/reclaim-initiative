@@ -1,9 +1,9 @@
 {
-  "name": "reclaim-party-site",
+  "name": "reclaim-initiative-site",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "The Reclaim Party — official campaign website. Reclaim Our Country. A Government You Own — Not One That Owns You.",
+  "description": "The Reclaim Initiative — a nonpartisan policy framework. Reclaim Our Country. A Government You Own — Not One That Owns You.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -23,6 +23,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "firebase-tools": "^13.29.1",
+    "js-yaml": "^4.1.1",
     "vite": "^5.4.10"
   }
 }

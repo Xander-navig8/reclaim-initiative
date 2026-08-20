@@ -5,7 +5,13 @@ import { T } from "../styles/theme.js";
  * Tri-color band — Red · Yellow · Blue, in equal thirds.
  * Visual signature for "above partisanship" — incorporates all parties.
  */
-export default function TriBand({ height = 4, style = {}, animated = false }) {
+export default function TriBand({ height = 4, style = {}, animated = false, neutral = false }) {
+  const left = neutral ? T.goldDim : T.red;
+  const center = T.yellow;
+  const right = neutral ? T.goldDim : T.blue;
+  const leftHi = neutral ? T.yellowHi : T.redHi;
+  const rightHi = neutral ? T.yellowHi : T.blueHi;
+
   return (
     <div
       aria-hidden
@@ -16,7 +22,7 @@ export default function TriBand({ height = 4, style = {}, animated = false }) {
         overflow: "hidden",
         borderRadius: 2,
         boxShadow: animated
-          ? `0 0 24px rgba(244,196,48,0.25), 0 0 24px rgba(230,57,70,0.15)`
+          ? `0 0 24px rgba(244,196,48,0.25), 0 0 24px rgba(244,196,48,0.15)`
           : "none",
         ...style,
       }}
@@ -24,22 +30,22 @@ export default function TriBand({ height = 4, style = {}, animated = false }) {
       <div
         style={{
           flex: 1,
-          background: T.red,
-          boxShadow: animated ? `inset 0 0 8px ${T.redHi}` : "none",
+          background: left,
+          boxShadow: animated ? `inset 0 0 8px ${leftHi}` : "none",
         }}
       />
       <div
         style={{
           flex: 1,
-          background: T.yellow,
+          background: center,
           boxShadow: animated ? `inset 0 0 8px ${T.yellowHi}` : "none",
         }}
       />
       <div
         style={{
           flex: 1,
-          background: T.blue,
-          boxShadow: animated ? `inset 0 0 8px ${T.blueHi}` : "none",
+          background: right,
+          boxShadow: animated ? `inset 0 0 8px ${rightHi}` : "none",
         }}
       />
     </div>

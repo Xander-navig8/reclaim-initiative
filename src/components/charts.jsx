@@ -1,17 +1,29 @@
-import React from "react";
+import React, { useState, useRef, useCallback } from "react";
 import { T } from "../styles/theme.js";
 
 const FONT_MONO = T.fontMono;
 
-function niceMax(values, padPct = 0.08) {
-  const max = Math.max(0, ...values);
-  if (max === 0) return 1;
-  return max * (1 + padPct);
+function niceStep(range, targetTicks = 5) {
+  if (range === 0) return 1;
+  const rough = range / targetTicks;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const norm = rough / mag;
+  let step;
+  if (norm <= 1.5) step = 1;
+  else if (norm <= 3.5) step = 2;
+  else if (norm <= 7.5) step = 5;
+  else step = 10;
+  return step * mag;
 }
 
-function niceMin(values) {
-  const min = Math.min(0, ...values);
-  return min;
+function niceAxis(values, targetTicks = 5) {
+  const rawMax = Math.max(0, ...values);
+  const rawMin = Math.min(0, ...values);
+  if (rawMax === rawMin) return { lo: 0, hi: 1, step: 1 };
+  const step = niceStep(rawMax - rawMin, targetTicks);
+  const lo = Math.floor(rawMin / step) * step;
+  const hi = Math.ceil(rawMax / step) * step;
+  return { lo, hi, step };
 }
 
 export function BarGroup({
@@ -21,81 +33,162 @@ export function BarGroup({
   formatValue,
   ariaLabel,
 }) {
-  const max = niceMax(series.map((s) => Math.abs(s.value)));
+  const [activeBar, setActiveBar] = useState(null);
+  const values = series.map((s) => s.value);
+  const dataMax = Math.max(0, ...values);
+  const dataMin = Math.min(0, ...values);
+  const range = (dataMax - dataMin) || 1;
+
+  const barArea = height - 44;
+  const zeroY = dataMax <= 0 ? 0 : (dataMax / range) * barArea;
+  const hasNeg = dataMin < 0;
   const w = 100 / series.length;
+
+  const fmtV = (v) => (formatValue ? formatValue(v) : `${v}${unit}`);
 
   return (
     <div
       role="img"
       aria-label={ariaLabel}
-      style={{
-        display: "flex",
-        alignItems: "flex-end",
-        gap: 0,
-        height,
-        position: "relative",
-        background:
-          "linear-gradient(to bottom, transparent 0, transparent calc(100% - 1px), rgba(255,255,255,0.06) calc(100% - 1px))",
-      }}
+      style={{ position: "relative", height, paddingBottom: 24 }}
+      onMouseLeave={() => setActiveBar(null)}
     >
-      {series.map((s, i) => {
-        const h = (Math.abs(s.value) / max) * (height - 44);
-        return (
-          <div
-            key={i}
+      {/* Zero baseline */}
+      {hasNeg && (
+        <div
+          style={{
+            position: "absolute",
+            top: zeroY,
+            left: 0,
+            right: 0,
+            height: 1,
+            background: "rgba(255,255,255,0.12)",
+            zIndex: 1,
+          }}
+        >
+          <span
             style={{
-              width: `${w}%`,
-              height: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              position: "relative",
-              padding: "0 6px",
+              position: "absolute",
+              right: 0,
+              top: -8,
+              fontFamily: FONT_MONO,
+              fontSize: 9,
+              color: T.muted,
+              letterSpacing: "0.08em",
             }}
           >
+            0
+          </span>
+        </div>
+      )}
+
+      <div style={{ display: "flex", gap: 0, height: barArea, position: "relative" }}>
+        {series.map((s, i) => {
+          const isNeg = s.value < 0;
+          const barH = (Math.abs(s.value) / range) * barArea;
+          const hovered = activeBar === i;
+
+          return (
             <div
+              key={i}
+              onMouseEnter={() => setActiveBar(i)}
               style={{
-                fontFamily: FONT_MONO,
-                fontSize: 11,
-                color: s.highlight ? T.gold : T.textDim,
-                fontWeight: s.highlight ? 800 : 600,
-                marginBottom: 6,
-                whiteSpace: "nowrap",
+                width: `${w}%`,
+                height: "100%",
+                position: "relative",
+                padding: "0 6px",
+                cursor: "crosshair",
               }}
             >
-              {formatValue ? formatValue(s.value) : `${s.value}${unit}`}
+              {/* Hover tooltip */}
+              {hovered && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    background: "rgba(11,18,32,0.95)",
+                    border: `1px solid ${T.borderStrong}`,
+                    borderRadius: 6,
+                    padding: "8px 12px",
+                    pointerEvents: "none",
+                    zIndex: 10,
+                    whiteSpace: "nowrap",
+                    textAlign: "center",
+                  }}
+                >
+                  <div style={{ fontFamily: FONT_MONO, fontSize: 10, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>
+                    {s.label}
+                  </div>
+                  <div style={{ fontFamily: FONT_MONO, fontSize: 14, color: s.color, fontWeight: 800 }}>
+                    {fmtV(s.value)}
+                  </div>
+                </div>
+              )}
+
+              {/* Value label — sits just outside the bar end */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  top: isNeg ? zeroY + barH + 4 : zeroY - barH - 18,
+                  fontFamily: FONT_MONO,
+                  fontSize: 11,
+                  color: s.highlight ? T.gold : T.textDim,
+                  fontWeight: s.highlight ? 800 : 600,
+                  whiteSpace: "nowrap",
+                  zIndex: 2,
+                }}
+              >
+                {fmtV(s.value)}
+              </div>
+
+              {/* The bar itself */}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  top: isNeg ? zeroY : zeroY - barH,
+                  width: "78%",
+                  maxWidth: 56,
+                  height: Math.max(barH, 2),
+                  background: s.color,
+                  borderRadius: isNeg ? "0 0 4px 4px" : "4px 4px 0 0",
+                  boxShadow: hovered
+                    ? `0 0 0 2px ${T.gold}, 0 ${isNeg ? "4" : "-4"}px 20px rgba(212,175,55,0.55)`
+                    : s.highlight
+                      ? `0 0 0 1px ${T.gold}, 0 ${isNeg ? "2" : "-2"}px 16px rgba(212,175,55,0.45)`
+                      : "none",
+                  transition: "all 0.2s ease",
+                  opacity: activeBar !== null && !hovered ? 0.5 : 1,
+                }}
+              />
+
+              {/* Label at bottom */}
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: -22,
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  fontFamily: FONT_MONO,
+                  fontSize: 10,
+                  color: hovered ? T.gold : s.highlight ? T.gold : T.muted,
+                  fontWeight: hovered || s.highlight ? 800 : 600,
+                  letterSpacing: "0.05em",
+                  textTransform: "uppercase",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {s.label}
+              </div>
             </div>
-            <div
-              style={{
-                width: "78%",
-                maxWidth: 56,
-                height: h,
-                background: s.color,
-                borderRadius: "4px 4px 0 0",
-                boxShadow: s.highlight
-                  ? `0 0 0 1px ${T.gold}, 0 -2px 16px rgba(212,175,55,0.45)`
-                  : "none",
-                transition: "all 0.4s ease",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                bottom: -22,
-                fontFamily: FONT_MONO,
-                fontSize: 10,
-                color: s.highlight ? T.gold : T.muted,
-                fontWeight: s.highlight ? 800 : 600,
-                letterSpacing: "0.05em",
-                textTransform: "uppercase",
-              }}
-            >
-              {s.label}
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -108,16 +201,23 @@ export function LineSeries({
   yMin,              // optional override
   yMax,              // optional override
   formatY,
+  highlightIdx: externalHighlight,
   ariaLabel,
 }) {
+  const [activeIdx, setActiveIdx] = useState(null);
+  const wrapRef = useRef(null);
+
+  const hIdx = activeIdx ?? externalHighlight;
+
   const allVals = series.flatMap((s) => s.values);
-  const _yMax = yMax ?? niceMax(allVals);
-  const _yMin = yMin ?? niceMin(allVals);
+  const axis = niceAxis(allVals);
+  const _yMax = yMax ?? axis.hi;
+  const _yMin = yMin ?? axis.lo;
   const range = _yMax - _yMin || 1;
 
   const W = 600;
   const H = height;
-  const padL = 44;
+  const padL = 54;
   const padR = 16;
   const padT = 16;
   const padB = 36;
@@ -127,89 +227,229 @@ export function LineSeries({
   const x = (i) => padL + (i / (xLabels.length - 1)) * innerW;
   const y = (v) => padT + innerH - ((v - _yMin) / range) * innerH;
 
-  const ticks = 5;
   const tickVals = [];
-  for (let i = 0; i <= ticks; i++) {
-    tickVals.push(_yMin + ((_yMax - _yMin) * i) / ticks);
+  for (let v = _yMin; v <= _yMax + axis.step * 0.001; v += axis.step) {
+    tickVals.push(Math.round(v * 1e6) / 1e6);
   }
 
+  const fmtVal = useCallback(
+    (v) => {
+      const clean = Number.isInteger(v) ? v : Math.round(v * 100) / 100;
+      return formatY ? formatY(clean) : `${clean}${yUnit}`;
+    },
+    [formatY, yUnit],
+  );
+
+  const colW = innerW / xLabels.length;
+  const tooltipLeftPct = activeIdx !== null
+    ? ((x(activeIdx)) / W) * 100
+    : 0;
+
+  const sorted = activeIdx !== null
+    ? [...series]
+        .map((s, si) => ({ ...s, _si: si }))
+        .sort((a, b) => b.values[activeIdx] - a.values[activeIdx])
+    : [];
+
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      role="img"
-      aria-label={ariaLabel}
-      style={{ width: "100%", height: "auto", display: "block" }}
-      preserveAspectRatio="none"
+    <div
+      ref={wrapRef}
+      style={{ position: "relative" }}
+      onMouseLeave={() => setActiveIdx(null)}
     >
-      {tickVals.map((v, i) => (
-        <g key={`y${i}`}>
-          <line
-            x1={padL}
-            y1={y(v)}
-            x2={W - padR}
-            y2={y(v)}
-            stroke={T.border}
-            strokeWidth={1}
-          />
-          <text
-            x={padL - 8}
-            y={y(v) + 4}
-            fill={T.muted}
-            fontSize={10}
-            fontFamily={FONT_MONO}
-            textAnchor="end"
-          >
-            {formatY ? formatY(v) : `${Math.round(v * 10) / 10}${yUnit}`}
-          </text>
-        </g>
-      ))}
-
-      {xLabels.map((lbl, i) => (
-        <text
-          key={`x${i}`}
-          x={x(i)}
-          y={H - 12}
-          fill={T.muted}
-          fontSize={10}
-          fontFamily={FONT_MONO}
-          textAnchor="middle"
-          letterSpacing="0.06em"
-        >
-          {lbl.toUpperCase()}
-        </text>
-      ))}
-
-      {series.map((s, si) => {
-        const path = s.values
-          .map((v, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(v)}`)
-          .join(" ");
-        return (
-          <g key={si}>
-            <path
-              d={path}
-              stroke={s.color}
-              strokeWidth={s.highlight ? 3 : 1.6}
-              fill="none"
-              strokeDasharray={s.dashed ? "5 4" : "none"}
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              opacity={s.highlight ? 1 : 0.85}
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={ariaLabel}
+        style={{ width: "100%", height: "auto", display: "block", cursor: "crosshair" }}
+        preserveAspectRatio="none"
+      >
+        {tickVals.map((v, i) => (
+          <g key={`y${i}`}>
+            <line
+              x1={padL}
+              y1={y(v)}
+              x2={W - padR}
+              y2={y(v)}
+              stroke={T.border}
+              strokeWidth={1}
             />
-            {s.values.map((v, i) => (
-              <circle
-                key={i}
-                cx={x(i)}
-                cy={y(v)}
-                r={s.highlight ? 4 : 2.5}
-                fill={s.color}
-                stroke={T.bg}
-                strokeWidth={1}
-              />
-            ))}
+            <text
+              x={padL - 8}
+              y={y(v) + 4}
+              fill={T.muted}
+              fontSize={10}
+              fontFamily={FONT_MONO}
+              textAnchor="end"
+            >
+              {fmtVal(v)}
+            </text>
           </g>
-        );
-      })}
-    </svg>
+        ))}
+
+        {typeof hIdx === "number" && hIdx >= 0 && hIdx < xLabels.length && (
+          <line
+            x1={x(hIdx)}
+            y1={padT}
+            x2={x(hIdx)}
+            y2={H - padB}
+            stroke={T.gold}
+            strokeWidth={1}
+            strokeDasharray="3 3"
+            opacity={0.45}
+          />
+        )}
+
+        {xLabels.map((lbl, i) => {
+          const active = i === hIdx;
+          return (
+            <text
+              key={`x${i}`}
+              x={x(i)}
+              y={H - 12}
+              fill={active ? T.gold : T.muted}
+              fontSize={10}
+              fontFamily={FONT_MONO}
+              textAnchor="middle"
+              letterSpacing="0.06em"
+              fontWeight={active ? 800 : 400}
+            >
+              {lbl.toUpperCase()}
+            </text>
+          );
+        })}
+
+        {series.map((s, si) => {
+          const path = s.values
+            .map((v, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(v)}`)
+            .join(" ");
+          return (
+            <g key={si}>
+              <path
+                d={path}
+                stroke={s.color}
+                strokeWidth={s.highlight ? 3 : 1.6}
+                fill="none"
+                strokeDasharray={s.dashed ? "5 4" : "none"}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                opacity={s.highlight ? 1 : 0.85}
+              />
+              {s.values.map((v, i) => {
+                const active = i === hIdx;
+                return (
+                  <circle
+                    key={i}
+                    cx={x(i)}
+                    cy={y(v)}
+                    r={active ? (s.highlight ? 6 : 4) : s.highlight ? 4 : 2.5}
+                    fill={s.color}
+                    stroke={active ? T.bg : T.bg}
+                    strokeWidth={active ? 2 : 1}
+                  />
+                );
+              })}
+            </g>
+          );
+        })}
+
+        {/* Invisible hit-area columns for hover detection */}
+        {xLabels.map((_lbl, i) => (
+          <rect
+            key={`hit${i}`}
+            x={i === 0 ? padL : x(i) - colW / 2}
+            y={padT}
+            width={i === 0 || i === xLabels.length - 1 ? colW / 2 + (i === 0 ? 0 : padR) : colW}
+            height={innerH}
+            fill="transparent"
+            onMouseEnter={() => setActiveIdx(i)}
+          />
+        ))}
+      </svg>
+
+      {activeIdx !== null && (
+        <div
+          style={{
+            position: "absolute",
+            left: `${tooltipLeftPct}%`,
+            top: 8,
+            transform: tooltipLeftPct > 70
+              ? "translateX(-90%)"
+              : tooltipLeftPct < 30
+                ? "translateX(-10%)"
+                : "translateX(-50%)",
+            background: "rgba(11,18,32,0.95)",
+            border: `1px solid ${T.borderStrong}`,
+            borderRadius: 6,
+            padding: "10px 14px",
+            pointerEvents: "none",
+            zIndex: 10,
+            minWidth: 160,
+            backdropFilter: "blur(8px)",
+            boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT_MONO,
+              fontSize: 10,
+              color: T.gold,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              fontWeight: 700,
+              marginBottom: 8,
+              paddingBottom: 6,
+              borderBottom: `1px solid ${T.border}`,
+            }}
+          >
+            {xLabels[activeIdx]}
+          </div>
+          {sorted.map((s) => (
+            <div
+              key={s._si}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "3px 0",
+              }}
+            >
+              <span
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: "50%",
+                  background: s.color,
+                  flexShrink: 0,
+                  boxShadow: s.highlight ? `0 0 4px ${s.color}` : "none",
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: FONT_MONO,
+                  fontSize: 11,
+                  color: s.highlight ? T.gold : T.textDim,
+                  fontWeight: s.highlight ? 800 : 600,
+                  flex: 1,
+                }}
+              >
+                {s.label}
+              </span>
+              <span
+                style={{
+                  fontFamily: FONT_MONO,
+                  fontSize: 12,
+                  color: s.highlight ? T.gold : T.text,
+                  fontWeight: 800,
+                }}
+              >
+                {fmtVal(s.values[activeIdx])}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 

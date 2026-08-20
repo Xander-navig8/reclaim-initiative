@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
-import { SectionHeader } from "./Pillars.jsx";
+import { SectionHeader } from "./Reclamations.jsx";
 
 export default function Platform() {
   const [active, setActive] = useState(PLATFORM_PARTS[0].id);

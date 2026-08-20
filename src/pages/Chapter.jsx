@@ -69,7 +69,7 @@ export default function Chapter() {
             platform index instead.
           </p>
           <Link
-            to="/#platform"
+            to="/platform"
             style={{
               color: T.yellow,
               fontWeight: 700,
@@ -167,7 +167,7 @@ function Breadcrumb({ part }) {
       </Link>
       <span style={{ opacity: 0.4 }}>/</span>
       <Link
-        to="/#platform"
+        to="/platform"
         style={{ color: T.muted, textDecoration: "none" }}
         onMouseEnter={(e) => (e.currentTarget.style.color = T.text)}
         onMouseLeave={(e) => (e.currentTarget.style.color = T.muted)}
@@ -420,7 +420,7 @@ function Pagination({ prev, next, accent }) {
         <div />
       )}
       <Link
-        to="/#platform"
+        to="/platform"
         style={{
           gridColumn: "1 / -1",
           marginTop: 16,

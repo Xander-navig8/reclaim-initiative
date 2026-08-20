@@ -24,5 +24,8 @@ ui-debug.log
 # Netlify
 .netlify
 
+# Pipeline cache
+scripts/.cache/
+
 # Build artifacts
 *.tsbuildinfo

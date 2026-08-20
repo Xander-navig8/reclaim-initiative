@@ -10,7 +10,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "1",
         title: "The Reclaim Doctrine",
-        body: "The 10 governing principles, the 8 doctrinal pillars, and the 12 Pillars of Reclamation messaging architecture. Every chapter in the platform must trace back here, or it doesn't belong here.",
+        body: "The 10 governing principles, the 8 doctrinal pillars, and the Twelve Reclamations messaging architecture. Every chapter in the platform must trace back here, or it doesn't belong here.",
         tag: "72% • Tier 1",
       },
       {
@@ -33,7 +33,7 @@ export const PLATFORM_PARTS = [
     label: "Reclaiming Power",
     range: "Chapters 4–13",
     blurb:
-      "Anti-corruption, transparency, and the structural reforms that restore citizen ownership of government — including a fourth Population Branch, a citizen-initiated National Vote of No Confidence, and a Four-Pillar Law Test that every new statute must clear.",
+      "Anti-corruption, transparency, and the structural reforms that restore citizen ownership of government — including a fourth Population Branch, a citizen-initiated National Vote of No Confidence, and a Five-Pillar Law Test that every new statute must clear.",
     chapters: [
       {
         ch: "4",
@@ -49,14 +49,14 @@ export const PLATFORM_PARTS = [
       },
       {
         ch: "6",
-        title: "National Vote of No Confidence",
-        body: "Citizen-initiated, 65% supermajority and 55% turnout floor, twelve-month phased dissolution and replacement of the executive and legislative branches. A fire extinguisher, not a flamethrower.",
+        title: "National Vote of No Confidence & Constituent Recall",
+        body: "Two levels: constituents can recall their direct representative with a 60% district vote and trigger a special election in 90 days. Or the nuclear option — a national 65% supermajority (55% turnout floor) triggers phased dissolution and replacement of the entire executive and legislative branches over twelve months. Your representative works for you. If they stop, you fire them.",
         tag: "48% • Tier 4",
       },
       {
         ch: "7",
         title: "Democratic Reform & Political Accountability",
-        body: "12-year term limits across the board, 18-year SCOTUS terms, Super PACs abolished, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
+        body: "Constitutional amendment to overturn Citizens United — money is not speech, corporations are not people. 90-day campaign window: no fundraising or campaigning until 3 months before election day. 12-year term limits, 18-year SCOTUS terms, Super PACs abolished, corporate political spending prohibited, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
         tag: "82% • Tier 1",
       },
       {
@@ -85,14 +85,14 @@ export const PLATFORM_PARTS = [
       },
       {
         ch: "12",
-        title: "The Four-Pillar Law Test",
-        body: "Every federal law, rule, and regulation must demonstrably advance at least one of four citizen pillars — Freedom, Household Finances, Public Health, or Transparency — without regressing the others. The Legislative Impact Office scores every bill on quantitative deltas across all four before floor votes; citizen-benefit statements publish the scorecard on every signed law. Bills failing all four are returned. No exceptions for emergency, omnibus, or reconciliation procedures.",
+        title: "The Five-Pillar Law Test",
+        body: "Every federal law, rule, and regulation must demonstrably advance at least one of five test pillars — Freedom, Household Finances, Public Health, Transparency, or Smaller Government — without regressing the others. The Legislative Impact Office scores every bill on quantitative deltas across all five before floor votes; citizen-benefit statements publish the scorecard on every signed law. Bills that don't advance at least one pillar — or that regress any of the others — go back to committee. No exceptions for emergency, omnibus, or reconciliation procedures.",
         tag: "78% • Tier 1",
       },
       {
         ch: "13",
         title: "Politician Pay & Financial Isolation Reform",
-        body: "Pay them well, lock them down. $250K base salary, full blind trusts, no outside income or boards during service, multi-year post-service lobbying bans. Singapore model — lowest corruption on earth.",
+        body: "Pay them well, lock them down. $250K base salary — the only source of income during service. No trading, no boards, no side deals. All assets moved into a blind trust on day one. Net worth may not increase more than 20% above salary per year — unexplained wealth triggers automatic investigation. After leaving office, no asset sales for 5 years and multi-year lobbying bans. Singapore model — lowest corruption on earth.",
         tag: "62% • Tier 2",
       },
     ],
@@ -114,7 +114,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "15",
         title: "The Sovereignty Revenue Model",
-        body: "Survival Deduction, tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, citizen-directed allocation, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
+        body: "The Survival Deduction: businesses write off operating expenses before calculating profit — individuals should write off the cost of staying alive the same way. $28–57K personal deduction for housing, food, healthcare, childcare, transport, and utilities. Paired with a tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
         tag: "65% • Tier 2",
       },
       {
@@ -174,13 +174,13 @@ export const PLATFORM_PARTS = [
       {
         ch: "25",
         title: "Tax-Free Necessities & Federal Consumption Tax",
-        body: "Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
+        body: "Necessary expenses are write-offs — just like businesses. Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare. If a business can deduct the cost of keeping its doors open, a family can deduct the cost of keeping its members alive. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
         tag: "65% • Tier 2",
       },
       {
         ch: "26",
         title: "Fiscal Accountability & Results-Based Budgeting",
-        body: "Single-subject bills. Mandatory spending offsets. Citizen-benefit statements on every law (paired with the Four-Pillar Law Test). Independent Legislative Impact Office. Pork-barrel spending eliminated by structural design.",
+        body: "Single-subject bills. Mandatory spending offsets. Citizen-benefit statements on every law (paired with the Five-Pillar Law Test). Independent Legislative Impact Office. Pork-barrel spending eliminated by structural design.",
         tag: "78% • Tier 1",
       },
       {
@@ -219,9 +219,9 @@ export const PLATFORM_PARTS = [
       },
       {
         ch: "31",
-        title: "Retirement Ownership & Social Security Transition",
-        body: "Sovereign Retirement Accounts (SRAs). The same 12.4% payroll tax redirected into individually owned, market-based accounts. Current retirees and those within 10 years untouched. Workers under 30 first.",
-        tag: "48% • Tier 4",
+        title: "Unified Retirement Architecture (SRA)",
+        body: "Five-tier Sovereign Retirement Account absorbs 401(k) and IRA into one account. Same 12.4% payroll tax on Tier 1, voluntary Tier 2, employer match Tier 3. Existing balances untouched. Progressive design: every bracket below 'rich' benefits proportionally more.",
+        tag: "62% • Tier 2",
       },
       {
         ch: "32",

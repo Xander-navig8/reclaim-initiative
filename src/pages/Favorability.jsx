@@ -12,6 +12,8 @@ import {
   FAVORABILITY,
   TIER_LABEL,
 } from "../data/favorability.js";
+import { HELPS, THREATS } from "../data/implementation.js";
+import LinkifyChapters from "../components/LinkifyChapters.jsx";
 
 // Tier → color (red/yellow/blue/grey) mapped to the platform's tri-color palette.
 const TIER_COLORS = {
@@ -57,6 +59,7 @@ export default function Favorability() {
       <StrategicSequencing />
       <RankedTabs />
       <PartisanGapsSection />
+      <StakeholderMap />
       <FullMatrix />
       <Footer />
     </main>
@@ -101,7 +104,7 @@ function Hero() {
               boxShadow: `0 0 12px ${T.gold}`,
             }}
           />
-          Complete Platform Favorability Analysis · 53 Chapters · Every Policy Scored
+          Complete Platform Favorability Analysis · 54 Chapters · Every Policy Scored
         </div>
         <h1
           style={{
@@ -169,7 +172,7 @@ function HeadlineStats() {
   const stats = [
     {
       v: `${FAVORABILITY_SUMMARY.avgFavorability}%`,
-      l: "Average favorability across all 53 chapters",
+      l: "Average favorability across all 54 chapters",
       s: "Cross-partisan support score, source-published.",
       c: T.gold,
     },
@@ -252,6 +255,21 @@ function HeadlineStats() {
 
 /* ---------- TIER DISTRIBUTION ---------- */
 function TierDistribution() {
+  const [openTier, setOpenTier] = useState(null);
+
+  const tierChapters = useMemo(() => {
+    const grouped = { 1: [], 2: [], 3: [], 4: [] };
+    FAVORABILITY.forEach((ch) => {
+      if (ch.tier && grouped[ch.tier]) {
+        grouped[ch.tier].push(ch);
+      }
+    });
+    Object.values(grouped).forEach((arr) =>
+      arr.sort((a, b) => b.total - a.total)
+    );
+    return grouped;
+  }, []);
+
   const tiers = [
     {
       key: 1,
@@ -296,7 +314,7 @@ function TierDistribution() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Tier Distribution · Source-Verbatim"
-          title={`17 chapters poll easy. 24 poll strong. 10 are difficult. 2 are the hardest political fights.`}
+          title={`18 chapters poll easy. 25 poll strong. 10 are difficult. 1 is the hardest political fight.`}
           intro="Each chapter is bucketed by total favorability across all voters. Tier 1 is the easiest to pass — universal-appeal reforms opponents can't credibly oppose. Tier 4 is the hardest political lift — structurally transformative chapters that face the steepest climb. Every one is published, in full, with timelines and tradeoffs disclosed."
         />
         <div
@@ -314,6 +332,8 @@ function TierDistribution() {
         >
           {tiers.map((t) => {
             const widthPct = (t.chapters / totalCount) * 100;
+            const isOpen = openTier === t.key;
+            const chaps = tierChapters[t.key] || [];
             return (
               <div
                 key={t.key}
@@ -321,9 +341,6 @@ function TierDistribution() {
                   background: T.surface,
                   padding: "24px 22px",
                   borderTop: `3px solid ${t.color}`,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 12,
                 }}
               >
                 <div
@@ -334,11 +351,12 @@ function TierDistribution() {
                     color: t.color,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
+                    marginBottom: 12,
                   }}
                 >
                   {t.label}
                 </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 12 }}>
                   <div
                     style={{
                       fontFamily: T.fontMono,
@@ -358,7 +376,7 @@ function TierDistribution() {
                       color: T.muted,
                     }}
                   >
-                    chapters · {t.pct}%
+                    chapters
                   </div>
                 </div>
                 <div
@@ -367,6 +385,7 @@ function TierDistribution() {
                     background: T.bg,
                     borderRadius: 999,
                     overflow: "hidden",
+                    marginBottom: 12,
                   }}
                 >
                   <div
@@ -383,10 +402,117 @@ function TierDistribution() {
                     fontSize: 12,
                     color: T.textDim,
                     lineHeight: 1.55,
+                    marginBottom: 12,
                   }}
                 >
                   {t.desc}
                 </div>
+                <button
+                  onClick={() => setOpenTier(isOpen ? null : t.key)}
+                  style={{
+                    background: "none",
+                    border: `1px solid ${T.border}`,
+                    borderRadius: 6,
+                    padding: "6px 12px",
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    width: "100%",
+                    justifyContent: "center",
+                    color: t.color,
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    transition: "background 0.15s, border-color 0.15s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = `${t.color}15`;
+                    e.currentTarget.style.borderColor = t.color;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "none";
+                    e.currentTarget.style.borderColor = T.border;
+                  }}
+                >
+                  {isOpen ? "Hide" : "View"} chapters
+                  <span
+                    style={{
+                      display: "inline-block",
+                      transition: "transform 0.2s",
+                      transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                      fontSize: 14,
+                    }}
+                  >
+                    ▾
+                  </span>
+                </button>
+                {isOpen && (
+                  <div
+                    style={{
+                      marginTop: 12,
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 0,
+                      borderTop: `1px solid ${T.border}`,
+                      paddingTop: 8,
+                    }}
+                  >
+                    {chaps.map((ch) => (
+                      <Link
+                        key={ch.ch}
+                        to={`/chapter/${ch.ch}`}
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          padding: "7px 8px",
+                          borderRadius: 4,
+                          textDecoration: "none",
+                          color: T.text,
+                          fontSize: 12,
+                          lineHeight: 1.4,
+                          transition: "background 0.12s",
+                        }}
+                        onMouseEnter={(e) =>
+                          (e.currentTarget.style.background = `${t.color}12`)
+                        }
+                        onMouseLeave={(e) =>
+                          (e.currentTarget.style.background = "transparent")
+                        }
+                      >
+                        <span style={{ flex: 1, minWidth: 0 }}>
+                          <span
+                            style={{
+                              fontFamily: T.fontMono,
+                              fontWeight: 700,
+                              color: T.muted,
+                              fontSize: 10,
+                              marginRight: 6,
+                            }}
+                          >
+                            Ch {ch.ch}
+                          </span>
+                          {ch.title}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: T.fontMono,
+                            fontWeight: 800,
+                            fontSize: 11,
+                            color: t.color,
+                            marginLeft: 8,
+                            flexShrink: 0,
+                          }}
+                        >
+                          {ch.total}%
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
@@ -455,7 +581,9 @@ function PartAverages() {
                       : T.muted,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  textAlign: i < 2 ? "left" : "right",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: i < 2 ? "flex-start" : "flex-end",
                 }}
               >
                 {h}
@@ -512,7 +640,7 @@ function PartAverages() {
                 fontSize: 13,
               }}
             >
-              Average across all 53 chapters
+              Average across all 54 chapters
             </div>
             <PartCell value={FAVORABILITY_SUMMARY.avgFavorability} color={T.gold} bold />
             <PartCell value={FAVORABILITY_SUMMARY.avgGOP} color={T.red} bold />
@@ -539,7 +667,7 @@ function PartCell({ value, color, bold }) {
     <div
       style={{
         ...partCell,
-        textAlign: "right",
+        justifyContent: "flex-end",
         fontFamily: T.fontMono,
         color,
         fontWeight: bold ? 900 : 700,
@@ -658,7 +786,7 @@ function StrategicSequencing() {
                     lineHeight: 1.6,
                   }}
                 >
-                  {text}
+                  <LinkifyChapters text={text} accent={b.color} />
                 </div>
               </div>
             );
@@ -1041,6 +1169,268 @@ function PartisanGapsSection() {
   );
 }
 
+/* ---------- STAKEHOLDER MAP — WHO LIKES US / WHO DOESN'T ---------- */
+function StakeholderMap() {
+  const [activeTab, setActiveTab] = useState("allies");
+
+  const allies = HELPS;
+  const opponents = THREATS;
+  const list = activeTab === "allies" ? allies : opponents;
+  const isAllies = activeTab === "allies";
+
+  return (
+    <section
+      style={{
+        padding: "80px 24px",
+        background: T.bg2,
+        borderTop: `1px solid ${T.border}`,
+        borderBottom: `1px solid ${T.border}`,
+      }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SectionHead
+          eyebrow="Stakeholder Map · Who's With Us — Who's Against Us"
+          title="Every policy creates winners and losers. We name both."
+          intro="Chapter 53 maps every group that benefits and every group that's threatened — and explains exactly why. No other platform publishes this list. Transparency about opposition is the strongest proof of credibility."
+        />
+
+        {/* Allies / Opponents tab toggle */}
+        <div
+          style={{
+            display: "flex",
+            gap: 4,
+            marginTop: 36,
+            marginBottom: 32,
+            background: T.surface,
+            border: `1px solid ${T.border}`,
+            borderRadius: 8,
+            padding: 4,
+            width: "fit-content",
+          }}
+        >
+          {[
+            { id: "allies", label: "Who This Helps", count: allies.length, color: T.green },
+            { id: "opponents", label: "Who This Threatens", count: opponents.length, color: T.crimson },
+          ].map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  padding: "14px 24px",
+                  background: active ? tab.color : "transparent",
+                  color: active ? T.bg : T.textDim,
+                  border: "none",
+                  borderRadius: 6,
+                  fontSize: 14,
+                  fontWeight: 800,
+                  letterSpacing: "0.04em",
+                  cursor: "pointer",
+                  transition: "all 0.18s",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
+                {tab.label}
+                <span
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    fontWeight: 800,
+                    background: active ? "rgba(0,0,0,0.2)" : T.bg2,
+                    padding: "2px 8px",
+                    borderRadius: 999,
+                    color: active ? "rgba(255,255,255,0.85)" : T.muted,
+                  }}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Summary stat row */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            gap: 1,
+            background: T.border,
+            borderRadius: 8,
+            overflow: "hidden",
+            marginBottom: 32,
+          }}
+        >
+          {isAllies
+            ? [
+                { v: "10", l: "Groups That Benefit", s: "Workers, families, patients, small business — the productive economy" },
+                { v: "78%", l: "Share of Population", s: "Combined demographics covered by the 'Who This Helps' list" },
+                { v: "45+", l: "Chapters Referenced", s: "Specific policy mechanisms, not vague promises" },
+              ].map((stat, i) => (
+                <div key={i} style={{ background: T.surface, padding: "24px 20px" }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.green, letterSpacing: "-0.02em" }}>
+                    {stat.v}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
+                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                </div>
+              ))
+            : [
+                { v: "10", l: "Groups That Lose", s: "Career politicians, lobbyists, defense contractors, Big Tech, Big Pharma" },
+                { v: "$15B+", l: "Their Annual Lobbying Budget", s: "Combined opposition spending — media, campaign finance, institutional advocacy" },
+                { v: "< 2%", l: "Share of Population", s: "A tiny fraction of Americans who profit from the system staying broken" },
+              ].map((stat, i) => (
+                <div key={i} style={{ background: T.surface, padding: "24px 20px" }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.crimson, letterSpacing: "-0.02em" }}>
+                    {stat.v}
+                  </div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
+                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                </div>
+              ))
+          }
+        </div>
+
+        {/* Stakeholder cards */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+            gap: 12,
+          }}
+        >
+          {list.map((item, i) => (
+            <div
+              key={i}
+              style={{
+                background: T.surface,
+                border: `1px solid ${T.border}`,
+                borderLeft: `3px solid ${isAllies ? T.green : T.crimson}`,
+                borderRadius: 6,
+                padding: "22px 22px 18px",
+                display: "grid",
+                gridTemplateRows: "subgrid",
+                gridRow: "span 3",
+                gap: 0,
+              }}
+            >
+              {/* Group name */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 12,
+                  paddingBottom: 8,
+                }}
+              >
+                <div style={{ fontSize: 17, fontWeight: 800, color: T.text }}>
+                  {item.group}
+                </div>
+                {item.extraction && (
+                  <div
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 11,
+                      fontWeight: 800,
+                      color: T.crimson,
+                      background: "rgba(230,57,70,0.08)",
+                      border: `1px solid rgba(230,57,70,0.2)`,
+                      borderRadius: 999,
+                      padding: "3px 10px",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {item.extraction}
+                  </div>
+                )}
+              </div>
+
+              {/* Body */}
+              <div
+                style={{
+                  fontSize: 13,
+                  color: T.textDim,
+                  lineHeight: 1.6,
+                  paddingBottom: 12,
+                }}
+              >
+                <LinkifyChapters text={item.body} accent={T.gold} />
+              </div>
+
+              {/* Chapter pills */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {item.chapters.map((ch) => (
+                  <Link
+                    key={ch}
+                    to={`/chapter/${ch}`}
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 10,
+                      fontWeight: 700,
+                      color: T.gold,
+                      letterSpacing: "0.1em",
+                      padding: "3px 8px",
+                      background: "rgba(244,196,48,0.06)",
+                      border: `1px solid rgba(244,196,48,0.15)`,
+                      borderRadius: 999,
+                      textDecoration: "none",
+                      transition: "all 0.15s",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = "rgba(244,196,48,0.15)";
+                      e.currentTarget.style.borderColor = "rgba(244,196,48,0.35)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = "rgba(244,196,48,0.06)";
+                      e.currentTarget.style.borderColor = "rgba(244,196,48,0.15)";
+                    }}
+                  >
+                    CH {ch}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div style={{ marginTop: 32, textAlign: "center" }}>
+          <Link
+            to="/implementation"
+            style={{
+              display: "inline-block",
+              padding: "14px 28px",
+              border: `1.5px solid ${T.borderStrong}`,
+              borderRadius: 4,
+              color: T.text,
+              fontWeight: 800,
+              fontSize: 14,
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
+              textDecoration: "none",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = T.gold;
+              e.currentTarget.style.color = T.gold;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = T.borderStrong;
+              e.currentTarget.style.color = T.text;
+            }}
+          >
+            Full Implementation & Reality Assessment →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- FULL MATRIX (filterable) ---------- */
 function FullMatrix() {
   const [filterPart, setFilterPart] = useState("ALL");
@@ -1183,8 +1573,8 @@ function FullMatrix() {
             fontStyle: "italic",
           }}
         >
-          Hand-authored row marker: Ch 12 (The Four-Pillar Law Test) was added
-          on top of the canonical 53-chapter matrix and is flagged with the
+          Hand-authored row marker: Ch 12 (The Five-Pillar Law Test) was added
+          on top of the canonical 54-chapter matrix and is flagged with the
           "Novel" tag and the project-forecast favorability values.
         </div>
       </div>
@@ -1526,7 +1916,7 @@ function Footer() {
           }}
         >
           <Link
-            to="/#platform"
+            to="/platform"
             style={{
               padding: "14px 24px",
               border: `1.5px solid ${T.gold}`,

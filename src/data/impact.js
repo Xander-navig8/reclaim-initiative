@@ -1,5 +1,5 @@
 // All values verbatim from "How Reclaim Delivers" (February 2026 Edition).
-// Source: /Final Reclaim Party Data Room/How_Reclaim_Delivers_Complete.docx
+// Source: /Final Reclaim Initiative Data Room/How_Reclaim_Delivers_Complete.docx
 //
 // IMPACT_STATS schema:
 //   • Constant stats: { v, l, s }
@@ -25,19 +25,19 @@ export const IMPACT_STATS = [
   {
     l: "Scoreboard contests won by Reclaim this horizon",
     byHorizon: {
-      yr1:  { v: "15 of 22", s: "vs Lib 6 · Soc 3 · GOP 2 · Dem 1 · CBO 0. Reclaim starts strong despite transition friction." },
-      yr5:  { v: "18 of 22", s: "vs Lib 3 · Soc 2 · GOP 1 · Dem 0 · CBO 0. Architecture separating from single-lever approaches." },
-      yr10: { v: "20 of 22", s: "vs Lib 3 · Soc 2 · GOP 0 · Dem 0 · CBO 0. Compounding architecture kicks in." },
-      yr20: { v: "19 of 22", s: "Cumulative 72 of 88 contests across all four horizons — 2.6× all other platforms combined (28)." },
+      yr1:  { v: "14 of 22", s: "vs Lib 3 · CBO 3 · GOP 1 · Soc 1 · Dem 0. Reclaim starts strong despite transition friction." },
+      yr5:  { v: "20 of 22", s: "vs Lib 2 · GOP 0 · Dem 0 · Soc 0 · CBO 0. Architecture separating from single-lever approaches." },
+      yr10: { v: "21 of 22", s: "vs Lib 1 · GOP 0 · Dem 0 · Soc 0 · CBO 0. Compounding architecture kicks in." },
+      yr20: { v: "20 of 22", s: "Cumulative 75 of 88 contests across all four horizons — 5.8× all other platforms combined (13)." },
     },
   },
   {
     l: "Total annual advantage — $85K family of four",
     byHorizon: {
-      yr1:  { v: "+$22,310",  s: "$12,577 discretionary today (15% of earnings) jumps to $33,005 in Year 1. SRA balance: $12,018." },
-      yr5:  { v: "+$44,857",  s: "Reclaim discretionary $46,632 vs Status Quo $5,765. SRA balance: $77,159." },
-      yr10: { v: "+$74,471",  s: "Reclaim discretionary $62,049 vs Status Quo −$2,509 (status quo families going underwater). SRA: $212,848." },
-      yr20: { v: "+$148,877", s: "Reclaim discretionary $94,287 (64% of earnings) vs Status Quo −$24,908. SRA balance: $832,637." },
+      yr1:  { v: "+$22,310",  s: "$12,577 discretionary today (15% of earnings) jumps to $33,005 in Year 1. Unified SRA: $19,464 (Tier 1 + Tier 2 + match)." },
+      yr5:  { v: "+$44,857",  s: "Reclaim discretionary $46,632 vs Status Quo $5,765. Unified SRA: $122,073." },
+      yr10: { v: "+$74,207",  s: "Reclaim discretionary $61,785 vs Status Quo −$2,509 (status quo families going underwater). Unified SRA: $328,815." },
+      yr20: { v: "+$147,077", s: "Reclaim discretionary $92,487 (63% of earnings) vs Status Quo −$24,908. Unified SRA: $1,146,061 — 3.2× Social Security present value." },
     },
   },
   {
@@ -48,7 +48,7 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 13, surplus reached within 6–10 years under midpoint assumptions." },
+      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 14, surplus reached within 6–10 years under midpoint assumptions." },
       yr5:  { v: "88–96%",  s: "vs CBO 107% baseline. Architecture pulls debt below 100% of GDP for the first time." },
       yr10: { v: "75–88%",  s: "vs CBO 115% baseline. SWF generating $73–196B/yr replacing borrowed dollars." },
       yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF generating $196B/yr." },
@@ -89,13 +89,13 @@ export const IMPACT_STATS = [
 ];
 
 export const TICKER_FACTS = [
-  "54 chapters, 9 parts, 12 Pillars of Reclamation, 1 governing logic",
+  "54 chapters, 9 parts, 12 Reclamations, 1 governing logic",
   "85% favorability on Anti-Corruption — the platform's #1 chapter",
-  "Every new law must clear the Four-Pillar Test: Freedom, Finances, Health, Transparency",
+  "Every new law must clear the Five-Pillar Test: Freedom, Finances, Health, Transparency, or Smaller Government",
   "Corporate fiduciary duty re-anchored to employees and consumers — not shareholders",
   "82% on Democratic Reform • 82% on Veterans' Mental Health • 80% on Healthcare Cost Control",
   "Insurance reimburses you, not the provider — Seller-Blind Financing Doctrine",
-  "Tax-free necessities: zero federal sales tax on groceries, medicine, childcare",
+  "Necessary expenses are write-offs — just like businesses. Zero tax on groceries, medicine, childcare, utilities.",
   "Term limits: 12-year cap in House and Senate. 18-year SCOTUS terms.",
   "Free universal background checks. Zero weapon bans. Armed security at every school.",
   "Personal data is your property. Mandatory compensation when it generates commercial value.",
@@ -111,7 +111,7 @@ export const TICKER_FACTS = [
 // Top 10 Chapters by Total Favorability — verbatim from
 // "Complete Platform Favorability Matrix" / "Top 10 Chapters by Total Favorability"
 // in Part_IX_Implementation_Reality.docx. Chapter numbers are V4.1
-// (renumbered: old Ch ≥12 → +1 to accommodate the new Ch 12 Four-Pillar Law
+// (renumbered: old Ch ≥12 → +1 to accommodate the new Ch 12 Five-Pillar Law
 // Test).
 export const TOP_CHAPTERS = [
   { rank: "#1",  ch: "Ch 4",  title: "Anti-Corruption & Radical Transparency",          score: "85%" },
@@ -126,24 +126,160 @@ export const TOP_CHAPTERS = [
   { rank: "#10", ch: "Ch 27", title: "National Debt & Fiscal Honesty",                  score: "72%" },
 ];
 
+// ═══════════════════════════════════════════════════════════════
+// SRA COMPOUND INTEREST CALCULATOR (Ch 31)
+// ═══════════════════════════════════════════════════════════════
+//
+// Unified five-tier architecture — three modeled buckets:
+//
+//   TIER 1 — Mandatory Base. 12.4% on wages up to the SS wage base
+//   ($168,600 yr 0, indexed 2.5%/yr AWI). Subject to graduated solidarity
+//   threshold ($500K–$3M, 5%–60%).
+//
+//   TIER 2 — Voluntary Boost. Worker-elected contribution on top of Tier 1.
+//   Absorbs 401(k) employee deferral + IRA contribution. Combined cap
+//   $30,000/yr (indexed). 100% retained, no solidarity. Default scenario
+//   models a realistic per-bracket participation rate, not the maximum.
+//
+//   TIER 3 — Employer Match. Voluntary employer match up to 6% of salary.
+//   Absorbs 401(k) match function. WES-qualifying employers receive a
+//   100% federal tax credit on the match for workers under $40K. 100%
+//   retained by the worker, no solidarity, max 2-year vesting.
+//
+// Tier 4 (self-directed sleeve) and Tier 5 (SRA-SE for self-employed) are
+// account configurations, not separate buckets — not modeled separately.
+//
+// Existing 401(k)/IRA balances are UNTOUCHED. Voluntary tax-free rollover
+// is permitted. No new 401(k)/IRA accounts opened after Year 5.
+//
+// Redistribution supplements combine three revenue streams:
+//   1. Solidarity threshold pool (Tier 1 redirections)
+//   2. Sovereign Wealth Fund disbursements (Ch 15 SWF)
+//   3. Federal "Survival SRA" supplement for bottom 40% (FCT/tariff funded)
+
+const CONTRIBUTION_RATE = 0.124;
+const MARKET_RETURN = 0.07;
+const VOLUNTARY_ANNUAL_CAP = 30_000;
+const SS_WAGE_BASE_INITIAL = 168_600;
+const SS_WAGE_BASE_GROWTH = 0.025;
+const SOLIDARITY_FLOOR = 500_000;
+const SOLIDARITY_CEILING = 3_000_000;
+const SOLIDARITY_MIN_RATE = 0.05;
+const SOLIDARITY_MAX_RATE = 0.60;
+
+function solidarityRate(balance) {
+  if (balance < SOLIDARITY_FLOOR) return 0;
+  if (balance >= SOLIDARITY_CEILING) return SOLIDARITY_MAX_RATE;
+  return (
+    SOLIDARITY_MIN_RATE +
+    ((balance - SOLIDARITY_FLOOR) / (SOLIDARITY_CEILING - SOLIDARITY_FLOOR)) *
+      (SOLIDARITY_MAX_RATE - SOLIDARITY_MIN_RATE)
+  );
+}
+
+// Bracket configs:
+//   matureSupp     — annual national-scale redistribution supplement (ramps 0→full by yr 15)
+//   voluntaryRate  — Tier 2 default contribution rate (% of salary), capped by VOLUNTARY_ANNUAL_CAP
+//   matchRate      — Tier 3 default employer match (% of salary), max 6%
+//
+// Rates reflect realistic typical behavior per bracket, not maximums.
+// Progressive participation: lower earners receive larger redistribution
+// supplements; high earners have heavier non-SRA allocations (brokerage,
+// RE, PE) so modeled voluntary/match rates decline with income.
+const SRA_BRACKETS = [
+  { key: "$35K",  salary: 35000,  wageGrowth: 0.035, matureSupp: 22000, voluntaryRate: 0.00, matchRate: 0.02 },
+  { key: "$60K",  salary: 60000,  wageGrowth: 0.030, matureSupp: 15000, voluntaryRate: 0.02, matchRate: 0.03 },
+  { key: "$85K",  salary: 85000,  wageGrowth: 0.028, matureSupp: 8000,  voluntaryRate: 0.04, matchRate: 0.05 },
+  { key: "$150K", salary: 150000, wageGrowth: 0.029, matureSupp: 0,     voluntaryRate: 0.03, matchRate: 0.03 },
+  { key: "$500K", salary: 500000, wageGrowth: 0.025, matureSupp: 0,     voluntaryRate: 0.01, matchRate: 0.01 },
+];
+
+function computeSRA(bracket, years) {
+  let mandatory = 0;
+  let voluntary = 0;
+  let match = 0;
+  let salary = bracket.salary;
+  let wageCap = SS_WAGE_BASE_INITIAL;
+
+  for (let yr = 1; yr <= years; yr++) {
+    const cappedWages = Math.min(salary, wageCap);
+    const mandContrib = cappedWages * CONTRIBUTION_RATE;
+    const rate = solidarityRate(mandatory);
+    const keptMand = mandContrib * (1 - rate);
+
+    const suppFraction = yr <= 2 ? 0 : Math.min((yr - 2) / 13, 1);
+    const supplement = bracket.matureSupp * suppFraction;
+
+    mandatory = (mandatory + keptMand + supplement) * (1 + MARKET_RETURN);
+
+    const volRate = bracket.voluntaryRate || 0;
+    if (volRate > 0) {
+      const volContrib = Math.min(salary * volRate, VOLUNTARY_ANNUAL_CAP);
+      voluntary = (voluntary + volContrib) * (1 + MARKET_RETURN);
+    }
+
+    const matchRate = Math.min(bracket.matchRate || 0, 0.06);
+    if (matchRate > 0) {
+      const matchContrib = salary * matchRate;
+      match = (match + matchContrib) * (1 + MARKET_RETURN);
+    }
+
+    salary *= 1 + bracket.wageGrowth;
+    wageCap *= 1 + SS_WAGE_BASE_GROWTH;
+  }
+
+  return {
+    mandatory: Math.round(mandatory),
+    voluntary: Math.round(voluntary),
+    match: Math.round(match),
+  };
+}
+
+function computeSRASnapshots() {
+  return SRA_BRACKETS.map((bracket) => {
+    const snap = {};
+    for (const yr of [1, 5, 10, 20]) {
+      const r = computeSRA(bracket, yr);
+      snap[`yr${yr}`] = r.mandatory;
+      snap[`yr${yr}Vol`] = r.voluntary;
+      snap[`yr${yr}Match`] = r.match;
+    }
+    return snap;
+  });
+}
+
+const SRA_COMPUTED = computeSRASnapshots();
+
+function fmtSRA(bracketIdx, horizon) {
+  return "$" + SRA_COMPUTED[bracketIdx][horizon].toLocaleString("en-US");
+}
+
+function fmtSRATotal(bracketIdx, horizon) {
+  const s = SRA_COMPUTED[bracketIdx];
+  const total = s[horizon] + (s[`${horizon}Vol`] || 0) + (s[`${horizon}Match`] || 0);
+  return "$" + total.toLocaleString("en-US");
+}
+
 // All horizon values verbatim from the per-bracket Household P&L tables in
 // "How Reclaim Delivers" (February 2026 Edition).
 //
 // Each bracket has byHorizon: { yr1, yr5, yr10, yr20 }
 //   adv = TOTAL ANNUAL ADVANTAGE row (Reclaim vs Status Quo)
-//   sqDisc / rclDisc = BOTTOM LINE row (Status Quo vs Reclaim discretionary)
+//   sqDisc / rclDisc = BOTTOM LINE row (Status Quo vs Reclaim disposable)
 //   sra = SRA Balance (Ch 30) row at that horizon
 //   earn = Reclaim Income at that horizon (EARNINGS row)
+//   discRcl / discSq = Discretionary income ($K) from visual analysis deck
+//   effRateRcl / effRateSq = Effective tax rate (%) from visual analysis deck
 export const HOUSEHOLD_TRAJECTORY = [
   {
     bracket: "$35K — Single Parent, 1 Child",
     desc: "Entry-level or service worker. 80%+ of income on necessities.",
     todaySqDisc: "$4,220",
     byHorizon: {
-      yr1:  { earn: "$36,200",  adv: "+$9,231/yr",  sqDisc: "$3,488",  rclDisc: "$12,412", sra: "$4,978"   },
-      yr5:  { earn: "$41,600",  adv: "+$20,532/yr", sqDisc: "$101",    rclDisc: "$18,663", sra: "$32,406"  },
-      yr10: { earn: "$49,400",  adv: "+$36,647/yr", sqDisc: "-$4,809", rclDisc: "$26,997", sra: "$90,668"  },
-      yr20: { earn: "$69,600",  adv: "+$76,544/yr", sqDisc: "-$17,643",rclDisc: "$44,335", sra: "$363,050" },
+      yr1:  { earn: "$36,200",  adv: "+$9,231/yr",  sqDisc: "$3,488",  rclDisc: "$12,412", sra: fmtSRATotal(0,"yr1"),  discRcl: "$20K",  discSq: "$8K",   effRateRcl: "-17.5%", effRateSq: "-2.8%" },
+      yr5:  { earn: "$41,600",  adv: "+$21,326/yr", sqDisc: "$101",    rclDisc: "$19,457", sra: fmtSRATotal(0,"yr5"),  discRcl: "$34K",  discSq: "$7K",   effRateRcl: "-15.4%", effRateSq: "-2.6%" },
+      yr10: { earn: "$49,400",  adv: "+$44,297/yr", sqDisc: "-$4,809", rclDisc: "$34,647", sra: fmtSRATotal(0,"yr10"), discRcl: "$51K",  discSq: "$7K",   effRateRcl: "-10.5%", effRateSq: "-2.3%" },
+      yr20: { earn: "$69,600",  adv: "+$93,694/yr", sqDisc: "-$17,643",rclDisc: "$61,485", sra: fmtSRATotal(0,"yr20"), discRcl: "$80K",  discSq: "$8K",   effRateRcl: "-7.2%",  effRateSq: "-1.9%" },
     },
   },
   {
@@ -151,10 +287,10 @@ export const HOUSEHOLD_TRAJECTORY = [
     desc: "Mid-career single professional. Moderate necessity burden.",
     todaySqDisc: "$15,338",
     byHorizon: {
-      yr1:  { earn: "$61,800",  adv: "+$5,800/yr",  sqDisc: "$14,769", rclDisc: "$20,133", sra: "$8,498"   },
-      yr5:  { earn: "$69,600",  adv: "+$19,026/yr", sqDisc: "$12,282", rclDisc: "$28,463", sra: "$54,793"  },
-      yr10: { earn: "$80,600",  adv: "+$38,396/yr", sqDisc: "$8,029",  rclDisc: "$39,291", sra: "$151,734" },
-      yr20: { earn: "$108,400", adv: "+$88,016/yr", sqDisc: "-$3,520", rclDisc: "$62,712", sra: "$597,477" },
+      yr1:  { earn: "$61,800",  adv: "+$5,800/yr",  sqDisc: "$14,769", rclDisc: "$20,133", sra: fmtSRATotal(1,"yr1"),  discRcl: "$26K",  discSq: "$16K",  effRateRcl: "2.9%",   effRateSq: "8.1%" },
+      yr5:  { earn: "$69,600",  adv: "+$19,026/yr", sqDisc: "$12,282", rclDisc: "$28,463", sra: fmtSRATotal(1,"yr5"),  discRcl: "$44K",  discSq: "$17K",  effRateRcl: "3.5%",   effRateSq: "8.8%" },
+      yr10: { earn: "$80,600",  adv: "+$38,396/yr", sqDisc: "$8,029",  rclDisc: "$39,291", sra: fmtSRATotal(1,"yr10"), discRcl: "$70K",  discSq: "$18K",  effRateRcl: "3.7%",   effRateSq: "9.1%" },
+      yr20: { earn: "$108,400", adv: "+$87,416/yr", sqDisc: "-$3,520", rclDisc: "$62,112", sra: fmtSRATotal(1,"yr20"), discRcl: "$107K", discSq: "$22K",  effRateRcl: "4.4%",   effRateSq: "10.2%" },
     },
   },
   {
@@ -162,10 +298,10 @@ export const HOUSEHOLD_TRAJECTORY = [
     desc: "Dual-income or single high-earner family. Classic middle class.",
     todaySqDisc: "$12,577",
     byHorizon: {
-      yr1:  { earn: "$87,400",  adv: "+$22,310/yr",  sqDisc: "$11,312", rclDisc: "$33,005", sra: "$12,018"  },
-      yr5:  { earn: "$97,600",  adv: "+$44,857/yr",  sqDisc: "$5,765",  rclDisc: "$46,632", sra: "$77,159"  },
-      yr10: { earn: "$112,000", adv: "+$74,471/yr",  sqDisc: "-$2,509", rclDisc: "$62,049", sra: "$212,848" },
-      yr20: { earn: "$147,700", adv: "+$148,877/yr", sqDisc: "-$24,908",rclDisc: "$94,287", sra: "$832,637" },
+      yr1:  { earn: "$87,400",  adv: "+$22,310/yr",  sqDisc: "$11,312", rclDisc: "$33,005", sra: fmtSRATotal(2,"yr1"),  discRcl: "$50K",  discSq: "$31K",  effRateRcl: "-6.4%",  effRateSq: "2.5%" },
+      yr5:  { earn: "$97,600",  adv: "+$44,857/yr",  sqDisc: "$5,765",  rclDisc: "$46,632", sra: fmtSRATotal(2,"yr5"),  discRcl: "$72K",  discSq: "$32K",  effRateRcl: "-4.2%",  effRateSq: "3.1%" },
+      yr10: { earn: "$112,000", adv: "+$74,207/yr",  sqDisc: "-$2,509", rclDisc: "$61,785", sra: fmtSRATotal(2,"yr10"), discRcl: "$101K", discSq: "$34K",  effRateRcl: "0.9%",   effRateSq: "3.7%" },
+      yr20: { earn: "$147,700", adv: "+$147,077/yr", sqDisc: "-$24,908",rclDisc: "$92,487", sra: fmtSRATotal(2,"yr20"), discRcl: "$150K", discSq: "$43K",  effRateRcl: "1.9%",   effRateSq: "4.3%" },
     },
   },
   {
@@ -173,10 +309,10 @@ export const HOUSEHOLD_TRAJECTORY = [
     desc: "Professional household. Upper-middle. Higher discretionary share.",
     todaySqDisc: "$61,372",
     byHorizon: {
-      yr1:  { earn: "$154,400", adv: "+$15,738/yr",  sqDisc: "$60,838", rclDisc: "$75,486",  sra: "$21,230"   },
-      yr5:  { earn: "$173,000", adv: "+$43,696/yr",  sqDisc: "$58,474", rclDisc: "$95,099",  sra: "$136,559"  },
-      yr10: { earn: "$199,600", adv: "+$83,945/yr",  sqDisc: "$54,376", rclDisc: "$120,656", sra: "$377,460"  },
-      yr20: { earn: "$265,700", adv: "+$187,370/yr", sqDisc: "$41,474", rclDisc: "$175,449", sra: "$1,481,409" },
+      yr1:  { earn: "$154,400", adv: "+$15,738/yr",  sqDisc: "$60,838", rclDisc: "$75,486",  sra: fmtSRATotal(3,"yr1"),  discRcl: "$86K",  discSq: "$72K",  effRateRcl: "9.9%",   effRateSq: "12.7%" },
+      yr5:  { earn: "$173,000", adv: "+$43,696/yr",  sqDisc: "$58,474", rclDisc: "$95,099",  sra: fmtSRATotal(3,"yr5"),  discRcl: "$126K", discSq: "$77K",  effRateRcl: "5.7%",   effRateSq: "12.8%" },
+      yr10: { earn: "$199,600", adv: "+$82,895/yr",  sqDisc: "$54,376", rclDisc: "$119,606", sra: fmtSRATotal(3,"yr10"), discRcl: "$180K", discSq: "$82K",  effRateRcl: "5.5%",   effRateSq: "13.3%" },
+      yr20: { earn: "$265,700", adv: "+$181,770/yr", sqDisc: "$41,474", rclDisc: "$169,849", sra: fmtSRATotal(3,"yr20"), discRcl: "$261K", discSq: "$105K", effRateRcl: "5.1%",   effRateSq: "13.7%" },
     },
   },
   {
@@ -184,10 +320,94 @@ export const HOUSEHOLD_TRAJECTORY = [
     desc: "Top 1%. FCT + speculation tax are primary new burdens.",
     todaySqDisc: "$300,074",
     byHorizon: {
-      yr1:  { earn: "$512,500", adv: "-$8,210/yr",   sqDisc: "$302,174", rclDisc: "$291,408", sra: "$70,469"    },
-      yr5:  { earn: "$565,700", adv: "+$42,952/yr",  sqDisc: "$310,168", rclDisc: "$335,880", sra: "$450,145"   },
-      yr10: { earn: "$640,000", adv: "+$122,940/yr", sqDisc: "$318,809", rclDisc: "$396,063", sra: "$1,234,245" },
-      yr20: { earn: "$819,300", adv: "+$352,356/yr", sqDisc: "$333,104", rclDisc: "$536,776", sra: "$4,781,285" },
+      yr1:  { earn: "$512,500", adv: "-$8,210/yr",   sqDisc: "$302,174", rclDisc: "$291,408", sra: fmtSRATotal(4,"yr1"),  discRcl: "$329K", discSq: "$318K", effRateRcl: "21.2%",  effRateSq: "20.7%" },
+      yr5:  { earn: "$565,700", adv: "+$41,752/yr",  sqDisc: "$310,168", rclDisc: "$334,680", sra: fmtSRATotal(4,"yr5"),  discRcl: "$393K", discSq: "$346K", effRateRcl: "19.6%",  effRateSq: "19.5%" },
+      yr10: { earn: "$640,000", adv: "+$112,940/yr", sqDisc: "$318,809", rclDisc: "$386,063", sra: fmtSRATotal(4,"yr10"), discRcl: "$506K", discSq: "$385K", effRateRcl: "18.0%",  effRateSq: "18.6%" },
+      yr20: { earn: "$819,300", adv: "+$287,806/yr", sqDisc: "$333,104", rclDisc: "$472,226", sra: fmtSRATotal(4,"yr20"), discRcl: "$646K", discSq: "$465K", effRateRcl: "16.2%",  effRateSq: "16.7%" },
     },
+  },
+];
+
+// Retirement wealth comparison: Reclaim SRA vs Social Security projected benefit
+// and average American retirement savings by income bracket.
+//
+// SRA balances are COMPUTED using the unified three-bucket model:
+//   sra      = Tier 1 mandatory bucket (12.4% on wages up to SS cap, subject to solidarity)
+//   sraVol   = Tier 2 voluntary bucket (per-bracket default rate, $30K/yr cap, 100% retained)
+//   sraMatch = Tier 3 employer match bucket (per-bracket default rate, max 6% salary, 100% retained)
+//
+// Existing 401(k)/IRA balances (`avg401k`) shown for legacy comparison only —
+// they are UNTOUCHED under the unified architecture and grandfathered forever.
+// No new 401(k)/IRA accounts opened after Year 5.
+//
+// Social Security present value uses SSA-projected monthly benefit × 240
+// months (20yr payout), discounted at 4%. Avg legacy 401(k)/IRA from
+// Vanguard "How America Saves 2024" and Federal Reserve SCF 2022.
+
+function sraBucket(bracketIdx, suffix) {
+  const s = SRA_COMPUTED[bracketIdx];
+  return {
+    yr1: s[`yr1${suffix}`] || 0,
+    yr5: s[`yr5${suffix}`] || 0,
+    yr10: s[`yr10${suffix}`] || 0,
+    yr20: s[`yr20${suffix}`] || 0,
+  };
+}
+
+export const RETIREMENT_COMPARISON = [
+  {
+    bracket: "$35K",
+    label: "Single Parent, 1 Child",
+    sra:       SRA_COMPUTED[0],
+    sraVol:    sraBucket(0, "Vol"),
+    sraMatch:  sraBucket(0, "Match"),
+    ssLumpSum: { yr1: 8400, yr5: 42000, yr10: 84000,  yr20: 168000 },
+    avg401k:   12000,
+    medianNetWorth: 14000,
+    color: "#E63946",
+  },
+  {
+    bracket: "$60K",
+    label: "Single Earner, No Kids",
+    sra:       SRA_COMPUTED[1],
+    sraVol:    sraBucket(1, "Vol"),
+    sraMatch:  sraBucket(1, "Match"),
+    ssLumpSum: { yr1: 13200, yr5: 66000, yr10: 132000, yr20: 264000 },
+    avg401k:   35000,
+    medianNetWorth: 76000,
+    color: "#F4C430",
+  },
+  {
+    bracket: "$85K",
+    label: "Married, 2 Children",
+    sra:       SRA_COMPUTED[2],
+    sraVol:    sraBucket(2, "Vol"),
+    sraMatch:  sraBucket(2, "Match"),
+    ssLumpSum: { yr1: 18000, yr5: 90000, yr10: 180000, yr20: 360000 },
+    avg401k:   63000,
+    medianNetWorth: 155000,
+    color: "#3B82F6",
+  },
+  {
+    bracket: "$150K",
+    label: "Professional, 1 Child",
+    sra:       SRA_COMPUTED[3],
+    sraVol:    sraBucket(3, "Vol"),
+    sraMatch:  sraBucket(3, "Match"),
+    ssLumpSum: { yr1: 22800, yr5: 114000, yr10: 228000, yr20: 456000 },
+    avg401k:   175000,
+    medianNetWorth: 388000,
+    color: "#4FC18B",
+  },
+  {
+    bracket: "$500K",
+    label: "High Earner, 2 Children",
+    sra:       SRA_COMPUTED[4],
+    sraVol:    sraBucket(4, "Vol"),
+    sraMatch:  sraBucket(4, "Match"),
+    ssLumpSum: { yr1: 26400, yr5: 132000, yr10: 264000, yr20: 528000 },
+    avg401k:   650000,
+    medianNetWorth: 1200000,
+    color: "#A78BFA",
   },
 ];

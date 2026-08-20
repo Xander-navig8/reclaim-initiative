@@ -1,8 +1,8 @@
-# The Reclaim Party — Website
+# The Reclaim Initiative — Website
 
 > **Reclaim Our Country. A Government You Own — Not One That Owns You.**
 
-The official campaign website for **The Reclaim Party** (2026 Edition) — a liberty-first, transparency-driven, anti-corruption governing platform.
+The official website for **The Reclaim Initiative** — a nonpartisan policy framework for liberty-first, transparency-driven, anti-corruption governance.
 
 Built with **React 18 + Vite**.
 
@@ -33,54 +33,41 @@ reclaim-party-site/
 │   └── favicon.svg             # Reclaim shield mark
 └── src/
     ├── main.jsx                # React mount
-    ├── App.jsx                 # Page layout (Nav → Hero → Pillars → Platform → Impact → Donate → Contact → Footer)
+    ├── App.jsx                 # Routes and page composition
     ├── styles/
     │   ├── globals.css         # Resets, fonts (Inter + JetBrains Mono), animations
     │   └── theme.js            # Theme tokens (T) and brand strings
-    ├── components/
-    │   ├── Nav.jsx             # Sticky nav, scroll-aware blur
-    │   ├── Hero.jsx            # Full-bleed hero, CTAs, key facts
-    │   ├── Pillars.jsx         # The Six Pillars grid + shared SectionHeader
-    │   ├── Platform.jsx        # Tabbed policy domains with expandable planks
-    │   ├── Impact.jsx          # Impact stats + scrolling fact ticker
-    │   ├── Donate.jsx          # Tiered + custom + recurring donation form
-    │   ├── Contact.jsx         # Routed contact form
-    │   └── Footer.jsx          # Links, FEC disclaimer
-    └── data/
-        ├── pillars.js          # The Six Pillars
-        ├── platform.js         # Platform domains + planks (sourced from the Reclaim Party Complete Platform 2026)
-        └── impact.js           # Impact statistics + fact ticker
+    ├── components/             # Shared UI components
+    ├── pages/                  # Route-level pages
+    └── data/                   # Content and analysis data
 ```
 
 ## Content sourcing
 
-Headline copy and platform planks are summarized from the working documents in
-`/Users/alexanderherbold/Reclaim Party Data Room/`, in particular:
+Headline copy and policy chapters are summarized from the working documents in
+the Reclaim Initiative Data Room, in particular:
 
-- *Reclaim Party Impact Summary* (chapter cross-references and impact figures)
-- *Equity Party Comprehensive Platform PDD*
-- *Equity Party Executive Spine* and *One-page Doctrine*
-- *Equity Party Novelty Positioning and Cross-Partisan Appeal*
+- *Reclaim Initiative Impact Summary* (chapter cross-references and impact figures)
+- *Complete Platform PDD* (54 chapters across 9 parts)
+- *Executive Spine* and *One-page Doctrine*
+- *Novelty Positioning and Cross-Partisan Appeal*
 
-When the platform copy is finalized, edit `src/data/platform.js`,
-`src/data/pillars.js`, and `src/data/impact.js` — the UI is data-driven.
+When the platform copy is finalized, edit the corresponding files in `src/data/` — the UI is data-driven.
 
 ## Theme
 
-All colors and brand strings live in `src/styles/theme.js`. The palette:
+All colors and brand strings live in `src/styles/theme.js`. The palette uses a tri-color system (Yellow / Red / Blue) representing cross-partisan appeal.
 
 | Token | Hex | Use |
 | --- | --- | --- |
 | `T.bg` | `#0B1220` | Page background |
 | `T.surface` | `#131C2E` | Cards |
-| `T.gold` | `#D4AF37` | Primary accent (Reclaim) |
-| `T.crimson` | `#D7263D` | Action accent |
-| `T.steel` | `#4A9DBE` | Information accent |
-| `T.sage` | `#89A673` | Growth/economy accent |
+| `T.gold` | `#F4C430` | Primary accent (Reclaim Yellow) |
+| `T.red` | `#E63946` | Action accent |
+| `T.blue` | `#3B82F6` | Information accent |
 | `T.text` | `#F5F1E8` | Body text |
 
 ## Notes
 
-- Donate and Contact forms are demo-only — wire to a payment processor (e.g. Stripe / ActBlue) and a CRM before going live.
-- All FEC compliance text is placeholder. Have a campaign finance attorney review before fundraising.
-- Replace `#` placeholder hrefs in the footer (Audit, FEC Filings, Privacy, Terms, Accessibility) with real pages.
+- Contact form is demo-only — wire to a CRM before going live.
+- Replace `#` placeholder hrefs in the footer (Audit, Privacy, Terms, Accessibility) with real pages.

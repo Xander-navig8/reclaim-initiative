@@ -1,4 +1,11 @@
-export const PILLARS = [
+// The Twelve Reclamations — the platform's action-oriented messaging
+// architecture. Each entry names something specific that was lost, who lost
+// it, and how the platform takes it back. Every chapter, policy, and
+// campaign message maps to at least one Reclamation.
+//
+// (Not to be confused with the five-pillar evaluation criteria of the
+//  Five-Pillar Law Test, which live in components/FivePillarTest.jsx.)
+export const RECLAMATIONS = [
   {
     n: "01",
     title: "Reclaim Our Power",
@@ -99,7 +106,7 @@ export const EXECUTIVE_SPINE = [
   {
     n: "3",
     title: "The Power Shift",
-    body: "A fourth Population Branch restores citizen ownership. Term limits, donation bans, trading prohibitions, mandatory audits, departmental liability, qualified immunity abolition, and criminal enforcement end institutional immunity. Every new law must clear the Four-Pillar Test — Freedom, Finances, Health, Transparency — before it reaches the floor.",
+    body: "A fourth Population Branch restores citizen ownership. Term limits, donation bans, trading prohibitions, mandatory audits, departmental liability, qualified immunity abolition, and criminal enforcement end institutional immunity. Every new law must clear the Five-Pillar Law Test — Freedom, Household Finances, Public Health, Transparency, or Smaller Government — before it reaches the floor.",
   },
   {
     n: "4",

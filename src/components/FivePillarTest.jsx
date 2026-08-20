@@ -2,10 +2,15 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 
-// Four-Pillar Law Test — derived verbatim from Chapter 12.
+// Five-Pillar Law Test — derived verbatim from Chapter 12.
 // Every federal law, rule, executive order, or regulation must score positive
-// on at least one of these and zero-or-positive on the other three. Anything
-// that fails is returned to committee with a written deficiency report.
+// on at least one of these five pillars and zero-or-positive on the other
+// four. Anything that fails is returned to committee with a written
+// deficiency report.
+//
+// `chapters` lists the platform chapters that directly drive each pillar.
+// Chapters appear under multiple pillars when they advance more than one
+// (Ch 28, Ch 31, etc.). Order: most-load-bearing first within each pillar.
 const PILLARS = [
   {
     n: "01",
@@ -14,6 +19,15 @@ const PILLARS = [
     sub: "Liberty · Bodily Autonomy · Speech · Property · Contract · Due Process",
     body:
       "Does this expand or contract individual liberty — speech, due process, property rights, freedom from surveillance? Restrictions allowed only with a demonstrable harm prevented and an automatic sunset.",
+    chapters: [
+      { n: 10, label: "Digital Privacy & Surveillance" },
+      { n: 47, label: "Bodily Sovereignty" },
+      { n: 43, label: "Gun Rights with Responsibility" },
+      { n: 46, label: "Criminal Justice Reform" },
+      { n: 31, label: "Unified Retirement Architecture" },
+      { n: 28, label: "Family Sovereignty" },
+      { n: 50, label: "AI & Automation Accountability" },
+    ],
   },
   {
     n: "02",
@@ -22,6 +36,16 @@ const PILLARS = [
     sub: "Average American · After-Tax · After-Cost-of-Living · Disposable Income",
     body:
       "Does this raise or lower the after-tax, after-cost-of-living disposable income of the median household? Modeled across five household brackets — low-income, average, family-of-four, professional, top-1–2%.",
+    chapters: [
+      { n: 16, label: "Structural Wage Growth" },
+      { n: 25, label: "Tax-Free Necessities & FCT" },
+      { n: 15, label: "Sovereignty Revenue Model" },
+      { n: 22, label: "Seller-Blind Financing" },
+      { n: 23, label: "Housing & Credit Stabilization" },
+      { n: 31, label: "Unified Retirement Architecture" },
+      { n: 28, label: "Single-Income Viability" },
+      { n: 17, label: "Inflation Suppression" },
+    ],
   },
   {
     n: "03",
@@ -30,6 +54,14 @@ const PILLARS = [
     sub: "Life Expectancy · Mortality · Chronic Disease · Mental Health · Access",
     body:
       "Does this measurably improve or harm population-level health outcomes? Scored against peer-nation comparators — life expectancy, all-cause mortality, chronic disease incidence, mental-health prevalence, environmental exposure.",
+    chapters: [
+      { n: 32, label: "Healthcare Cost Control" },
+      { n: 33, label: "FDA Accountability" },
+      { n: 38, label: "Food Sovereignty & Standards" },
+      { n: 39, label: "Energy & Clean Air" },
+      { n: 49, label: "Consumer Protection" },
+      { n: 51, label: "Veterans' Mental Health" },
+    ],
   },
   {
     n: "04",
@@ -38,13 +70,41 @@ const PILLARS = [
     sub: "Spending · Decisions · Conduct · Algorithms · Donor Activity",
     body:
       "Does this expand or contract public visibility into government? Adds points for sunshine. Subtracts points for new exemptions, classification expansions, or non-disclosure requirements.",
+    chapters: [
+      { n: 4, label: "Anti-Corruption & Radical Transparency" },
+      { n: 5, label: "The Population Branch" },
+      { n: 7, label: "Democratic Reform" },
+      { n: 8, label: "Media Accountability" },
+      { n: 13, label: "Politician Pay & Isolation" },
+      { n: 19, label: "Federal Reserve Reform" },
+      { n: 26, label: "Legislative Impact Standards" },
+      { n: 48, label: "Qualified Immunity Abolition" },
+    ],
+  },
+  {
+    n: "05",
+    name: "Smaller Government",
+    accent: T.green,
+    sub: "Federal Spending · Headcount · Programs · Footprint · Duplication",
+    body:
+      "Does this measurably reduce federal spending, agency headcount, program count, or government's footprint? Adds points for cuts, sunsets, consolidation, and elimination of redundancy. Subtracts points for new permanent appropriations, agency expansion, or duplicative bureaucracy.",
+    chapters: [
+      { n: 11, label: "Government Efficiency Doctrine" },
+      { n: 14, label: "Path to Surplus" },
+      { n: 27, label: "National Debt & Fiscal Honesty" },
+      { n: 52, label: "Agency Decentralization" },
+      { n: 44, label: "Military Restraint" },
+      { n: 45, label: "Foreign Aid Reform" },
+      { n: 40, label: "Infrastructure That Pays for Itself" },
+      { n: 26, label: "Mandatory Spending Offsets" },
+    ],
   },
 ];
 
-export default function FourPillarTest() {
+export default function FivePillarTest() {
   return (
     <section
-      id="four-pillar-test"
+      id="five-pillar-test"
       style={{
         position: "relative",
         padding: "120px 24px",
@@ -80,7 +140,7 @@ export default function FourPillarTest() {
 
 function Header() {
   return (
-    <div style={{ maxWidth: 920, margin: "0 auto 56px", textAlign: "center" }}>
+    <div style={{ maxWidth: 980, margin: "0 auto 56px", textAlign: "center" }}>
       <div
         style={{
           fontFamily: T.fontMono,
@@ -105,23 +165,25 @@ function Header() {
           color: T.text,
         }}
       >
-        Every law, rule, and executive order must measurably increase{" "}
+        Every law, rule, and executive order must advance at least one of
+        five pillars —{" "}
         <span style={{ color: T.red }}>freedom</span>,{" "}
         <span style={{ color: T.yellow }}>household finances</span>,{" "}
-        <span style={{ color: T.blue }}>health</span>, or{" "}
-        <span style={{ color: T.gold }}>transparency</span> — and not regress
-        the others.
+        <span style={{ color: T.blue }}>public health</span>,{" "}
+        <span style={{ color: T.gold }}>transparency</span>, or{" "}
+        <span style={{ color: T.green }}>smaller government</span> — without
+        regressing the others.
       </h2>
       <p
         style={{
           margin: "24px auto 0",
-          maxWidth: 760,
+          maxWidth: 780,
           fontSize: 17,
           lineHeight: 1.6,
           color: T.textDim,
         }}
       >
-        The Four-Pillar Law Test is the binding analytical standard at the
+        The Five-Pillar Law Test is the binding analytical standard at the
         front door of the federal government. Bills that fail it are returned
         to committee with a written deficiency report. No exemptions for
         omnibus, reconciliation, emergency authorizations, or executive orders.
@@ -134,7 +196,7 @@ function Standard() {
   return (
     <div
       style={{
-        maxWidth: 980,
+        maxWidth: 1080,
         margin: "0 auto 56px",
         padding: "20px 24px",
         background: T.surface,
@@ -170,7 +232,7 @@ function Standard() {
           minWidth: 280,
         }}
       >
-        If a federal action does not advance at least one citizen pillar — and
+        If a federal action does not advance at least one test pillar — and
         does not regress the rest — it does not pass. That is the whole rule.
       </div>
     </div>
@@ -178,22 +240,73 @@ function Standard() {
 }
 
 function PillarGrid() {
+  // Layout: Row 1 = 3 cards each 1/3 of width. Row 2 = 2 cards each 1/3 of
+  // width, centered (1/6 empty on each side). Below 768px every card stacks
+  // full-width so the page is mobile-legible.
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-        gap: 1,
-        background: T.border,
-        border: `1px solid ${T.border}`,
-        borderRadius: 8,
-        overflow: "hidden",
-      }}
-    >
-      {PILLARS.map((p) => (
-        <PillarCard key={p.n} pillar={p} />
-      ))}
-    </div>
+    <>
+      <style>{`
+        @media (max-width: 768px) {
+          .pillar-grid-row1,
+          .pillar-grid-row2-inner {
+            grid-template-columns: 1fr !important;
+          }
+          .pillar-grid-row2-outer {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          border: `1px solid ${T.border}`,
+          borderRadius: 8,
+          overflow: "hidden",
+        }}
+      >
+        <div
+          className="pillar-grid-row1"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: 1,
+            background: T.border,
+          }}
+        >
+          {PILLARS.slice(0, 3).map((p) => (
+            <PillarCard key={p.n} pillar={p} />
+          ))}
+        </div>
+
+        <div style={{ height: 1, background: T.border }} />
+
+        <div
+          className="pillar-grid-row2-outer"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 4fr 1fr",
+            background: T.bg2,
+          }}
+        >
+          <div />
+          <div
+            className="pillar-grid-row2-inner"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, 1fr)",
+              gap: 1,
+              background: T.border,
+            }}
+          >
+            {PILLARS.slice(3, 5).map((p) => (
+              <PillarCard key={p.n} pillar={p} />
+            ))}
+          </div>
+          <div />
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -205,11 +318,13 @@ function PillarCard({ pillar }) {
       onMouseLeave={() => setHover(false)}
       style={{
         background: hover ? T.surface2 : T.surface,
-        padding: "32px 28px",
+        padding: "32px 26px",
         borderTop: `3px solid ${pillar.accent}`,
         transition: "background 0.25s",
-        display: "flex",
-        flexDirection: "column",
+        display: "grid",
+        gridTemplateRows: "subgrid",
+        gridRow: "span 5",
+        gap: 0,
       }}
     >
       <div
@@ -217,7 +332,9 @@ function PillarCard({ pillar }) {
           display: "flex",
           alignItems: "baseline",
           justifyContent: "space-between",
-          marginBottom: 16,
+          paddingBottom: 16,
+          gap: 8,
+          alignSelf: "start",
         }}
       >
         <div
@@ -236,7 +353,7 @@ function PillarCard({ pillar }) {
       <h3
         style={{
           margin: "0 0 10px 0",
-          fontSize: 26,
+          fontSize: 24,
           fontWeight: 900,
           letterSpacing: "-0.02em",
           color: T.text,
@@ -252,8 +369,9 @@ function PillarCard({ pillar }) {
           color: T.muted,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
-          marginBottom: 16,
+          paddingBottom: 16,
           lineHeight: 1.5,
+          alignSelf: "start",
         }}
       >
         {pillar.sub}
@@ -264,12 +382,110 @@ function PillarCard({ pillar }) {
           color: T.textDim,
           fontSize: 14,
           lineHeight: 1.6,
-          flex: 1,
         }}
       >
         {pillar.body}
       </p>
+
+      <ChapterList pillar={pillar} />
     </article>
+  );
+}
+
+function ChapterList({ pillar }) {
+  if (!pillar.chapters || pillar.chapters.length === 0) return null;
+  return (
+    <div
+      style={{
+        marginTop: 20,
+        paddingTop: 16,
+        borderTop: `1px dashed ${T.border}`,
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <div
+        style={{
+          fontFamily: T.fontMono,
+          fontSize: 10,
+          letterSpacing: "0.16em",
+          textTransform: "uppercase",
+          color: pillar.accent,
+          fontWeight: 800,
+          marginBottom: 12,
+        }}
+      >
+        — Driving Chapters
+      </div>
+      <ul
+        style={{
+          listStyle: "none",
+          padding: 0,
+          margin: 0,
+          display: "flex",
+          flexDirection: "column",
+          gap: 8,
+        }}
+      >
+        {pillar.chapters.map((c) => (
+          <li key={`${pillar.n}-${c.n}`}>
+            <Link
+              to={`/chapter/${c.n}`}
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                gap: 10,
+                padding: "6px 10px 6px 8px",
+                marginLeft: -8,
+                borderRadius: 4,
+                color: T.text,
+                textDecoration: "none",
+                fontSize: 13,
+                lineHeight: 1.3,
+                transition: "background 0.15s, color 0.15s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(255,255,255,0.04)";
+                e.currentTarget.style.color = pillar.accent;
+                const num = e.currentTarget.querySelector("[data-num]");
+                if (num) num.style.color = pillar.accent;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = T.text;
+                const num = e.currentTarget.querySelector("[data-num]");
+                if (num) num.style.color = pillar.accent;
+              }}
+            >
+              <span
+                data-num
+                style={{
+                  fontFamily: T.fontMono,
+                  fontSize: 11,
+                  fontWeight: 800,
+                  color: pillar.accent,
+                  minWidth: 32,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                Ch {String(c.n).padStart(2, "0")}
+              </span>
+              <span style={{ flex: 1, fontWeight: 600 }}>{c.label}</span>
+              <span
+                aria-hidden
+                style={{
+                  fontFamily: T.fontMono,
+                  fontSize: 12,
+                  color: T.muted,
+                }}
+              >
+                →
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -291,7 +507,7 @@ function Score({ accent }) {
       <span>−5</span>
       <span
         style={{
-          width: 60,
+          width: 50,
           height: 4,
           borderRadius: 2,
           background: `linear-gradient(90deg, ${T.crimson}, ${T.muted}, ${accent})`,
@@ -308,7 +524,7 @@ function Test() {
       tag: "Pass Condition",
       color: T.green,
       body:
-        "Score positive on at least one pillar. Score zero or positive on the remaining three. Carry no concealed regressions in unscored downstream effects identified by the Legislative Impact Office.",
+        "Score positive on at least one pillar. Score zero or positive on the remaining four. Carry no concealed regressions in unscored downstream effects identified by the Legislative Impact Office.",
     },
     {
       tag: "Fail Condition",
@@ -341,6 +557,10 @@ function Test() {
             border: `1px solid ${T.border}`,
             borderLeft: `3px solid ${it.color}`,
             borderRadius: 6,
+            display: "grid",
+            gridTemplateRows: "subgrid",
+            gridRow: "span 2",
+            gap: 0,
           }}
         >
           <div
@@ -351,7 +571,8 @@ function Test() {
               letterSpacing: "0.18em",
               color: it.color,
               textTransform: "uppercase",
-              marginBottom: 10,
+              paddingBottom: 10,
+              alignSelf: "start",
             }}
           >
             {it.tag}
@@ -410,7 +631,7 @@ function Footer() {
           }}
         >
           An independent, non-partisan body — modeled on CBO independence, with
-          explicit cross-pillar scope. Produces the Four-Pillar Score before
+          explicit cross-pillar scope. Produces the Five-Pillar Score before
           every floor vote. Findings are public, machine-readable, and
           published within 72 hours. Every signed law publishes a one-page
           Citizen-Benefit Statement at an 8th-grade reading level.

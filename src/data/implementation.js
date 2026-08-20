@@ -1,9 +1,9 @@
-// Reclaim Party — Part IX · Implementation & Reality
-// Source: Part_IX_Implementation_Reality.docx (Final Reclaim Party Data Room).
+// Reclaim Initiative — Part IX · Implementation & Reality
+// Source: Part_IX_Implementation_Reality.docx (Final Reclaim Initiative Data Room).
 // All copy below is verbatim or near-verbatim from the source document.
 //
 // V4.1 chapter numbering: original Ch ≥ 12 in the source has been incremented
-// by 1 to make room for the new Ch 12 (Four-Pillar Law Test). All chapter
+// by 1 to make room for the new Ch 12 (Five-Pillar Law Test). All chapter
 // references in this file use the V4.1 (54-chapter) numbering used by the
 // rest of the site.
 //   • old Ch 12  → new Ch 13  (Politician Pay & Financial Isolation)
@@ -23,7 +23,7 @@ export const HELPS = [
   },
   {
     group: "Small & Mid-Sized Businesses",
-    body: "Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 24). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 16). Access to capital through housing and credit reform (Ch 23). Tax-free necessities reducing employee cost-of-living pressure (Ch 25). No more competing against corporations getting bailouts you'll never see (Ch 21).",
+    body: "Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 24). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 16). Access to capital through housing and credit reform (Ch 23). Tax-free necessities — the individual version of business expense write-offs — reducing employee cost-of-living pressure (Ch 25). No more competing against corporations getting bailouts you'll never see (Ch 21).",
     chapters: [9, 16, 21, 23, 24, 25],
   },
   {
@@ -53,7 +53,7 @@ export const HELPS = [
   },
   {
     group: "Students & Young Workers",
-    body: "Student loan reform requiring schools to share the loss when degrees don't lead to jobs (Ch 35). Education that ties funding to outcomes, not enrollment (Ch 34). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 31). Tax-free necessities reducing cost of living while building careers (Ch 25).",
+    body: "Student loan reform requiring schools to share the loss when degrees don't lead to jobs (Ch 35). Education that ties funding to outcomes, not enrollment (Ch 34). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 31). Tax-free necessities — modeled on business write-offs — reducing cost of living while building careers (Ch 25).",
     chapters: [25, 31, 34, 35],
   },
   {
@@ -75,12 +75,12 @@ export const HELPS = [
 export const THREATS = [
   {
     group: "Career Politicians",
-    body: "Who have never held a real job, depend on donor networks to maintain power, and treat public office as a career path rather than public service. Term limits (Ch 7), donation bans, trading prohibitions (Ch 4), and the Population Branch's oversight authority (Ch 5) end the self-perpetuating political class. The National Vote of No Confidence (Ch 6) gives citizens the emergency brake politicians will never install themselves.",
+    body: "Who have never held a real job, depend on donor networks to maintain power, and treat public office as a career path rather than public service. Term limits (Ch 7), donation bans, trading prohibitions (Ch 4), and the Population Branch's oversight authority (Ch 5) end the self-perpetuating political class. The National Vote of No Confidence (Ch 6) gives citizens two emergency brakes politicians will never install themselves — 60% district recall of individual representatives or 65% national supermajority dissolution.",
     chapters: [4, 5, 6, 7, 13],
   },
   {
     group: "Lobbyists & Super PAC Operators",
-    body: "Whose entire industry — $4.1 billion annually in disclosed lobbying alone — is abolished under this platform. Campaign finance reform, mandatory cooling-off periods, and radical transparency make influence-peddling unprofitable. The platform doesn't just regulate lobbying — it structurally eliminates the business model.",
+    body: "Whose entire industry — $4.1 billion annually in disclosed lobbying alone — is abolished under this platform. Citizens United overturned, 90-day campaign windows, mandatory cooling-off periods, and radical transparency make influence-peddling unprofitable. The platform doesn't just regulate lobbying — it structurally eliminates the business model.",
     chapters: [4, 7, 26],
     extraction: "$4.1B / yr",
   },
@@ -189,7 +189,6 @@ export const SEQUENCING = [
     color: "red",
     why: "Structurally the most transformative — and politically the heaviest lift. These chapters reform institutions that have spent decades building public skepticism. They're not hidden, watered down, or held back: every one is in the platform, fully written, with implementation timelines and tradeoffs disclosed. They're harder to pass — that's all.",
     items: [
-      ["Ch 31", "SS Transition", 48],
       ["Ch 6", "Vote of No Confidence", 48],
       ["Ch 8", "Media Accountability", 52],
       ["Ch 18", "Currency Stability", 50],
@@ -269,7 +268,7 @@ export const RECLAIMED = [
   ["Future", "your kids were supposed to inherit"],
 ];
 
-// What 53 Chapters Deliver — verbatim source. (Chapter count refers to the
+// What 54 Chapters Deliver — verbatim source. (Chapter count refers to the
 // original V4 numbering; V4.1 is 54 chapters with the addition of Ch 12.)
 export const DELIVERS = [
   {
