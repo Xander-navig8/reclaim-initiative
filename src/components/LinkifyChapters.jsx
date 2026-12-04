@@ -1,4 +1,5 @@
 import React from "react";
+import MarkerText from "../ui/MarkerText.jsx";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { chapterPath } from "../data/chapter-slugs.js";
@@ -81,7 +82,7 @@ function linkifyString(str, accent, remap) {
     const numbers = parseNumberGroup(m[2]);
 
     if (matchStart > lastIndex) {
-      out.push(str.slice(lastIndex, matchStart));
+      out.push(<MarkerText key={`t${lastIndex}`} text={str.slice(lastIndex, matchStart)} />);
     }
 
     if (numbers.length === 1) {
@@ -140,7 +141,7 @@ function linkifyString(str, accent, remap) {
     lastIndex = matchEnd;
   }
   if (lastIndex < str.length) {
-    out.push(str.slice(lastIndex));
+    out.push(<MarkerText key={`t${lastIndex}`} text={str.slice(lastIndex)} />);
   }
   return out;
 }

@@ -15,6 +15,7 @@ import {
   PART_AVERAGE,
 } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -28,7 +29,7 @@ function SectionHead({ eyebrow, title, intro, accent = T.gold }) {
     <div style={{ maxWidth: 880, margin: "0 auto 56px" }}>
       <div
         style={{
-          fontSize: 11,
+          fontSize: 12,
           fontFamily: T.fontMono,
           color: accent,
           textTransform: "uppercase",
@@ -90,13 +91,14 @@ function ChapterPill({ ch }) {
   return (
     <Link
       to={chapterPath(ch)}
+      className="tap-pad"
       style={{
         display: "inline-block",
         padding: "4px 10px",
         background: "rgba(244,196,48,0.08)",
         border: `1px solid rgba(244,196,48,0.28)`,
         color: T.gold,
-        fontSize: 11,
+        fontSize: 12,
         fontFamily: T.fontMono,
         fontWeight: 700,
         letterSpacing: "0.04em",
@@ -252,7 +254,7 @@ function HeroStat({ v, l, color }) {
       </div>
       <div
         style={{
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           textTransform: "uppercase",
           letterSpacing: "0.14em",
@@ -320,7 +322,7 @@ function HelpsSection() {
                 </h3>
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -354,7 +356,7 @@ function HelpsSection() {
               >
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -439,16 +441,16 @@ function ThreatsSection() {
                 {t.extraction && (
                   <div
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontFamily: T.fontMono,
-                      color: T.red,
+                      color: T.redText,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
                       fontWeight: 800,
                       background: "rgba(230,57,70,0.10)",
                       padding: "4px 10px",
                       borderRadius: 3,
-                      whiteSpace: "nowrap",
+                      textAlign: "right",
                     }}
                   >
                     {t.extraction}
@@ -477,7 +479,7 @@ function ThreatsSection() {
               >
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -547,7 +549,7 @@ function WhyTheyFight() {
                   lineHeight: 1.4,
                 }}
               >
-                {f.l}
+                <MarkerText text={f.l} />
               </div>
               <p
                 style={{
@@ -676,7 +678,7 @@ function SequencingSection() {
           <div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 color: accent,
                 textTransform: "uppercase",
@@ -748,7 +750,7 @@ function SequencingSection() {
                   <div style={{ minWidth: 0 }}>
                     <div
                       style={{
-                        fontSize: 11,
+                        fontSize: 12,
                         fontFamily: T.fontMono,
                         color: T.muted,
                         textTransform: "uppercase",
@@ -844,7 +846,7 @@ function ReclaimedSection() {
             >
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontFamily: T.fontMono,
                   color: T.muted,
                   textTransform: "uppercase",
@@ -945,7 +947,7 @@ function DeliversSection() {
                   lineHeight: 1.4,
                 }}
               >
-                {d.l}
+                <MarkerText text={d.l} />
               </div>
               <p
                 style={{

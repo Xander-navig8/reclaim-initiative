@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { T } from "../styles/theme.js";
+import { T, PILLAR_COLORS } from "../styles/theme.js";
 import { chapterPath } from "../data/chapter-slugs.js";
 
 // Five-Pillar Law Test — derived verbatim from Chapter 12.
@@ -16,7 +16,8 @@ const PILLARS = [
   {
     n: "01",
     name: "Freedom",
-    accent: T.red,
+    accent: PILLAR_COLORS.Freedom,
+    accentText: T.redText,
     sub: "Liberty · Bodily Autonomy · Speech · Property · Contract · Due Process",
     body:
       "Does this expand or contract individual liberty — speech, due process, property rights, freedom from surveillance? Restrictions allowed only with a demonstrable harm prevented and an automatic sunset.",
@@ -33,7 +34,7 @@ const PILLARS = [
   {
     n: "02",
     name: "Household Finances",
-    accent: T.yellow,
+    accent: PILLAR_COLORS["Household Finances"],
     sub: "Average American · After-Tax · After-Cost-of-Living · Disposable Income",
     body:
       "Does this raise or lower the after-tax, after-cost-of-living disposable income of the median household? Modeled across five household brackets — low-income, average, family-of-four, professional, top-1–2%.",
@@ -51,7 +52,8 @@ const PILLARS = [
   {
     n: "03",
     name: "Public Health",
-    accent: T.blue,
+    accent: PILLAR_COLORS["Public Health"],
+    accentText: T.blueText,
     sub: "Life Expectancy · Mortality · Chronic Disease · Mental Health · Access",
     body:
       "Does this measurably improve or harm population-level health outcomes? Scored against peer-nation comparators — life expectancy, all-cause mortality, chronic disease incidence, mental-health prevalence, environmental exposure.",
@@ -67,7 +69,7 @@ const PILLARS = [
   {
     n: "04",
     name: "Transparency",
-    accent: T.gold,
+    accent: PILLAR_COLORS.Transparency,
     sub: "Spending · Decisions · Conduct · Algorithms · Donor Activity",
     body:
       "Does this expand or contract public visibility into government? Adds points for sunshine. Subtracts points for new exemptions, classification expansions, or non-disclosure requirements.",
@@ -85,7 +87,7 @@ const PILLARS = [
   {
     n: "05",
     name: "Smaller Government",
-    accent: T.green,
+    accent: PILLAR_COLORS["Smaller Government"],
     sub: "Federal Spending · Headcount · Programs · Footprint · Duplication",
     body:
       "Does this measurably reduce federal spending, agency headcount, program count, or government's footprint? Adds points for cuts, sunsets, consolidation, and elimination of redundancy. Subtracts points for new permanent appropriations, agency expansion, or duplicative bureaucracy.",
@@ -155,26 +157,16 @@ function Header() {
       >
         — The Standard For Every Law
       </div>
-      <h2
-        className="section-title"
-        style={{
-          margin: 0,
-          fontSize: "clamp(36px, 5vw, 64px)",
-          fontWeight: 900,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.02,
-          color: T.text,
-        }}
-      >
+      <h1 className="section-title serif">
         Every law, rule, and executive order must advance at least one of
         five pillars —{" "}
-        <span style={{ color: T.red }}>freedom</span>,{" "}
-        <span style={{ color: T.yellow }}>household finances</span>,{" "}
-        <span style={{ color: T.blue }}>public health</span>,{" "}
-        <span style={{ color: T.gold }}>transparency</span>, or{" "}
-        <span style={{ color: T.green }}>smaller government</span> — without
+        <span style={{ color: T.redText }}>freedom</span>,{" "}
+        <span style={{ color: PILLAR_COLORS["Household Finances"] }}>household finances</span>,{" "}
+        <span style={{ color: T.blueText }}>public health</span>,{" "}
+        <span style={{ color: PILLAR_COLORS.Transparency, fontStyle: "italic" }}>transparency</span>, or{" "}
+        <span style={{ color: PILLAR_COLORS["Smaller Government"] }}>smaller government</span> — without
         regressing the others.
-      </h2>
+      </h1>
       <p
         style={{
           margin: "24px auto 0",
@@ -213,7 +205,7 @@ function Standard() {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 800,
           letterSpacing: "0.2em",
           color: T.gold,
@@ -341,7 +333,7 @@ function PillarCard({ pillar }) {
         <div
           style={{
             fontFamily: T.fontMono,
-            color: pillar.accent,
+            color: pillar.accentText || pillar.accent,
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.14em",
@@ -349,7 +341,7 @@ function PillarCard({ pillar }) {
         >
           — Pillar {pillar.n}
         </div>
-        <Score accent={pillar.accent} />
+        <Score accent={pillar.accent} accentText={pillar.accentText || pillar.accent} />
       </div>
       <h3
         style={{
@@ -366,7 +358,7 @@ function PillarCard({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -408,10 +400,10 @@ function ChapterList({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
-          color: pillar.accent,
+          color: pillar.accentText || pillar.accent,
           fontWeight: 800,
           marginBottom: 12,
         }}
@@ -447,24 +439,24 @@ function ChapterList({ pillar }) {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                e.currentTarget.style.color = pillar.accent;
+                e.currentTarget.style.color = pillar.accentText || pillar.accent;
                 const num = e.currentTarget.querySelector("[data-num]");
-                if (num) num.style.color = pillar.accent;
+                if (num) num.style.color = pillar.accentText || pillar.accent;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
                 e.currentTarget.style.color = T.text;
                 const num = e.currentTarget.querySelector("[data-num]");
-                if (num) num.style.color = pillar.accent;
+                if (num) num.style.color = pillar.accentText || pillar.accent;
               }}
             >
               <span
                 data-num
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
-                  color: pillar.accent,
+                  color: pillar.accentText || pillar.accent,
                   minWidth: 32,
                   letterSpacing: "0.04em",
                 }}
@@ -490,12 +482,12 @@ function ChapterList({ pillar }) {
   );
 }
 
-function Score({ accent }) {
+function Score({ accent, accentText }) {
   return (
     <div
       style={{
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 700,
         letterSpacing: "0.1em",
         color: T.muted,
@@ -514,7 +506,7 @@ function Score({ accent }) {
           background: `linear-gradient(90deg, ${T.crimson}, ${T.muted}, ${accent})`,
         }}
       />
-      <span style={{ color: accent, fontWeight: 800 }}>+5</span>
+      <span style={{ color: accentText || accent, fontWeight: 800 }}>+5</span>
     </div>
   );
 }
@@ -529,7 +521,7 @@ function Test() {
     },
     {
       tag: "Fail Condition",
-      color: T.crimson,
+      color: T.redText,
       body:
         "Negative on any pillar without an offsetting positive. Returned to committee with a written deficiency report identifying the failed pillar, the negative delta, and the regression.",
     },
@@ -567,7 +559,7 @@ function Test() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 800,
               letterSpacing: "0.18em",
               color: it.color,
@@ -614,7 +606,7 @@ function Footer() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             letterSpacing: "0.2em",
             color: T.gold,

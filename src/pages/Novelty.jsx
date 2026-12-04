@@ -272,7 +272,7 @@ function Stat({ label, value, note }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.15em",
           color: T.muted,
           textTransform: "uppercase",
@@ -295,7 +295,7 @@ function Stat({ label, value, note }) {
       {note && (
         <div
           style={{
-            fontSize: 11,
+            fontSize: 12,
             color: T.muted,
             marginTop: 6,
             lineHeight: 1.4,
@@ -391,7 +391,7 @@ function DistributionBar({ data }) {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: "0.12em",
                   color: s.color,
                   textTransform: "uppercase",
@@ -476,7 +476,7 @@ function TierBlock({ tier, items }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               color: tier.color,
               textTransform: "uppercase",
@@ -560,7 +560,7 @@ function ChapterCard({ item, accent }) {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             letterSpacing: "0.12em",
             color: accent,
@@ -624,7 +624,7 @@ function ChapterCard({ item, accent }) {
             padding: "6px 10px",
             borderRadius: 4,
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
             cursor: "pointer",
@@ -681,7 +681,7 @@ function Methodology({ unclassified }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               color: T.gold,
               textTransform: "uppercase",

@@ -61,8 +61,8 @@ export function BarGroup({
             top: zeroY,
             left: 0,
             right: 0,
-            height: 1,
-            background: "rgba(255,255,255,0.12)",
+            height: 2,
+            background: "rgba(255,255,255,0.28)",
             zIndex: 1,
           }}
         >
@@ -72,7 +72,7 @@ export function BarGroup({
               right: 0,
               top: -8,
               fontFamily: FONT_MONO,
-              fontSize: 9,
+              fontSize: 12,
               color: T.muted,
               letterSpacing: "0.08em",
             }}
@@ -118,7 +118,7 @@ export function BarGroup({
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 10, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>
+                  <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>
                     {s.label}
                   </div>
                   <div style={{ fontFamily: FONT_MONO, fontSize: 14, color: s.color, fontWeight: 800 }}>
@@ -135,7 +135,7 @@ export function BarGroup({
                   transform: "translateX(-50%)",
                   top: isNeg ? zeroY + barH + 4 : zeroY - barH - 18,
                   fontFamily: FONT_MONO,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: s.highlight ? T.gold : T.textDim,
                   fontWeight: s.highlight ? 800 : 600,
                   whiteSpace: "nowrap",
@@ -175,7 +175,7 @@ export function BarGroup({
                   left: "50%",
                   transform: "translateX(-50%)",
                   fontFamily: FONT_MONO,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: hovered ? T.gold : s.highlight ? T.gold : T.muted,
                   fontWeight: hovered || s.highlight ? 800 : 600,
                   letterSpacing: "0.05em",
@@ -278,7 +278,7 @@ export function LineSeries({
               x={padL - 8}
               y={y(v) + 4}
               fill={T.muted}
-              fontSize={10}
+              fontSize={12}
               fontFamily={FONT_MONO}
               textAnchor="end"
             >
@@ -308,7 +308,7 @@ export function LineSeries({
               x={x(i)}
               y={H - 12}
               fill={active ? T.gold : T.muted}
-              fontSize={10}
+              fontSize={12}
               fontFamily={FONT_MONO}
               textAnchor="middle"
               letterSpacing="0.06em"
@@ -392,7 +392,7 @@ export function LineSeries({
           <div
             style={{
               fontFamily: FONT_MONO,
-              fontSize: 10,
+              fontSize: 12,
               color: T.gold,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -427,7 +427,7 @@ export function LineSeries({
               <span
                 style={{
                   fontFamily: FONT_MONO,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: s.highlight ? T.gold : T.textDim,
                   fontWeight: s.highlight ? 800 : 600,
                   flex: 1,
@@ -461,7 +461,7 @@ export function ChartLegend({ series }) {
         flexWrap: "wrap",
         gap: 16,
         fontFamily: FONT_MONO,
-        fontSize: 11,
+        fontSize: 12,
         color: T.muted,
       }}
     >
@@ -623,7 +623,7 @@ export function IncomeBars({ rows, horizonLabel = "Yr 20", ariaLabel }) {
                 <div
                   style={{
                     fontFamily: FONT_MONO,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     fontWeight: 600,
                     letterSpacing: "0.06em",
@@ -690,7 +690,7 @@ function BarRow({ label, sublabel, valueLabel, widthPct, color, opacity = 1, hig
       <div
         style={{
           fontFamily: FONT_MONO,
-          fontSize: 11,
+          fontSize: 12,
           color: highlight ? T.gold : T.muted,
           fontWeight: highlight ? 800 : 600,
           letterSpacing: "0.04em",
@@ -850,7 +850,7 @@ export function CompareBars({ rows, height = 28, ariaLabel }) {
                 justifyContent: "space-between",
                 marginTop: 6,
                 fontFamily: FONT_MONO,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
               }}
             >

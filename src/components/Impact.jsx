@@ -33,6 +33,7 @@ export default function Impact() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
+          as="h1"
           eyebrow="How Reclaim Delivers · The Bottom Line"
           title="An integrated economic operating system where every policy reinforces every other policy."
           intro="The Reclaim Initiative platform is not a collection of isolated policy ideas. The result is a compounding effect that no single-issue reform can achieve: lower taxes AND higher revenue; less government spending AND better services; more freedom AND stronger accountability."
@@ -53,7 +54,7 @@ export default function Impact() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
@@ -243,7 +244,7 @@ function RetirementAnalysis() {
             <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.gold }}>
               {multiplier}×
             </div>
-            <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", marginTop: 2 }}>
+            <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", marginTop: 2 }}>
               SRA vs SS
             </div>
           </div>
@@ -278,13 +279,13 @@ function RetirementAnalysis() {
                   padding: "24px 20px",
                 }}
               >
-                <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: item.color, letterSpacing: "-0.02em" }}>
                   {fmt(item.value)}
                 </div>
-                <div style={{ fontSize: 11, color: T.muted, marginTop: 6, lineHeight: 1.4 }}>
+                <div style={{ fontSize: 12, color: T.muted, marginTop: 6, lineHeight: 1.4 }}>
                   {item.sub}
                 </div>
               </div>
@@ -292,7 +293,7 @@ function RetirementAnalysis() {
           </div>
 
           {/* Visual bar chart */}
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 14 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 14 }}>
             {hLong} Balance Comparison
           </div>
           <BarGroup
@@ -315,7 +316,7 @@ function RetirementAnalysis() {
             padding: "28px 28px 24px",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>
             All Brackets · {hLong} SRA Balance vs Social Security
           </div>
           <div
@@ -357,7 +358,7 @@ function RetirementAnalysis() {
                     <span
                       style={{
                         fontFamily: T.fontMono,
-                        fontSize: 11,
+                        fontSize: 12,
                         color: T.gold,
                         fontWeight: 800,
                         background: "rgba(244,196,48,0.1)",
@@ -368,7 +369,7 @@ function RetirementAnalysis() {
                       {bMult}×
                     </span>
                   </div>
-                  <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
                     SS {fmt(bSs)}
                   </div>
                   {/* Mini comparison bar */}
@@ -390,7 +391,7 @@ function RetirementAnalysis() {
             background: "rgba(244,196,48,0.04)",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             Graduated Solidarity Threshold · Ch 32
           </div>
           <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -405,7 +406,7 @@ function RetirementAnalysis() {
 
           {/* Graduated scale visual */}
           <div style={{ margin: "20px 0 16px", padding: "16px 20px", background: T.bg2, borderRadius: 6, border: `1px solid ${T.border}` }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>
               Graduated Solidarity Scale · Mandatory Bucket Only · $500K–$3M
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -419,7 +420,7 @@ function RetirementAnalysis() {
                 { balance: "$3M+",    rate: "60%",   kept: "40%",  bar: 60 },
               ].map((tier) => (
                 <div key={tier.balance} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 11, fontWeight: 700, color: T.text, flexShrink: 0, textAlign: "right" }}>
+                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, color: T.text, flexShrink: 0, textAlign: "right" }}>
                     {tier.balance}
                   </div>
                   <div style={{ flex: 1, height: 12, background: T.border, borderRadius: 3, overflow: "hidden" }}>
@@ -427,10 +428,10 @@ function RetirementAnalysis() {
                       <div style={{ width: `${(tier.bar / 60) * 100}%`, height: "100%", background: T.gold, borderRadius: 3, transition: "width 0.3s" }} />
                     )}
                   </div>
-                  <div style={{ width: 44, fontFamily: T.fontMono, fontSize: 11, fontWeight: 800, color: T.gold, textAlign: "right", flexShrink: 0 }}>
+                  <div style={{ width: 44, fontFamily: T.fontMono, fontSize: 12, fontWeight: 800, color: T.gold, textAlign: "right", flexShrink: 0 }}>
                     {tier.rate}
                   </div>
-                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 10, color: T.muted, textAlign: "right", flexShrink: 0 }}>
+                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 12, color: T.muted, textAlign: "right", flexShrink: 0 }}>
                     keep {tier.kept}
                   </div>
                 </div>
@@ -455,13 +456,13 @@ function RetirementAnalysis() {
               { label: "Voluntary Bucket", value: "100%", sub: "Above SS cap — tax-free, no solidarity" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 20, fontWeight: 900, fontFamily: T.fontMono, color: T.gold, letterSpacing: "-0.02em" }}>
                   {item.value}
                 </div>
-                <div style={{ fontSize: 11, color: T.muted, marginTop: 4 }}>{item.sub}</div>
+                <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>{item.sub}</div>
               </div>
             ))}
           </div>
@@ -487,7 +488,7 @@ function RetirementAnalysis() {
             background: "rgba(244,196,48,0.04)",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             Unified Five-Tier Architecture · Ch 32
           </div>
           <p style={{ margin: "0 0 16px 0", fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -512,7 +513,7 @@ function RetirementAnalysis() {
               { tier: "Tier 5", title: "SRA-SE", body: "Self-employed variant. Replaces SEP-IRA, Solo 401(k), SIMPLE IRA. Quarterly contribution interface." },
             ].map((t) => (
               <div key={t.tier} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.gold, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 800, marginBottom: 6 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.gold, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 800, marginBottom: 6 }}>
                   {t.tier}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: T.text, marginBottom: 6 }}>
@@ -531,7 +532,7 @@ function RetirementAnalysis() {
             padding: "24px 28px",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.blue, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.blue, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             The Existing-Balance Firewall · Your Money Stays Yours
           </div>
           <p style={{ margin: "0 0 14px 0", fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -558,13 +559,13 @@ function RetirementAnalysis() {
               { label: "Grandfathering", value: "FOREVER", sub: "Existing accounts keep current rules indefinitely" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 18, fontWeight: 900, fontFamily: T.fontMono, color: T.blue, letterSpacing: "-0.01em" }}>
                   {item.value}
                 </div>
-                <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{item.sub}</div>
+                <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{item.sub}</div>
               </div>
             ))}
           </div>
@@ -579,7 +580,7 @@ function RetirementAnalysis() {
           style={{
             borderTop: `1px solid ${T.border}`,
             padding: "16px 28px",
-            fontSize: 11,
+            fontSize: 12,
             color: T.muted,
             lineHeight: 1.6,
             fontStyle: "italic",
@@ -701,7 +702,7 @@ function HouseholdMetrics() {
               <span
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: isActive ? T.bg : T.muted,
                   letterSpacing: "0.06em",
                   opacity: isActive ? 0.85 : 1,
@@ -727,7 +728,7 @@ function HouseholdMetrics() {
           style={{
             fontFamily: T.fontMono,
             color: T.gold,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -815,7 +816,7 @@ function StatCard({ stat, horizon }) {
             top: 14,
             right: 14,
             fontFamily: T.fontMono,
-            fontSize: 9,
+            fontSize: 12,
             color: T.gold,
             letterSpacing: "0.14em",
             fontWeight: 800,
@@ -956,7 +957,7 @@ function HouseholdTable() {
               style={{
                 padding: "16px 18px",
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 color: T.muted,
                 letterSpacing: "0.1em",
@@ -1001,7 +1002,7 @@ function HouseholdTable() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: advIsNeg ? T.crimsonHi : T.gold,
                     marginTop: 4,
                     fontWeight: 700,
@@ -1039,13 +1040,13 @@ function HouseholdTable() {
               <div style={{ ...hhCell, fontFamily: T.fontMono, fontSize: 13 }}>
                 <div>
                   <div style={{ color: T.gold, fontWeight: 800 }}>{view.discRcl}</div>
-                  <div style={{ color: T.muted, fontSize: 11, marginTop: 2 }}>SQ {view.discSq}</div>
+                  <div style={{ color: T.muted, fontSize: 12, marginTop: 2 }}>SQ {view.discSq}</div>
                 </div>
               </div>
               <div style={{ ...hhCell, fontFamily: T.fontMono, fontSize: 13 }}>
                 <div>
                   <div style={{ color: effRclNeg ? T.green : T.gold, fontWeight: 800 }}>{view.effRateRcl}</div>
-                  <div style={{ color: T.muted, fontSize: 11, marginTop: 2 }}>SQ {view.effRateSq}</div>
+                  <div style={{ color: T.muted, fontSize: 12, marginTop: 2 }}>SQ {view.effRateSq}</div>
                 </div>
               </div>
               <div
