@@ -20,8 +20,13 @@ export async function buildAllowances({ copyOption = false } = {}) {
   const total = content.CHAPTERS.length;
   const partStrings = PARTS.map((p) => `Part ${p.n} · ${p.label}`);
 
-  // §5 closed list (global).
+  // §5 closed list (global) + the desktop top-bar links, which repeat four
+  // existing menu labels on every page.
   const GLOBAL = [
+    "Complete Platform",
+    "The Five-Pillar Law Test",
+    "Visual Analysis",
+    "For Candidates",
     "Skip to content",
     "In this chapter",
     "At a glance",

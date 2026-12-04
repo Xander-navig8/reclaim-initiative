@@ -157,13 +157,8 @@ html {
 }
 
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: clamp(40px, 9vw, 72px) !important;
-    letter-spacing: -0.02em !important;
-  }
-  .section-title {
-    font-size: clamp(28px, 6vw, 48px) !important;
-  }
+  /* .hero-title / .section-title mobile sizes now come from components.css
+     (clamp-based scale, Dec 2026). */
   .nav-links {
     display: none !important;
   }

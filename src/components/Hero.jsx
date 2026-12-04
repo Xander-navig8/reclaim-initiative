@@ -2,7 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { FAVORABILITY_SUMMARY } from "../data/favorability.js";
-import TriBand from "./TriBand.jsx";
+import { CHAPTER_SLUGS } from "../data/chapter-slugs.js";
+import { PLATFORM_PARTS } from "../data/platform.js";
+import { RECLAMATIONS } from "../data/reclamations.js";
+import PartBand from "../ui/PartBand.jsx";
+
+// Chapter count from the slug map (one entry per chapter) so Home does not
+// import the 500 KB chapter text module.
+const CHAPTER_COUNT = Object.keys(CHAPTER_SLUGS).length;
 
 const PRINCIPLES = [
   "Liberty first, accountability enforced.",
@@ -22,379 +29,134 @@ const PRINCIPLES = [
 // Removed (Jul 2026): the bottom trust-signal stat grid (it duplicated the
 // "56 chapters / 65.7%" numbers already shown) and the tiny bottom thesis line
 // (the thesis is now the headline subhead).
+// Dec 2026 ("Public Ledger" redesign): two-column hero ≥1000px — copy left,
+// "At a glance" card right (counts from data + the same favorability numbers),
+// Part band underneath. Copy unchanged.
 export default function Hero() {
   const fav = FAVORABILITY_SUMMARY;
 
   return (
-    <section
-      id="home"
-      style={{
-        position: "relative",
-        padding: "150px 24px 110px",
-        overflow: "hidden",
-        background: `radial-gradient(ellipse at 50% 24%, ${T.bg2} 0%, ${T.bg} 62%)`,
-      }}
-    >
+    <section id="home" className="hero">
       <BackgroundGrid />
       <Glow />
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          maxWidth: 980,
-          width: "100%",
-          margin: "0 auto",
-        }}
-      >
-        {/* ── Zone 1: Headline + primary actions ───────────────────────── */}
-        <div style={{ textAlign: "center", maxWidth: 860, margin: "0 auto" }}>
-          <div
-            className="fadeUp"
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 13,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: T.yellow,
-              fontWeight: 700,
-              marginBottom: 22,
-            }}
-          >
-            Not left. Not right. Forward &mdash; and accountable.
-          </div>
-
-          <h1
-            className="hero-title fadeUp-1"
-            style={{
-              margin: 0,
-              fontSize: "clamp(52px, 8vw, 116px)",
-              lineHeight: 0.92,
-              fontWeight: 900,
-              letterSpacing: "-0.04em",
-              color: T.text,
-            }}
-          >
-            Reclaim Our Country.
-          </h1>
-
-          {/* Thesis — elevated from footnote to subhead */}
-          <p
-            className="fadeUp-2"
-            style={{
-              margin: "26px auto 0",
-              maxWidth: 720,
-              fontSize: "clamp(19px, 2.4vw, 27px)",
-              lineHeight: 1.28,
-              fontWeight: 700,
-              letterSpacing: "-0.01em",
-              color: T.text,
-            }}
-          >
-            A Government You Own{" "}
-            <span style={{ whiteSpace: "nowrap", color: T.gold }}>
-              &mdash; Not One That Owns You.
-            </span>
-          </p>
-
-          {/* One descriptor line — folds in the differentiators */}
-          <p
-            className="fadeUp-2"
-            style={{
-              margin: "18px auto 0",
-              maxWidth: 600,
-              fontSize: 16,
-              lineHeight: 1.6,
-              color: T.muted,
-            }}
-          >
-            A complete, self-scored policy framework &mdash; 56 chapters, every
-            tradeoff disclosed, every bill measured against the Five-Pillar Law
-            Test.
-          </p>
-
-          {/* Primary actions — high on the page */}
-          <div
-            className="fadeUp-3"
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: 14,
-              marginTop: 34,
-              flexWrap: "wrap",
-            }}
-          >
-            <Link
-              to="/platform"
-              style={{
-                padding: "16px 30px",
-                background: T.gold,
-                color: T.bg,
-                borderRadius: 4,
-                fontWeight: 800,
-                fontSize: 14,
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                transition: "all 0.2s",
-                animation: "pulseGlow 2.4s ease-in-out infinite",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = T.goldHi;
-                e.currentTarget.style.transform = "translateY(-2px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = T.gold;
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
-            >
-              Read the Platform →
-            </Link>
-            <Link
-              to="/candidates"
-              style={{
-                padding: "16px 30px",
-                background: "transparent",
-                color: T.text,
-                border: `1px solid ${T.borderStrong}`,
-                borderRadius: 4,
-                fontWeight: 800,
-                fontSize: 14,
-                textTransform: "uppercase",
-                letterSpacing: "0.06em",
-                transition: "all 0.2s",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.06)";
-                e.currentTarget.style.borderColor = T.gold;
-                e.currentTarget.style.color = T.gold;
-                e.currentTarget.style.transform = "translateY(-2px)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.borderColor = T.borderStrong;
-                e.currentTarget.style.color = T.text;
-                e.currentTarget.style.transform = "translateY(0)";
-              }}
-            >
-              Become a Candidate →
-            </Link>
-          </div>
-
-          <div className="fadeUp-3" style={{ marginTop: 16 }}>
-            <a
-              href="mailto:press@thereclaiminitiative.org"
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                color: T.muted,
-                textDecoration: "none",
-                fontWeight: 700,
-                transition: "color 0.2s",
-                borderBottom: "1px solid transparent",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = T.gold;
-                e.currentTarget.style.borderBottomColor = T.gold;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = T.muted;
-                e.currentTarget.style.borderBottomColor = "transparent";
-              }}
-            >
-              Press &amp; Organizers →
-            </a>
-          </div>
-        </div>
-
-        {/* ── Zone 2: Favorability proof card ──────────────────────────── */}
-        <div
-          className="fadeUp-4"
-          style={{
-            margin: "72px auto 0",
-            maxWidth: 620,
-            padding: "clamp(24px, 4vw, 36px)",
-            background: "rgba(255,255,255,0.02)",
-            border: `1px solid ${T.border}`,
-            borderRadius: 12,
-            backdropFilter: "blur(8px)",
-          }}
-        >
-          <TriBand height={6} animated neutral />
-
-          <div style={{ marginTop: 26, textAlign: "center" }}>
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: "clamp(46px, 8vw, 72px)",
-                fontWeight: 900,
-                color: T.yellow,
-                letterSpacing: "-0.03em",
-                lineHeight: 1,
-              }}
-            >
-              {fav.avgFavorability}%
+      <div className="hero-wrap">
+        <div className="hero-grid">
+          {/* ── Zone 1: Headline + primary actions ─────────────────────── */}
+          <div className="hero-copy">
+            <div className="eyebrow fadeUp hero-eyebrow">
+              Not left. Not right. Forward &mdash; and accountable.
             </div>
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: T.textDim,
-                fontWeight: 700,
-                marginTop: 10,
-              }}
-            >
-              Average favorability across the {fav.scoredChapters} scored chapters ({fav.pendingPollChapters} pending poll)
+
+            <h1 className="hero-title serif fadeUp-1">
+              Reclaim Our <em className="hero-title-em">Country.</em>
+            </h1>
+
+            {/* Thesis — elevated from footnote to subhead */}
+            <p className="hero-sub serif fadeUp-2">
+              A Government You Own{" "}
+              <span className="hero-sub-em">
+                &mdash; Not One That Owns You.
+              </span>
+            </p>
+
+            {/* One descriptor line — folds in the differentiators */}
+            <p className="hero-desc fadeUp-2">
+              A complete, self-scored policy framework &mdash; 56 chapters, every
+              tradeoff disclosed, every bill measured against the Five-Pillar Law
+              Test.
+            </p>
+
+            {/* Primary actions — high on the page */}
+            <div className="hero-ctas fadeUp-3">
+              <Link to="/platform" className="btn btn-primary">
+                Read the Platform →
+              </Link>
+              <Link to="/candidates" className="btn btn-outline">
+                Become a Candidate →
+              </Link>
+            </div>
+
+            <div className="hero-links fadeUp-3">
+              <a href="mailto:press@thereclaiminitiative.org" className="btn-link">
+                Press &amp; Organizers →
+              </a>
             </div>
           </div>
 
-          <div
-            style={{
-              height: 1,
-              background: T.border,
-              margin: "26px 0",
-            }}
-          />
+          {/* ── Zone 2: At-a-glance / favorability proof card ──────────── */}
+          <aside className="glance-card fadeUp-4" aria-label="At a glance">
+            <div className="glance-card-head">
+              <span className="label">At a glance</span>
+            </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: 8,
-            }}
-          >
-            {[
-              { label: "Republicans", pct: fav.avgGOP },
-              { label: "Independents", pct: fav.avgIND },
-              { label: "Democrats", pct: fav.avgDEM },
-            ].map((g, i) => (
-              <div
-                key={g.label}
-                style={{
-                  textAlign: "center",
-                  borderLeft: i > 0 ? `1px solid ${T.border}` : "none",
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: T.fontMono,
-                    fontSize: "clamp(20px, 3vw, 24px)",
-                    fontWeight: 800,
-                    color: T.text,
-                    letterSpacing: "-0.02em",
-                  }}
-                >
-                  {g.pct}%
-                </div>
-                <div
-                  style={{
-                    fontSize: 12,
-                    letterSpacing: "0.12em",
-                    textTransform: "uppercase",
-                    color: T.muted,
-                    fontWeight: 700,
-                    marginTop: 4,
-                  }}
-                >
-                  {g.label}
-                </div>
+            <div className="glance-counts">
+              <Count n={CHAPTER_COUNT} label="Chapters" />
+              <Count n={PLATFORM_PARTS.length} label="Parts" />
+              <Count n={RECLAMATIONS.length} label="Reclamations" />
+            </div>
+
+            <div className="glance-fav">
+              <div className="glance-fav-pct serif data">{fav.avgFavorability}%</div>
+              <div className="glance-fav-caption">
+                Average favorability across the {fav.scoredChapters} scored chapters ({fav.pendingPollChapters} pending poll)
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div
-            style={{
-              marginTop: 22,
-              fontSize: 12,
-              lineHeight: 1.6,
-              color: T.muted,
-              textAlign: "center",
-              letterSpacing: "0.04em",
-            }}
-          >
-            Self-scored. Every chapter published with its novelty classification
-            and full tradeoff disclosure.
-          </div>
+            <div className="glance-party">
+              {[
+                { label: "Republicans", pct: fav.avgGOP, color: "var(--red)" },
+                { label: "Independents", pct: fav.avgIND, color: "var(--gold)" },
+                { label: "Democrats", pct: fav.avgDEM, color: "var(--blue)" },
+              ].map((g) => (
+                <div key={g.label} className="glance-party-row">
+                  <span className="glance-party-pct data">{g.pct}%</span>
+                  <span className="glance-party-label">{g.label}</span>
+                  <span className="glance-party-track">
+                    <span className="glance-party-fill" style={{ width: `${g.pct}%`, background: g.color }} />
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Shown at the top of the card via CSS order; DOM order unchanged. */}
+            <div className="glance-selfscored">
+              Self-scored. Every chapter published with its novelty classification
+              and full tradeoff disclosure.
+            </div>
+          </aside>
         </div>
 
-        {/* ── Zone 3: Operating principles ─────────────────────────────── */}
-        <div className="fadeUp-5" style={{ margin: "84px auto 0", maxWidth: 680 }}>
-          <div
-            style={{
-              textAlign: "center",
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              color: T.gold,
-              fontWeight: 700,
-              marginBottom: 30,
-            }}
-          >
-            — The Operating Principles
-          </div>
+        <PartBand className="hero-band fadeUp-5" />
 
-          <div style={{ borderTop: `1px solid ${T.border}` }}>
+        {/* ── Zone 3: Operating principles ───────────────────────────── */}
+        <div className="principles fadeUp-5">
+          <div className="eyebrow principles-eyebrow">— The Operating Principles</div>
+
+          <ol className="principles-list">
             {PRINCIPLES.map((p, i) => (
-              <div
-                key={i}
-                style={{
-                  display: "flex",
-                  gap: 20,
-                  alignItems: "baseline",
-                  padding: "18px 4px",
-                  borderBottom: `1px solid ${T.border}`,
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 13,
-                    fontWeight: 800,
-                    color: T.gold,
-                    minWidth: 26,
-                    letterSpacing: "0.04em",
-                  }}
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span
-                  style={{
-                    fontSize: "clamp(16px, 1.7vw, 20px)",
-                    lineHeight: 1.45,
-                    color: T.text,
-                    fontWeight: 600,
-                  }}
-                >
-                  {p}
-                </span>
-              </div>
+              <li key={i} className="principles-item">
+                <span className="principles-n data">{String(i + 1).padStart(2, "0")}</span>
+                <span className="principles-text serif">{p}</span>
+              </li>
             ))}
-          </div>
+          </ol>
 
-          <p
-            style={{
-              margin: "34px 0 0",
-              textAlign: "center",
-              fontFamily: T.fontMono,
-              fontSize: "clamp(14px, 1.6vw, 18px)",
-              fontWeight: 800,
-              letterSpacing: "0.04em",
-              textTransform: "uppercase",
-              color: T.text,
-              lineHeight: 1.5,
-            }}
-          >
+          <p className="principles-close">
             This isn't a new ideology. This is a new operating manual.
           </p>
         </div>
       </div>
     </section>
+  );
+}
+
+function Count({ n, label }) {
+  return (
+    <div className="glance-count">
+      <span className="glance-count-n serif data">{n}</span>
+      <span className="glance-count-label label">{label}</span>
+    </div>
   );
 }
 
@@ -412,7 +174,7 @@ function BackgroundGrid() {
           "radial-gradient(ellipse at 50% 34%, black 30%, transparent 75%)",
         WebkitMaskImage:
           "radial-gradient(ellipse at 50% 34%, black 30%, transparent 75%)",
-        opacity: 0.5,
+        opacity: 0.4,
       }}
     />
   );
@@ -429,9 +191,9 @@ function Glow() {
           height: 700,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(244,196,48,0.18), transparent 60%)",
-          top: -200,
-          left: "50%",
+            "radial-gradient(circle, rgba(244,196,48,0.14), transparent 60%)",
+          top: -260,
+          left: "30%",
           transform: "translateX(-50%)",
           filter: "blur(40px)",
           pointerEvents: "none",
@@ -445,7 +207,7 @@ function Glow() {
           height: 500,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(230,57,70,0.12), transparent 60%)",
+            "radial-gradient(circle, rgba(230,57,70,0.10), transparent 60%)",
           bottom: -100,
           left: -100,
           filter: "blur(60px)",
@@ -460,7 +222,7 @@ function Glow() {
           height: 500,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(59,130,246,0.12), transparent 60%)",
+            "radial-gradient(circle, rgba(59,130,246,0.10), transparent 60%)",
           bottom: -100,
           right: -100,
           filter: "blur(60px)",

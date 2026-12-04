@@ -73,15 +73,7 @@ export default function Contact() {
                 e.preventDefault();
                 setSubmitted(true);
               }}
-              style={{
-                padding: 36,
-                background: T.surface,
-                border: `1px solid ${T.border}`,
-                borderTop: `3px solid ${T.gold}`,
-                borderRadius: 10,
-                display: "grid",
-                gap: 14,
-              }}
+              className="card contact-form"
             >
               <div
                 style={{
@@ -95,7 +87,7 @@ export default function Contact() {
               </div>
               <Input type="email" placeholder="Email" required />
               <Input placeholder="ZIP code" />
-              <select required style={inputStyle} defaultValue="">
+              <select required className="field" defaultValue="">
                 <option value="" disabled>
                   I'm reaching out as…
                 </option>
@@ -111,47 +103,16 @@ export default function Contact() {
                 rows={5}
                 placeholder="Your message"
                 required
-                style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }}
+                className="field"
+                style={{ resize: "vertical" }}
               />
-              <button
-                type="submit"
-                style={{
-                  padding: "16px",
-                  background: T.gold,
-                  color: T.bg,
-                  border: "none",
-                  borderRadius: 6,
-                  fontWeight: 900,
-                  fontSize: 14,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = T.goldHi;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = T.gold;
-                }}
-              >
+              <button type="submit" className="btn btn-primary">
                 Send Message →
               </button>
             </form>
           )}
 
-          <aside
-            style={{
-              padding: 36,
-              background: T.bg,
-              border: `1px solid ${T.border}`,
-              borderTop: `3px solid ${T.borderStrong}`,
-              borderRadius: 10,
-              display: "flex",
-              flexDirection: "column",
-              gap: 28,
-            }}
-          >
+          <aside className="card contact-aside">
             <ContactLine
               label="General"
               value="hello@thereclaiminitiative.org"
@@ -204,50 +165,15 @@ export default function Contact() {
 
 function ContactLine({ label, value, href }) {
   return (
-    <a href={href} style={{ display: "block", textDecoration: "none" }}>
-      <div
-        style={{
-          fontSize: 12,
-          fontFamily: T.fontMono,
-          color: T.gold,
-          textTransform: "uppercase",
-          letterSpacing: "0.16em",
-          fontWeight: 700,
-          marginBottom: 6,
-        }}
-      >
+    <a href={href} className="contact-line">
+      <div className="eyebrow" style={{ marginBottom: 6 }}>
         {label}
       </div>
-      <div
-        style={{
-          fontSize: 18,
-          fontWeight: 700,
-          color: T.text,
-          letterSpacing: "-0.01em",
-          transition: "color 0.2s",
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = T.gold)}
-        onMouseLeave={(e) => (e.currentTarget.style.color = T.text)}
-      >
-        {value}
-      </div>
+      <div className="contact-line-value">{value}</div>
     </a>
   );
 }
 
 function Input(props) {
-  return <input {...props} style={inputStyle} />;
+  return <input {...props} className="field" />;
 }
-
-const inputStyle = {
-  width: "100%",
-  padding: "14px",
-  background: T.bg,
-  border: `1px solid ${T.border}`,
-  borderRadius: 6,
-  color: T.text,
-  fontSize: 15,
-  fontFamily: "inherit",
-  outline: "none",
-  transition: "border-color 0.15s",
-};

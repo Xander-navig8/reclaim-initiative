@@ -53,6 +53,11 @@ const MENU_GROUPS = [
   },
 ];
 
+// Desktop top-bar picks — must be items that already exist in MENU_GROUPS.
+const TOPBAR = ["/platform", "/five-pillar-test", "/analysis", "/candidates"].map((to) =>
+  MENU_GROUPS.flatMap((g) => g.items).find((i) => i.to === to)
+);
+
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
@@ -163,6 +168,23 @@ export default function Nav() {
           </Link>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {/* Desktop top bar (≥1000px): the four most-used menu destinations,
+                labels exactly as in the menu. Hidden on mobile via CSS. */}
+            <nav className="topbar" aria-label="Primary">
+              {TOPBAR.map((item) => {
+                const isActive = location.pathname.startsWith(item.to);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`topbar-link${isActive ? " is-active" : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
             <button
               ref={menuButtonRef}
               aria-label={open ? "Close menu" : "Open menu"}
