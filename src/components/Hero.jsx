@@ -132,7 +132,7 @@ export default function Hero() {
         </div>
 
         <CopyOptionTag />
-        <PartBand className="hero-band fadeUp-5" />
+        <PartBand className="hero-band" />
 
         {/* ── Zone 3: Operating principles ───────────────────────────── */}
         <div className="principles fadeUp-5">

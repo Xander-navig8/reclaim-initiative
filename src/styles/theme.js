@@ -115,6 +115,14 @@ export const PILLAR_COLORS = {
   "Smaller Government": T.pillarSmallerGov,
 };
 
+// Text-safe tone for a tri-colour fill (use for text under 24px on dark).
+export const TRI_TEXT = [T.redText, T.gold, T.blueText];
+export function textTone(color) {
+  if (color === T.red) return T.redText;
+  if (color === T.blue) return T.blueText;
+  return color;
+}
+
 // Tier number → ramp colour (favorability tiles/bars only; "TBD" → null).
 export function tierColor(tier) {
   const n = parseInt(tier, 10);

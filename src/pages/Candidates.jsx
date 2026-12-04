@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { T, TRI } from "../styles/theme.js";
+import { T, TRI, textTone, PILLAR_COLORS } from "../styles/theme.js";
 import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../components/Reclamations.jsx";
 import { RECLAMATIONS } from "../data/reclamations.js";
@@ -12,7 +12,7 @@ const PILLARS = [
   { n: "02", name: "Household Finances", accent: T.yellow, question: "Does this raise or lower after-tax disposable income?" },
   { n: "03", name: "Public Health", accent: T.blue, question: "Does this measurably improve population-level health?" },
   { n: "04", name: "Transparency", accent: T.gold, question: "Does this expand or contract public visibility into government?" },
-  { n: "05", name: "Government Spending", accent: T.green, question: "Does this increase or decrease federal spending as % of GDP?" },
+  { n: "05", name: "Government Spending", accent: PILLAR_COLORS["Smaller Government"], question: "Does this increase or decrease federal spending as % of GDP?" },
 ];
 
 const TIERS = [
@@ -223,7 +223,7 @@ function ScorecardSection() {
                   fontFamily: T.fontMono,
                   fontSize: 14,
                   fontWeight: 800,
-                  color: p.accent,
+                  color: textTone(p.accent),
                   letterSpacing: "0.12em",
                 }}
               >
@@ -298,7 +298,7 @@ function ScoreBar({ accent }) {
           background: `linear-gradient(90deg, ${T.crimson}, ${T.muted}, ${accent})`,
         }}
       />
-      <span style={{ color: accent, fontWeight: 800 }}>+5</span>
+      <span style={{ color: textTone(accent), fontWeight: 800 }}>+5</span>
     </div>
   );
 }
@@ -464,7 +464,7 @@ function BriefsSection() {
                     alignSelf: "start",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: accent }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: textTone(accent) }}>
                     Reclamation {r.n}
                   </div>
                   <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
@@ -512,7 +512,7 @@ function BriefsSection() {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = accent;
-                      e.currentTarget.style.color = accent;
+                      e.currentTarget.style.color = textTone(accent);
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.borderColor = T.border;

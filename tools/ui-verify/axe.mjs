@@ -20,6 +20,8 @@ for (const width of [1440, 390]) {
   const page = await newPage(browser, { width, height: width < 600 ? 844 : 900, allowOrigin: origin });
   for (const route of AXE_ROUTES) {
     await gotoRoute(page, origin, route);
+    // Let the hero entrance animations finish (opacity affects contrast math).
+    await new Promise((r) => setTimeout(r, 1800));
     await page.evaluate(axeSource);
     const r = await page.evaluate(async () => {
       const res = await window.axe.run(document, { resultTypes: ["violations"] });

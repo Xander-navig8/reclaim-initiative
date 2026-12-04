@@ -521,7 +521,7 @@ function Test() {
     },
     {
       tag: "Fail Condition",
-      color: T.crimson,
+      color: T.redText,
       body:
         "Negative on any pillar without an offsetting positive. Returned to committee with a written deficiency report identifying the failed pillar, the negative delta, and the regression.",
     },

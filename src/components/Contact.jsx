@@ -87,7 +87,7 @@ export default function Contact() {
               </div>
               <Input type="email" placeholder="Email" required />
               <Input placeholder="ZIP code" />
-              <select required className="field" defaultValue="">
+              <select required className="field" defaultValue="" aria-label="I'm reaching out as…">
                 <option value="" disabled>
                   I'm reaching out as…
                 </option>

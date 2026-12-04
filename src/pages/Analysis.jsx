@@ -866,7 +866,7 @@ function ShowdownTable({ block }) {
   const WIN = T.tierGreen;
   return (
     <div className="showdown">
-      <div className="showdown-scroll">
+      <div className="showdown-scroll" tabIndex={0} role="region" aria-label="Six-platform comparison table">
         <div className="showdown-table" role="table" aria-label={block.title || "Six-platform comparison"}>
           <div className="showdown-row showdown-head" role="row">
             {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (

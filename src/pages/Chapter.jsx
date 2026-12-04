@@ -246,7 +246,7 @@ function parseFavorabilityTable(text) {
 
 function FavorabilityTable({ rows }) {
   return (
-    <div className="fav-table-wrap">
+    <div className="fav-table-wrap" tabIndex={0} role="region" aria-label="Favorability Assessment">
       <table className="fav-table data">
         <thead>
           <tr>

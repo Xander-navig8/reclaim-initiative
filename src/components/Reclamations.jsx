@@ -132,6 +132,7 @@ function ExecutiveSpine() {
         <button
           type="button"
           className="spine-toggle"
+          aria-label="Executive Spine"
           aria-expanded={open}
           aria-controls="spine-panel"
           onClick={() => setOpen((v) => !v)}
