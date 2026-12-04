@@ -561,12 +561,13 @@ function EndorsementTracker() {
               key={i}
               style={{
                 background: T.surface,
-                border: `1px solid ${T.border}`,
+                // Placeholder cards read as "empty slot" via the dashed border
+                // (was opacity 0.5, which pushed the text under 4.5:1).
+                border: `1px dashed ${T.borderStrong}`,
                 borderTop: `3px solid ${T.borderStrong}`,
                 borderRadius: 8,
                 padding: "32px 24px",
                 textAlign: "center",
-                opacity: 0.5,
               }}
             >
               <div
