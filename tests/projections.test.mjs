@@ -299,11 +299,9 @@ test("6. no banned string on /analysis, /fiscal or /impact (owned files + derive
 test("7. every [TO FILL] marker added by the brief is present in the data / pages", () => {
   const all = JSON.stringify(A) + read("src/pages/Analysis.jsx") + read("src/pages/Fiscal.jsx") + JSON.stringify(SECTION_COPY.gdp);
   const expected = [
-    "[TO FILL — CBO long-term real growth]",
-    "[TO FILL — CBO long-term unemployment rate]",
     "[TO FILL — CBO long-term CPI-U]",
-    "[TO FILL — beyond CMS 2033 horizon (20.3%)]",
-    "[TO FILL — recompute from the stated mechanism]",
+    "[TO FILL — beyond CMS 2034 horizon (20.6% in 2034)]",
+    "[TO FILL — beyond CMS horizon; lever model about 4.1% below baseline (1.4% to 7.6%)]",
     "[TO FILL — no household table for this platform under the share-of-income definition]",
     "[TO FILL — scored model]",
     "[TO FILL — recompute at 4%/2%/6% real]",
@@ -338,25 +336,25 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "cbo", h)), [100.6, 102.1, 109.6, 120.2, 131.7, 144.5]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "cbo", h)), [5.8, 5.7, 5.9, 6.7, 7.0, 7.7]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "cbo", h)), [23.4, 23.3, 23.6, 24.4, 25.1, 26.0]);
-  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("gdp", "cbo", h)), [2.4, 1.9, 1.8, 1.8, null]);
-  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("unemployment", "cbo", h)), [4.6, 4.5, 4.3, 4.2, null]);
+  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("gdp", "cbo", h)), [2.4, 1.9, 1.8, 1.8, 1.6]);
+  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("unemployment", "cbo", h)), [4.6, 4.5, 4.3, 4.2, 4.0]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("inflation", "cbo", h)), [2.9, 2.5, 2.3, 2.3, null, null]);
-  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "cbo", h)), [18.5, 18.9, 19.8, null, null]);
+  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "cbo", h)), [18.7, 18.8, 19.8, null, null]);
   assert.equal(v("poverty", "cbo", "today"), 10.6);
   assert.equal(v("trust", "cbo", "today"), 17);
   assert.equal(v("savings_rate", "cbo", "today"), 4);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "cbo", h)), [0.8, 3.7, 7.2, 10.9, 14.6]);
   assert.equal(v("housing_pti", "cbo", "today"), 4.7);
-  assert.equal(v("healthcare_cost", "cbo", "today"), 27);
-  assert.equal(healthcareCostSQ(20), 83.4);
-  assert.equal(v("healthcare_cost", "cbo", "yr20"), 83.4);
-  assert.equal(Math.round(26.993 * Math.pow(1.058, 20) * 10) / 10, 83.4);
+  assert.equal(v("healthcare_cost", "cbo", "today"), 28.3);
+  assert.equal(healthcareCostSQ(20), 69.2);
+  assert.equal(v("healthcare_cost", "cbo", "yr20"), 69.2);
+  assert.equal(Math.round(28.303 * Math.pow(1.0457, 20) * 10) / 10, 69.2);
   // Section 4: Reclaim spending path and the fiscal illustration.
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.0, 21.7, 20.0, 19.0, 18.0]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.0, 3.2, 2.0, 1.25, 0.5]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [100, 101.6, 95.8, 86.8, 76.0]);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "rcl", h)), [17.8, 16.5, 15.0, 13.5]);
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [null, null, null, null]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "rcl", h)), [18.8, 19.4, 20.3, null]);
+  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 42.7, 53.3, 66.7]);
   // Effective tax rate and cost burden come from the $85K household table.
   const h85 = HOUSEHOLD_BASE.find((b) => b.id === "h85");
   assert.equal(v("taxrate", "cbo", "today"), h85.effRate.sq[0]);

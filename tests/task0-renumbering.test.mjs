@@ -341,7 +341,7 @@ test("0i.7 no stale labels: Part III summary table rows read 15..28; 'Ch 54' mea
 test("hub cards and chart series point at chapters whose titles match (structured refs, step 0d)", () => {
   // Hub card {ch, title} pairs in pages + economy.js. Known pre-existing mismatch
   // is listed (rule 4: report, do not fix).
-  const KNOWN_PREEXISTING = new Set(["src/data/economy.js:21:Invisible Surcharge — Corporate Debt Discipline"]);
+  const KNOWN_PREEXISTING = new Set([]);
   const files = [
     "src/data/economy.js",
     "src/pages/Healthcare.jsx",

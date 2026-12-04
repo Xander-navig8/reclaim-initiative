@@ -28,7 +28,7 @@ export const HORIZONS = [
     key: "yr10",
     short: "Yr 10",
     long: "Year 10",
-    desc: "Healthcare 18% → 13–15% of GDP.",
+    desc: "Health spending about 4% below the CMS path [estimate].",
   },
   {
     key: "yr20",

@@ -174,7 +174,7 @@ export const SHOWDOWN_HEADLINES = [
     group: "Wages, Earnings & Spending Power",
     items: [
       headlineItem("wage", "4.0–6.0%"),
-      headlineItem("gdp", "3.0–4.5%"),
+      headlineItem("gdp", "1.6–1.8%"),
       headlineItem("purchasing", "+35–55%"),
       headlineItem("taxrate"),
     ],
@@ -191,10 +191,10 @@ export const SHOWDOWN_HEADLINES = [
   {
     group: "Housing, Small Business & Growth",
     items: [
-      headlineItem("housing", "+25–40%"),
+      headlineItem("housing", "Model pending"),
       headlineItem("smallbiz", "+35–55%"),
-      headlineItem("healthcare", "13–15%"),
-      headlineItem("unemployment", "2.8–3.8%"),
+      headlineItem("healthcare", "13–15% target"),
+      headlineItem("unemployment", "3.6–4.0%"),
     ],
   },
   {
@@ -300,7 +300,7 @@ export const FISCAL_METRICS = {
     label: "Healthcare Costs",
     short: "$ / family / yr",
     eyebrow: "Healthcare Cost — Average Family Premium, Employer + Worker",
-    intro: `The average total family premium (employer plus worker) was $26,993 in 2025 (KFF); at the CMS projected 5.8% a year it reaches about $${Math.round(sqHealthYr20)}K by Year 20 [estimate]. Per Ch 33, Reclaim's insurance profit caps, transparent pricing, Seller-Blind Doctrine, and preventive-care reimbursement parity are meant to cut household costs 30–40% at full implementation; the Reclaim series is ${MARK.toFill("recompute from the stated mechanism")}. M4A/Socialist shifts spending from premiums to taxes. GOP/Lib reduce somewhat via deregulation. DEM modestly expands ACA.`,
+    intro: `The average total family premium (employer plus worker) is $28,303 in 2026 (KFF); at CMS's projected 4.57% a year for employer-plan spending per enrollee it reaches about $${Math.round(sqHealthYr20)}K by Year 20 [estimate]. Per Ch 33, Reclaim's state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay and Medicare savings-sharing bring premiums about 3–4% below that path by Year 10 (range 1–6%) [estimate]. The chapter's 30–40% is a target, not a projection. M4A/Socialist shifts spending from premiums to taxes. GOP/Lib reduce somewhat via deregulation. DEM modestly expands ACA.`,
     chapter: 33,
     yMin: 0,
     yMax: 100,
@@ -321,7 +321,7 @@ export const FISCAL_METRICS = {
     label: "Inflation (CPI)",
     short: "YoY %",
     eyebrow: "Inflation — Year-over-Year CPI-U",
-    intro: `CBO's Feb 2026 projection is ${cboCpi.toFixed(1)}% CPI-U over 2031–36 under stable Fed targeting. Per Ch 18 (Inflation Suppression) and Ch 26 (FCT removes necessities from the tax base), Reclaim's structural inflation settles on the 1%-a-year price-level path (Ch 19) as housing supply expands (Ch 24), energy costs decline (Ch 40), and the FCT survival-tier zero-rates the bottom-of-CPI items. Libertarian deregulation also reduces cost-of-living inflation. Socialist trajectory shows transient price-control distortion and supply suppression. GOP/DEM remain near baseline.`,
+    intro: `CBO's Feb 2026 projection is ${cboCpi.toFixed(1)}% CPI-U over 2031–36 under stable Fed targeting. Per Ch 18 (Inflation Suppression) and Ch 26 (FCT removes necessities from the tax base), Reclaim's inflation follows the 1%-a-year PCE price-level path (Ch 19), about 1.3% on CPI-U, phased in by about Year 4; housing supply (Ch 24) and energy costs (Ch 40) make it cheaper to hold, and the FCT's one-time price step is looked through. Libertarian deregulation also reduces cost-of-living inflation. Socialist trajectory shows transient price-control distortion and supply suppression. GOP/DEM remain near baseline.`,
     chapter: 18,
     yMin: 0,
     yMax: 5,
@@ -331,11 +331,11 @@ export const FISCAL_METRICS = {
     label: "Housing Affordability",
     short: "median price ÷ median income",
     eyebrow: "Housing Affordability — Price-to-Income Multiple",
-    intro: `U.S. median home price is ${pti.today.toFixed(1)}x median household income (2025, JCHS) against a 3.2x average in the 1990s. Per Ch 24 (Housing & Credit Stabilization), Reclaim's cost-anchored appraisals, total-cost disclosure, portable and assumable mortgages, and Seller-Blind financing are projected to return the multiple to about 3.5x. Libertarian zoning deregulation gets there via supply alone. Socialist rent controls plus public construction partially help. GOP/DEM make marginal progress.`,
+    intro: `U.S. median home price is ${pti.today.toFixed(1)}x median household income (2025, JCHS) against a 3.2x average in the 1990s. CBO's own Feb 2026 house-price and income paths keep it near 4.7x through 2036. Reclaim's levers (lower long rates from deficit reduction, the 1%-a-year price path, working FHA/VA/USDA assumptions, portability riders, institutional-buyer caps) mainly cut payments rather than prices: the evidence range for Year 10 is 4.6–5.0x, with the mortgage payment on a median home falling from about 33% to about 30% of income [estimate; scored housing model pending]. Getting back toward 3.5x takes a large state-and-local supply expansion that no platform here has scored.`,
     chapter: 24,
     yMin: 2,
     yMax: 7,
-    note: "Affordability multiple = median single-family home price ÷ median household income. Reclaim returns toward the 1990s average via Ch 23 (Seller-Blind Financing) + Ch 24 (Housing & Credit Stabilization).",
+    note: "Affordability multiple = median existing single-family home price ÷ median household income (JCHS). Status quo Yr 5 and Yr 10 = 4.7x × CBO FHFA house-price index growth ÷ CBO personal income per household growth [estimate]. Reclaim Yr 10 central 4.7x, range 4.6–5.0x (Ch 15, 19, 24, 25 levers) [estimate].",
   }),
   col: buildFiscalMetric("col", {
     label: "Cost-of-Living Burden",
@@ -352,11 +352,11 @@ export const FISCAL_METRICS = {
     short: "% of labor force employed",
     eyebrow: "Employment Rate — % of Labor Force Employed",
     intro:
-      "AI and automation are projected to displace 30–40% of current job tasks by 2045. Under the status quo, no structural mechanism exists to convert displaced workers into new roles — unemployment drifts sideways while underemployment rises. Reclaim's Ch 52 (33% Labor Reinvestment Rule) forces companies that automate to reinvest one-third of labor savings into workforce transition, retraining, and new-role creation. Combined with Ch 17 (portable benefits and the Benefits Transition Bridge), Ch 31 (fiduciary duty to employees first), Ch 21 (workforce utilization rules that disqualify automation-displacement from the capped domestic-production appropriation), and structural demand from 130 million new SRA capital owners, the platform projects net job growth despite accelerating automation — 97.0% employment by Year 20 (Reclaim projection, unscored).",
+      "Estimates of AI's reach vary widely. About 80% of U.S. workers have at least 10% of their tasks exposed to large language models and 19% have at least half (Eloundou et al., Science 2024). Goldman Sachs estimates 6–7% of U.S. workers could be displaced over a decade of wide adoption; Acemoglu (2024) expects GDP only about 1% higher after 10 years. So far the Yale Budget Lab finds no broad labor-market disruption (Sept 2026), but early-career workers in the most exposed jobs have lost ground (Brynjolfsson, Chandar & Chen 2025). CBO expects unemployment near 4.0% by 2046. Reclaim's Ch 52 (33% Labor Reinvestment Rule) requires companies whose automation causes documented workforce reductions to reinvest at least a third of the labor savings, displaced workers first; Ch 17 (portable benefits, Benefits Transition Bridge), Ch 31 (employee-first fiduciary duty) and Ch 37 (job placement) support the transition. Our estimate: unemployment about 3.6–4.0% at Year 20, or 96.0–96.4% employment, modestly better than CBO through better job matching and fewer benefit cliffs [estimate; unscored]. The former 97.0% would need unemployment held well below CBO's sustainable rate, which conflicts with the 1% price path (Ch 19).",
     chapter: 52,
     yMin: 93,
     yMax: 98,
-    note: "Reclaim trajectory driven by Ch 52 (33% Labor Reinvestment Rule), Ch 17 (workforce transition infrastructure), Ch 31 (employee-first fiduciary duty), Ch 21 (automation-displacement disqualification), and structural demand from SRA capital injection + tax simplification.",
+    note: "Reclaim trajectory [estimate; unscored] driven by Ch 17 (portable benefits, Benefits Transition Bridge), Ch 37 (benefit-cliff tapers, job placement), Ch 52 (33% Labor Reinvestment Rule) and Ch 31 (employee-first fiduciary duty). Baseline Yr 20 = CBO long-term unemployment, 4.0% in 2046.",
   }),
   trust: buildFiscalMetric("trust", {
     label: "Trust in Government",
@@ -372,7 +372,7 @@ export const FISCAL_METRICS = {
     label: "Effective Tax Rate",
     short: "effective income tax rate %, $85K family",
     eyebrow: "Effective Tax Rate — $85K Family of Four",
-    intro: `The current federal income tax code is 75,000+ pages ${MARK.toFill("source")}. Americans spend $400 billion per year just complying with it ${MARK.toFill("source")}. Businesses deduct every necessary expense before paying tax — individuals don't. The Reclaim Initiative fixes both sides: the Survival Deduction (per-person, scaled per child) ${MARK.toFill("amount pending score, Ch 16")} lets individuals write off the cost of staying alive the same way businesses write off operating costs. The Federal Consumption Tax replaces complexity with a one-page tiered system (0% on necessities, 9% standard, 18–25% vice, 25% luxury). For businesses, regulatory compliance costs drop by $630–840B ${MARK.toFill("source")} through Ch 9 streamlining, and small businesses under $25M retain full interest deductibility. For the $85K family of four, the effective federal income tax rate is ${REF.effRate.sq[0].toFixed(1)}% today; by Year 20 it is ${REF.effRate.sq[4].toFixed(1)}% under the status quo and ${REF.effRate.rcl[4].toFixed(1)}% under Reclaim [estimate; unscored] — computed from the household table, replacing the former 22% figure, which was a marginal bracket.`,
+    intro: `Americans spend about 6.5 billion hours a year complying with federal taxes (IRS, Pub. 5743). Businesses deduct every necessary expense before paying tax — individuals don't. The Reclaim Initiative fixes both sides: the Survival Deduction (per-person, scaled per child) ${MARK.toFill("amount pending score, Ch 16")} lets individuals write off the cost of staying alive the same way businesses write off operating costs. The Federal Consumption Tax adds a tiered sales tax (0% on necessities, 9% standard, 18–25% vice, 25% luxury) alongside a simpler income tax. For businesses, Ch 9 streamlining lowers compliance costs ${MARK.toFill("scored estimate")}, and small businesses under $25M retain full interest deductibility. For the $85K family of four, the effective federal income tax rate is ${REF.effRate.sq[0].toFixed(1)}% today; by Year 20 it is ${REF.effRate.sq[4].toFixed(1)}% under the status quo and ${REF.effRate.rcl[4].toFixed(1)}% under Reclaim [estimate; unscored] — computed from the household table, replacing the former 22% figure, which was a marginal bracket. Counting all federal taxes, including the FCT and the Legacy-and-Floor Charge, the middle fifth pays about 14.5% today (TPC, 2026) and an estimated 18.9% in Year 10 and 15.4% in Year 20 under Reclaim's central case unless an offset for lower earners is added [estimate].`,
     chapter: 16,
     yMin: -8,
     yMax: 8,
@@ -415,10 +415,10 @@ export const SRA = {
   cumulativeTitle: `$0 → about $${Math.round(SRA_CUMULATIVE_FULL[4].low)}–${Math.round(SRA_CUMULATIVE_FULL[4].high)}T over 20 years [estimate]`,
   cumulativeNote: "[estimate: study cohort model, Trustees 2026 payroll; $T nominal; band = 4% real to 10% nominal]",
   spProjection: {
-    yr20Reclaim: "9–11%",
+    yr20Reclaim: "4% real (planning)",
     yr20Cbo: "n/a — CBO does not project equity returns",
     uplift: "Yr 20",
-    headline: "S&P 500 return: Reclaim assumption 9–11%; CBO does not project equity returns. [DRAFT]",
+    headline: "S&P 500 return: no uplift assumed; SRA balances use a 4% real planning return (2% stress, 6% optimistic). CBO does not project equity returns. [DRAFT]",
   },
   byHousehold: [
     { bracket: "$35K", yr1: 5, yr5: 44, yr10: 163, yr20: 734 },
@@ -594,6 +594,6 @@ export const ANALYSIS_HEADLINE_STATS = [
 
 // Section copy that quotes the fiscal path or the SWF (single source).
 export const SHOWDOWN_HEADLINES_INTRO = `${SWF_LINE} Debt path pending the scored v3 model (illustration: about ${Math.round(cellValue(metricByKey("debt"), "rcl", "yr20"))}% of GDP at Year 20 [estimate]). Each card is the Reclaim Year-20 projection (unscored) against the named baseline. ${MARK.draft}`;
-export const SHOWDOWN_HEADLINES_TITLE = `Essential costs fall from ${REF_SHARE.rcl[0]}% to ${REF_SHARE.rcl[4]}% of the $85K family's income [estimate; unscored]. Every working American a capital owner through SRA.`;
+export const SHOWDOWN_HEADLINES_TITLE = `Counting every new tax, the typical family comes out about even at Year 10 and about $4,900 a year ahead by Year 20 (2026 dollars) [estimate]. Every working American a capital owner through SRA.`;
 export const ALL_SOURCES = SOURCES;
 export { SCOREBOARD, FY2026_DEFICIT_T as FY2026_DEFICIT };

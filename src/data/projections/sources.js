@@ -9,8 +9,8 @@ export const SOURCES = {
   cbo:
     "CBO, Budget and Economic Outlook 2026–2036 (Feb 2026), data files annual_fy_2026-02.csv and calendar_2026-02.csv (github.com/US-CBO/cbo-data). Today = FY2026, Yr 1 = 2027, Yr 5 = 2031, Yr 10 = 2036, Yr 15 = 2041, Yr 20 = 2046.",
   cms:
-    "CMS OACT, National Health Expenditure Projections 2024–33 (Keehan et al., Health Affairs 2025, doi 10.1377/hlthaff.2025.00545).",
-  kff: "KFF, 2025 Employer Health Benefits Survey.",
+    "CMS OACT, National Health Expenditure Projections 2025–34 (Fiore et al., Health Affairs 2026, doi 10.1377/hlthaff.2026.00642).",
+  kff: "KFF, 2026 Employer Health Benefits Survey.",
   census: "Census, Poverty in the United States: 2024 (P60-287).",
   pew: "Pew Research Center, Public Trust in Government 1958–2025 (Dec 4, 2025).",
   jchs: "Harvard JCHS, State of the Nation's Housing 2026, Key Facts.",

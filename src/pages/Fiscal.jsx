@@ -8,16 +8,16 @@ import { FISCAL_TARGET_LINES, FISCAL_CH15_CARD, FY2026_DEFICIT_T } from "../data
 
 const FISCAL_CHAPTERS = [
   { ch: 15, title: "Path to Surplus — Fiscal Trajectory", desc: FISCAL_CH15_CARD },
-  { ch: 18, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Domestic-production support through a capped annual appropriation (Ch 21); tariff revenue goes to deficit reduction (Ch 15). [DRAFT] Sustained sub-2% inflation without rate-hike-induced recessions." },
+  { ch: 18, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Domestic-production support through a capped annual appropriation (Ch 21); tariff revenue goes to deficit reduction (Ch 15). [DRAFT] Sustained sub-2% inflation. Moving from 2% to 1% has a one-time output cost, so the path phases in." },
   { ch: 16, title: "The Sovereignty Revenue Model", desc: "Survival Deduction lets individuals write off the cost of staying alive — just like businesses write off operating costs. FCT, tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund." },
-  { ch: 11, title: "Government Efficiency — The Obligation Doctrine", desc: "Federal spending capped by law (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits." },
+  { ch: 11, title: "Government Efficiency — The Obligation Doctrine", desc: "Federal spending capped by law (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through reallocation, not austerity. $60–160B/yr realistically recoverable waste [estimate] (GAO: $186B improper payments, FY2025). Mandatory annual audits." },
   { ch: 19, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, supply-chain resilience, and confidence restoration — with a published 1%-a-year price-level path." },
   { ch: 20, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit. Money creation constrained to market-priced collateral. Secret emergency lending (peak ~$1.2T; $16T cumulative) ended. Emergency lending disclosed within 12 months." },
   { ch: 40, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
-  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Lower mortgage rates and working assumptions cut payments; shelter inflation eases only as fast as new supply arrives." },
   { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
   { ch: 27, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
-  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: under 75% within 15 years." },
+  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP falling every year once the cap binds: about 85% by Year 15 at the 20% ceiling, vs CBO 132% [estimate]." },
 ];
 
 export default function Fiscal() {
@@ -76,8 +76,9 @@ export default function Fiscal() {
             deficit [CBO] toward surplus (path pending the scored v3 model),
             from 23.4% of GDP in federal spending to a 20% ceiling with an 18%
             target by Year 20, from 100.6% debt-to-GDP toward a declining path
-            (illustration: about 76% by Year 20 [estimate]), and from 2.9%
-            inflation to about 1% by Year 20. National Debt and Inflation
+            (about 76–82% by Year 20 if the spending cap is enforced, about 110% on
+            identified savings alone [estimate]), and from 3.7% inflation (CPI-U,
+            Sept 2026) to a 1%-a-year price path (PCE) phased in by about Year 4. National Debt and Inflation
             projected across six platforms over twenty years. [DRAFT]
           </p>
         </div>

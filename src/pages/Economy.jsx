@@ -233,8 +233,8 @@ export default function Economy() {
                 label="Cumulative market capital by Year 20"
               />
               <StatCallout
-                value={`${SRA.spProjection.yr20Reclaim}`}
-                label={`S&P 500 projected return (vs CBO ${SRA.spProjection.yr20Cbo})`}
+                value="4% real"
+                label="SRA planning return (2% stress, 6% optimistic) [estimate]"
               />
               <div
                 style={{
@@ -248,15 +248,15 @@ export default function Economy() {
                 }}
               >
                 <strong style={{ color: T.text }}>The wealth effect:</strong>{" "}
-                130 million Americans become direct equity market participants
+                Every covered worker becomes a direct owner of capital
                 through the unified Sovereign Retirement Account — Tier 1
                 mandatory contributions on top of voluntary Tier 2 and employer
                 Tier 3 match. This creates broad-based demand that doesn't
                 depend on corporate buybacks or Fed intervention. Because SRA
                 withdrawals are age-gated, this capital is structurally locked
-                in — it can't panic-sell during downturns, creating a
-                permanent floor of equity demand that reduces volatility and
-                shortens crash recoveries.
+                in — contributions keep buying through downturns. The
+                lasting gain is new national saving that builds the capital
+                stock, not higher stock prices.
               </div>
             </div>
           </div>
@@ -314,11 +314,11 @@ export default function Economy() {
               marginTop: 20,
             }}
           >
-            <StatCallout value="3.8%" label="Reclaim GDP growth · Yr 20" />
-            <StatCallout value="1.5%" label="CBO baseline · Yr 20" />
+            <StatCallout value="1.6–1.8%" label="Reclaim GDP growth · Yr 20 (estimate)" />
+            <StatCallout value="1.6%" label="CBO baseline · 2046" />
             <StatCallout
-              value="$150–200B"
-              label="Federal revenue per +1% GDP"
+              value="$60–80B"
+              label="Deficit cut per +1% GDP, mid-2030s (CBO rule of thumb)"
             />
           </div>
         </div>
@@ -374,22 +374,22 @@ export default function Economy() {
             {[
               {
                 title: "Tax Simplification",
-                desc: "FCT replaces the 74,000-page income tax code. Small businesses file one return, not twelve. Compliance costs drop by 60–80%.",
+                desc: "The Fair Consumption Tax and Survival Deduction simplify filing for small businesses. The size of the compliance saving is not yet estimated [model pending].",
                 ch: 16,
               },
               {
-                title: "$2.1T Regulatory Burden Lifted",
-                desc: "Small firms pay 30% more per employee in compliance costs than large firms. Sunset + consolidation levels the playing field.",
+                title: "Compliance Costs Cut 30–40%",
+                desc: "Small firms pay about 29% more per employee in compliance costs than large firms, by a NAM-commissioned estimate. Ch 9 targets a 30–40% cut through sunsets, consolidation and outcome-based rules.",
                 ch: 9,
               },
               {
                 title: "Equal Emergency Credit",
-                desc: "In 2008, big banks got $700B in TARP while small businesses got nothing. Structured stabilization provides equal access to emergency credit.",
+                desc: "TARP was authorized at $700B and disbursed $443.5B, almost all of it to banks, AIG and automakers. Structured stabilization gives small businesses equal access to emergency credit.",
                 ch: 22,
               },
               {
                 title: "Wealthier Customer Base",
-                desc: "When households have 3–5× more discretionary income, they spend locally. $85K family goes from $31K to $150K in annual discretionary spending by Year 20.",
+                desc: "When households keep more of what they earn, they spend more locally. Household gains are on the Household Impact page (recompute pending under v3).",
                 ch: null,
               },
             ].map((d, i) => (
@@ -488,9 +488,9 @@ export default function Economy() {
               flexWrap: "wrap",
             }}
           >
-            <StatCallout value="10.5%" label="Reclaim S&P 500 Return · Yr 20" />
-            <StatCallout value="7.0%" label="CBO Baseline · Yr 20" />
-            <StatCallout value="130M" label="New direct market participants" />
+            <StatCallout value="6.8%" label="S&P 500 real return · 1928–2025 average" />
+            <StatCallout value="4%" label="SRA planning return (real) · estimate" />
+            <StatCallout value="184M" label="Covered workers who become owners (2026)" />
           </div>
         </div>
       </section>
@@ -509,7 +509,7 @@ export default function Economy() {
               flexWrap: "wrap",
             }}
           >
-            <StatCallout value="$1.42T/yr" label="Locked-in annual equity demand" />
+            <StatCallout value="$1.42T/yr" label="Locked-in annual contributions · full transition (Yr 25+)" />
             <StatCallout value="59.5" label="Earliest tax-free withdrawal age" />
             <StatCallout value="$0.7T" label="SWF countercyclical buyer · Yr 20 (2026 $, estimate)" />
           </div>

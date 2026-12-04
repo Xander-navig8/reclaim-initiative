@@ -78,7 +78,7 @@ export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → pat
 export const FISCAL_ILLUSTRATION = {
   label: MARK.illustration,
   text:
-    "Holding the page's previous revenue path and applying the v3 spending cap, the deficit is about 3.2% of GDP in Year 5, 2.0% in Year 10 and 0.5% in Year 20, and debt is about 102%, 96% and 76% of GDP. This excludes legacy recognition bonds (Ch 32).",
+    "On CBO's Feb 2026 baseline, with the identified savings, the FCT and Survival Deduction, the Legacy-and-Floor Charge (Ch 32) and the 1% price path, debt is about 103% of GDP in Year 10 and 110% in Year 20 on identified savings alone (ranges 87–119% and 66–152%). If the 20% spending ceiling is enforced it is about 93% and 82%, and about 76% in Year 20 if the 18% target is enforced. CBO: 120% and 145%. Enforcing the cap needs about 2% of GDP in cuts not yet named in the Shrink List [estimate].",
 };
 
 // ---- Target-box lines (shared by both boxes) -----------------------------
@@ -90,7 +90,7 @@ export const FISCAL_TARGET_LINES = {
   spending: "spending ≤ 20% of GDP (target 18%)",
   deficit: `deficit_to_gdp = ${MARK.toFill("scored model")} · illustration ${fmt1(rclYr20("deficit"))}% ${MARK.estimate}`,
   debt: `debt_to_gdp = ${MARK.toFill("scored model")} · illustration ${Math.round(rclYr20("debt"))}% (vs CBO ${fmt1(cboYr20("debt"))}%) ${MARK.estimate}`,
-  inflation: `inflation = ${fmt1(rclYr20("inflation"))}% (vs CBO ${fmt1(cboYr10("inflation"))}%)`,
+  inflation: `price_level = +1%/yr PCE path, about ${fmt1(rclYr20("inflation"))}% CPI-U (vs CBO CPI-U ${fmt1(cboYr10("inflation"))}%)`,
   interest:
     "interest_savings ≈ $40–50B per $1T paid down at current marginal yields ($32–38B at CBO's average effective rate)",
   legacyBonds: "legacy_bond_stock = published yearly by the actuaries (Ch 32)",

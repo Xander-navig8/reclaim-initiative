@@ -1947,7 +1947,7 @@ function HouseholdSection() {
         <SectionHead
           eyebrow="What Real Families Actually Save · Household P&amp;L Analysis"
           title="Every dollar traced to policy. Five income brackets. Twenty-year arc."
-          intro="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth — every household bracket ahead on every metric."
+          intro="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 household rollup, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family about even at Year 10 and ahead by about $4,900 a year at Year 20 [estimate]."
         />
 
         <div

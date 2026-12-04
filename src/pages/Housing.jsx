@@ -5,9 +5,9 @@ const CHAPTERS = [
   { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable and assumable mortgages. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure." },
   { ch: 25, title: "Anti-Monopoly & Homeownership Protection", desc: "Cross-ownership caps on the BlackRock/Vanguard/State Street triopoly. Institutional housing acquisition caps. 30-day first-time buyer priority window." },
   { ch: 23, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine — providers price to cash, insurance and loans reimburse the buyer. Phased elimination of corporate interest deductibility above $25M revenue." },
-  { ch: 29, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification reform so a family with one earner can still buy a home on one salary." },
+  { ch: 29, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification that counts the family's real cash support — the Primary Caregiver Tax Credit and income-splitting savings — so one earner can qualify without loosening underwriting." },
   { ch: 42, title: "Insurance, Natural Disasters & Resilience", desc: "Risk-priced insurance phased over 5 years. Resilience discounts. Repetitive-loss reform with mitigation or buyout." },
-  { ch: 41, title: "Infrastructure That Pays for Itself", desc: "Mandatory underground power in new development. NEPA reform with 1-year EIS deadlines. VMT replaces the gas tax — housing supply unlocked by faster permitting." },
+  { ch: 41, title: "Infrastructure That Pays for Itself", desc: "Mandatory underground power in new development. NEPA reform with 1-year EIS deadlines for federal projects. VMT replaces the gas tax. Most housing permits are local, so faster NEPA reviews alone do little for housing supply." },
 ];
 
 export default function Housing() {
@@ -15,12 +15,12 @@ export default function Housing() {
     <ImpactTopicPage
       breadcrumb="Housing"
       eyebrow="Housing · Affordability · Homeownership"
-      title="How Reclaim Returns the Price-to-Income Multiple to 3.5x"
-      subtitle="Six chapters dismantle the structural forces — institutional buyers, opaque lending, corporate interest subsidies, and permitting gridlock — that pushed the median home to 5.5x income. Reclaim returns to the 3.0–3.5x norm that defined the 1960s–1990s."
+      title="Housing: Lower Payments, Easier Moves, and the Supply Gap Still to Close"
+      subtitle="The median home costs 4.7 times the median household income (2025), against a 3.2x average in the 1990s. Reclaim's rate, mortgage and ownership reforms are projected to bring the mortgage payment on a median home to about 30% of income by Year 10, versus about 33% if nothing changes, and lift homeownership about 1 point [estimate; scored housing model pending]. Prices only fall back toward 3.5x if far more homes get built, and that is up to states and towns, not Washington."
       metricKey="housing"
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Housing Architecture"
-      chaptersHeadline="Six chapters that collectively restore homeownership to the American middle class."
+      chaptersHeadline="Six chapters that aim to lower payments, make moving easier and lift homeownership."
     />
   );
 }

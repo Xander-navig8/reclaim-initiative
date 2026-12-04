@@ -2,10 +2,10 @@ import React from "react";
 import ImpactTopicPage from "../components/ImpactTopicPage.jsx";
 
 const CHAPTERS = [
-  { ch: 16, title: "The Sovereignty Revenue Model", desc: "The Survival Deduction: businesses write off operating expenses before paying tax — individuals should too. $28–57K personal deduction for housing, food, healthcare, childcare, transport, and utilities. Federal Consumption Tax, Sovereign Wealth Fund, and citizen-directed allocation." },
-  { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional protection: 0% tax on groceries, medicine, childcare, and basic utilities. Tiered FCT: 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000." },
-  { ch: 9, title: "Deregulation With Enforcement", desc: "$2.1 trillion in annual compliance costs crushing small businesses 30% harder per employee than large ones. Regulatory streamlining saves $630–840B/yr. Fewer rules — but the ones that remain carry prison time for executives, not fines for companies." },
-  { ch: 15, title: "Path to Surplus — Fiscal Trajectory", desc: "Three-bucket fiscal model closing the $1.9T deficit: new revenue, waste recovery, and structural GDP growth. Each +1% GDP growth = $150–200B in federal revenue — reducing the need for income taxes." },
+  { ch: 16, title: "The Sovereignty Revenue Model", desc: "The Survival Deduction: businesses write off operating expenses before paying tax — individuals should too. A per-adult deduction plus $15,000 per child [amount pending score] for housing, food, healthcare, childcare, transport, and utilities. Federal Consumption Tax, Sovereign Wealth Fund, and citizen-directed allocation." },
+  { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional protection: 0% tax on groceries, medicine, childcare, and basic utilities. Tiered FCT: 9% standard, 18–25% vice/harm, 25% luxury cap. Simple rules: 0% on necessities and three rates on everything else; a simpler income tax stays alongside it." },
+  { ch: 9, title: "Deregulation With Enforcement", desc: "Outside estimates put federal regulatory costs near $2 trillion a year, falling harder per employee on small firms [source pending — non-government estimates]. Savings from streamlining [TO FILL — scored estimate]. Fewer rules — but the ones that remain carry prison time for executives, not fines for companies." },
+  { ch: 15, title: "Path to Surplus — Fiscal Trajectory", desc: "Three-bucket fiscal model toward closing the $1.85T deficit (CBO, FY2026): new revenue, waste recovery, and structural GDP growth. Each 1% higher GDP adds about $55–85B a year in federal revenue (2026–2036) [estimate]." },
   { ch: 23, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine and phased elimination of corporate interest deductibility above $25M revenue. Small businesses under $25M retain full deductibility. ~$1,382/yr saved per family in hidden corporate debt costs." },
   { ch: 27, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills. Mandatory spending offsets. Citizen-benefit statements on every law. Independent Legislative Impact Office. Every dollar of government spending accountable and traceable." },
 ];
@@ -16,11 +16,11 @@ export default function Taxation() {
       breadcrumb="Taxation"
       eyebrow="Personal Taxes · Business Taxes · Tax Code Reform"
       title="Businesses Write Off Expenses. Families Should Too."
-      subtitle="The federal tax code is 75,000 pages of complexity that costs Americans $400 billion per year just to comply with. Businesses deduct every necessary expense before paying tax — individuals don't. The Survival Deduction, Tax-Free Necessities, and a one-page Federal Consumption Tax cut the effective personal rate from 22% to 10% while increasing total federal revenue. Small businesses save $630–840B/yr in regulatory compliance. The tax code works for everyone — not just those who can afford an army of accountants."
+      subtitle="Businesses deduct necessary expenses before paying tax — individuals don't. The Survival Deduction takes a family's basic costs out of income tax, groceries, medicine, childcare and utilities stay at 0%, and a tiered Federal Consumption Tax (9% standard) covers the rest. Complying with today's system takes about 6.5 billion hours a year (IRS). The middle fifth of households pays about 14.5% of income in all federal taxes today (TPC, 2026) — 22% is a bracket, not what families pay. Income tax falls for most households; whether total taxes fall depends on how the FCT and the Legacy-and-Floor Charge are offset, which is still being scored."
       metricKey="taxation"
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Tax Reform Architecture"
-      chaptersHeadline="Six chapters that cut personal taxes, simplify business taxes, and increase total revenue."
+      chaptersHeadline="Six chapters that cut income taxes, add a consumption tax, and change who pays what."
     />
   );
 }

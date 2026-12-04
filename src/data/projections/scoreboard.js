@@ -45,12 +45,13 @@ const f4 = (yr5, yr10, yr15, yr20) => ({ yr5, yr10, yr15, yr20 });
 const r1 = (v) => Math.round(v * 10) / 10;
 
 // ---- computed baseline series -------------------------------------------
-// KFF 2025 average total family premium (employer + worker) grown at the CMS
-// NHE 2024–33 average of 5.8%/yr [estimate].
-export const KFF_2025_FAMILY_PREMIUM_K = 26.993;
-export const CMS_NHE_GROWTH = 0.058;
+// KFF 2026 average total family premium (employer + worker) grown at CMS
+// projected employer-sponsored spending per enrollee, 2026–34: 4.57%/yr
+// (NHE Projections 2025–34, Table 17), held after 2034 [estimate].
+export const KFF_2026_FAMILY_PREMIUM_K = 28.303;
+export const CMS_ESI_PER_ENROLLEE_GROWTH = 0.0457;
 export const healthcareCostSQ = (years) =>
-  r1(KFF_2025_FAMILY_PREMIUM_K * Math.pow(1 + CMS_NHE_GROWTH, years));
+  r1(KFF_2026_FAMILY_PREMIUM_K * Math.pow(1 + CMS_ESI_PER_ENROLLEE_GROWTH, years));
 
 // Reference household ($85K family of four) — the share-of-income cost index
 // and the effective-tax-rate series come from its P&L table.
@@ -157,9 +158,10 @@ export const SCOREBOARD = [
     key: "housing", label: "Housing Affordability", unit: "Δ", showdown: true,
     today: 0, source: "deck",
     values: {
-      cbo: h4(0, -4, -8, -12), gop: h4(0, 4, 7, 10), dem: h4(0, 5, 9, 12),
-      lib: h4(0, 8, 14, 18), soc: h4(0, -5, -8, -10), rcl: h4(0, 13, 22, 30),
+      cbo: h4(0, null, null, null), gop: h4(0, null, null, null), dem: h4(0, null, null, null),
+      lib: h4(0, null, null, null), soc: h4(0, null, null, null), rcl: h4(0, null, null, null),
     },
+    pending: Object.fromEntries(["cbo", "gop", "dem", "lib", "soc", "rcl"].flatMap((p) => ["yr5", "yr10", "yr20"].map((h) => [`${p}.${h}`, "undefined index; see Housing price-to-income and payment share"]))),
   },
   {
     key: "smallbiz", label: "Small Business Growth", unit: "%", showdown: true,
@@ -173,41 +175,48 @@ export const SCOREBOARD = [
     key: "gdp", label: "GDP Growth", unit: "%", showdown: true,
     today: 2.4, source: "cbo",
     values: {
-      cbo: h4(1.9, 1.8, 1.8, null), gop: h4(2.2, 2.8, 2.4, 2.1), dem: h4(1.8, 2.2, 2.1, 1.9),
-      lib: h4(1.0, 3.0, 3.2, 3.2), soc: h4(0.2, 1.2, 1.0, 0.2), rcl: h4(1.5, 3.5, 4.0, 3.8),
+      cbo: h4(1.9, 1.8, 1.8, 1.6), gop: h4(2.2, 2.8, 2.4, 2.1), dem: h4(1.8, 2.2, 2.1, 1.9),
+      lib: h4(1.0, 3.0, 3.2, 3.2), soc: h4(0.2, 1.2, 1.0, 0.2), rcl: h4(1.9, 2.0, 1.9, 1.7),
     },
-    pending: { "cbo.yr20": "CBO long-term real growth" },
-    notes: ["Baseline = real GDP growth, calendar year [CBO Feb 2026]."],
+    tags: { rcl: "estimate: Impact deep dive lever model (range 1.6–1.8% at Yr 20)" },
+    notes: [
+      "Baseline = real GDP growth, calendar year [CBO Feb 2026]; Yr 20 = 1.6% (2046) from CBO's long-term economic projections (rates_2026-02.csv).",
+      "Reclaim column = central estimate from the Impact deep dive lever model (SRA saving, regulation, lower borrowing, tariffs, AI rules, labor supply); range at Yr 10 is 1.8–2.0%, at Yr 20 1.6–1.8% [estimate; unscored]. The former 3.0–4.5% had no model.",
+    ],
   },
   {
     key: "healthcare", label: "Healthcare % of GDP", unit: "%", invert: true, showdown: true,
-    today: 18.5, source: "cms", baselineLabel: "CMS NHE projections",
+    today: 18.7, source: "cms", baselineLabel: "CMS NHE projections",
     values: {
-      cbo: h4(18.9, 19.8, null, null), gop: h4(18.4, 17.8, 17.3, 17.0), dem: h4(18.8, 18.4, 17.8, 17.3),
-      lib: h4(18.0, 17.0, 16.2, 15.5), soc: h4(19.2, 19.5, 19.8, 20.0), rcl: h4(17.8, 16.5, 15.0, 13.5),
+      cbo: h4(18.8, 19.8, null, null), gop: h4(18.4, 17.8, 17.3, 17.0), dem: h4(18.8, 18.4, 17.8, 17.3),
+      lib: h4(18.0, 17.0, 16.2, 15.5), soc: h4(19.2, 19.5, 19.8, 20.0), rcl: h4(18.8, 19.4, 20.3, null),
     },
     pending: {
-      "cbo.yr10": "beyond CMS 2033 horizon (20.3%)",
-      "cbo.yr20": "beyond CMS 2033 horizon (20.3%)",
+      "cbo.yr10": "beyond CMS 2034 horizon (20.6% in 2034)",
+      "cbo.yr20": "beyond CMS 2034 horizon (20.6% in 2034)",
+      "rcl.yr20": "beyond CMS horizon; lever model about 4.1% below baseline (1.4% to 7.6%)",
     },
     tags: {
       "cbo.yr5": "estimate: interpolated 2027–2033",
-      rcl: "target if a binding health-spending growth cap is enacted",
+      rcl: "estimate: lever model on the decided design (state opt-in global budgets); 13–15% stays a target",
     },
     notes: [
-      "Baseline is CMS NHE, not CBO: 18.5% (2025p), 18.9% (2027p), 20.3% (2033p); Yr 5 interpolated 2027–2033 [estimate].",
-      "Reclaim values are a target if a binding health-spending growth cap is enacted; measured levers alone: about 19.2–19.8% at Year 20 [estimate].",
+      "Baseline is CMS NHE 2025–34, not CBO: 18.7% (2026p), 18.8% (2027p), 19.8% (2031p), 20.6% (2034p).",
+      "Reclaim = lever model on the decided design, including the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay with a public-money price ceiling, and Medicare savings-sharing for states that adopt global budgets: about 1.9% below the CMS path at Yr 5 and 3.8% at Yr 10 (range 1.3% to 7.2%) [estimate]. A healthcare share of 13–15% of GDP needs a 27–34% cut from the 2034 share.",
     ],
   },
   {
     key: "unemployment", label: "Unemployment", unit: "%", invert: true, showdown: true,
     today: 4.6, source: "cbo",
     values: {
-      cbo: h4(4.5, 4.3, 4.2, null), gop: h4(4.3, 4.0, 3.8, 3.6), dem: h4(4.4, 4.2, 4.0, 3.8),
-      lib: h4(4.6, 3.8, 3.5, 3.2), soc: h4(4.8, 5.2, 5.5, 5.8), rcl: h4(4.2, 3.5, 3.2, 3.0),
+      cbo: h4(4.5, 4.3, 4.2, 4.0), gop: h4(4.3, 4.0, 3.8, 3.6), dem: h4(4.4, 4.2, 4.0, 3.8),
+      lib: h4(4.6, 3.8, 3.5, 3.2), soc: h4(4.8, 5.2, 5.5, 5.8), rcl: h4(4.5, 4.2, 4.0, 3.8),
     },
-    pending: { "cbo.yr20": "CBO long-term unemployment rate" },
-    notes: ["Baseline [CBO Feb 2026]: 4.6% (2026), 4.5% (2027), 4.3% (2031), 4.2% (2036). Employment chart = 100 − this value."],
+    tags: { rcl: "estimate: Impact deep dive (range 3.6–4.0% at Yr 20)" },
+    notes: [
+      "Baseline [CBO Feb 2026]: 4.6% (2026), 4.5% (2027), 4.3% (2031), 4.2% (2036), 4.0% (2046, long-term file). Employment chart = 100 − this value.",
+      "Reclaim column = estimate: CBO path less 0.1–0.4 pt from better job matching (portable benefits, benefit-cliff tapers, job placement). Unemployment held far below CBO's sustainable rate would push inflation off the 1% price path (Ch 19) [estimate; unscored].",
+    ],
   },
   // ── Fiscal Health, Trust & Freedom ──
   {
@@ -216,11 +225,11 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(102.1, 109.6, 120.2, 131.7, 144.5), gop: h4(100, 105, 110, 145), dem: h4(103, 112, 122, 163),
       lib: h4(99, 95, 87, 73), soc: h4(106, 122, 138, 188),
-      rcl: h5(100, 101.6, 95.8, 86.8, 76.0),
+      rcl: h5(101.5, 103.5, 92.5, 84.6, 75.6),
     },
     tags: { rcl: MARK.illustration },
     notes: [
-      "Reclaim Yr 5–20: illustration only — the page's previous revenue path with the v3 spending cap, rolled through CBO nominal GDP; excludes legacy recognition bonds (Ch 32). No scored Reclaim fiscal model exists under v3 [estimate].",
+      "Reclaim: auditor lever model, central case with the spending cap enforced (20% by Yr 10, 18% by Yr 20), Legacy-and-Floor Charge and SRA flows included, 1% price path. On identified savings alone: ~103% (Yr 10), ~110% (Yr 20); full range 56–152% at Yr 20 [estimate].",
     ],
   },
   {
@@ -229,11 +238,11 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(5.7, 5.9, 6.7, 7.0, 7.7), gop: h4(5.8, 6.5, 7.5, 9.0), dem: h4(6.5, 7.2, 8.8, 11.0),
       lib: h4(5.5, 4.8, 3.5, 2.5), soc: h4(7.5, 8.5, 10.0, 12.0),
-      rcl: h5(5.0, 3.2, 2.0, 1.25, 0.5),
+      rcl: h5(5.2, 0.3, 0.2, 0.9, 0.0),
     },
     tags: { rcl: MARK.illustration },
     notes: [
-      "Reclaim Yr 5–20: illustration only (see Debt-to-GDP); Yr 15 interpolated. Positive = deficit.",
+      "Reclaim: auditor lever model with the cap enforced (see Debt-to-GDP); on identified savings alone 2.5% (Yr 10) and 4.3% (Yr 20). Positive = deficit [estimate].",
     ],
   },
   {
@@ -274,9 +283,13 @@ export const SCOREBOARD = [
     today: null, source: "deck",
     values: {
       cbo: h4(7.0, 7.0, 7.0, 7.0), gop: h4(7.2, 7.5, 7.8, 8.0), dem: h4(7.0, 7.2, 7.5, 7.5),
-      lib: h4(7.5, 8.0, 8.5, 9.0), soc: h4(6.0, 5.5, 5.0, 4.5), rcl: h4(8.0, 9.0, 10.0, 10.5),
+      lib: h4(7.5, 8.0, 8.5, 9.0), soc: h4(6.0, 5.5, 5.0, 4.5), rcl: h4(7.0, 7.0, 7.0, 7.0),
     },
-    notes: ["Reclaim assumption 9–11%; CBO does not project equity returns — the baseline column is the deck's status-quo assumption, not a CBO figure."],
+    tags: { rcl: "no return uplift assumed" },
+    notes: [
+      "CBO does not project equity returns — the baseline column is the deck's status-quo assumption, not a CBO figure. S&P 500 1928–2025: 10.0% nominal, 6.8% real a year (Damodaran, NYU Stern).",
+      "Reclaim assumes no uplift: SRA inflows can lift prices while they last but lower expected returns afterward. SRA balances are projected at 4% real (2% stress, 6% optimistic) [estimate].",
+    ],
   },
   {
     key: "retirement", label: "Retirement NPV", unit: "$K", showdown: true,
@@ -309,23 +322,17 @@ export const SCOREBOARD = [
   // ── Fiscal-chart-only metrics (not part of the 22-metric scoreboard) ──
   {
     key: "healthcare_cost", label: "Healthcare Cost per Family", unit: "$K", invert: true, showdown: false,
-    today: r1(KFF_2025_FAMILY_PREMIUM_K), source: "kff",
-    baselineLabel: "Status Quo (KFF 2025 × CMS NHE growth)",
+    today: r1(KFF_2026_FAMILY_PREMIUM_K), source: "kff",
+    baselineLabel: "Status Quo (KFF 2026 × CMS employer-plan growth)",
     values: {
       cbo: { yr1: healthcareCostSQ(1), yr5: healthcareCostSQ(5), yr10: healthcareCostSQ(10), yr15: healthcareCostSQ(15), yr20: healthcareCostSQ(20) },
       gop: f4(32, 42, 55, 71), dem: f4(36, 44, 52, 60), lib: f4(30, 33, 36, 40), soc: f4(40, 35, 30, 25),
-      rcl: f4(null, null, null, null),
+      rcl: f4(34.8, 42.7, 53.3, 66.7),
     },
-    pending: {
-      "rcl.yr5": "recompute from the stated mechanism",
-      "rcl.yr10": "recompute from the stated mechanism",
-      "rcl.yr15": "recompute from the stated mechanism",
-      "rcl.yr20": "recompute from the stated mechanism",
-    },
-    tags: { cbo: "estimate: 5.8%/yr CMS NHE growth" },
+    tags: { cbo: "estimate: 4.57%/yr CMS employer-plan spending per enrollee", rcl: "estimate: lever model, 87.5% pass-through to premiums (CBO)" },
     notes: [
-      "Today $27.0K = average total family premium, employer + worker (KFF 2025: $26,993; worker share $6,850) [primary]. Status quo grows at the CMS NHE 2024–33 average of 5.8%/yr → $83.4K at Year 20 [estimate].",
-      "The chapter's own 30–40% reduction on the status-quo path gives about $50–58K at Year 20 [estimate]; measured levers alone give about $78–81K [estimate].",
+      "Today $28.3K = average total family premium, employer + worker (KFF 2026: $28,303; worker share $7,471) [primary]. Status quo grows at CMS projected employer-plan spending per enrollee, 4.57%/yr 2026–34, held after 2034 → $69.2K at Year 20 [estimate].",
+      "Reclaim = lever model: premiums about 3.4% below the status quo at Year 10 and 3.6% at Year 20 (range 1.0% to 6.9%) [estimate]. The worker share falls in proportion; out-of-pocket costs fall about as much as allowed prices do.",
     ],
   },
   {
@@ -342,10 +349,10 @@ export const SCOREBOARD = [
   },
   {
     key: "inflation", label: "Inflation (CPI-U)", unit: "%", invert: true, showdown: false,
-    today: 2.9, source: "cbo", baselineLabel: "Status Quo (CBO)",
+    today: 3.7, source: "cbo", baselineLabel: "Status Quo (CBO)",
     values: {
       cbo: h5(2.5, 2.3, 2.3, null, null), gop: f4(2.5, 2.4, 2.3, 2.3), dem: f4(3.2, 3.0, 2.8, 2.7),
-      lib: f4(2.0, 1.8, 1.6, 1.5), soc: f4(4.5, 4.0, 3.5, 3.0), rcl: f4(1.6, 1.4, 1.2, 1.0),
+      lib: f4(2.0, 1.8, 1.6, 1.5), soc: f4(4.5, 4.0, 3.5, 3.0), rcl: f4(1.3, 1.3, 1.3, 1.3),
     },
     pending: {
       "cbo.yr15": "CBO long-term CPI-U",
@@ -357,11 +364,18 @@ export const SCOREBOARD = [
     key: "housing_pti", label: "Housing Price-to-Income", unit: "x", invert: true, showdown: false,
     today: 4.7, source: "jchs", baselineLabel: "Status Quo (JCHS)",
     values: {
-      cbo: f4(5.8, 6.1, 6.3, 6.5), gop: f4(5.5, 5.4, 5.3, 5.2), dem: f4(5.7, 5.8, 5.7, 5.5),
-      lib: f4(4.8, 4.0, 3.6, 3.3), soc: f4(5.4, 5.0, 4.8, 4.5), rcl: f4(4.8, 4.2, 3.8, 3.5),
+      cbo: f4(4.7, 4.7, null, null), gop: f4(null, null, null, null), dem: f4(null, null, null, null),
+      lib: f4(null, null, null, null), soc: f4(null, null, null, null), rcl: f4(4.7, 4.7, null, null),
     },
+    pending: {
+      "cbo.yr15": "CBO projects 10 years only", "cbo.yr20": "CBO projects 10 years only",
+      "rcl.yr15": "scored housing model", "rcl.yr20": "scored housing model",
+      ...Object.fromEntries(["gop", "dem", "lib", "soc"].flatMap((p) => ["yr5", "yr10", "yr15", "yr20"].map((h) => [`${p}.${h}`, "no scored projection"]))),
+    },
+    tags: { cbo: "estimate: CBO FHFA HPI ÷ CBO personal income per household", rcl: "estimate: evidence range 4.6–5.0x at Yr 10" },
     notes: [
-      "Today 4.7x (2025, JCHS) [primary]; 3.2x average in the 1990s. The Yr 5–20 status-quo and party paths are the deck's hand-typed values (drawn from the former 5.5x base) and remain unscored.",
+      "Today 4.7x (2025, JCHS) [primary]; 3.2x average in the 1990s. Status quo: CBO Feb 2026 FHFA house-price index +41.4% and personal income per household +40.6% over 2026–36 keep the ratio at about 4.7x [estimate].",
+      "Reclaim Yr 10: central 4.7x, range 4.6–5.0x; the levers mainly lower payments (P&I on a median home about 30% of income vs 33% status quo) [estimate]. Party paths were hand-typed deck values with no model and are withheld under the same standard.",
     ],
   },
 ];

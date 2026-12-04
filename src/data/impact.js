@@ -36,12 +36,12 @@ export const IMPACT_STATS = [
     },
   },
   {
-    l: "Total annual advantage — $85K family of four",
+    l: "Net yearly change vs the CBO baseline — typical family (middle fifth, about $91K income) [estimate]",
     byHorizon: {
-      yr1:  { v: "+$22,310",  s: "$12,577 discretionary today (15% of earnings) jumps to $33,005 in Year 1. Unified SRA: $19,464 (Tier 1 + Tier 2 + match)." },
-      yr5:  { v: "+$44,857",  s: "Reclaim discretionary $46,632 vs Status Quo $5,765. Unified SRA: $122,073." },
-      yr10: { v: "+$74,207",  s: "Reclaim discretionary $61,785 vs Status Quo −$2,509 (status quo families going underwater). Unified SRA: $328,815." },
-      yr20: { v: "+$147,077", s: "Reclaim discretionary $92,487 (63% of earnings) vs Status Quo −$24,908. Unified SRA: $1,146,061 — 3.2× Social Security present value." },
+      yr1:  { v: "Model pending", s: "The FCT, Survival Deduction and per-child deduction start in Year 2 and the Legacy-and-Floor Charge in Year 5; Year 1 is not modeled yet [model pending]." },
+      yr5:  { v: "Model pending", s: "Year 5 is when the Legacy-and-Floor Charge starts; the household model covers Years 10 and 20 [model pending]." },
+      yr10: { v: "About even (−$2,700 to +$3,300)", s: "2026 dollars vs CBO: federal taxes up $3,500 (FCT and Legacy-and-Floor Charge, after the Survival Deduction and the wage exemption), after-tax wages +$3,200, worker health premium +$300. A family buying the median home that year also pays about $3,300 less a year on the mortgage. Retirement-account balances are owned savings and not counted [estimate]." },
+      yr20: { v: "+$4,900/yr (+$600 to +$10,200)", s: "2026 dollars vs CBO: federal taxes up $300, after-tax wages +$4,800, worker health premium +$400. Housing at Year 20 is not modeled yet. Retirement-account balances are owned savings and not counted [estimate]." },
     },
   },
   {
@@ -52,25 +52,25 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus timing is set by the scored model [PENDING: scored fiscal model]." },
-      yr5:  { v: "88–96%",  s: "vs CBO 107% baseline. Architecture pulls debt below 100% of GDP for the first time." },
-      yr10: { v: "75–88%",  s: "vs CBO 115% baseline." },
-      yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF paying about $21B/yr (estimate)." },
+      yr1:  { v: "101–102%", s: "vs CBO 102% baseline. Per Ch 15, surplus timing is set by the scored model [PENDING: scored fiscal model]." },
+      yr5:  { v: "100–112%",  s: "vs CBO 110% baseline. The Legacy-and-Floor Charge (Ch 32) starts this year and does most of the early work [estimate]." },
+      yr10: { v: "93–103%",  s: "vs CBO 120% baseline; full range 83–119% [estimate]." },
+      yr20: { v: "76–110%",  s: "vs CBO 145% baseline. Deficit about 0–2% of GDP if the cap is enforced, about 4% on identified savings alone [estimate]. SWF paying about $21B/yr (estimate)." },
     },
   },
   {
     l: "Cost-of-living index (today = 100)",
     byHorizon: {
-      yr1:  { v: "83–90", s: "vs CBO 100. Architecture beginning. Survival Deduction + CDCTC hit immediately." },
-      yr5:  { v: "70–80", s: "vs CBO 105–110. Healthcare admin reforms cutting costs. Energy / housing trajectories compounding." },
-      yr10: { v: "50–62", s: "vs CBO 110–118. Healthcare 18%→14.5–16% of GDP. Status quo families going underwater on necessities." },
-      yr20: { v: "42–52", s: "vs CBO 118–130. Healthcare 13–15% of GDP. Energy −35–45%. Childcare −35–50%. Housing affordability +25–40%." },
+      yr1:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Architecture beginning. Survival Deduction + CDCTC hit immediately." },
+      yr5:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Healthcare admin reforms cutting costs. Energy / housing trajectories compounding." },
+      yr10: { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Healthcare about 20.3% of GDP vs 21.1% on the CMS path [estimate]. Status quo families going underwater on necessities." },
+      yr20: { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Healthcare 13–15% of GDP is a target (needs a 27–34% cut). Energy −35–45%. Childcare −35–50%. Housing: mortgage payment on a median home about 30% of income by Year 10 vs 33% status quo [estimate]." },
     },
   },
   {
-    v: "$400–700B",
-    l: "Recoverable federal waste — already documented",
-    s: "Federal spending phased from 24% of GDP to 15% long-term. Reallocation, not austerity.",
+    v: "$60–160B",
+    l: "Realistically recoverable federal waste a year [estimate]",
+    s: "GAO counts $186B in improper payments (FY2025). Spending capped at 20% of GDP by Year 10, 18% target by Year 20 — the cap, not waste recovery, does most of the work.",
   },
   {
     l: "Poverty rate — Reclaim trajectory",
@@ -84,10 +84,10 @@ export const IMPACT_STATS = [
   {
     l: "Freedom Index — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "60–68", s: "vs CBO 50. Trust in Govt: 22–28% (vs 20% CBO). Anti-corruption + transparency landing." },
-      yr5:  { v: "68–76", s: "vs CBO 50. Trust in Govt: 30–42% (vs 20% CBO). Privacy, licensing, and structural reforms compounding." },
-      yr10: { v: "75–85", s: "vs CBO 48. Trust in Govt: 38–52%. Population Branch + VoNC + jury reforms operative." },
-      yr20: { v: "82–92", s: "vs CBO 45. Trust in Govt: 45–60%. LFPR: 64.5–66%. Real wages: +4.0–6.0% sustained." },
+      yr1:  { v: "60–68", s: "vs CBO 50. Trust in Govt (Pew measure): 17–21% (17% today). Anti-corruption + transparency landing." },
+      yr5:  { v: "68–76", s: "vs CBO 50. Trust in Govt (Pew measure): 17–24% vs 17–18% status quo. Privacy, licensing, and structural reforms compounding." },
+      yr10: { v: "75–85", s: "vs CBO 48. Trust in Govt (Pew measure): 17–29%, up to 39% with a strong economy. Population Branch + VoNC + jury reforms operative." },
+      yr20: { v: "82–92", s: "vs CBO 45. Trust in Govt (Pew measure): 17–29%, up to 35% with a strong economy. LFPR: 64.5–66%. Real wages: about +28% over 20 years vs CBO +14.6% [estimate]." },
     },
   },
 ];
@@ -105,7 +105,7 @@ export const TICKER_FACTS = [
   "Personal data is your property. Mandatory compensation when it generates commercial value.",
   "Your Sovereign Retirement Account: 12.4% payroll tax — invested in markets, owned by you",
   "Pentagon audit compliance — with consequences. 17/day veteran suicide rate cut by half.",
-  "$400–700 billion per year in recoverable federal waste — already documented by GAO",
+  "GAO documents $186 billion in improper payments (FY2025); Reclaim counts $60–160 billion a year as realistically recoverable [estimate]",
   "Sovereign Wealth Fund seeded from royalties, spectrum, asset sales and audited surplus (about $23B/yr). By Year 20: about $685B (2026 $), paying about $21B/yr (estimate).",
   "Underground power in all new development. Self-healing roads. PFAS destruction at scale.",
   "Right to repair: you bought it, you own it, you fix it.",
