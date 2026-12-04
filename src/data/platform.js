@@ -50,7 +50,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "6",
         title: "National Vote of No Confidence & Constituent Recall",
-        body: "Two levels: constituents can recall their direct representative with a 60% district vote and trigger a special election in 90 days. Or the nuclear option — a national 65% supermajority (55% turnout floor) triggers phased dissolution and replacement of the entire executive and legislative branches over twelve months. Your representative works for you. If they stop, you fire them.",
+        body: "Two levels: constituents can recall their direct representative with a 60% district vote and trigger a special election in 90 days. Or the nuclear option — a national vote carried by 60% of votes cast and at least 33% of registered voters triggers dissolution of the entire executive and legislative branches, with caretakers under hard limits and one national election within 90 days. Your representative works for you. If they stop, you fire them.",
         tag: "48% • Tier 4",
       },
       {
@@ -80,7 +80,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "11",
         title: "Government Efficiency — The Obligation Doctrine",
-        body: "The Quarter-Dollar Doctrine. Federal spending phased toward 15% of GDP through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits, lifecycle economics, consultant dependency reduced.",
+        body: "The Quarter-Dollar Doctrine. Federal spending capped by law (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits, lifecycle economics, consultant dependency reduced.",
         tag: "66% • Tier 2",
       },
       {
@@ -360,13 +360,13 @@ export const PLATFORM_PARTS = [
       {
         ch: "49",
         title: "Reproductive Rights & Bodily Sovereignty",
-        body: "Federal floor: 12-week elective access, grounded in developmental neuroscience. Medical necessity protected after. States may expand but not restrict below. Federal adoption pathway with capped fees and counseling.",
+        body: "Federal floor: first-trimester elective access (through 13 weeks 6 days from the last menstrual period), with the neuroscience consistent with but not determinative of the line. Medical necessity (reasonable-physician standard) and fatal or severe fetal-anomaly grounds protected after. States may expand but not restrict below. Foster-adoption credit made refundable; agency fee and outcome reporting instead of fee caps; birth-parent counseling.",
         tag: "58% • Tier 3",
       },
       {
         ch: "50",
         title: "Government Liability & Qualified Immunity Abolition",
-        body: "Qualified immunity abolished. Misconduct settlements paid from the offending department's budget. Officer professional liability insurance — uninsurable becomes unemployable. Union co-liability for shielding bad actors.",
+        body: "Qualified immunity barred by statute for state, local and federal officers. Misconduct settlements charged to the offending department's budget with no backfilling — no mid-year top-ups, no settlement bonds, every payout published. Officer professional liability insurance — uninsurable becomes unemployable. Union co-liability for shielding bad actors.",
         tag: "62% • Tier 2",
       },
       {

@@ -1314,7 +1314,7 @@ export function FiscalSection() {
             >
               <span style={{ color: T.gold }}># Year 20 fiscal target</span>
               <br />
-              spending = 15–17% of GDP
+              spending ≤ 20% of GDP (18% target)
               <br />
               deficit_to_gdp = −0.5%{" "}
               <span style={{ color: T.sage }}>(surplus)</span>

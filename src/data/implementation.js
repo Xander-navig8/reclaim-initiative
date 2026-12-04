@@ -64,7 +64,7 @@ export const HELPS = [
   },
   {
     group: "Every Taxpayer",
-    body: "Government that delivers more for less. Spending cut from 24% to 15% of GDP — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that's honest about tradeoffs (Ch 28).",
+    body: "Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that's honest about tradeoffs (Ch 28).",
     chapters: [11, 13, 15, 28],
   },
   {
@@ -99,9 +99,9 @@ export const THREATS = [
   },
   {
     group: "Federal Reserve Officials",
-    body: "Operating without public scrutiny, trading stocks while setting monetary policy, and distributing $16.1 trillion in secret lending during crises while American savers earn near-zero. Federal Reserve Reform (Ch 20) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
+    body: "Operating without public scrutiny, trading stocks while setting monetary policy, and distributing emergency lending that peaked at about $1.2 trillion outstanding ($16 trillion in cumulative transactions) in secret during crises while American savers earn near-zero. Federal Reserve Reform (Ch 20) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
     chapters: [19, 20],
-    extraction: "$16.1T secret lending",
+    extraction: "~$1.2T peak / $16T cumulative secret lending",
   },
   {
     group: "Corporate Executives & Too-Big-to-Fail Banks",
@@ -297,9 +297,9 @@ export const RECLAIMED = [
 // the platform has 56 since December 2026. Figures below were NOT recomputed.)
 export const DELIVERS = [
   {
-    v: "24% → 15%",
-    l: "Federal spending as share of GDP",
-    s: "$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment — without gutting services.",
+    v: "24% → 20% / 18%",
+    l: "Federal spending as share of GDP (20% ceiling by Year 10; 18% target by Year 20; 15% only once legacy Social Security is under 1% of GDP) [TO FILL — Xander to confirm, decision 1g]",
+    s: "$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment — without gutting services. [TO FILL — figure derived from the former 15% end-state; not recomputed]",
   },
   {
     v: "−30 to −40%",

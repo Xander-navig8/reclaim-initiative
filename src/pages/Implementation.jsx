@@ -910,7 +910,7 @@ function DeliversSection() {
         <SectionHead
           eyebrow="Engineering Targets"
           title="What 56 chapters deliver at full implementation."
-          intro="At full 20-year implementation, this platform projects spending from 24% to 15% of GDP, healthcare costs cut 30–40% through transparency and competition, $22.4 trillion in unfunded liabilities eliminated, and a path from $1.9 trillion annual deficit to structural surplus within a single two-term presidency. These aren't campaign promises. They're engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one."
+          intro="At full 20-year implementation, this platform projects spending from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP), healthcare costs cut 30–40% through transparency and competition, $22.4 trillion in unfunded liabilities eliminated, and a path from $1.9 trillion annual deficit to structural surplus within a single two-term presidency. These aren't campaign promises. They're engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one."
           accent={T.gold}
         />
 

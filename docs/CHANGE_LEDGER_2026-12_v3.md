@@ -294,3 +294,83 @@ dollar demand" → "supply-chain resilience … 1%-a-year price-level path".
 - Reported, not changed: the "$0.80" sentence ending Ch 18 `[TO FILL — Xander]`; "$8 billion per
   day" appears twice in Ch 28 (National Debt), outside S204's scope; the 2% price-level path of
   S279 / Idea 201 (Ch 20, not approved) differs from S204's 1% `[TO FILL — Xander]`.
+
+---
+
+## Task 10 — Ch 49 package (S258–S264)
+
+All snapshot strings matched. Paste-ready S258/S259 sentences used verbatim. Built as DRAFT from the
+fix bullets (`[DRAFT FOR XANDER'S REVIEW]` badges): Philosophical Grounding (brainstem "consistent
+with, not determinative of"), Medical Necessity (Texas SB 31 standard), Fetal-Anomaly Ground (S260),
+Enforcement of the Floor (S261(b)/(c), 90-day cure notice, no new criminal penalties), Telehealth
+Choice of Law (S262), National Reporting (S263, $10–25M/yr `[estimate]`), Adoption Pathway (S264:
+refundable $17,280 foster-adoption credit, fee/outcome reporting instead of caps, no new matching
+system, ≤$0.58B/yr `[calculation]`). "$3–5 billion in annual disruption" removed and flagged `[TO FILL
+— Xander: label as unsourced instead?]`; "1–2 million families" / "~135,000" replaced by NCFA/AFCARS
+figures; "60–65%" → Gallup 69%; "Every European democracy" → S258(a) sentence. Every "12-week" /
+"12 weeks" hit on the site: Ch 49 (Policy Design ×3, Timeline, Metrics, Novelty, Opponents, How to
+Sell, State Authority ×2), Ch 51 Part VII summary ("12-week federal floor" → "first-trimester
+federal floor"), `platform.js` Ch 49 card (this repo's equivalent of the "Ch 56 Federal floor"
+string) — all changed; the only remaining "12 weeks" are the neuroscience "consistent with" clauses.
+"brainstem" appears only in those clauses. Ch 55 and Ch 56 bodies and the favorability nav entry
+carry no 12-week text. Gap rows N14/N28 untouched.
+
+## Task 11 — Ch 50: end qualified immunity (incl. federal officers), no backfilling (S266/S267)
+
+All snapshot strings matched. DRAFT bullets: "Same Standard as Everyone Else" (S266(a)/(b): §1983
+amended, federal officers covered, entity jointly liable with officer indemnified except bad faith,
+inflation-indexed cap on New Mexico's $2M base, capped bad-faith personal share decided by a neutral
+board), new "Why the Money Lever Comes With It" (N162), "Your Budget, Your Problem" (S267: no
+mid-year top-ups or settlement bonds; one catastrophic judgment above 2% amortized over 5 years from
+the department's own budget; quarterly publication with officers named and repeat flags; Byrne-JAG/
+COPS condition; states follow). "30–50%" restated as a target measured by the published data (N164).
+Current Problem and Novelty corrected per N161 (25 departments, Chicago backfills, about half of
+agencies contribute). Economic Impact notes federal payouts rise with no estimate. Cards:
+`platform.js`, `GovernmentTrust.jsx`. `[TO FILL — Xander]`: the existing Professional Liability
+Insurance and Union Co-Liability items vs S266's indemnification rule (N163 not in the pick).
+Ideas 192/193 (S268/S269) not built.
+
+## Task 12 — Ch 22 and Ch 20 fact corrections (S274, S278, S86(a))
+
+All snapshot strings matched. Ch 22 Current Problem rewritten with the four S274 sentences; AIG
+$165M kept. Ch 20 Current Problem rewritten with S278 ($6.73T; $229.9B deferred asset, H.4.1 Nov 25
+2026; $150–190B/yr interest; BTFP $168B / $9.0B repaid; 1-year disclosure already law; "a GAO audit
+and market-value collateral" without the S86(b) design) and the S86(a) add-on ("peak about $1.2T
+outstanding; $16T cumulative") with `[TO FILL — Xander: S86(a) was not named in his pick; confirm]`,
+`[TO FILL — re-check H.4.1 on the build date]`, `[TO FILL — confirm the ~20% of GDP]`. The same
+"$16.1T" figure also lived in Ch 20's How to Sell and Emergency Lending Reform items, the Part III
+summary table row (both copies), the Ch 55 Federal Reserve Officials line (body + `implementation.js`
+card + its `extraction` label) and the `Fiscal.jsx` Ch 20 hub card — all changed to the S86(a)
+wording. Verify: zero hits for "$242 billion", "$16.1 trillion", "$16.1T", "96% of free cash flow".
+
+## Task 13 — spending cap, staged targets (S123 / S130 / S131; decision 1g unticked → option 1)
+
+Steps built everywhere: at most 20% of GDP by Year 10; a ceiling of 20% and a target of 18% by Year
+20; 15% only once legacy Social Security outlays fall below 1% of GDP. `[TO FILL — Xander to confirm
+(decision 1g). Override: S123 as written, Year 20 at most 18%]` on the Ch 11 Spending Cap paragraph
+and the Ch 56 DELIVERS card. Changed: Ch 11 (Spending Cap DRAFT sentence from the spec, Phase 3,
+Phase 4, The Math, Novelty — the "15–18% of GDP from 1950–2000" claim replaced with S123's 1992–2000
+precedent and flagged `[TO FILL]`), Ch 15 (Phase 4 "15–17%"; S123 reporting sentence added to
+Metrics), Ch 1 (principle 8), Ch 2 (guardrail bullet), Ch 3 (Quarter-Dollar line; "15% GDP target is
+binding"), Ch 55 Every Taxpayer (body + card), Ch 56 (What 56 Chapters Deliver; Novelty) and the
+`implementation.js` DELIVERS card ("24% → 20% / 18%"), `Implementation.jsx` intro, `platform.js` and
+`Fiscal.jsx` Ch 11 cards, the Year-20 code blocks in `Analysis.jsx` and `Fiscal.jsx`
+("spending = 15–17% of GDP" → "≤ 20% of GDP (18% target)"), `analysis.js` debt note. Not changed and
+reported: the Ch 56 "$2.2–2.5 trillion reallocated" figure (derived from the former 15% end-state;
+flagged `[TO FILL]`, not recomputed — no table to recompute it from); Ch 15 Bucket 3 "toward 18–19%
+of GDP" (consistent with the 18% target); Ch 18's Swiss debt-brake sentence (names no percentage; the
+three steps were not added). Swiss compensation account (P18/P21) not built `[TO FILL — Xander]`.
+
+## Task 14 — Ch 6: approval quorum and constructive no-confidence vote (S270 / S271)
+
+All snapshot strings matched. DRAFT: Objective; Stage 2 rule (yes ≥ 60% of votes cast AND ≥ 33% of
+registered voters, or the winning presidential candidate's last vote total, whichever is higher;
+fixed national date, mail voting; 10%/120-day petition kept); "The Twelve-Month Phased Transition"
+→ "The 90-Day Constructive Transition" with four S271 bullets (caretaker limits; day-45 primaries;
+day-90 general election; unexpired terms; no Transition Authority Commission; $3.2B vs $8B
+`[estimate; S271]`); both Safeguards bullets; How to Sell ("virtually impossible to abuse" removed);
+Cross-Partisan "65% threshold" sentence; Novelty "twelve-month" phrase; Metrics. Sections changed:
+Objective, Policy Design (Stage 2, transition heading, 6 timeline bullets → 4, 2 safeguards), Metrics,
+Novelty, How to Sell, Cross-Partisan Appeal. Cards: `platform.js`, `GovernmentTrust.jsx`, the Ch 6
+nav crossPartisan copies in `favorability.js`; Ch 3's summary line "via 65% national supermajority"
+also updated. Favorability table unchanged. S272/S273/N169 not built; S47 superseded by S270.

@@ -256,7 +256,7 @@ export const FISCAL_METRICS = {
       soc: "Socialist 188%",
     },
     note:
-      "Sources: SHOWDOWN Debt-to-GDP per horizon (How_Reclaim_Delivers V14, Full Scoreboard). Reclaim Yr-20 target: spending 15–17% of GDP, deficit_to_gdp −0.5% (surplus), interest savings $40–50B per $1T paid down.",
+      "Sources: SHOWDOWN Debt-to-GDP per horizon (How_Reclaim_Delivers V14, Full Scoreboard). Reclaim Yr-20 target: spending ≤ 20% of GDP (18% target; 15% only once legacy Social Security is under 1% of GDP), deficit_to_gdp −0.5% (surplus), interest savings $40–50B per $1T paid down.",
   },
   healthcare: {
     key: "healthcare",
