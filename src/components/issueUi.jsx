@@ -140,7 +140,17 @@ export function FootnoteRefs({ nums, prefix = "src" }) {
           href={`#${prefix}-${n}`}
           className="is-link"
           aria-label={`Source ${n}`}
-          style={{ fontFamily: T.fontMono, fontSize: 11, fontWeight: 700, marginLeft: i ? 3 : 0 }}
+          style={{
+            fontFamily: T.fontMono,
+            fontSize: 11,
+            fontWeight: 700,
+            marginLeft: i ? 3 : 0,
+            // Enlarge the hit area without moving the text (inline-link exception
+            // to the 44 px rule, but keep it comfortably tappable).
+            padding: "12px 4px",
+            margin: `-12px ${i ? 0 : -4}px -12px ${i ? 0 : -4}px`,
+            display: "inline-block",
+          }}
         >
           [{n}]
         </a>
@@ -157,7 +167,7 @@ export function ChapterChip({ ch, title, role }) {
   const draft = isDraftChapter(ch);
   const label = (
     <>
-      <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.gold }}>Ch {ch}</span>
+      <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.gold, whiteSpace: "nowrap" }}>Ch {ch}</span>
       {title && <span style={{ color: T.text }}>{title}</span>}
       {role === "primary" && (
         <span style={{ fontFamily: T.fontMono, fontSize: 9, letterSpacing: "0.12em", color: T.muted, textTransform: "uppercase" }}>

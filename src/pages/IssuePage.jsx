@@ -75,7 +75,7 @@ export default function IssuePage() {
           <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
             <span>Last verified: {verified}</span>
             {issue.topicPage && (
-              <Link to={issue.topicPage} className="is-link">
+              <Link to={issue.topicPage} className="is-link" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
                 See the related impact page →
               </Link>
             )}

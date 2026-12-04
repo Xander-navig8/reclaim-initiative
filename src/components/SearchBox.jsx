@@ -560,7 +560,7 @@ export function NavSearch() {
         aria-haspopup="dialog"
         aria-expanded={sheetOpen}
         onClick={() => setSheetOpen(true)}
-        style={iconBtn}
+        style={{ ...iconBtn, display: undefined }}
       >
         <SearchGlyph size={18} />
       </button>

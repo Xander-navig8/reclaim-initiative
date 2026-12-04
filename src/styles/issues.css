@@ -135,7 +135,7 @@
 
 .is-sticky-head {
   position: sticky;
-  top: 72px;
+  top: 80px;
   z-index: 2;
 }
 

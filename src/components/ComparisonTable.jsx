@@ -363,8 +363,8 @@ function ColumnSection({ issue, col, footnotes, headingLevel, sticky }) {
   const H = `h${Math.min(6, headingLevel)}`;
   const surface = columnSurface(col, "head");
   return (
-    <section aria-label={COLUMN_LABELS[col]} style={{ borderRadius: 8, overflow: "hidden", border: `1px solid ${col === "reclaim" ? T.border : SLATE.border}` }}>
-      <div className={sticky ? "is-sticky-head" : undefined} style={{ padding: "14px 16px 12px", ...surface, borderRight: "none" }}>
+    <section aria-label={COLUMN_LABELS[col]} style={{ borderRadius: 8, border: `1px solid ${col === "reclaim" ? T.border : SLATE.border}` }}>
+      <div className={sticky ? "is-sticky-head" : undefined} style={{ padding: "14px 16px 12px", ...surface, borderRight: "none", borderTopLeftRadius: 8, borderTopRightRadius: 8 }}>
         <ColumnHeader issue={issue} col={col} as={H} />
       </div>
       <div style={{ ...columnSurface(col, "last"), borderRight: "none", padding: "4px 16px 16px" }}>
