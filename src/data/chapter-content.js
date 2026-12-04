@@ -1690,7 +1690,7 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds. Democrats: 60% support. Tax-free necessities is the most progressive tax reform in American history. No sales tax on groceries, medicine, or childcare. The Survival Deduction is worth $28–57K. Bottom quintiles see the largest effective rate reduction. Independents: 70% support. Simpler, fairer, and generates surplus. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
+          "Republicans: 68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds. Democrats: 60% support. Tax-free necessities is the most progressive tax reform in American history. No sales tax on groceries, medicine, or childcare. The Survival Deduction is worth $28–57K, plus a per-child amount [TO FILL — recalculate]. Bottom quintiles see the largest effective rate reduction. Independents: 70% support. Simpler, fairer, and generates surplus. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
         ]
       }
     ]
@@ -2206,7 +2206,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Airlines spent 96% on buybacks, then asked for $54B. Under this framework, they wouldn’t qualify. Stabilization is earned, not entitled. If you extracted during good times, you’re on your own during bad times."
+          "Airlines got $54B in payroll support (about $140k per claimed job). Under this framework, they wouldn’t qualify. Stabilization is earned, not entitled. If you extracted during good times, you’re on your own during bad times."
         ]
       },
       {
@@ -4580,7 +4580,7 @@ export const CHAPTERS = [
           "• Pro-choice majority (69% support first-trimester legal access, Gallup)",
           "• Bodily autonomy libertarians (consistent with platform principle)",
           "• Women in restrictive states (federal floor guarantees access)",
-          "• Adoptive families (streamlined matching, reduced costs)",
+          "• Adoptive families (refundable foster-adoption credit, transparent agency fees)",
           "• Medical professionals (consistent national standard) Who Opposes This",
           "• Pro-life religious conservatives (any legal access is unacceptable)",
           "• Anti-abortion advocacy organizations",
