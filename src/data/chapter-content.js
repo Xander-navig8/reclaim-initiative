@@ -1728,7 +1728,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Phase 1 (0–12 Months): Pay transparency legislation. Wage theft enforcement funding. Non-compete restriction. Portable benefits framework.",
           "• Phase 2 (1–3 Years): Full enforcement operational. Profit-sharing incentives deployed. Benefits bridge activated. Monopsony investigations.",
-          "• Phase 3 (3–10 Years): Structural wage-productivity realignment. +10–18% real cumulative wage growth. CEO-to-worker ratios compressing toward 50–100:1."
+          "• Phase 3 (3–10 Years): Structural wage-productivity realignment. +10–18% real cumulative wage growth [TO FILL — unscored Reclaim projection; CBO’s Feb 2026 baseline implies about +7.2% real over 10 years (projections audit P32)]. CEO-to-worker ratios compressing toward 50–100:1."
         ]
       },
       {
@@ -2766,7 +2766,7 @@ export const CHAPTERS = [
           "Part III’s Structural Contribution",
           "• Builds deficit-closing capacity of $1.05–2.15T a year against a $1.85T FY2026 deficit, with surplus timing set by the scored model [TO FILL — pending scored fiscal model]",
           "• Redesigns federal revenue to generate more while cutting effective income tax rates",
-          "• Creates structural conditions for 10–18% real cumulative wage growth over 10 years",
+          "• Creates structural conditions for 10–18% real cumulative wage growth over 10 years [TO FILL — unscored Reclaim projection; CBO’s Feb 2026 baseline implies about +7.2% real over 10 years (projections audit P32)]",
           "• Stabilizes housing markets and improves labor mobility through portable mortgages",
           "• Eliminates $1,382/yr per family in hidden corporate debt costs",
           "• Establishes constitutional protection for tax-free necessities",
