@@ -51,6 +51,7 @@ import {
 import {
   PATH_TO_SURPLUS_INTRO,
   PATH_TO_SURPLUS_TITLE,
+  PATH_TO_SURPLUS_TEXT,
   FISCAL_ILLUSTRATION,
   SWF_LINE,
   YR15_FOOTNOTE,
@@ -582,7 +583,7 @@ export const ANALYSIS_HEADLINE_STATS = [
   {
     v: `${Math.round(100 - REF_BURDEN.rcl[4])}%`,
     l: `Cost-of-living burden reduction over 20 years — essential costs as a share of income, $85K family (Today = 100 → ${Math.round(REF_BURDEN.rcl[4])}) [estimate; unscored]`,
-    s: `Debt path pending the scored v3 model (illustration: about ${Math.round(cellValue(metricByKey("debt"), "rcl", "yr20"))}% of GDP at Year 20 [estimate]). Poverty is halved (Reclaim projection, unscored). Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
+    s: `${PATH_TO_SURPLUS_TEXT} Debt illustration: about ${Math.round(cellValue(metricByKey("debt"), "rcl", "yr20"))}% of GDP at Year 20 [estimate]. Poverty is halved (Reclaim projection, unscored). Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
   },
   {
     v: "$1.42T/yr",

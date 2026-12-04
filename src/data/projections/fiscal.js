@@ -93,7 +93,8 @@ export const FISCAL_TARGET_LINES = {
 };
 
 // ---- DRAFT strings that quote the fiscal path ----------------------------
-export const PATH_TO_SURPLUS_TITLE = `Path to surplus: capacity at maturity ${CAPACITY_RANGE_T} a year ${MARK.estimate} against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path pending the scored v3 model. ${MARK.draft}`;
+export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity at maturity ${CAPACITY_RANGE_T} a year ${MARK.estimate} against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path pending the scored v3 model.`;
+export const PATH_TO_SURPLUS_TITLE = `${PATH_TO_SURPLUS_TEXT} ${MARK.draft}`;
 
 export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, so surplus depends on the spending cap and the scored model. ${MARK.draft}`;
 
