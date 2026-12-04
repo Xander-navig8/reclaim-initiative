@@ -338,7 +338,7 @@ export const SPINE = [
   {
     n: "4",
     title: "The Economic Engine",
-    body: "Inflation reverses through spending discipline, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion.",
+    body: "Prices held to a published 1%-a-year path through spending discipline, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion; tariff revenue goes to deficit reduction.",
   },
   {
     n: "5",
