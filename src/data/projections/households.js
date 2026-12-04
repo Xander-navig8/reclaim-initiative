@@ -13,11 +13,14 @@ import { MARK } from "./sources.js";
 export const HOUSEHOLD_HORIZONS = ["Today", "Yr 1", "Yr 5", "Yr 10", "Yr 20"];
 export const HOUSEHOLD_HORIZON_KEYS = ["today", "yr1", "yr5", "yr10", "yr20"];
 
-// Row added by the v3 build (Task 6, decision 1i): rate and payer are unset.
+// Row added by the v3 build (Task 6). Decision 6 (Dec 2026) set the charge:
+// two-part, about 3.5% of GDP from Year 5 falling to about 2% around 2070,
+// split worker/employer like today's payroll tax. The per-household dollar
+// amount still waits on the scored model, so the cell stays pending.
 export const LEGACY_CHARGE_ROW = {
   label: "Legacy-and-Floor Charge (Ch 32)",
   value: null,
-  pending: MARK.toFill("rate and who pays, decision 1i"),
+  pending: MARK.toFill("household amount pending scored model; two-part charge, about 3.5% of GDP from Year 5 falling to about 2%, split worker/employer (decision 6)"),
 };
 
 export const HOUSEHOLD_BASE = [

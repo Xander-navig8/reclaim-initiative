@@ -14,17 +14,22 @@ const fmt1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
 
 // ---- Ch 15 deficit-closing capacity (v3 Task 8 restatement) -------------
 // Bucket 1 (new & restructured revenue): old $426–583B, minus the old tariff
-// line ($140–180B), plus the restated tariff line ($38–120B). Buckets 2 and 3
-// are unchanged ($480–930B, $250–700B). Matches the v3 branch's Ch 15 text.
+// line ($140–180B), plus the restated tariff line ($38–120B). Bucket 2 (waste
+// recovery): old $480–930B minus the foreign-aid line ($50–75B), which under
+// "one dollar, one job" (decision 8, Dec 2026) funds veteran care (Ch 46/53)
+// and leaves the bucket total. Bucket 3 unchanged ($250–700B). Matches the
+// Ch 15 text.
 export const BUCKETS = (() => {
   const b1 = [426 - 140 + 38, 583 - 180 + 120];
-  const b2 = [480, 930];
+  const foreignAid = [50, 75];
+  const b2 = [480 - foreignAid[0], 930 - foreignAid[1]];
   const b3 = [250, 700];
   const combined = [b1[0] + b2[0] + b3[0], b1[1] + b2[1] + b3[1]];
   return {
     bucket1: b1,
     bucket2: b2,
     bucket3: b3,
+    foreignAidReassigned: foreignAid,
     combined,
     midpoint: (combined[0] + combined[1]) / 2,
     tariffRestated: [38, 120],
@@ -96,7 +101,7 @@ export const FISCAL_TARGET_LINES = {
 export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity at maturity ${CAPACITY_RANGE_T} a year ${MARK.estimate} against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path pending the scored v3 model.`;
 export const PATH_TO_SURPLUS_TITLE = `${PATH_TO_SURPLUS_TEXT} ${MARK.draft}`;
 
-export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, so surplus depends on the spending cap and the scored model. ${MARK.draft}`;
+export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B; foreign-aid savings of $${BUCKETS.foreignAidReassigned[0]}–${BUCKETS.foreignAidReassigned[1]}B assigned to veteran care and left out of Bucket 2]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, so surplus depends on the spending cap and the scored model. ${MARK.draft}`;
 
 export const FISCAL_CH15_CARD = `Three-bucket model — new revenue, waste recovery, structural growth — toward closing the ${FY2026_DEFICIT_T} deficit; path pending the scored v3 model. [DRAFT]`;
 

@@ -376,7 +376,7 @@ export const FISCAL_METRICS = {
     chapter: 16,
     yMin: -8,
     yMax: 8,
-    note: "Reclaim trajectory driven by the Survival Deduction (Ch 16), Federal Consumption Tax replacing income tax complexity (Ch 26), Sovereign Wealth Fund revenue reducing tax dependence (Ch 16), and regulatory compliance cost savings (Ch 9). The Legacy-and-Floor Charge (Ch 32) is not yet in the household tables [TO FILL — rate and who pays, decision 1i].",
+    note: "Reclaim trajectory driven by the Survival Deduction (Ch 16), Federal Consumption Tax replacing income tax complexity (Ch 26), Sovereign Wealth Fund revenue reducing tax dependence (Ch 16), and regulatory compliance cost savings (Ch 9). The two-part Legacy-and-Floor Charge (Ch 32; about 3.5% of GDP from Year 5, falling to about 2% around 2070, split worker/employer like today's payroll tax) is not yet in the household tables [TO FILL — household amount pending scored model].",
   }),
 };
 

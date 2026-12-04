@@ -208,7 +208,7 @@ test("5. household advantage = discretionary gap; Yr-20 tax label = sum of bars;
     const paid = bars.filter((r) => r.value > 0).reduce((s, r) => s + r.value, 0);
     const saved = -bars.filter((r) => r.value < 0).reduce((s, r) => s + r.value, 0);
     assert.equal(h.yr20Tax.net, `${sum < 0 ? "−" : "+"}$${Math.round(Math.abs(sum))}K (Paid $${Math.round(paid)}K · Saved $${Math.round(saved)}K)`);
-    assert.ok(h.yr20Tax.breakdown.some((r) => r.label === "Legacy-and-Floor Charge (Ch 32)" && r.value === null && /rate and who pays, decision 1i/.test(r.pending)), `${h.id} charge row`);
+    assert.ok(h.yr20Tax.breakdown.some((r) => r.label === "Legacy-and-Floor Charge (Ch 32)" && r.value === null && /household amount pending scored model; two-part charge, about 3\.5% of GDP from Year 5 falling to about 2%, split worker\/employer \(decision 6\)/.test(r.pending)), `${h.id} charge row`);
     const r20 = base.netWorthSeries.rcl[4];
     const s20 = base.netWorthSeries.sq[4];
     if (r20 == null || s20 == null) {
@@ -309,7 +309,7 @@ test("7. every [TO FILL] marker added by the brief is present in the data / page
     "[TO FILL — recompute at 4%/2%/6% real]",
     "[TO FILL — publish age, tier and rollover assumptions; Tier 1 is $0 before Year 5]",
     "[TO FILL — recompute]",
-    "[TO FILL — rate and who pays, decision 1i]",
+    "[TO FILL — household amount pending scored model]",
     "[TO FILL — amount pending score, Ch 16]",
     "[TO FILL — source]",
   ];
@@ -368,10 +368,12 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.equal(v("col", "cbo", "yr20"), 105.8);
   // Bucket arithmetic (Ch 15, v3 Task 8) and the DRAFT strings that quote it.
   assert.deepEqual(A.BUCKETS.bucket1, [324, 523]);
-  assert.deepEqual(A.BUCKETS.combined, [1054, 2153]);
-  assert.equal(A.CAPACITY_RANGE_T, "$1.05–2.15T");
-  assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("$1.05–2.15T a year [estimate] against a $1.85T FY2026 deficit that CBO projects at $3.1T by 2036"));
-  assert.ok(A.PATH_TO_SURPLUS_INTRO.includes("its midpoint ($1.60T) is below the $1.85T FY2026 deficit"));
+  // Decision 8 (Dec 2026): foreign-aid savings ($50–75B) fund veteran care and leave Bucket 2.
+  assert.deepEqual(A.BUCKETS.bucket2, [430, 855]);
+  assert.deepEqual(A.BUCKETS.combined, [1004, 2078]);
+  assert.equal(A.CAPACITY_RANGE_T, "$1.00–2.08T");
+  assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("$1.00–2.08T a year [estimate] against a $1.85T FY2026 deficit that CBO projects at $3.1T by 2036"));
+  assert.ok(A.PATH_TO_SURPLUS_INTRO.includes("its midpoint ($1.54T) is below the $1.85T FY2026 deficit"));
   assert.ok(A.PATH_TO_SURPLUS_TITLE.endsWith("[DRAFT FOR XANDER'S REVIEW]"));
   // Target boxes share one set of lines.
   assert.equal(A.FISCAL_TARGET_LINES.spending, "spending ≤ 20% of GDP (target 18%)");
