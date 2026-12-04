@@ -111,7 +111,7 @@ export const EXECUTIVE_SPINE = [
   {
     n: "4",
     title: "The Economic Engine",
-    body: "Inflation reverses through spending discipline, constrained money creation, retirement ownership, tariff-funded domestic investment, and productive capacity expansion — raising dollar demand without printing money.",
+    body: "Inflation reverses through spending discipline, constrained money creation, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion — raising dollar demand without printing money.",
   },
   {
     n: "5",

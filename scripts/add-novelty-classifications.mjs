@@ -51,7 +51,7 @@ const NOVELTY_PATCHES = {
   },
   31: {
     paragraphs: [
-      "Classification: Predominantly Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Chile 1981, Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a $1.42T/yr structural capital injection into U.S. markets via redirected payroll taxes, and (c) age-tier portfolio mandates with loan access and inheritance rights. The Sovereign Retirement Account architecture — solving the SS solvency gap while making every American a capital owner without touching anyone currently receiving benefits — has no enacted precedent worldwide.",
+      "Classification: Predominantly Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a $1.42T/yr structural capital injection into U.S. markets via redirected payroll taxes, and (c) age-tier portfolio mandates with loan access and inheritance rights. The Sovereign Retirement Account architecture — solving the SS solvency gap while making every American a capital owner without touching anyone currently receiving benefits — has no enacted precedent worldwide.",
     ],
   },
   32: {

@@ -306,7 +306,7 @@ export const CHAPTERS = [
           "• Departmental budget liability for lawsuit settlements — police brutality settlements come from the department budget, not the general fund",
           "• The Sovereign Retirement Account (SRA) — individually owned, market-invested retirement accounts replacing Social Security for workers under 30",
           "• The Invisible Surcharge elimination — seller-blind financing and corporate debt discipline requiring transparency on hidden cost pass-throughs",
-          "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff reinvestment, IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
+          "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff revenue (deficit reduction only), IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
           "• Tax-Free Necessities — constitutional-level protection exempting groceries, medicine, childcare, and basic utilities from all federal taxation",
           "• The Employer Raise Credit — making it cheaper for employers to give raises than to absorb turnover, through 1.10x deductions and tax-free profit sharing",
           "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 56 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
@@ -1500,7 +1500,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This chapter presents a comprehensive fiscal trajectory demonstrating how the Reclaim Initiative platform moves the United States from a $1.9 trillion annual deficit to a federal surplus within a single two-term presidency under midpoint assumptions, and achieves 60–70% deficit closure even under conservative projections. The analysis integrates every revenue, savings, and structural reform mechanism across the platform into a unified fiscal model benchmarked against the current CBO baseline."
+          "This chapter presents a comprehensive fiscal trajectory demonstrating how the Reclaim Initiative platform moves the United States from a $1.9 trillion annual deficit to a federal surplus within a single two-term presidency under midpoint assumptions, and achieves about 55% deficit closure even under conservative projections [recomputed after the Task 8 tariff restatement; was 60–70%]. The analysis integrates every revenue, savings, and structural reform mechanism across the platform into a unified fiscal model benchmarked against the current CBO baseline."
         ]
       },
       {
@@ -1512,8 +1512,8 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Bucket 1 — New & Restructured Revenue ($426–583B/yr at maturity)",
-          "• Tariff revenue net of existing baseline: $140–180B/yr",
+          "Bucket 1 — New & Restructured Revenue ($324–523B/yr at maturity) [recomputed from the table after the Task 8 tariff restatement; was $426–583B]",
+          "[DRAFT FOR XANDER'S REVIEW] • Tariff revenue net of existing baseline: $38–120B/yr [estimate; declining as imports are replaced; each tariff line sunsets after 5 years unless renewed; counted for deficit reduction only]",
           "• IRS tax gap recovery at 30–40% of $696B gap: $200–280B/yr",
           "• Vehicle-miles-traveled fee replacing gas tax: $33B/yr",
           "• Highway Trust Fund bailout elimination: $25–30B/yr",
@@ -1528,9 +1528,10 @@ export const CHAPTERS = [
           "• Military restraint savings redirected to readiness and veteran care: $50–100B/yr Bucket 3 — Structural Reduction & GDP Growth ($250–700B/yr)",
           "• Spending cap discipline driving reallocation toward 18–19% of GDP: $100–200B/yr",
           "• GDP growth revenue effect (each 1% additional = ~$150–200B): $150–300B/yr",
-          "• Interest savings as debt declines (Year 10+): $0–200B/yr Combined Deficit-Closing Capacity At full maturity: $1.16T–$2.21T per year (conservative to midpoint). Against a $1.9T deficit, midpoint projections achieve surplus. Conservative projections close 60–70% of the gap. Known Costs & Internal Tensions",
-          "• Social Security transition dual-system cost: $60–125B/yr for 24 years",
+          "• Interest savings as debt declines (Year 10+): $0–200B/yr Combined Deficit-Closing Capacity At full maturity: $1.05T–$2.15T per year (conservative to midpoint) [recomputed from the three bucket totals after the Task 8 tariff restatement; was $1.16T–$2.21T]. Against a $1.9T deficit, midpoint projections achieve surplus. Conservative projections close about 55% of the gap [recomputed: $1.05T ÷ $1.9T; was 60–70%]. Known Costs & Internal Tensions",
+          "[DRAFT FOR XANDER'S REVIEW] • Social Security transition cost: paid by a dedicated Legacy-and-Floor Charge of about 3% of GDP from Year 5 [estimate], shown separately from the revenue buckets (see Ch 32)",
           "• Tariff consumer impact: $1,000–2,100/household for 2–4 years (temporary)",
+          "[DRAFT FOR XANDER'S REVIEW] • One dollar, one job: a source-and-use register is published with each budget, every dedicated revenue stream is assigned to exactly one use, and a double assignment is a point of order. Tariff revenue is booked for deficit reduction only, restated at $38–120B/yr with a glide-down as imports are replaced and a 5-year sunset for each tariff line; any tariff the budget relies on is enacted by statute, and receipts under active legal challenge are booked net of a litigation reserve. [TO FILL — Xander: decision 1f, the one job for tariff revenue; deficit reduction is the study assistant's choice.]",
           "• Transparency infrastructure: $10–20B one-time",
           "• Nuclear fleet deployment: $40–80B/yr for 15–20 years (self-liquidating through energy savings) Phased Trajectory Phase 1 (Years 1–2): Foundation. Revenue mechanisms enacted and beginning collection. Spending cap framework established. $300–500B in deficit reduction. Phase 2 (Years 3–5): Acceleration. Tax gap enforcement, tariff revenue, fraud recovery reaching scale. $800B–$1.3T deficit reduction. Midpoint approaches breakeven. Phase 3 (Years 5–10): Crossover. Full reform maturity. Conservative achieves breakeven; midpoint generates $350B–$1T+ surplus. Phase 4 (Years 10–20): Acceleration & debt paydown. Revenue reaches $8–10T. Spending holds at 15–17% of much larger GDP. Projected annual surplus: $500B–$2.5T."
         ]
@@ -1622,7 +1623,7 @@ export const CHAPTERS = [
           "I.",
           "The Survival Deduction Replaces the standard deduction with a universal deduction covering the actual cost of survival: housing, food, healthcare, childcare, transportation, and utilities. Estimated $28–57K per household depending on geography and family size. The logic is simple: businesses deduct necessary operating expenses before calculating taxable profit — rent, utilities, supplies, insurance. Individuals should get the same treatment. The cost of keeping yourself alive and employable is not discretionary income — it is a necessary personal expense, and it should be written off the same way a business writes off its operating costs. No American pays federal income tax on the cost of staying alive. II.",
           "Federal Consumption Tax (FCT) Tier 1 (Survival — 0%): Groceries, medicine, childcare, basic utilities, healthcare. Tier 2 (Standard — 9%): All non-necessity goods and services. Tier 3 (Vice/Harm — 18–25%): Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles. Tier 4 (Luxury — 25% cap): Supercars, yachts, private jets, jewelry over $10K. Collection through existing state sales tax infrastructure. No new bureaucracy. IRS receives aggregate totals only — no itemized purchase data. III.",
-          "Strategic Tariff Revenue $140–180B/yr net revenue from strategic tariffs on offshore labor displacing U.S. capacity. Revenue automatically reinvested into domestic production — cannot be diverted to general spending. IV.",
+          "[DRAFT FOR XANDER'S REVIEW] Strategic Tariff Revenue (deficit reduction only; see Ch 15): net revenue from strategic tariffs is counted once, in the budget, and is not dedicated to any other use. IV.",
           "IRS Tax Gap Recovery $200–280B/yr through transparency mandates, digital ledgers, and whistleblower incentives targeting 30–40% of the $696B gap. V. Citizen-Directed Tax Allocation Each taxpayer allocates a defined portion of their tax liability across broad categories (defense, infrastructure, healthcare, education, debt paydown). Democratic signal mechanism — not binding but publicly reported. VI.",
           "Sovereign Wealth Fund Surplus revenue invested in a nationally owned fund modeled on Norway’s Government Pension Fund ($1.7T), Singapore’s GIC, and Alaska’s Permanent Fund. Projected returns: $120–196B/yr at maturity, permanently replacing portions of the tax base.",
           "Net Revenue Position Conservative redesigned revenue: $5.56T (current: $5.26T). Moderate: $6.32T. Net surplus: $300B–$1.06T before welfare contraction savings, fraud recovery, and growth feedback. Total fiscal improvement: $650B–$1.79T annually."
@@ -1804,13 +1805,13 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Fiscal Spending Cap Federal spending capped as a phased percentage of GDP following the Swiss debt brake model (85% voter approval in 2001, reduced Swiss debt from 54% to 30% of GDP). Cyclical adjustment factor: exceed during recessions, surplus during expansions. Emergency overrides require Population Branch approval. Tariff-Backed Reinvestment Strategic tariffs recycle capital into domestic production, expanding supply without expanding the money supply. Revenue cannot be diverted to general spending. Workforce Safeguards Reinvestment funds must support wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients."
+          "Fiscal Spending Cap Federal spending capped as a phased percentage of GDP following the Swiss debt brake model (85% voter approval in 2001, reduced Swiss debt from 54% to 30% of GDP). Cyclical adjustment factor: exceed during recessions, surplus during expansions. Emergency overrides require Population Branch approval. Tariff-Backed Reinvestment: Strategic tariffs support domestic production through a capped annual appropriation (Ch 21). Tariff revenue itself goes to deficit reduction (Ch 15). Workforce Safeguards Appropriation funds must support wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Spending cap enacted. Strategic tariffs initiated. Reinvestment pilots in manufacturing corridors.",
+          "• Phase 1 (0–12 Months): Spending cap enacted. Strategic tariffs initiated. Capped domestic-production appropriation piloted in manufacturing corridors.",
           "• Phase 2 (1–3 Years): Domestic supply expansion. Deficit trajectory bending. Interest rate normalization beginning.",
           "• Phase 3 (3–10 Years): Institutionalized price stability. Spending-to-GDP declining. Sustained sub-2% inflation."
         ]
@@ -1827,7 +1828,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Proven. Spending caps are well-established (Swiss debt brake, Maastricht criteria). Tariff reinvestment with workforce rules is a rare combination. The integration of fiscal discipline with supply-side expansion through tariff recycling is the novel synthesis."
+          "Classification: Proven. Spending caps are well-established (Swiss debt brake, Maastricht criteria). A capped domestic-production appropriation with workforce rules is a rare combination. The integration of fiscal discipline with supply-side expansion through that appropriation is the novel synthesis."
         ]
       },
       {
@@ -1881,33 +1882,35 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This policy framework addresses inflation at its structural roots through five simultaneous channels: retirement ownership converting transfers to capital formation, employment stability tied to productivity, spending discipline anchored to GDP, monetary discipline through Fed constraints, and tariff-funded domestic production increasing dollar demand. The result is durable inflation reversal rather than temporary suppression through interest rate punishment."
+          "This policy framework addresses inflation at its structural roots through five simultaneous channels: retirement ownership converting transfers to capital formation, employment stability tied to productivity, spending discipline anchored to GDP, monetary discipline through Fed constraints, and a published price-level path, so the price level rises by no more than 1% a year and past misses are made up. [DRAFT FOR XANDER'S REVIEW]"
         ]
       },
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The dollar has lost over 97% of its purchasing power since the Federal Reserve’s creation in 1913. Five reinforcing structural factors drive modern inflation: excessive money creation ($6.6T Fed balance sheet at 22% GDP), deficit spending disconnected from productivity (6–7% GDP deficits during expansion), fragile supply chains (decades of offshoring), speculative asset inflation (low rates inflating stocks and real estate), and declining confidence in long-term currency value (debt growing at $8 billion per day)."
+          "The dollar has lost over 97% of its purchasing power since the Federal Reserve’s creation in 1913. Five reinforcing structural factors drive modern inflation: excessive money creation ($6.73T Fed balance sheet at about 20% of GDP), deficit spending disconnected from productivity (6–7% GDP deficits during expansion), fragile supply chains (decades of offshoring), speculative asset inflation (low rates inflating stocks and real estate), and declining confidence in long-term currency value (debt growing at about $11 billion per day) [TO FILL — re-pull the figures on the build date; S204 states them for Nov 2026.]."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Channel 1: Retirement Ownership & Capital Formation Redirecting payroll taxes into individually owned investment accounts converts mandatory transfers into long-term capital. Increases lendable capital. Reduces consumption pressure. Strengthens demand for dollar-denominated assets. Channel 2: Employment Stability & Wage Growth Incentive-based labor policies tie wage growth to productivity rather than inflationary mandates. Non-inflationary wage increases expand real purchasing power. Channel 3: Spending Discipline & Money Supply Control GDP-linked spending cap constrains deficit growth. Fed reform limits opaque money creation. Together: slower, more predictable money supply growth. Channel 4: Tariffs & Domestic Production Tariff-funded domestic reinvestment increases foreign demand for dollars (trading partners must acquire dollars to pay tariffs), rebuilds supply chains, and expands productive capacity without expanding the money supply. Channel 5: Confidence Restoration The combined effect of fiscal discipline, monetary reform, and productive investment restores long-term confidence in the dollar as a store of value. Confidence is the ultimate currency backing."
+          "Channel 1: Retirement Ownership & Capital Formation Redirecting payroll taxes into individually owned investment accounts converts mandatory transfers into long-term capital. Increases lendable capital. Reduces consumption pressure. Strengthens demand for dollar-denominated assets. Channel 2: Employment Stability & Wage Growth Incentive-based labor policies tie wage growth to productivity rather than inflationary mandates. Non-inflationary wage increases expand real purchasing power. Channel 3: Spending Discipline & Money Supply Control GDP-linked spending cap constrains deficit growth. Fed reform limits opaque money creation. Together: slower, more predictable money supply growth. Channel 4: Supply-Chain Resilience. Domestic production and supply-chain rebuilding. Near-term tariff price effects are counted in the Ch 26 household ledger. Channel 5: Confidence Restoration The combined effect of fiscal discipline, monetary reform, and productive investment restores long-term confidence in the dollar as a store of value. Confidence is the ultimate currency backing.",
+          "[DRAFT FOR XANDER'S REVIEW] Price-Level Path Mandate The Federal Reserve's mandate (12 U.S.C. §225a) is amended so the PCE price level tracks a path growing 1% a year from the reform date, with misses made up within 3 years and a public explanation letter for any miss over 1 point. No deliberate deflation to undo past inflation.",
+          "[DRAFT FOR XANDER'S REVIEW] Escape Clause A published escape clause for oil or war shocks, with a catch-up plan, so a supply shock does not force tightening into a recession."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Fed audit initiated. Spending cap enacted. Tariff reinvestment launched. Retirement infrastructure development.",
+          "• Phase 1 (0–12 Months): Fed audit initiated. Spending cap enacted. Price-level path mandate enacted. Retirement infrastructure development.",
           "• Phase 2 (1–5 Years): Domestic production expanding. Capital formation growing. Money supply constrained. Dollar strengthening.",
-          "• Phase 3 (5–10 Years): Structural inflation reversal sustained. Purchasing power recovering. Real interest rates normalized."
+          "[DRAFT FOR XANDER'S REVIEW] • Phase 3 (5–10 Years): Price level holding to the published 1%-a-year path, with misses made up within 3 years. Real interest rates normalized."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "• CPI/PCE inflation (target: sustained sub-2%)",
+          "[DRAFT FOR XANDER'S REVIEW] • PCE price level against the 1%/yr published path; misses and make-up",
           "• USD exchange rate versus major currency baskets",
           "• Long-term interest rates",
           "• Household net worth growth versus inflation",
@@ -1917,13 +1920,14 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Individual channels are established in economic literature. Multi-channel dollar demand through simultaneous retirement ownership, productive reinvestment, spending discipline, monetary reform, and supply expansion as an integrated framework is a novel synthesis. No prior platform has connected retirement reform, tariff policy, Fed reform, and fiscal discipline into a unified inflation reversal strategy."
+          "Classification: Rare. Individual channels are established in economic literature. [DRAFT FOR XANDER'S REVIEW] Simultaneous retirement ownership, supply-chain resilience, spending discipline, monetary reform, and a statutory price-level path as an integrated framework is a novel synthesis. No prior platform has connected retirement reform, supply-chain policy, Fed reform, and fiscal discipline into a unified price-stability strategy."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Currency Stability Framework 65% 72% 55% 68% Tier 2"
+          "Component Total GOP DEM IND Tier Currency Stability Framework 65% 72% 55% 68% Tier 2",
+          "[TO FILL — Xander: which favorability figure is right, with the poll source. This table says 65% (Tier 2); the platform matrix, ranking, Ch 55 summary and nav data say 50% (GOP 55, DEM 42, IND 52), Tier 3. Both are modeled estimates, not polls; neither was changed in the December 2026 build.]"
         ]
       },
       {
@@ -1946,7 +1950,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Dollar bought $1 in 2020, now $0.80. This reverses that without a recession. Five channels working simultaneously — not one lever, but a system."
+          "[DRAFT FOR XANDER'S REVIEW] Dollar bought $1 in 2020, now $0.76. This holds the price level to a published path, with a published escape clause for oil or war shocks. Five channels working simultaneously — not one lever, but a system."
         ]
       },
       {
@@ -2049,7 +2053,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Strategic tariffs on sectors where offshore labor displaces U.S. productive capacity. Revenue automatically reinvested into domestic manufacturers — cannot be diverted to general spending. Workforce utilization rules require minimum spending on wages and training. Excessive automation causing net job loss disqualifies recipients."
+          "Strategic tariffs on sectors where offshore labor displaces U.S. productive capacity. [DRAFT FOR XANDER'S REVIEW] Revenue goes to deficit reduction (Ch 15). Domestic-manufacturer support is a capped annual appropriation of up to $25B/yr [estimate; TO FILL]. Workforce utilization rules require minimum spending on wages and training. Excessive automation causing net job loss disqualifies recipients."
         ]
       },
       {
@@ -2061,22 +2065,22 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. Automatic Reinvestment Revenue flows directly to domestic production expansion. Cannot be diverted to general fund, pork, or unrelated spending. Direct pipeline from tariff to factory. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 26 offset consumer burden."
+          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. [DRAFT FOR XANDER'S REVIEW] Capped Appropriation, Not a Revenue Pipe Tariff revenue goes to deficit reduction (Ch 15). Domestic-production support is a fixed annual appropriation of at most $25B/yr [estimate; TO FILL — Xander confirms the number], counted as an outlay under the spending cap, awarded competitively to WES-qualifying firms, with grants repaid if jobs or output targets are not met within 5 years, and cost per job published. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 26 offset consumer burden."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Strategic tariff structure enacted. Reinvestment pipeline established. Pilot programs in manufacturing corridors.",
+          "• Phase 1 (0–12 Months): Strategic tariff structure enacted. Capped domestic-production appropriation established. Pilot programs in manufacturing corridors.",
           "• Phase 2 (1–3 Years): Domestic production expanding. Supply chain reshoring underway. Consumer price impact declining as domestic alternatives emerge.",
-          "• Phase 3 (3–10 Years): Critical supply chains reshored. Trade deficit reduced. Manufacturing employment growing. Tariff revenue sustaining domestic investment cycle."
+          "• Phase 3 (3–10 Years): Critical supply chains reshored. Trade deficit reduced. Manufacturing employment growing. Tariff revenue booked for deficit reduction; capped appropriation sustaining the domestic investment cycle."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
           "• Domestic manufacturing output by targeted sector",
-          "• Jobs created per tariff dollar reinvested",
+          "• Jobs created per appropriation dollar (cost per job published)",
           "• Supply chain vulnerability metrics",
           "• Consumer price impact versus projection",
           "• Trade deficit trajectory"
@@ -2085,7 +2089,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Proven mechanism, novel recycling. Tariffs are the oldest revenue tool in American history. The specific recycling mechanism — automatic reinvestment with workforce utilization rules preventing automation displacement — is novel. No prior tariff regime has tied revenue directly to domestic wage-and-job creation with disqualification for automation that reduces employment."
+          "Classification: Proven mechanism, novel recycling. Tariffs are the oldest revenue tool in American history. The specific mechanism — a capped domestic-production appropriation with workforce utilization rules preventing automation displacement — is novel. No prior tariff regime has paired tariffs with a wage-and-job appropriation that disqualifies automation reducing employment. [TO FILL — Xander: confirm the Novelty wording after the Task 8 change.]"
         ]
       },
       {
@@ -2115,13 +2119,13 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "90% of antibiotics from China. We bring it home. Tariff dollars fund jobs, not slush funds. Short-term prices go up slightly — but tax-free necessities offset the burden, and within 2–4 years domestic supply replaces imports entirely."
+          "90% of antibiotics from China. We bring it home. Tariff dollars go to deficit reduction; a capped, published appropriation funds jobs, not slush funds. Short-term prices go up slightly — but tax-free necessities offset the burden, and within 2–4 years domestic supply replaces imports entirely."
         ]
       },
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 72% support. Economic nationalism, supply chain security, manufacturing revival. This is America-first trade policy with a direct jobs pipeline. Democrats: 42% — lowest Democratic score in Part III. Free trade orthodoxy and consumer price fears drive resistance. Sell on the workforce utilization rules: unlike Trump tariffs, this money MUST go to wages and jobs, not corporate profits. Independents: 58% support. Security plus jobs plus domestic investment. The reinvestment mechanism separates this from generic protectionism."
+          "Republicans: 72% support. Economic nationalism, supply chain security, manufacturing revival. This is America-first trade policy with a direct jobs pipeline. Democrats: 42% — lowest Democratic score in Part III. Free trade orthodoxy and consumer price fears drive resistance. Sell on the workforce utilization rules: the capped appropriation MUST go to wages and jobs, not corporate profits. Independents: 58% support. Security plus jobs plus domestic investment. The reinvestment mechanism separates this from generic protectionism."
         ]
       }
     ]
@@ -2885,7 +2889,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms are proven: Section 45F credits exist (capped at $150K, 25% rate); employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F expanded fivefold, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and tariff reinvestment, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
+          "Classification: Novel synthesis. Individual mechanisms are proven: Section 45F credits exist (capped at $150K, 25% rate); employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F expanded fivefold, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and the capped domestic-production appropriation, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
         ]
       }
     ]
@@ -2919,7 +2923,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I. Workforce Excellence Score (WES) — Seven-component employer scoring system: Retention Rate (25%), Full-Time Employee Ratio (20%), Wage Growth YoY (15%), Pay Compliance (15%), Workplace Safety Index (10%), Payroll-to-Revenue Ratio (5%), and Age Diversity (5%). Platinum (85+), Gold (70–84), Silver (55–69), Bronze (40–54), Standard (25–39), Flagged (<25). Each tier unlocks different levels of tax benefits, loan access, contract priority, and tariff reinvestment eligibility.",
+          "I. Workforce Excellence Score (WES) — Seven-component employer scoring system: Retention Rate (25%), Full-Time Employee Ratio (20%), Wage Growth YoY (15%), Pay Compliance (15%), Workplace Safety Index (10%), Payroll-to-Revenue Ratio (5%), and Age Diversity (5%). Platinum (85+), Gold (70–84), Silver (55–69), Bronze (40–54), Standard (25–39), Flagged (<25). Each tier unlocks different levels of tax benefits, loan access, contract priority, and domestic-production appropriation eligibility.",
           "II. Employer Raise Credit System — Universal credit bands: Below $40K = 100% credit on raises. $40–$50K = 90%. $50–$60K = 80%. Age-based enhancement kicks in above $60K for workers below target pay. The credit makes giving raises cheaper than employee turnover ($25K average replacement cost). An employer giving a $4,000 raise to a $35K worker gets $4,000 back — making the raise free and reducing turnover costs simultaneously.",
           "III. Benefits Transition Bridge — A worker earning $30K receiving $12K in benefits who gets raised to $38K currently loses $14K in benefits — net income drops by $2K. Under the Bridge: benefits phase out at 50 cents per dollar of wage increase over 24 months instead of hard cutoffs. Automatic activation through IRS payroll data. Estimated cost: $3–7B annually against $153B in annual taxpayer subsidies it helps eliminate.",
           "IV. Sovereign Retirement Account Employer Sliding Scale — SRA employer contribution decreases 0.5% per decade from age 30: 6.2% at under-30 down to 4.2% at 60+. Employee contribution remains 6.2% regardless. Creates a built-in age discrimination eliminator — older workers are structurally cheaper to employ. Combined with WES age diversity scoring, this creates positive financial incentive to hire experienced workers.",
@@ -3022,7 +3026,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "Tier 1 mandatory contributions only are subject to the Graduated Solidarity Threshold. Tier 2 voluntary contributions, Tier 3 employer match, and Tier 4 self-directed balances are 100% retained — no solidarity, no redistribution. The threshold is not a cap. The account keeps growing past $500K, $3M, $10M and beyond, compounding at full market rates on the entire balance indefinitely.",
           "What changes is a graduated share of new mandatory contributions only, starting when an SRA mandatory-bucket balance crosses $500,000. The rate begins at 5% and increases linearly to 60% at $3,000,000. Above $3M the rate stays at 60% of new mandatory contributions — but the account holder keeps 40% of new contributions plus full market returns on the entire balance.",
-          "Redirected mandatory contributions fund three combined revenue streams: (1) the solidarity pool deposited directly into low-earner SRAs, (2) Sovereign Wealth Fund disbursements (~$73–196B/yr at maturity), and (3) a federal 'Survival SRA' supplement for the bottom 40% of earners, funded from FCT and tariff revenue.",
+          "Redirected mandatory contributions fund three combined revenue streams: (1) the solidarity pool deposited directly into low-earner SRAs, (2) Sovereign Wealth Fund disbursements (~$73–196B/yr at maturity), and (3) a federal 'Survival SRA' supplement for the bottom 40% of earners, funded from FCT inside the spending cap and the Sovereign Wealth Fund payout. [TO FILL — Xander: confirm the funding source. S2 funds the floor from FCT inside the cap and the up-front match from the SWF payout; S160 and S165 later assign the SWF payout to one use only, the retirement floor. S2's floor design has not been separately approved by Xander.]",
           "At full maturity, a $35K earner receives ~$22,000/yr in combined supplements that compound at market rates — building their SRA to ~$694K by Year 20 (4.1× their Social Security present value) from Tier 1 alone. A $60K earner receives ~$15,000/yr, reaching ~$712K. Even the $85K family receives a modest $3,000/yr supplement. Higher earners use Tier 2 voluntary and Tier 3 employer match — both 100% retained — to stack additional wealth on top of the mandatory bucket. This is not a wealth cap. It is a solidarity mechanism on the public retirement floor only."
         ]
       },
@@ -3033,11 +3037,19 @@ export const CHAPTERS = [
         ]
       },
       {
+        "heading": "Funding the Transition",
+        "paragraphs": [
+          "[DRAFT FOR XANDER'S REVIEW] Funding the Transition. Switching to owned accounts costs money in the early years, because today's retirees must still be paid while workers start filling their own accounts. Reclaim shows that cost up front instead of hiding it. Workers who have already paid into Social Security receive a recognition bond (or a Legacy Annuity pro-rated by covered years; [TO FILL — Xander: bond, annuity, or the worker's choice; S4 offers both]), so their past contributions are counted and paid at retirement. A single, named Legacy-and-Floor Charge of about 3% of GDP [estimate] starts in Year 5, is shown on pay stubs, and goes into a walled-off Legacy Account that no other program can draw on [TO FILL — final rate, who pays, and the step-down rule]. The Social Security actuaries publish each year how much bond debt is outstanding and how fast it is being repaid.",
+          "[DRAFT FOR XANDER'S REVIEW] The charge is new money. It is not borrowing, it is not counted as savings in any other chapter, and it is sized without Sovereign Wealth Fund dividends. The annual legacy gap is about $573B in Year 5 (2026 dollars) [estimate], the gap peaks near 4.9% of GDP in 2049 [estimate], the 20-year transition total is about $31.5T (2026 dollars) [estimate], and at a flat 3% charge the bond debt peaks near 40% of GDP around 2071 and is retired by 2100 only if returns hold [estimate]; if returns are lower, the bonds are repaid later. The floor part of the charge is permanent. [TO FILL — Xander, decision 1i: about 3% of GDP flat from Year 5 (S102 / Idea 64 headline) or the two-part charge of a Legacy Charge of about 2–2.5% of GDP that ends when the legacy bonds are certified retired plus a permanent Floor Charge, pitched as “about 3.5% falling to about 2%”.]"
+        ]
+      },
+      {
         "heading": "Transition & Timeline",
         "paragraphs": [
           "Years 0–5: SRA account creation infrastructure, retiree protection, rollover engine, employer match enrollment systems. Voluntary rollover from legacy accounts begins immediately. New 401(k) and IRA accounts may continue to be opened during this phase.",
           "Year 5: New-account cutoff for 401(k), IRA, SEP-IRA, SIMPLE IRA, and Solo 401(k). All new retirement contributions flow into the SRA going forward. Existing accounts are grandfathered forever.",
           "Years 5–24: Payroll tax redirection from Social Security into individual Tier 1 accounts by age cohort. Workers under 30 enter first; older workers phase in by cohort. Current retirees and those within 10 years of retirement keep every penny of guaranteed benefits — zero changes.",
+          "[DRAFT FOR XANDER'S REVIEW] • Year 5 onward: Workers who have already paid into Social Security receive a recognition bond or a Legacy Annuity [TO FILL — Xander: bond, annuity, or the worker's choice; S4 offers both] for their accrued benefits, and the Legacy-and-Floor Charge of about 3% of GDP [estimate] starts, paying legacy benefits first (see Funding the Transition).",
           "Year 25+: Full transition complete. Legacy Social Security obligations fully funded and declining. Voluntary legacy 401(k)/IRA balances continue indefinitely under their original rules. The $1.42 trillion per year redirected into equity markets creates structural demand that lifts asset prices and creates a self-reinforcing wealth effect."
         ]
       },
@@ -3050,13 +3062,15 @@ export const CHAPTERS = [
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "Individual account growth rates versus historical Social Security returns. Tier-by-tier participation rates and balances by age cohort — Year-20 targets: $35K 4.4× SS PV, $60K 3.3×, $85K 3.2×, $150K 3.3×, $500K 3.1× (progressive design: every bracket below 'rich' achieves a higher multiple than the top bracket). Federal unfunded liability reduction trajectory. Retirement readiness indicators. Voluntary rollover volume from legacy accounts. WES employer-match credit uptake. Self-employed (SRA-SE) adoption rates. Transition cost tracking and general revenue burden. Current retiree benefit continuity verification. Favorability 62% Tier 2 — unified architecture with existing-balance firewall, progressive multiples, and preserved Roth/match/self-direction commands cross-partisan support. Modeled participation rates decline with income to reflect typical investor behavior."
+          "Individual account growth rates versus historical Social Security returns. Tier-by-tier participation rates and balances by age cohort — Year-20 targets: $35K 4.4× SS PV, $60K 3.3×, $85K 3.2×, $150K 3.3×, $500K 3.1× (progressive design: every bracket below 'rich' achieves a higher multiple than the top bracket). Federal unfunded liability reduction trajectory. Retirement readiness indicators. Voluntary rollover volume from legacy accounts. WES employer-match credit uptake. Self-employed (SRA-SE) adoption rates. Transition cost tracking and general revenue burden. Current retiree benefit continuity verification. Favorability 62% Tier 2 — unified architecture with existing-balance firewall, progressive multiples, and preserved Roth/match/self-direction commands cross-partisan support. Modeled participation rates decline with income to reflect typical investor behavior.",
+          "[DRAFT FOR XANDER'S REVIEW] • Legacy bond stock as a share of GDP, against the published repayment path",
+          "[DRAFT FOR XANDER'S REVIEW] • Legacy-and-Floor Charge rate and the year it steps down"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Chile 1981, Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
+          "Classification: Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
         ]
       }
     ]
@@ -5097,12 +5111,12 @@ export const CHAPTERS = [
           "If nobody in power opposes a reform platform, the platform isn’t reforming anything.",
           "This chapter does two things no major political party in America has ever done. First, it names—by category, not in vague terms—every group of Americans this platform is built to serve. Second, it names every institution, industry, and power center that stands to lose under it. Then it tells you exactly why they’ll fight, how they’ll attack, and why the math still favors the people.",
           "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
-          "Who This Helps Workers Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
+          "Who This Helps Workers Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 32; transition funding in Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
           "Key Chapters: Ch 17, 22, 31, 32 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 25). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 17). Access to capital through housing and credit reform (Ch 24). Tax-free necessities reducing employee cost-of-living pressure (Ch 26). No more competing against corporations getting bailouts you’ll never see (Ch 22).",
           "Key Chapters: Ch 9, 17, 22, 24, 25, 26 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Mortgages you can buy back when rates rise, no prepayment penalties, and total-interest disclosure. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25).",
           "The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
           "Key Chapters: Ch 23, 24, 25 Patients Transparent healthcare pricing—94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 34). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
-          "Key Chapters: Ch 33, 34 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
+          "Key Chapters: Ch 33, 34 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through a capped annual appropriation (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
           "Key Chapters: Ch 21, 39 Veterans Expanded healthcare and mental health services including the first dedicated Veterans’ Mental Health & Suicide Prevention chapter in any party platform (Ch 53). Housing support. Job placement. A military that no longer sends them to wars nobody voted for (Ch 46). Pentagon audit accountability so their sacrifice isn’t funding contractor waste.",
           "Key Chapters: Ch 46, 53 Parents Safe food without banned chemicals (Ch 39). School meals made from scratch, not reheated industrial product (Ch 35). Digital privacy protections for children (Ch 10). Education spending directed to classrooms—not admin—65 cents of every dollar never reaches a student (Ch 35). Childcare economic policy that doesn’t punish families for having kids (Ch 30). Family Sovereignty doctrine protecting parental authority (Ch 29).",
           "Key Chapters: Ch 10, 29, 30, 35, 39 Students & Young Workers Student loan reform requiring schools to share the loss when degrees don’t lead to jobs (Ch 36). Education that ties funding to outcomes, not enrollment (Ch 35). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 32). Tax-free necessities reducing cost of living while building careers (Ch 26).",
@@ -5194,7 +5208,7 @@ export const CHAPTERS = [
           "The Problem: Structural decay through opacity, misaligned incentives, and institutional immunity. 2.",
           "The Principle: Sovereignty in governance, not government in people. Compassion measured by results, not intentions. 3.",
           "The Power Shift: A fourth Population Branch restores citizen ownership. Term limits, donation bans, trading prohibitions, and enforcement end institutional immunity. 4.",
-          "The Economic Engine: Inflation reverses through spending discipline, retirement ownership, tariff-funded domestic investment, and productive capacity expansion. 5.",
+          "The Economic Engine: Inflation reverses through spending discipline, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion. 5.",
           "The Human Investment: Healthcare costs collapse through transparency. Education redirects to classrooms. Welfare graduates recipients. Disability benefits reach livable levels. 6.",
           "The Physical Foundation: Infrastructure that pays for itself. Nuclear energy as carbon-free baseload. Clean water through source control. Food sovereignty as national security. 7. The Outcome: A durable republic where opportunity replaces welfare, ownership replaces dependency, freedom is preserved through consequence, and every institution answers to the people it serves.",
           "The Test This platform succeeds when: Capable people can build without permission. Markets reward value creation over extraction. Institutions serve the public rather than themselves. Abuse is impossible to hide. Freedom is real—not rhetorical. Government earns its authority every single day.",

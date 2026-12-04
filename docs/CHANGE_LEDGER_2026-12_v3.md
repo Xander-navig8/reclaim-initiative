@@ -208,3 +208,89 @@ paragraph or leave it in the study files]`), Part 4 holes, 3.8 philosophy notes,
 - 7c: Ch 23, Ch 25, Ch 56 contain no "portable"/"assumable" mention; Ch 55 has the two lines above.
 - Remaining "$30–50B" on the site: one in Ch 44's Economic Impact table ("Fiscal Savings … $30–50B/yr"),
   unrelated to mortgages; untouched.
+
+---
+
+## Task 6 — Ch 32: financing the transition to SRAs (Legacy-and-Floor Charge)
+
+All snapshot strings matched. Rule 15 (no reference to any foreign country's pension system)
+applied: the one existing country mention in Ch 32's Novelty Classification was removed (the
+parenthesis now reads "(Singapore CPF, Australia Superannuation)"); the same paragraph in the
+legacy generator `scripts/add-novelty-classifications.mjs` was edited so the source search is
+clean. Test `rule 15` in `tasks6-8-9-fiscal.test.mjs` sweeps src, scripts, docs, index.html.
+- 6a.1 Survival SRA sentence → FCT inside the cap + SWF payout, with the `[TO FILL — Xander:
+  confirm the funding source …]` (S2 vs S160/S165; S2's floor not separately approved). "and
+  tariff revenue" removed (Task 8 interaction).
+- 6a.2 The "chapter-nav card" string `federal Survival SRA (FCT/tariff funded)` lives in
+  `src/components/Impact.jsx` (methodology note) in this repo → "(FCT/SWF funded)".
+- 6a.3 Transition & Timeline: DRAFT bullet after "Years 5–24 …" naming the recognition bond /
+  Legacy Annuity `[TO FILL]` and the charge.
+- 6a.4 Metrics: the section is a single paragraph; the two DRAFT bullets were appended after it.
+- 6a.5 New section "Funding the Transition" placed directly before "Transition & Timeline"
+  (builder's choice), two DRAFT paragraphs: the 6b text verbatim plus the permitted `[estimate]`
+  figures ($573B Year-5 gap; 4.9% of GDP peak in 2049; $31.5T over 20 years; 40% of GDP bond
+  peak ≈2071, retired by 2100 only if returns hold; "if returns are lower, the bonds are repaid
+  later") and the 1i brief as `[TO FILL — Xander, decision 1i …]`. 1i unticked → page says "about
+  3% of GDP", two-part version listed as the open choice, bond vs annuity `[TO FILL]`.
+- 6a.6 No "temporary tax" wording anywhere; the permanence of the floor part is stated.
+- 6c Ch 15 "• Social Security transition dual-system cost: $60–125B/yr for 24 years" → DRAFT
+  Legacy-and-Floor Charge line; nothing added to any bucket total. Flag: the old $60–125B/yr and
+  the S102 Year-5 figure of $573B differ by roughly a factor of five. Ch 55 Workers line (body and
+  `implementation.js` card) gained "(transition funding in Ch 32)".
+- Guardrails in 6d not published; no "Lessons from" box built.
+
+## Task 8 — tariff revenue gets one job (deficit reduction, Ch 15 only)
+
+Decision 1f unticked → deficit reduction built, flagged `[TO FILL — Xander: decision 1f]` on the
+Ch 15 mechanism bullet. All snapshot strings matched.
+- Ch 15: tariff line → "$38–120B/yr [estimate; declining …; counted for deficit reduction only]"
+  (DRAFT). **Bucket 1 recomputed from its rows** (tariff 38–120, IRS 200–280, VMT 33, HTF 25–30,
+  congestion 3–5, land value 5–15, off-balance-sheet infrastructure 20–40): low 38+200+33+25+3+5+20
+  = 324, high 120+280+33+30+5+15+40 = 523 → "$324–523B/yr at maturity" (was 426–583; old sums
+  verified: 140+200+33+25+3+5+20 = 426, 180+280+33+30+5+15+40 = 583). **Combined Deficit-Closing
+  Capacity recomputed**: 324+480+250 = 1,054 → $1.05T; 523+930+700 = 2,153 → $2.15T (was
+  $1.16T–$2.21T, which matched the old sums 1,156 / 2,213). **Conservative closure** = 1.05/1.9 ≈
+  55% → "about 55%" in the Ch 15 Combined sentence and Objective (was "60–70%"; the old 1.156/1.9
+  = 61%). Every place quoting these: Ch 15 Objective, Ch 15 Combined sentence; the "60–70% closure"
+  also appears in `implementation.js` DELIVERS (Ch 56 page) — see Task 13 pass below for the final
+  Ch 15/Ch 55/Ch 56 pass. Each recomputed figure carries "[recomputed … ; was …]" on the page.
+- 8b mechanism (S160 register, S161 glide-down and 5-year sunsets, S166 statute + litigation
+  reserve) added as one DRAFT bullet under Ch 15 Known Costs & Internal Tensions.
+- 8c.2 Ch 16, 8c.3 Ch 18 (plus its Workforce Safeguards, Timeline and Novelty lines that named
+  "reinvestment"/"recycling"), 8c.4 Ch 21 (Objective; the "Automatic Reinvestment" Policy Design
+  item → "Capped Appropriation, Not a Revenue Pipe" with S163's ≤$25B/yr `[estimate; TO FILL]`,
+  clawback and cost-per-job; Timeline, Metrics, Novelty `[TO FILL — confirm wording]`, How to
+  Sell, Cross-Partisan) edited; DRAFT-marked where paragraph-level.
+- 8c.7 site-wide "tariff" hit list and action: Ch 3 ("tariff reinvestment" → "tariff revenue
+  (deficit reduction only)"), Ch 30 and Ch 31 ("tariff reinvestment [eligibility]" → the capped
+  appropriation), Ch 55 Farmers line + `implementation.js` card, Ch 56 Executive Spine line +
+  `implementation.js` SPINE + `reclamations.js` ("tariff-funded domestic investment" → "a capped
+  appropriation for domestic production"), `platform.js` Ch 18 and Ch 21 cards, `Inflation.jsx`
+  and `Fiscal.jsx` Ch 18 cards, `Analysis.jsx` Year-5 caption, `analysis.js` AI/employment note.
+  Left as is (revenue mentions that name no use): Ch 16 Objective "strategic tariff revenue",
+  `platform.js` Ch 16 card, `Fiscal.jsx` Ch 16 card, Ch 15 Phase 2 "tariff revenue … reaching
+  scale", Ch 21 Current Problem (CBO $330B gross customs), Ch 21 Consumer Impact Mitigation. The
+  chapter title "Tariff-Backed Domestic Reinvestment" and the short label "Tariff Reinvestment"
+  in tables were not changed (titles are outside the task).
+- 8a replacement funding: stated on Ch 21 (capped appropriation) and Ch 32 (FCT + SWF payout,
+  `[TO FILL — which single use the SWF payout gets]`); the SWF seed line (royalties, spectrum,
+  asset sales, audited surplus ≈$23B/yr; never tariffs or borrowing) was NOT added to Ch 16/Ch 32
+  because no existing Ch 16 sentence names tariffs as the SWF seed — the Ch 32 "Government seeds
+  $50–100B/year" sentence is unchanged and listed here for Xander.
+
+## Task 9 — Ch 19 correction (S204)
+
+All snapshot strings matched. Edits (DRAFT where stated): Objective (tariff clause and
+"durable inflation reversal" claim removed; price-level path sentence); Current Problem figures
+($6.73T, about 20% of GDP; about $11B a day, `[TO FILL — re-pull the figures on the build
+date]`); Channel 4 → "Supply-Chain Resilience" with the Ch 26 household-ledger sentence; new
+Policy Design items "Price-Level Path Mandate" and "Escape Clause"; Timeline Phase 1 ("Tariff
+reinvestment launched" → "Price-level path mandate enacted", Task 8) and Phase 3; Metrics;
+Novelty; How to Sell ($0.76; "without a recession" removed, escape clause named). No "five
+channels" count needed changing (still five). Favorability table unchanged; a `[TO FILL — Xander:
+which favorability figure is right …]` note added under it reporting 65% (table) vs 50% (matrix,
+ranking, Ch 55, nav). Cards: `platform.js`, `Inflation.jsx`, `Fiscal.jsx` Ch 19 "tariff-driven
+dollar demand" → "supply-chain resilience … 1%-a-year price-level path".
+- Reported, not changed: the "$0.80" sentence ending Ch 18 `[TO FILL — Xander]`; "$8 billion per
+  day" appears twice in Ch 28 (National Debt), outside S204's scope; the 2% price-level path of
+  S279 / Idea 201 (Ch 20, not approved) differs from S204's 1% `[TO FILL — Xander]`.

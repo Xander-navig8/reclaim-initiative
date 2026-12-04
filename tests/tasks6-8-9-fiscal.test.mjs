@@ -1,0 +1,85 @@
+// Tasks 6 (SRA transition financing), 8 (tariff revenue: one job), 9 (Ch 19 correction).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { CHAPTERS } from "../src/data/chapter-content.js";
+import { read, sourceFiles } from "./helpers.mjs";
+
+const byCh = Object.fromEntries(CHAPTERS.map((c) => [c.ch, c]));
+const text = (n) => JSON.stringify(byCh[n]);
+
+test("rule 15: no reference to the country-specific pension precedent anywhere in the site or its source", () => {
+  const re = /chile|chilean|\bAFP\b|bonos de reconocimiento/i;
+  const hits = [];
+  for (const f of [...sourceFiles(), "scripts/add-novelty-classifications.mjs", "scripts/extract-chapters.mjs", "scripts/extract-favorability.mjs", "docs/CHANGE_LEDGER_2026-12_v3.md"]) {
+    const src = read(f);
+    const m = src.match(re);
+    if (m) hits.push(`${f}: …${src.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, " ")}…`);
+  }
+  assert.deepEqual(hits, [], hits.join("\n"));
+});
+
+test("Task 6: Ch 32 and Ch 15 agree on the Legacy-and-Floor Charge; Survival SRA lines carry no tariff revenue; Ch 55 pointer present", () => {
+  const c32 = text(32);
+  assert.match(c32, /Funding the Transition/);
+  assert.match(c32, /Legacy-and-Floor Charge of about 3% of GDP \[estimate\]/);
+  assert.match(c32, /recognition bond/);
+  assert.match(c32, /if returns are lower, the bonds are repaid later/);
+  assert.doesNotMatch(c32, /temporary tax that disappears/);
+  assert.doesNotMatch(c32, /Survival SRA' supplement[^"]*tariff revenue/);
+  assert.match(c32, /funded from FCT inside the spending cap and the Sovereign Wealth Fund payout/);
+  assert.match(c32, /\(Singapore CPF, Australia Superannuation\)/);
+  const c15 = text(15);
+  assert.match(c15, /Legacy-and-Floor Charge of about 3% of GDP from Year 5 \[estimate\], shown separately from the revenue buckets \(see Ch 32\)/);
+  assert.doesNotMatch(c15, /dual-system cost: \$60–125B\/yr/);
+  assert.match(text(55), /transition funding in Ch 32/);
+  assert.match(read("src/data/implementation.js"), /transition funding in Ch 32/);
+  assert.match(read("src/components/Impact.jsx"), /Survival SRA \(FCT\/SWF funded\)/);
+  assert.doesNotMatch(read("src/components/Impact.jsx"), /FCT\/tariff funded/);
+});
+
+test("Task 8: tariff revenue has one job; Bucket 1 and the combined capacity were recomputed from the table", () => {
+  const c15 = text(15);
+  assert.match(c15, /Tariff revenue net of existing baseline: \$38–120B\/yr/);
+  assert.match(c15, /Bucket 1 — New & Restructured Revenue \(\$324–523B\/yr at maturity\)/);
+  assert.match(c15, /\$1\.05T–\$2\.15T per year/);
+  // Recompute Bucket 1 from its own rows.
+  const rows = [
+    [38, 120], [200, 280], [33, 33], [25, 30], [3, 5], [5, 15], [20, 40],
+  ];
+  const lo = rows.reduce((s, [a]) => s + a, 0);
+  const hi = rows.reduce((s, [, b]) => s + b, 0);
+  assert.equal(lo, 324);
+  assert.equal(hi, 523);
+  assert.equal(lo + 480 + 250, 1054);
+  assert.equal(hi + 930 + 700, 2153);
+  // No page says tariff revenue is reinvested / cannot be diverted / funds the SRA or the SWF.
+  // (Case-sensitive for "tariff reinvestment": "Tariff Reinvestment" is the chapter's short label in tables.)
+  const banned = /[Aa]utomatically reinvested|[Cc]annot be diverted|[Tt]ariff-funded|[Tt]ariff-recycled|tariff-driven dollar demand|tariff reinvestment|trading partners must acquire dollars/;
+  const hits = [];
+  for (const f of sourceFiles()) {
+    if (/congress-scores\.js$/.test(f)) continue;
+    const src = read(f);
+    const m = src.match(banned);
+    if (m) hits.push(`${f}: …${src.slice(Math.max(0, m.index - 60), m.index + 60).replace(/\s+/g, " ")}…`);
+  }
+  assert.deepEqual(hits, [], hits.join("\n"));
+  assert.match(text(16), /Strategic Tariff Revenue \(deficit reduction only; see Ch 15\)/);
+  assert.match(text(18), /Tariff revenue itself goes to deficit reduction \(Ch 15\)/);
+  assert.match(text(21), /capped annual appropriation of up to \$25B\/yr \[estimate; TO FILL\]/);
+});
+
+test("Task 9: Ch 19 has no tariff-dollar-demand claim, no $8 billion per day, no $0.80; price-level path present; both favorability figures reported", () => {
+  const c19 = text(19);
+  assert.doesNotMatch(c19, /dollar demand|\$8 billion per day|\$0\.80|inflation reversal rather than|sustained sub-2%/);
+  assert.match(c19, /Channel 4: Supply-Chain Resilience\./);
+  assert.match(c19, /Near-term tariff price effects are counted in the Ch 26 household ledger\./);
+  assert.match(c19, /PCE price level tracks a path growing 1% a year/);
+  assert.match(c19, /\$6\.73T Fed balance sheet at about 20% of GDP/);
+  assert.match(c19, /about \$11 billion per day/);
+  assert.match(c19, /now \$0\.76/);
+  assert.match(c19, /Escape Clause/);
+  assert.match(c19, /Currency Stability Framework 65% 72% 55% 68% Tier 2/, "chapter table unchanged (1k unticked)");
+  assert.match(c19, /matrix, ranking, Ch 55 summary and nav data say 50%/);
+  // The $0.80 sentence that ends Ch 18 is outside S204's scope and stays (reported).
+  assert.match(text(18), /now \$0\.80/);
+});

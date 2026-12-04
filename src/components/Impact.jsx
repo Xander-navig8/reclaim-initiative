@@ -597,7 +597,7 @@ function RetirementAnalysis() {
           monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). All buckets invested at
           7% blended market returns. Tiers 2 and 3 are NOT subject to solidarity. Redistribution
           supplements combine three streams — solidarity pool, SWF disbursements (Ch 16), and federal
-          Survival SRA (FCT/tariff funded) — ramping from yr 3 to maturity by yr 15. Existing 401(k)/IRA
+          Survival SRA (FCT/SWF funded) — ramping from yr 3 to maturity by yr 15. Existing 401(k)/IRA
           balances UNTOUCHED. Voluntary tax-free rollover only. No new legacy accounts after Year 5.
           Social Security present value uses SSA-projected monthly benefit × 240 months (20yr payout),
           discounted at 4%. Legacy 401(k)/IRA from Vanguard "How America Saves 2024" and Federal Reserve

@@ -133,13 +133,13 @@ export const PLATFORM_PARTS = [
       {
         ch: "18",
         title: "Inflation Suppression & Fiscal Discipline",
-        body: "Swiss-debt-brake spending cap with cyclical adjustment, tariff-recycled domestic supply expansion, workforce safeguards. Sustained sub-2% inflation without rate-hike-induced recessions.",
+        body: "Swiss-debt-brake spending cap with cyclical adjustment, domestic supply expansion through a capped appropriation, workforce safeguards. Sustained sub-2% inflation without rate-hike-induced recessions.",
         tag: "53% • Tier 3",
       },
       {
         ch: "19",
         title: "Currency Stability & Inflation Reversal",
-        body: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, tariff-driven dollar demand, and confidence restoration — to reverse, not just suppress, inflation.",
+        body: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, supply-chain resilience, and confidence restoration — with a published 1%-a-year price-level path in place of an inflation-reversal promise.",
         tag: "50% • Tier 3",
       },
       {
@@ -151,7 +151,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "21",
         title: "Tariff-Backed Domestic Reinvestment",
-        body: "Strategic tariffs on sectors where offshoring displaces U.S. capacity. Revenue automatically reinvested into domestic production with workforce utilization rules. Automation that nets job loss disqualifies recipients.",
+        body: "Strategic tariffs on sectors where offshoring displaces U.S. capacity. Tariff revenue goes to deficit reduction (Ch 15); a capped annual appropriation supports domestic production under workforce utilization rules. Automation that nets job loss disqualifies recipients.",
         tag: "58% • Tier 3",
       },
       {

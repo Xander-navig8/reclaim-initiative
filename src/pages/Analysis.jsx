@@ -2240,7 +2240,7 @@ function NetWorthFinal() {
             horizon === "yr1"
               ? "Year 1: WES, Survival Deduction, and CDCTC start raising every bracket — even before FCT and SRA fully kick in."
               : horizon === "yr5"
-              ? "Year 5: WES raise credits, FCT, and tariff-funded reinvestment compound. Reclaim incomes are pulling away from the status quo."
+              ? "Year 5: WES raise credits, FCT, and the capped domestic-production appropriation compound. Reclaim incomes are pulling away from the status quo."
               : horizon === "yr10"
               ? "Year 10: SWF generates $73–196B/yr. Wage-driven recovery in full effect. Reclaim incomes 25–35% above status quo across the board."
               : "Year 20: Every bracket earns more under Reclaim — and the cost-side wins (FCT-free necessities, healthcare reform, tax cuts) push the Total Annual Advantage well beyond the raw income gap."

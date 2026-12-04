@@ -19,7 +19,7 @@
 export const HELPS = [
   {
     group: "Workers",
-    body: "Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security's 1–2% return with 7%+ market growth (Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
+    body: "Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security's 1–2% return with 7%+ market growth (Ch 32; transition funding in Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
     chapters: [17, 22, 31, 32],
   },
   {
@@ -39,7 +39,7 @@ export const HELPS = [
   },
   {
     group: "Farmers & Ranchers",
-    body: "Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
+    body: "Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through a capped annual appropriation (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
     chapters: [21, 39],
   },
   {
@@ -338,7 +338,7 @@ export const SPINE = [
   {
     n: "4",
     title: "The Economic Engine",
-    body: "Inflation reverses through spending discipline, retirement ownership, tariff-funded domestic investment, and productive capacity expansion.",
+    body: "Inflation reverses through spending discipline, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion.",
   },
   {
     n: "5",
