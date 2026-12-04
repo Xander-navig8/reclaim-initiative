@@ -110,12 +110,12 @@ export const PLATFORM_PARTS = [
     label: "The Economic Engine",
     range: "Chapters 15–28",
     blurb:
-      "From a $1.9T annual deficit to structural surplus within a two-term presidency under midpoint assumptions — and the revenue, monetary, wage, housing, and tax architecture that makes it real.",
+      "From a $1.85T annual deficit toward structural surplus, timed by the scored model [TO FILL — pending scored fiscal model] — and the revenue, monetary, wage, housing, and tax architecture that makes it real.",
     chapters: [
       {
         ch: "15",
         title: "Path to Surplus — Fiscal Trajectory",
-        body: "A unified three-bucket model — new revenue, waste recovery, and structural growth — closing the $1.9T deficit and reaching surplus in 6–10 years (midpoint), with conservative breakeven by Year 10.",
+        body: "A unified three-bucket model — new revenue, waste recovery, and structural growth — building deficit-closing capacity of $1.05–2.15T a year against a $1.85T FY2026 deficit, with surplus timing set by the scored model [TO FILL — pending scored fiscal model].",
         tag: "72% • Tier 1",
       },
       {
@@ -138,7 +138,7 @@ export const PLATFORM_PARTS = [
       },
       {
         ch: "19",
-        title: "Currency Stability & Inflation Reversal",
+        title: "Currency Stability & the 1% Price Path",
         body: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, supply-chain resilience, and confidence restoration — with a published 1%-a-year price-level path in place of an inflation-reversal promise.",
         tag: "50% • Tier 3",
       },

@@ -16,10 +16,9 @@
 //           reductions just beginning."
 //   Yr 5  — "FCT fully online. Healthcare admin reforms cutting costs. WES
 //           raise credits compounding. SRA balances building real wealth."
-//   Yr 10 — "SWF generating $73–196B/yr. Healthcare 18% → 13–15% of GDP. Rate
-//           reductions accelerating."
-//   Yr 20 — "SWF at $2.8T generating $196B/yr. Income tax rates at 8–12%.
-//           Every working American a capital owner through SRA."
+//   Yr 10 — "Healthcare 18% → 13–15% of GDP. Rate reductions accelerating."
+//   Yr 20 — "SWF at about $685B (2026 $) paying about $21B/yr (estimate). Income tax
+//           rates at 8–12%. Every working American a capital owner through SRA."
 import { WIN_COUNTS } from "./projections/winners.js";
 
 // Win counts are computed (tie-aware) from the scoreboard table in
@@ -53,10 +52,10 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus reached within 6–10 years under midpoint assumptions." },
+      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus timing is set by the scored model [TO FILL — pending scored fiscal model]." },
       yr5:  { v: "88–96%",  s: "vs CBO 107% baseline. Architecture pulls debt below 100% of GDP for the first time." },
-      yr10: { v: "75–88%",  s: "vs CBO 115% baseline. SWF generating $73–196B/yr replacing borrowed dollars." },
-      yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF generating $196B/yr." },
+      yr10: { v: "75–88%",  s: "vs CBO 115% baseline." },
+      yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF paying about $21B/yr (estimate)." },
     },
   },
   {
@@ -107,7 +106,7 @@ export const TICKER_FACTS = [
   "Your Sovereign Retirement Account: 12.4% payroll tax — invested in markets, owned by you",
   "Pentagon audit compliance — with consequences. 17/day veteran suicide rate cut by half.",
   "$400–700 billion per year in recoverable federal waste — already documented by GAO",
-  "Sovereign Wealth Fund seeded with surplus revenue. By Year 20: $2.8T generating $196B/yr.",
+  "Sovereign Wealth Fund seeded from royalties, spectrum, asset sales and audited surplus (about $23B/yr). By Year 20: about $685B (2026 $), paying about $21B/yr (estimate).",
   "Underground power in all new development. Self-healing roads. PFAS destruction at scale.",
   "Right to repair: you bought it, you own it, you fix it.",
   "Population Branch — 60% supermajority required. The emergency brake politicians won't install themselves.",
