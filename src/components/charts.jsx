@@ -209,7 +209,9 @@ export function LineSeries({
 
   const hIdx = activeIdx ?? externalHighlight;
 
-  const allVals = series.flatMap((s) => s.values);
+  // Null values are [TO FILL] cells: they break the line and draw no point.
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const allVals = series.flatMap((s) => s.values).filter(isNum);
   const axis = niceAxis(allVals);
   const _yMax = yMax ?? axis.hi;
   const _yMin = yMin ?? axis.lo;
@@ -248,7 +250,7 @@ export function LineSeries({
   const sorted = activeIdx !== null
     ? [...series]
         .map((s, si) => ({ ...s, _si: si }))
-        .sort((a, b) => b.values[activeIdx] - a.values[activeIdx])
+        .sort((a, b) => (isNum(b.values[activeIdx]) ? b.values[activeIdx] : -Infinity) - (isNum(a.values[activeIdx]) ? a.values[activeIdx] : -Infinity))
     : [];
 
   return (
@@ -320,8 +322,15 @@ export function LineSeries({
         })}
 
         {series.map((s, si) => {
+          let pen = false;
           const path = s.values
-            .map((v, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(v)}`)
+            .map((v, i) => {
+              if (!isNum(v)) { pen = false; return ""; }
+              const cmd = pen ? "L" : "M";
+              pen = true;
+              return `${cmd} ${x(i)} ${y(v)}`;
+            })
+            .filter(Boolean)
             .join(" ");
           return (
             <g key={si}>
@@ -336,6 +345,7 @@ export function LineSeries({
                 opacity={s.highlight ? 1 : 0.85}
               />
               {s.values.map((v, i) => {
+                if (!isNum(v)) return null;
                 const active = i === hIdx;
                 return (
                   <circle
@@ -443,7 +453,7 @@ export function LineSeries({
                   fontWeight: 800,
                 }}
               >
-                {fmtVal(s.values[activeIdx])}
+                {isNum(s.values[activeIdx]) ? fmtVal(s.values[activeIdx]) : "[TO FILL]"}
               </span>
             </div>
           ))}
