@@ -162,7 +162,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
                 textAnchor={labelRight ? "start" : "end"}
                 fill={selected ? T.gold : T.text}
                 fontFamily={T.fontSans}
-                fontSize={n.column === 1 ? 10 : 11}
+                fontSize={12}
                 fontWeight={n.column === 2 ? 700 : 500}
               >
                 {truncate(label, maxChars)}
