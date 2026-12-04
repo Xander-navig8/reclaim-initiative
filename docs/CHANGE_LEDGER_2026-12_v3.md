@@ -106,3 +106,48 @@ Ch 42–54 → +2. 41 chapters renumbered, 13 unchanged, 2 new, total 56.
   `scripts/extract-favorability.mjs` still key their patches by the OLD numbers and must not be
   re-run (noted in file headers; the scripts themselves were not edited except for the rule-15
   country removal in Task 6).
+
+---
+
+## Task 1 — new Chapter 43, Weather Modification, Geoengineering & Atmospheric Accountability
+
+- `src/data/chapter-content.js`: Ch 43 stub replaced with Appendix B1 text verbatim (markdown bold
+  removed from the Intro stat line; sections split per Appendix A1 §1: Intro, Objective, Current
+  Problem, Policy Design & Implementation, Timeline, Metrics & Accountability, Economic Impact,
+  Strategic Analysis, Key Supporters, Expected Opposition, How to Sell It, Novelty Classification,
+  Cross-References). `isNew: true`, no `oldCh`. All `[TO FILL]` and `[estimate]` tags kept.
+- Reciprocal one-line cross-links to Ch 43 added: Ch 4, 8, 9, 39, 42, 54 (new "Cross-References"
+  section — those chapters had none), Ch 46 and Ch 50 (appended to their existing cross-reference
+  bullets). Target titles checked against the live chapter list before linking.
+- `src/data/favorability.js`: Ch 43 nav entry completed with crossPartisan (from the draft's
+  Strategic Analysis; party percentages `[TO FILL]`) and opposition (Key Supporters / Expected
+  Opposition / How to Sell It). Scores stay null / "TBD" / "Pending poll".
+- `src/data/implementation.js` + Ch 55 body: constituency card "Farmers, Water Districts & Anyone
+  Under a Seeded Sky" (helps) and "Unreported Atmospheric Operators & Solar-Geoengineering
+  Developers" (threatens), text stitched only from the draft's supporter/opposition lines;
+  `Implementation.jsx` titles "Twelve constituencies" / "Thirteen institutions".
+- Tests: `tests/tasks1-2-new-chapters.test.mjs`.
+- Not done: the spot-checks in Appendix A1 §6 (GAO-26-108013, state statutes, House bills,
+  Rasmussen, WMO, WWMPP, Senate 1974 hearing, HAARP FAQ) need the primary sources, which are not
+  in the repo or the prompt — listed for Xander's reviewer.
+- `[TO FILL]`: Metrics "Public trust … [TO FILL — commission a poll]"; Strategic Analysis party
+  scores; nav crossPartisan percentages. `[design choice — Xander can move]`: placement (Part V,
+  last). The nine Ch 43 design choices (1d) stay as drafted.
+
+## Task 2 — new Chapter 14, Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office
+
+- `src/data/chapter-content.js`: Ch 14 stub replaced with Appendix B2 text verbatim in the Part II
+  section order (Objective … Cross-References); the Part II summary block moved in Task 0 stays as
+  the last section. One marker paragraph added at the end of Policy Design that lists the nine
+  `[design choice]` settings (1c) so the tags stay visible; it adds no policy. `isNew: true`.
+- Reciprocal one-line cross-links to Ch 14 added: Ch 1, 7, 13 (new "Cross-References" section),
+  Ch 4 and 9 (appended to the section created in Task 1), Ch 44, 46, 47 (existing bullets).
+- `src/data/favorability.js`: nav entry completed with crossPartisan (percentages `[TO FILL]`)
+  and opposition from the draft. Scores null / "TBD".
+- `src/data/implementation.js` + Ch 55 body: cards "Voters, Veterans & Communities Targeted by
+  Foreign Influence" (helps) and "Foreign Governments & the Former Officials They Pay" (threatens).
+- Not done: primary-source spot-checks in Appendix A2 §6 (DOJ OIG 2016, FARA reports, Feb 5 2025
+  AG memo, GAO-25-107145, statutes, Cuellar indictment, IRS-CI release, APH FlagPost, YouGov).
+- `[TO FILL]`: Metrics "Public confidence … [TO FILL — commission a poll]"; Favorability
+  Assessment table (all cells); Cross-Partisan Appeal percentages. `[design choice]`: the nine
+  settings; placement.

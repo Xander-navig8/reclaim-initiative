@@ -67,6 +67,18 @@ export const HELPS = [
     body: "Government that delivers more for less. Spending cut from 24% to 15% of GDP — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that's honest about tradeoffs (Ch 28).",
     chapters: [11, 13, 15, 28],
   },
+  {
+    // Added December 2026 with Ch 14 (Task 2). Lines from the chapter draft's "Who Supports It".
+    group: "Voters, Veterans & Communities Targeted by Foreign Influence",
+    body: "Everyone who writes, enforces, or judges American law answers to one country (Ch 14). Sworn allegiance disclosure for candidates, nominees, appointees and clearance holders. A lifetime ban on post-office foreign paychecks. Foreign-agent law with penalties scaled to the money. National-security and counterintelligence professionals, veterans who served one flag, and immigrant and diaspora communities targeted by foreign governments' influence operations — with no test based on birthplace, ancestry, religion, or how you became a citizen.",
+    chapters: [14],
+  },
+  {
+    // Added December 2026 with Ch 43 (Task 1). Lines from the chapter draft's "Key Supporters".
+    group: "Farmers, Water Districts & Anyone Under a Seeded Sky",
+    body: "If something is being put into the sky above your home, you have a right to know what it is, who is doing it, and why — the same day (Ch 43). An Open Sky Registry with a 24-hour public log, no exemption for government or contractors, county consent votes for cloud seeding, independent evaluation of programs using public money, and an open air-and-precipitation sampling network so claims can be tested instead of argued. Farmers, ranchers and water districts that rely on seeding keep it, with credible evaluation.",
+    chapters: [43],
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -134,6 +146,18 @@ export const THREATS = [
     group: "Any Institution That Profits from Complexity, Opacity, or Dependency",
     body: "The insurance companies denying claims through administrative attrition (Ch 42). The universities charging $80K/year for degrees that don't lead to jobs (Ch 36). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 37). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
     chapters: [9, 11, 36, 37, 42],
+  },
+  {
+    // Added December 2026 with Ch 14 (Task 2). Lines from the chapter draft's "Who Opposes It".
+    group: "Foreign Governments & the Former Officials They Pay",
+    body: "Former officials and lobbying firms paid by foreign governments and foreign state companies, foreign governments that buy access in Washington, and Members of Congress who prefer self-policing ethics committees. Undivided Allegiance (Ch 14) closes the door on foreign paychecks before, during, and after office, publishes every pardon and declination in a foreign-agent case, and replaces party-controlled enforcement with an independent office.",
+    chapters: [14],
+  },
+  {
+    // Added December 2026 with Ch 43 (Task 1). Lines from the chapter draft's "Expected Opposition".
+    group: "Unreported Atmospheric Operators & Solar-Geoengineering Developers",
+    body: "Operators who dislike real-time logs and fees, defense and intelligence agencies on contractor reporting, and solar-geoengineering developers who want outdoor trials without public consent. Weather Modification, Geoengineering & Atmospheric Accountability (Ch 43) posts every release within 24 hours, repeals the federal and contractor exclusion, and bans outdoor solar geoengineering outside a licensed, small-scale research exception.",
+    chapters: [43],
   },
 ];
 

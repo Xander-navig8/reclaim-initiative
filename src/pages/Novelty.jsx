@@ -719,7 +719,9 @@ function Methodology({ unclassified }) {
             classification verbatim from the source platform documents; 19
             (Parts IV/V/VIII policy chapters and the Part IX closing essays)
             were classified after the fact in the same voice and against the
-            same precedent standard. Every classification names the U.S. or
+            same precedent standard; the two chapters added in December 2026
+            (Ch 14 and Ch 43) carry the classification written with their
+            draft. Every classification names the U.S. or
             international precedent (or its absence) that justifies the tier.
             {unclassified.length > 0
               ? ` ${unclassified.length} chapter${

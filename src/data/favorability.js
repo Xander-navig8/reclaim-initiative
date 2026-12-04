@@ -902,8 +902,28 @@ export const FAVORABILITY = [
     "handAuthored": true,
     "partRoman": "II",
     "partTitle": "Reclaiming Power",
-    "crossPartisan": null,
-    "opposition": null
+    "crossPartisan": {
+      "republicans": "[TO FILL]% support. Sovereignty, border-to-ballot loyalty, and the toughest adversary rules in federal law, written to survive in court.",
+      "democrats": "[TO FILL]% support. Anti-corruption with teeth: no foreign paychecks, published pardons, and real foreign-agent enforcement, without a single rule aimed at immigrants.",
+      "independents": "[TO FILL]% support. Both parties produced the cases. Both parties erased them. This writes one rule for everyone."
+    },
+    "opposition": {
+      "supports": [
+        "Voters of every party who want officials loyal only to the United States",
+        "National-security and counterintelligence professionals",
+        "Anti-corruption and revolving-door reformers",
+        "Veterans who served one flag",
+        "Immigrant and diaspora communities targeted by foreign governments' influence operations"
+      ],
+      "opposes": [
+        "Former officials and lobbying firms paid by foreign governments and foreign state companies",
+        "Foreign governments that buy access in Washington",
+        "Members of Congress who prefer self-policing ethics committees",
+        "Some civil-liberties advocates wary of disclosure and broad foreign-agent rules",
+        "Ban-only advocates who want a statutory exclusion the courts would strike down"
+      ],
+      "sell": "One country. One allegiance. If you want to hold our power or our secrets, tell us every flag you've served. Give up the others if you can. Never take a foreign government's paycheck after you leave. Same rule for allies and adversaries, Republicans and Democrats. You serve the public. Period."
+    }
   },
   {
     "oldN": 13,
@@ -1590,8 +1610,28 @@ export const FAVORABILITY = [
     "handAuthored": true,
     "partRoman": "V",
     "partTitle": "Food, Energy & Physical Reality",
-    "crossPartisan": null,
-    "opposition": null
+    "crossPartisan": {
+      "republicans": "[TO FILL]% support. Local control and transparency: know what's in your sky, the same day, and let your county decide.",
+      "democrats": "[TO FILL]% support. Scientific consent and no private climate gambles.",
+      "independents": "[TO FILL]% support. No secrets. Sourced anchor, not a score for this package: one May 2025 poll of 1,012 likely voters found 60% support state laws banning the release of chemicals to alter weather, with 44% saying secret releases are likely; party crosstabs not retrieved."
+    },
+    "opposition": {
+      "supports": [
+        "Voters who distrust unreported government and private atmospheric activity",
+        "Farmers, ranchers and water districts that rely on seeding and want credible evaluation",
+        "County officials who want a vote",
+        "Atmospheric scientists who want clean records and field data",
+        "Transparency and anti-secrecy coalitions"
+      ],
+      "opposes": [
+        "Operators who dislike real-time logs and fees",
+        "Defense and intelligence agencies, on contractor reporting",
+        "Solar-geoengineering developers and some climate-research funders",
+        "Ban-only advocates who see any seeding permit as a loophole",
+        "State officials who do not want federal minimums"
+      ],
+      "sell": "No ban on rain. No secrets in the sky. Every release posted the same day. Your county votes. The government reports like everyone else. And nobody gets to run a planetary experiment without asking you first."
+    }
   },
   {
     "oldN": 41,

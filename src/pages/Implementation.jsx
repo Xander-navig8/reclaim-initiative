@@ -277,7 +277,7 @@ function HelpsSection() {
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Chapter 55 · Who This Helps"
-          title="Ten constituencies. Each gets named. Each gets a chapter list."
+          title="Twelve constituencies. Each gets named. Each gets a chapter list."
           intro="The Reclaim Initiative exists because something was taken from working Americans — not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter framework is an act of reclamation."
           accent={T.gold}
         />
@@ -400,7 +400,7 @@ function ThreatsSection() {
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Chapter 55 · Who This Threatens"
-          title="Eleven institutions. An estimated $1–2 trillion of annual extraction."
+          title="Thirteen institutions. An estimated $1–2 trillion of annual extraction."
           intro="The following institutions and industries extract value through corruption, regulatory capture, opacity, and dependency-based business models. Their resistance to this platform is not a flaw in the design — it is evidence of structural accuracy. They're fighting to keep what they took from you."
           accent={T.red}
         />

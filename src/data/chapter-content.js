@@ -142,6 +142,12 @@ export const CHAPTERS = [
           "• Democrats & Progressives: Anti-corruption enforcement, healthcare cost control, environmental protection through evidence-based chemical reduction, worker protection through retention incentives, media accountability, digital privacy, criminal justice reform, and limits on corporate exploitation — without censorship or expansive bureaucracy.",
           "• Independents & the Politically Homeless: For the 40–45% of Americans who identify as independent: transparency instead of spin, accountability instead of ideology, ownership instead of dependency, and results instead of rhetoric. The only platform with [TO FILL — Xander: correct count] detailed policy chapters, implementation timelines, accountability metrics, and honest acknowledgment of tradeoffs."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (sovereignty: power is loaned, never surrendered — applied to foreign allegiance in office)"
+        ]
       }
     ]
   },
@@ -480,6 +486,13 @@ export const CHAPTERS = [
         "paragraphs": [
           "Republicans: Drain the swamp — for real this time. Every promise about accountability that’s been broken, this delivers. Trading bans, audit mandates, revolving-door restrictions, and propaganda prohibition. This is what fiscal conservatism actually looks like when it means it. Democrats: Structural anti-corruption enforcement that goes further than any progressive proposal. No dark money, no insider trading, mandatory audits of the Pentagon and intelligence agencies. This is the institutional reform the left has demanded for decades — without expanding government. Independents: 85%+ cross-partisan support says it all. The only people who oppose this are the ones it would hold accountable. 88% independent support makes this the platform’s most unifying chapter."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (Open Sky Registry; repeal of the federal contractor exclusion in 15 CFR 908.1(b))",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (revolving door now covers foreign governments; foreign-agent law with teeth)"
+        ]
       }
     ]
   },
@@ -760,6 +773,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Republicans: 86% Republican support for term limits — the highest of any voter segment. This is the structural accountability conservatives have demanded for decades. Combined with dark money elimination and redistricting reform, it makes government genuinely competitive. Democrats: Citizens United effectively overturned. Dark money eliminated. Redistricting reform ends Republican gerrymandering advantage. Voter access expanded. This delivers the democratic reform progressives have fought for without expanding federal power. Independents: 84% support. The system is broken and both parties broke it. This fixes the machinery. Fair districts, visible money, and politicians who can’t make a career out of a seat that should rotate."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (sworn allegiance disclosure for candidates; lobbying limits extend to foreign principals)"
+        ]
       }
     ]
   },
@@ -852,6 +871,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Republicans: Smith-Mundt repeal kills government propaganda capability. Algorithmic transparency exposes Big Tech’s thumb on the scale. The Fairness Doctrine forces left-leaning media to present conservative viewpoints. No content is censored — this is accountability, not restriction. Democrats: Media accountability without censorship. Counterpoint requirements force right-wing media to present progressive perspectives. Algorithmic transparency ends hidden amplification. Creator disclosure ensures audiences know what they’re consuming. Independents: 55% support reflects healthy skepticism of any media regulation — which is appropriate. The sell is simple: this doesn’t tell anyone what to say. It tells audiences what they’re hearing. Disclosure, not censorship."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (14-day published determinations on rumor clusters; open sampling network)"
+        ]
       }
     ]
   },
@@ -941,6 +966,13 @@ export const CHAPTERS = [
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
           "Republicans: 78% Republican support. Cuts $630B–$840B in regulatory compliance costs while making enforcement real. This is pro-business AND pro-accountability. Small businesses get relief; corporate bad actors get prison. Democrats: Personal executive liability finally holds decision-makers accountable. No more golden parachutes after destroying communities. Revenue-based fines mean a billion-dollar company pays billion-dollar penalties, not $100K slaps on the wrist. Independents: 72% support. Fewer rules, better enforcement. The current system is the worst of both worlds — maximum paperwork, minimum accountability. This inverts it."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (revenue-based penalties for non-reporting)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (civil penalty: greater of $250,000 or 3× undisclosed foreign payments)"
         ]
       }
     ]
@@ -1305,6 +1337,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Republicans: 58% GOP support reflects the tension between anti-corruption sentiment and resistance to paying politicians more. Lead with the lockdown, not the salary: “No more insider trading. No more revolving door. We pay them enough that they have no excuse to cheat — and then we lock them down so they can’t.” Democrats: 62% Democratic support. Anti-corruption enforcement that goes beyond rhetoric. The lockdown eliminates the corporate influence pipeline that progressives have fought for decades. Independents: 68% support — the highest segment. Independents understand the business logic: you get what you pay for. Pay for integrity, enforce integrity, and stop pretending that $174K attracts people who can resist $5M lobbying offers."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (lifetime post-office foreign-paycheck ban joins the post-service restrictions)"
+        ]
       }
     ]
   },
@@ -1312,12 +1350,119 @@ export const CHAPTERS = [
     "ch": 14,
     "title": "Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office",
     "isNew": true,
-    "pending": true,
     "sections": [
       {
-        "heading": "Status",
+        "heading": "Objective",
         "paragraphs": [
-          "Pending — chapter text is supplied by Task 2 of the December 2026 build. [design choice — Xander can move] Placement: Part II, last chapter."
+          "This policy guarantees that everyone who writes, enforces, or judges American law, and every staffer who holds its secrets, answers to one country: the United States. The objective is to make every foreign tie of a public official visible, close the door on foreign paychecks before, during, and after office, and give foreign-agent law real teeth, while protecting naturalized citizens, Americans born with a second nationality they never chose, and the right of voters to choose whom they please."
+        ]
+      },
+      {
+        "heading": "Current Problem",
+        "paragraphs": [
+          "Sovereignty means power is loaned by citizens to government — never sublet to a foreign one. Today no federal law asks a candidate for Congress whether they hold another country's citizenship. Members of Congress are exempt by statute from the security-clearance review their own staff must pass, so the people with the most access face the least screening. A senior official or former Member may go to work for a foreign government after a single year. The Department of Justice brought only 7 criminal foreign-agent cases in 49 years (1966–2015), and in the second half of 2025 it filed no civil cases and no criminal cases at all, after a February 2025 policy limited criminal charges to conduct resembling \"traditional espionage.\" The crime of a public official acting as a foreign agent carries a maximum of two years. From 2019 to 2023 the military services and State approved more than 95% of 203 requests by military retirees to work for foreign governments, with no written standard for saying no. Former U.S. intelligence and military personnel built hacking tools for a foreign government. A sitting U.S. senator was convicted of acting as an agent of Egypt and sentenced to 11 years. A former congressman was convicted of secretly working for a $50 million Venezuelan state-oil contract and sentenced to 10 years. A sitting congressman indicted on charges of taking $598,000 from an Azerbaijani state oil company and a Mexican bank was pardoned before trial. Five of the seven recent cases against officials and party figures we reviewed ended in a pardon or a dismissal. Every one of these cases was about money and secret agency, not a passport. This isn't a left or right problem. Both parties have produced the cases, and both parties' administrations have erased them."
+        ]
+      },
+      {
+        "heading": "Policy Design & Implementation",
+        "paragraphs": [
+          "Sworn Allegiance Disclosure Every candidate for federal office, every nominee, every political appointee, every senior congressional and White House staffer, and every clearance holder files a sworn disclosure: every citizenship held, every foreign passport, every job in a foreign government, military, intelligence service, civil service, or state-owned company, and every paid job for a foreign principal in the last 10 years. Published with the candidate's financial disclosure. A false filing is a federal crime. A true filing is not misconduct. Voters decide.",
+          "One Allegiance in the Chain of Command Senate-confirmed officers, political appointees, and anyone holding Top Secret access must take every step the other country allows to renounce a foreign citizenship before taking office, and finish within 180 days. If the other country will not let them go, they sign a sworn declaration of sole allegiance, surrender the foreign passport, and recuse from matters involving that country. No foreign government gets a veto over who serves America.",
+          "Members of Congress: Disclose, Recuse, Earn the Secrets The Constitution sets the qualifications for Congress, and we respect it. So each chamber adopts rules: a Member who wants access to classified material files the same foreign-ties disclosure their staff file. Seats on the Intelligence Committees and the most sensitive briefings require sole allegiance. A false or missing filing goes to an independent office, and the chamber must take a recorded vote on its finding within 60 days. No more quiet ethics deals.",
+          "Foreign Service Before Office Anyone who served as an officer in the military, intelligence service, or senior government of a foreign adversary, or ran one of its state-controlled companies, is permanently ineligible for appointed federal office and security clearances. Service for any other foreign government requires a three-year cooling-off period before a Senate-confirmed post, a senior appointment, or Top Secret access, waivable only by a written, public national-interest finding sent to Congress. Compulsory enlisted service is disclosed, not punished. Registered foreign agents stay out of the matters they lobbied on for two years.",
+          "No Foreign Paychecks After Office Former Members of Congress, Senate-confirmed officials, generals and admirals, and senior intelligence officials may never be paid to represent or advise a foreign government, foreign political party, or foreign-state-controlled company. Teaching, humanitarian work, and service to international bodies the United States belongs to stay open, with disclosure. Violators repay every foreign dollar and lose federal retirement pay and benefits. All other retirees keep the existing approval process, with written standards and every approval published by name.",
+          "Foreign Agents Law With Teeth The Lobbying Disclosure Act loophole that lets agents of foreign companies skip foreign-agent registration is closed. The Justice Department gets subpoena-style civil investigative power and penalties scaled to the money: the greater of $250,000 or three times the undisclosed foreign payments. The penalty for a public official acting as a foreign agent rises from two years to ten, with forfeiture. Every decision not to prosecute a current or former official is reported to the Judiciary Committees.",
+          "No Quiet Pardons Within 30 days of any pardon, commutation, or Justice Department-requested dismissal in a foreign-agent or foreign-bribery case involving a current or former official, the record and the reason are published. The pardon power stays where the Constitution put it. The public gets to see it used.",
+          "Independent Enforcement A Foreign Allegiance Integrity Office, independent, with a fixed term and removal only for cause, audits disclosures, takes complaints, verifies renunciations and passport use, and refers crimes. It reports to the public, not to the party in power.",
+          "One Adversary List The same foreign-adversary list used for the Chapter 44 land-ownership ban governs this chapter, changed only by an Act of Congress. Every other country, every ally, gets the identical rule. No favorites. No exemptions.",
+          "What This Does Not Do No test based on birthplace, ancestry, religion, or how you became a citizen. No stripping of anyone's citizenship. No ban on dual citizenship for ordinary Americans. No punishment for a nationality you were born with and cannot shed. This applies only to people who choose to hold power or secrets.",
+          "The Amendment Only the Constitution can change who may sit in Congress, the White House, or the federal bench. Reclaim proposes an amendment requiring sole allegiance for those offices, judged at swearing-in, satisfied by taking every reasonable step the other country allows, with details set by Congress in law. Australia's rule removed 15 lawmakers in one parliament because it was too rigid to fix. Ours will not be.",
+          "[design choice] Each setting in this chapter — the 10-year look-back, the 180-day renunciation window, the permanent Tier A bar and the 3-year Tier B cooling-off, the lifetime post-office foreign-paycheck ban and its scope, the civil penalty of the greater of $250,000 or 3× undisclosed payments, the 18 U.S.C. 219 maximum raised from 2 to 10 years, sole allegiance for intelligence-committee seats, the 15 CFR 791.4 adversary list changed only by Act of Congress, and the fixed-term independent office — is a drafted default, not a confirmed decision."
+        ]
+      },
+      {
+        "heading": "Timeline",
+        "paragraphs": [
+          "• Phase 1 (0–12 Months): Sworn allegiance disclosure enacted for candidates, nominees, appointees, staff, and clearance holders. Foreign-agent loophole closed; penalty increases and civil investigative power enacted. House and Senate adopt disclosure and classified-access rules for Members. Pardon and declination transparency in force.",
+          "• Phase 2 (1–3 Years): Renounce-or-recuse rule and cooling-off periods enforced for all new appointments. Lifetime post-office foreign-paycheck ban in force. Foreign Allegiance Integrity Office operating; first audits published. Written standards and public, named reporting for every retiree foreign-employment approval.",
+          "• Phase 3 (3–10 Years): Sole-allegiance constitutional amendment proposed and sent to the states. Foreign-agent enforcement record reviewed against targets. Adversary list reviewed by Congress every two years."
+        ]
+      },
+      {
+        "heading": "Metrics & Accountability",
+        "paragraphs": [
+          "• Candidates, nominees, appointees, and clearance holders filing sworn allegiance disclosures (target: 100%)",
+          "• Foreign-agent civil enforcement actions per year (baseline: zero in the second half of 2025)",
+          "• Late foreign-agent registrations (baseline: 62% in the Inspector General's sample; target: under 10%)",
+          "• Retiree foreign-employment approvals published by name with written reasons (target: 100%)",
+          "• Post-office foreign-paycheck violations found by audit (target: zero)",
+          "• Integrity Office findings on Members put to a recorded chamber vote within 60 days (target: 100%)",
+          "• Pardons, commutations, and dismissals in foreign-agent cases published with reasons within 30 days (target: 100%)",
+          "• Public confidence that officials answer only to the United States [TO FILL — commission a poll]"
+        ]
+      },
+      {
+        "heading": "Economic Impact",
+        "paragraphs": [
+          "Small cost, large leverage. Disclosure rides on existing financial-disclosure and FEC filings. The Integrity Office and added Justice Department enforcement cost an estimated $20–30 million a year [estimate: about 50 staff at $200,000 loaded cost plus systems for the Office; a similar addition at the FARA Unit], offset in part by forfeitures and the existing registration fees. Official scoring needed."
+        ]
+      },
+      {
+        "heading": "Novelty Classification",
+        "paragraphs": [
+          "Classification: Rare. Sole-allegiance rules for lawmakers exist in Australia's Constitution, Israel's Basic Law, the Philippines' 2003 citizenship law, and Taiwan's Nationality Act. Florida required candidates to disclose other citizenships in 2026. U.S. law already bans former service members and intelligence officers from working for adversary governments, and President Clinton's ethics pledge included a lifetime foreign-agent ban. What is structurally new is the combination: a \"reasonable steps\" standard that denies foreign governments a veto, one statutory adversary list shared with land and post-service law, entry and exit rules in one statute, Members screened by the same foreign-ties disclosure as their staff, published pardon and declination records, and an independent office in place of party-controlled enforcement."
+        ]
+      },
+      {
+        "heading": "Favorability Assessment",
+        "paragraphs": [
+          "Component Total GOP DEM IND Tier Overall Undivided Allegiance [TO FILL] [TO FILL] [TO FILL] [TO FILL] [TO FILL] Sworn Allegiance Disclosure [TO FILL] [TO FILL] [TO FILL] [TO FILL] [TO FILL] Lifetime Foreign-Paycheck Ban [TO FILL] [TO FILL] [TO FILL] [TO FILL] [TO FILL] Sole-Allegiance Amendment [TO FILL] [TO FILL] [TO FILL] [TO FILL] [TO FILL]",
+          "(Sourced anchor, not a score for this package: a December 2025 YouGov poll found 31% support requiring naturalized citizens to give up other citizenships, 59% of Republicans, 11% of Democrats, 27% of Independents. No poll of an officeholder-only rule exists.)"
+        ]
+      },
+      {
+        "heading": "Who Supports It",
+        "paragraphs": [
+          "• Voters of every party who want officials loyal only to the United States",
+          "• National-security and counterintelligence professionals",
+          "• Anti-corruption and revolving-door reformers",
+          "• Veterans who served one flag",
+          "• Immigrant and diaspora communities targeted by foreign governments' influence operations"
+        ]
+      },
+      {
+        "heading": "Who Opposes It",
+        "paragraphs": [
+          "• Former officials and lobbying firms paid by foreign governments and foreign state companies",
+          "• Foreign governments that buy access in Washington",
+          "• Members of Congress who prefer self-policing ethics committees",
+          "• Some civil-liberties advocates wary of disclosure and broad foreign-agent rules",
+          "• Ban-only advocates who want a statutory exclusion the courts would strike down"
+        ]
+      },
+      {
+        "heading": "How to Sell to Opponents",
+        "paragraphs": [
+          "“One country. One allegiance. If you want to hold our power or our secrets, tell us every flag you've served. Give up the others if you can. Never take a foreign government's paycheck after you leave. Same rule for allies and adversaries, Republicans and Democrats. You serve the public. Period.”"
+        ]
+      },
+      {
+        "heading": "Cross-Partisan Appeal",
+        "paragraphs": [
+          "Republicans: [TO FILL]% support. Sovereignty, border-to-ballot loyalty, and the toughest adversary rules in federal law, written to survive in court. Democrats: [TO FILL]% support. Anti-corruption with teeth: no foreign paychecks, published pardons, and real foreign-agent enforcement, without a single rule aimed at immigrants. Independents: [TO FILL]% support. Both parties produced the cases. Both parties erased them. This writes one rule for everyone."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 1: The Reclaim Doctrine (sovereignty: power loaned, never surrendered)",
+          "• Ch 4: Anti-Corruption & Radical Transparency (revolving door, public ledgers)",
+          "• Ch 7: Democratic Reform & Political Accountability (candidate rules, lobbying limits)",
+          "• Ch 9: Deregulation With Enforcement (penalties scaled to the money)",
+          "• Ch 13: Politician Pay & Financial Isolation Reform (post-service restrictions)",
+          "• Ch 44: Immigration & Border Rationalization (shared foreign-adversary list; land-purchase ban)",
+          "• Ch 46: Military Restraint & National Defense (retired officers and foreign employment)",
+          "• Ch 47: Foreign Aid Reform (foreign governments buying influence)"
         ]
       },
       {
@@ -3298,6 +3443,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare/Novel combination. Antitrust action against the Big 4 meatpackers has been discussed since the Packers and Stockyards Act (1921) and has rare modern enforcement (Biden 2022 executive order). EU restrictions on glyphosate, neonicotinoids, and synthetic food dyes are established; U.S. lacks comparable federal restrictions. Mandatory country-of-origin labeling existed (repealed 2015) and is proposed for restoration. Seed-saving rights have international precedent (India Plant Variety Act). What is structurally new is the unified food sovereignty framework treating food supply as national security: antitrust + glyphosate phase-down + small-farm capital pipeline + transparent supply chains + seed sovereignty + procurement reform, all in a single integrated framework."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (seeding for snowpack; downwind county consent rule)"
+        ]
       }
     ]
   },
@@ -3614,6 +3765,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare. Risk-priced flood insurance is the explicit goal of Risk Rating 2.0 (FEMA 2021) but is being phased in slowly with substantial political resistance. Wildfire and hurricane-corridor risk pricing exists in private insurance but is structurally subsidized by NFIP. Resilience incentives (FORTIFIED, IBHS) exist as voluntary programs. State backstops (Florida Citizens, California FAIR Plan) exist as last-resort coverage with no federal cascade. What is structurally new is the unified risk-priced + resilience-incentivized + cascade-funded architecture: NFIP phase-out over 5 years, premium discounts for resilient construction, federal catastrophic-only backstop above state capacity, and elimination of repetitive-loss subsidies. No current U.S. platform integrates these mechanisms into a single reform."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (24-hour log; automatic seeding suspension under NWS watches and warnings)"
+        ]
       }
     ]
   },
@@ -3621,12 +3778,157 @@ export const CHAPTERS = [
     "ch": 43,
     "title": "Weather Modification, Geoengineering & Atmospheric Accountability",
     "isNew": true,
-    "pending": true,
     "sections": [
       {
-        "heading": "Status",
+        "heading": "Intro",
         "paragraphs": [
-          "Pending — chapter text is supplied by Task 1 of the December 2026 build. [design choice — Xander can move] Placement: Part V, last chapter."
+          "Weather Modification, Geoengineering & Atmospheric Accountability “If something is being put into the sky above your home, you have a right to know what it is, who is doing it, and why — the same day.” 1,084 Weather Modification Reports in the Federal Database More than half likely contain errors (GAO, 2026) 4 of 1,084 Reports describe solar geoengineering, though $75M of private money is chasing it $0 Wyoming’s 2026 cloud-seeding appropriation, after a decade of funding"
+        ]
+      },
+      {
+        "heading": "Objective",
+        "paragraphs": [
+          "This policy makes every deliberate act of changing the sky visible, consented to, and answerable — government and private, local and global — while keeping the cloud-seeding tools western communities rely on and refusing to let anyone run a planetary experiment without the public’s permission."
+        ]
+      },
+      {
+        "heading": "Current Problem",
+        "paragraphs": [
+          "• The federal record is broken. The 1972 Weather Modification Reporting Act has been the only federal law for 54 years. GAO found that more than half of reports filed with NOAA likely contain errors, the earliest report in the database is from 1999, four of ten states with public activity had projects missing from it, and NOAA has no written review guidance and no dedicated budget. The agency records. It cannot regulate. The fine for knowingly skipping a report is $10,000.",
+          "• Government is excused from its own sunshine law. NOAA’s rule exempts anyone acting “solely as an employee, agent, or independent contractor of the Federal government.” Operation Popeye ran 2,602 sorties and 47,409 seeding units over Vietnam from 1967 to 1972, and Congress heard about it in a top-secret session in 1974 that was only made public that May. If it happened again, no record would exist for you to read.",
+          "• The sky is already getting experiments nobody voted on. A company has filed to release aluminum-coated fibers into storms across 398,348 square miles of four states. Another has launched sulfur dioxide balloons in California and filed four years of reports. A for-profit developer of stratospheric injection has raised $75 million and plans outdoor trials. Reports describing solar geoengineering are 4 of 1,084. The reporting form was built for cloud seeding in 1974 and has barely changed.",
+          "• Cloud seeding works, but less than the sales pitch. The best evidence says 5–15% more snow from the right winter storms; Wyoming’s own randomized test found 3%, statistically indistinguishable from zero. Studies range from 0 to 20%. Silver iodide shows no harm at today’s volumes; nobody knows what ten times the volume does. Wyoming stopped funding in 2026.",
+          "• Rumors fill every gap. After the July 2025 Hill Country flood killed at least 134 people, the claim that cloud seeding caused it spread within days. Flight records showed the clouds seeded July 2 had dissipated by 4 p.m. that day, 130 miles away. It took eight days to publish that. In one poll, 44% of likely voters said it was likely that government has secretly released chemicals into the atmosphere; 60% supported state laws banning it. Distrust that wide is a failure of records, not of voters.",
+          "• State bans are blunt. Tennessee, Florida and Louisiana ban any release “for the express purpose of affecting… weather,” which on its face includes ordinary cloud seeding, and Florida and Louisiana repealed their old licensing laws in the same act. Florida makes it a felony. Louisiana’s public portal tells reporters they “will not be contacted.” None reaches federal activity, and none can regulate aircraft emissions, which Congress reserved to Washington."
+        ]
+      },
+      {
+        "heading": "Policy Design & Implementation",
+        "paragraphs": [
+          "Open Sky Registry",
+          "• One federal registry run by NOAA, filed electronically, structured and searchable. The 10-day advance notice stays. New: every dispersal is posted publicly within 24 hours — date, time, location, agent, quantity, aircraft or generator, sponsor, funders, and license number.",
+          "• NOAA must review every report against a written standard, publish a plain-English summary every year (the last was 1989), and carry a dedicated appropriation. The three open GAO recommendations are enacted into law, not left to agency discretion.",
+          "• Penalties follow the Deregulation With Enforcement framework: the greater of $100,000 per unreported dispersal day or 10% of the project’s annual budget, plus personal liability for officers who knowingly file false reports. A $10,000 fine is a cost of doing business.",
+          "No Exemption for Government",
+          "• The federal and contractor exclusion in 15 CFR 908.1(b) is repealed. Every agency, military and civilian, and every contractor reports like everyone else.",
+          "• Operations that must stay classified are reported in full to the Armed Services and Intelligence Committees, and an unclassified annual count (number, region, purpose category) is published. No atmospheric release may be hidden from both the public and Congress.",
+          "• No federal department may fund or conduct a field-scale atmospheric release without 90 days’ notice to Congress.",
+          "Solar Geoengineering: No Experiments Without Consent",
+          "• Outdoor release of aerosols or gases to reflect sunlight — stratospheric injection, marine cloud brightening, cirrus thinning — is prohibited for anyone, public or private. Selling “cooling credits” is prohibited.",
+          "• One narrow exception: licensed, small-scale research, with a published mass, altitude and duration cap, 90 days’ public notice, a local hearing in the affected county, independent scientific review, liability insurance, publication of all data, and no commercial sponsor. Anything larger requires an Act of Congress.",
+          "• Penalty: third-degree-felony-level treatment, up to 5 years and $100,000 per violation for individuals, revenue-based fines for companies, and personal liability for executives who knowingly authorize a release.",
+          "• Clear carve-outs so the law cannot be misread: ordinary contrails, aircraft operation, wildfire retardant, agricultural spraying, fireworks, and cloud seeding under the permit rules below.",
+          "Cloud Seeding, Hail Control and Fog: Permit and Publish",
+          "• Weather modification stays legal under a state permit that follows federal minimums. The target county must approve it by public vote after a hearing, and counties within 100 miles downwind get notice. Any county can opt out as a target. (Texas and North Dakota counties already withdraw from programs on their own.)",
+          "• No seeding while the National Weather Service has a flood, severe-thunderstorm or tornado watch or warning over the target or the area just downwind, or when forecasts call for excessive rainfall. Texas already bars seeding severe storms; this makes it national and automatic.",
+          "• Independent evaluation every five years for any program using public money. A program with no detectable benefit after two evaluation cycles loses public funding. Evaluation is paid by a small operator fee, not the taxpayer.",
+          "• Operators are liable for damage proven to result from a permit violation, a claims channel is funded by the fee, and suspected downwind loss is reviewed by an independent panel. No liability for natural storms the science says seeding cannot create.",
+          "• Agent monitoring: quantities of silver iodide and every other agent are logged, target-watershed sampling is public, and any program that exceeds a set annual quantity must undergo environmental review before it continues.",
+          "Rain Suppression and Event Clearing",
+          "• Operations meant to stop rain over a place or event — the kind used for the 2008 Beijing Olympics and Moscow parades — need a permit, public notice and the 24-hour log. No operator may claim to stop a storm system; the World Meteorological Organization says it cannot be done.",
+          "Military Restraint in the Sky",
+          "• Congress enacts a domestic prohibition on hostile use of weather modification against any population, at any scale and for any duration, closing the gap in the 1977 ENMOD treaty, which only covers effects across several hundred square kilometers, lasting months, against another country.",
+          "• Weather-control as a weapon requires a declaration of war or specific authorization from Congress, and is reported when used.",
+          "Ionosphere Transparency (HAARP and Similar Facilities)",
+          "• No ban. HAARP’s radio waves are not absorbed in the layers of air that make weather, and its 3.6-megawatt beam is about 170 million times weaker than a single hurricane’s energy release.",
+          "• Any facility transmitting above a set power into the ionosphere publishes its campaign calendar, power and frequency logs, FCC license numbers, flight restrictions, and every federal agency that funds an experiment, plus an independent physics review every five years. The goal is not to prove a claim wrong. It is to let anyone check.",
+          "Open Air Sampling",
+          "• NOAA and EPA stand up a public air-and-precipitation sampling network with open data and posted lab results, so claims about what is or is not in the air can be tested instead of argued.",
+          "• Every complaint portal answers. Each credible cluster of reports gets a published determination within 14 days, including flight-record reconciliation.",
+          "Federal Floor, Local Control",
+          "• Federal law sets minimum disclosure and bans outdoor solar geoengineering. States may add stricter rules for ground-based seeding and keep or end their programs. States may not regulate aircraft emissions, which remain federal."
+        ]
+      },
+      {
+        "heading": "Timeline",
+        "paragraphs": [
+          "0–12 Months",
+          "• Weather modification disclosure legislation enacted; GAO’s three open recommendations implemented immediately.",
+          "• Outdoor solar geoengineering prohibition takes effect 90 days after enactment.",
+          "• Federal and contractor exclusion repealed; first congressional notices and unclassified annual count published.",
+          "• Registry specification, 24-hour log, and single electronic filing form published. Sampling network bid issued.",
+          "1–3 Years",
+          "• Registry live with public 24-hour logs. Permit-and-publish rules operating in every program state.",
+          "• County consent votes held for existing programs. Evaluation panel and claims fund staffed and funded by operator fees.",
+          "• Ionosphere facility logs public. First independent audit of NOAA’s database error rate.",
+          "3–10 Years",
+          "• Independent evaluations complete; programs with no detectable benefit lose public funding.",
+          "• Congress reviews the solar-geoengineering research exception. Any extension needs an Act and a public record.",
+          "• Sampling network data used to answer every credible public claim within 14 days."
+        ]
+      },
+      {
+        "heading": "Metrics & Accountability",
+        "paragraphs": [
+          "• Share of dispersals posted within 24 hours (target: 100%)",
+          "• NOAA database error rate (GAO: more than half; target: under 5% by Year 3)",
+          "• Unreported operations found by audit (target: zero)",
+          "• Complaint clusters resolved with a published determination within 14 days (target: 95%)",
+          "• Federal and contractor reports filed, and classified-annex deliveries to Congress",
+          "• Solar geoengineering releases outside the licensed exception (target: zero)",
+          "• Program evaluations completed, measured precipitation or snowpack effect, and cost per acre-foot of added water",
+          "• County consent votes held and counties opting out",
+          "• Public trust: share of voters who say weather modification records are credible [TO FILL — commission a poll]"
+        ]
+      },
+      {
+        "heading": "Economic Impact",
+        "paragraphs": [
+          "State and local cloud seeding cost at least $20 million in 2024 across nine states (GAO); Utah alone spends about $5 million a year. Wyoming’s estimate for added water is $27–214 per acre-foot, up to $427 with evaluation, and a seeding effect of 5–15% would raise a basin’s total water by under 4%. Cost of this chapter [estimate, no official score]: registry and NOAA staff about $5–8 million a year (25 staff at about $200,000 loaded cost plus IT), a public sampling network about $5 million a year (50 sites at about $100,000), and evaluations funded by operator fees (Wyoming’s evaluation component was $222,700 per program). Because the evaluation fee scales with programs, it is capped at a share of program budgets. A full federal ban would end programs that cost $20 million or more a year and replace them with nothing. Official scoring needed."
+        ]
+      },
+      {
+        "heading": "Strategic Analysis",
+        "paragraphs": [
+          "Overall Republican Democrat Independent [TO FILL] [TO FILL] [TO FILL] [TO FILL]",
+          "Sourced anchor, not a score for this package: one May 2025 poll of 1,012 likely voters found 60% support state laws banning the release of chemicals to alter weather, with 44% saying secret releases are likely; party crosstabs not retrieved. The ban itself polls well; the disclosure-plus-consent version has not been polled. The frame that should travel across parties is “know what’s in your sky, the same day, and let your county decide” — local control and transparency for Republicans, scientific consent and no private climate gambles for Democrats, and “no secrets” for Independents. The weakest point is the solar-geoengineering research exception, which both ban advocates and researchers will attack from opposite sides."
+        ]
+      },
+      {
+        "heading": "Key Supporters",
+        "paragraphs": [
+          "• Voters who distrust unreported government and private atmospheric activity",
+          "• Farmers, ranchers and water districts that rely on seeding and want credible evaluation",
+          "• County officials who want a vote",
+          "• Atmospheric scientists who want clean records and field data",
+          "• Transparency and anti-secrecy coalitions"
+        ]
+      },
+      {
+        "heading": "Expected Opposition",
+        "paragraphs": [
+          "• Operators who dislike real-time logs and fees",
+          "• Defense and intelligence agencies, on contractor reporting",
+          "• Solar-geoengineering developers and some climate-research funders",
+          "• Ban-only advocates who see any seeding permit as a loophole",
+          "• State officials who do not want federal minimums",
+          "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
+          "• Chapter 43"
+        ]
+      },
+      {
+        "heading": "How to Sell It",
+        "paragraphs": [
+          "“No ban on rain. No secrets in the sky. Every release posted the same day. Your county votes. The government reports like everyone else. And nobody gets to run a planetary experiment without asking you first.”"
+        ]
+      },
+      {
+        "heading": "Novelty Classification",
+        "paragraphs": [
+          "Classification: Rare. Reporting of weather modification has been federal law since 1972 and three states ban it outright, so disclosure and bans are not new. Permit-based seeding with county consent exists in Texas, North Dakota and other states. Solar-geoengineering bans exist in Florida, Tennessee and Louisiana and in vetoed Arizona and pending federal bills. What is structurally new is the combination: a 24-hour public log, no exemption for government or contractors, a carve-out ban on outdoor solar modification with a licensed research exception, evaluation-or-lose-funding for seeding, a closed ENMOD size gap, and open air sampling to settle disputes. No state or federal proposal I found includes all of these."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 4: Anti-Corruption & Radical Transparency (registry, no government exemption)",
+          "• Ch 9: Deregulation With Enforcement (revenue-based penalties, personal liability)",
+          "• Ch 8: Media Accountability & Information Integrity (answering rumors with records)",
+          "• Ch 42: Insurance, Natural Disasters & Resilience (flood and storm rumor response; seeding suspension)",
+          "• Ch 46: Military Restraint & National Defense (hostile-use prohibition, congressional notice)",
+          "• Ch 39: Food Sovereignty, Farming & Public Health Standards (water supply and agricultural use)",
+          "• Ch 50: Government Liability (operator and agency accountability)",
+          "• Ch 54: Federal Agency Decentralization (NOAA registry and local consent)"
         ]
       }
     ]
@@ -3726,7 +4028,8 @@ export const CHAPTERS = [
           "• Ch 9: Deregulation With Enforcement (employer violation framework)",
           "• Ch 46: Military Restraint (reduced foreign interventions reduce displacement)",
           "• Ch 47: Foreign Aid Reform (emergency humanitarian aid addresses displacement at origin)",
-          "• Ch 5: Population Branch (emergency immigration surges require approval)"
+          "• Ch 5: Population Branch (emergency immigration surges require approval)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (one shared foreign-adversary list for the land ban and this chapter)"
         ]
       }
     ]
@@ -3913,7 +4216,9 @@ export const CHAPTERS = [
           "• Ch 47: Foreign Aid (military restraint complements surplus-gated aid)",
           "• Ch 53: Veterans’ Mental Health (direct beneficiary of reinvested savings)",
           "• Ch 15: Path to Surplus (defense savings contribute to fiscal trajectory)",
-          "• Ch 5: Population Branch (war authorization mechanism)"
+          "• Ch 5: Population Branch (war authorization mechanism)",
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (no federal or contractor exemption; domestic hostile-use prohibition; ionosphere facility log)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (retired officers and foreign-government employment)"
         ]
       }
     ]
@@ -4002,6 +4307,7 @@ export const CHAPTERS = [
           "• Ch 44: Immigration (emergency aid addresses displacement at origin)",
           "• Ch 28: National Debt (redirected aid contributes to paydown)",
           "• Ch 27: Fiscal Accountability (aid transparency and outcome requirements)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (foreign governments buying influence)",
           "Part VI Summary & Strategic Assessment Part VI covers four chapters addressing the politically hottest topics in American discourse: immigration, guns, military spending, and foreign aid. Every one of these issues is dominated by performative extremes. The Reclaim approach cuts through the theater with data, accountability, and incentive alignment. Combined Favorability Chapter Total GOP DEM IND Ch 44: Immigration 62% 78% 42% 65% Ch 45: Gun Rights 65% 60% 68% 70% Ch 46: Military Restraint 65% 58% 70% 68% Ch 47: Foreign Aid Reform 58% 68% 42% 62% PART VI AVERAGE 62.5% 66.0% 55.5% 66.3% Strategic Notes",
           "• Widest Partisan Splits: Part VI has the widest average partisan gap in the platform. Immigration (78% GOP / 42% DEM) and Foreign Aid (68% GOP / 42% DEM) are the two most polarized chapters. Gun Rights (60% GOP / 68% DEM) is the rare chapter that polls higher with Democrats — because no-ban + universal checks is closer to what most Democratic voters actually want than what Democratic politicians offer.",
           "• Independent Goldmine: Part VI averages 66.3% with Independents — higher than either partisan base. These are the voters stuck between two extremes who are looking for exactly this: rational positions that don’t require tribal loyalty to either party.",
@@ -4303,7 +4609,8 @@ export const CHAPTERS = [
           "• Ch 48: Criminal Justice (outcome-based policing, clearance rate accountability)",
           "• Ch 9: Deregulation With Enforcement (personal liability for executives)",
           "• Ch 4: Anti-Corruption & Transparency (government accountability framework)",
-          "• Ch 11: Government Efficiency (budget accountability mechanisms)"
+          "• Ch 11: Government Efficiency (budget accountability mechanisms)",
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (operator and agency accountability)"
         ]
       }
     ]
@@ -4743,6 +5050,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare. Federal agency relocation has narrow U.S. precedent (USDA ERS and NIFA to Kansas City 2019, BLM HQ to Grand Junction 2019 — both partially reversed). UK precedent is more substantial (BBC to Salford, multiple agency relocations under the 2004 Lyons Review). Germany kept federal ministries in Bonn after reunification. What is structurally new is the mission-aligned, comprehensive framework: USDA to the agricultural heartland, Energy to TX/WY/OK, Interior to the West, EPA regional offices to highest-impact zones, BIA near tribal nations, Labor to the industrial Midwest — as a single binding statute paired with mandatory in-region employment guarantees, sale of the freed D.C. real estate, and the Capitol-region economic decongestion objective. No prior U.S. platform has proposed agency relocation at this scale and with this structural integration."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (NOAA registry and local consent)"
+        ]
       }
     ]
   },
@@ -4769,6 +5082,10 @@ export const CHAPTERS = [
           "Key Chapters: Ch 26, 32, 35, 36 Disabled Americans Livable benefits—$62K Sovereign Disability Income calibrated to geographic cost of living, not a poverty-level national flat rate (Ch 38). Recovery pathways with nutritionists, financial coaches, and treatment plans. A system that doesn’t punish you for trying to work by yanking benefits the moment you earn $1 over the cliff. Zero tolerance for fraud. Dignity as the baseline.",
           "Key Chapters: Ch 38 Every Taxpayer Government that delivers more for less. Spending cut from 24% to 15% of GDP—not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that’s honest about tradeoffs (Ch 28).",
           "Key Chapters: Ch 11, 13, 15, 28",
+          "Voters, Veterans & Communities Targeted by Foreign Influence Everyone who writes, enforces, or judges American law answers to one country (Ch 14). Sworn allegiance disclosure for candidates, nominees, appointees and clearance holders. A lifetime ban on post-office foreign paychecks. Foreign-agent law with penalties scaled to the money. No test based on birthplace, ancestry, religion, or how you became a citizen.",
+          "Key Chapters: Ch 14",
+          "Farmers, Water Districts & Anyone Under a Seeded Sky If something is being put into the sky above your home, you have a right to know what it is, who is doing it, and why — the same day (Ch 43). A 24-hour public log, no exemption for government or contractors, county consent votes for cloud seeding, and an open air-sampling network so claims can be tested instead of argued.",
+          "Key Chapters: Ch 43",
           "Who This Threatens The following institutions and industries extract an estimated $1–2 trillion annually through corruption, regulatory capture, opacity, and dependency-based business models. Their resistance to this platform is not a flaw in the design—it is evidence of structural accuracy. They’re fighting to keep what they took from you.",
           "Career Politicians Who have never held a real job, depend on donor networks to maintain power, and treat public office as a career path rather than public service. Term limits (Ch 7), donation bans, trading prohibitions (Ch 4), and the Population Branch’s oversight authority (Ch 5) end the self-perpetuating political class.",
           "The National Vote of No Confidence (Ch 6) gives citizens the emergency brake politicians will never install themselves.",
@@ -4789,6 +5106,10 @@ export const CHAPTERS = [
           "Threatened By: Ch 10, 52 Government Employee Unions Shielding misconduct from accountability, resisting performance-based evaluation, and operating as political entities under the protection of collective bargaining. Government Liability (Ch 50) abolishes qualified immunity, ties departmental budgets to misconduct costs, and reforms union accountability so protection serves the public interest—not institutional self-preservation.",
           "Threatened By: Ch 50 Any Institution That Profits from Complexity, Opacity, or Dependency The insurance companies denying claims through administrative attrition (Ch 42). The universities charging $80K/year for degrees that don’t lead to jobs (Ch 36). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 37). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
           "Threatened By: Ch 9, 11, 36, 37, 42",
+          "Foreign Governments & the Former Officials They Pay Former officials and lobbying firms paid by foreign governments and foreign state companies, foreign governments that buy access in Washington, and Members of Congress who prefer self-policing ethics committees. Undivided Allegiance (Ch 14) closes the door on foreign paychecks before, during, and after office and publishes every pardon and declination in a foreign-agent case.",
+          "Threatened By: Ch 14",
+          "Unreported Atmospheric Operators & Solar-Geoengineering Developers Operators who dislike real-time logs and fees, defense and intelligence agencies on contractor reporting, and solar-geoengineering developers who want outdoor trials without public consent (Ch 43).",
+          "Threatened By: Ch 43",
           "Why They’ll Fight — and Why the Math Still Favors the People The combined lobbying, campaign finance, and institutional advocacy budget of the groups threatened by this platform exceeds $15 billion annually. They control media narratives, fund opposition research, and have structural advantages in every branch of government. This is not a hypothetical—it’s a description of the current operating environment. But here’s the math that matters: the platform’s top five chapters by favorability—Anti-Corruption (85%), Democratic Reform (82%), Veterans’ Mental Health (82%), Healthcare Cost Control (80%), and Fiscal Accountability (78%)—each command supermajority support across every partisan segment. You don’t need to convince people these are good ideas. You need to show them someone is finally willing to do it. Every chapter is published in full, with timelines and tradeoffs disclosed. Nothing is hidden, watered down, or held in reserve. But not every chapter starts at the same support level. Some are easy to pass — supermajority backing across every partisan segment (Chapters 4, 7, 32, 52). Some are politically harder — structurally transformative reforms with the heaviest lift (Chapters 5, 6, 18). We don’t hide that. We say it out loud.",
           "Complete Platform Favorability Matrix 56 Chapters (54 scored, 2 pending poll)",
           "• V4 Numbering",
