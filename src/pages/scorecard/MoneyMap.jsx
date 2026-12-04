@@ -425,7 +425,7 @@ export default function MoneyMap() {
             </div>
 
             {/* Search + toggles */}
-            <div style={{ marginTop: 18, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-start" }}>
+            <div style={{ marginTop: 18, display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
               <div style={{ position: "relative", flex: "1 1 280px", maxWidth: 480 }}>
                 <input
                   type="search"
@@ -443,7 +443,7 @@ export default function MoneyMap() {
                           <button type="button" onClick={() => pickSearch(r)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", color: T.text, padding: "8px 10px", fontSize: 13, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                             <span style={{ width: 8, height: 8, borderRadius: "50%", background: LEAN_COLOR[r.node.column === 2 ? (r.node.party === "R" ? "red" : r.node.party === "D" ? "blue" : "yellow") : "grey"], flexShrink: 0 }} />
                             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.node.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
+                            <span style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
                           </button>
                         ) : (
                           <Link to={`/scorecard/member/${r.member.bioguide}`} style={{ display: "flex", gap: 8, padding: "8px 10px", fontSize: 13, color: T.textDim }}>
@@ -483,14 +483,14 @@ export default function MoneyMap() {
             </div>
 
             {/* Filters */}
-            <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <div style={{ marginTop: 12, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8, alignItems: "end" }}>
               <select value={filters.party} onChange={(e) => setFilters({ ...filters, party: e.target.value })} style={selectStyle} aria-label="Party"><option value="ALL">All parties</option><option value="R">Republican</option><option value="D">Democrat</option><option value="I">Independent / other</option></select>
               <select value={filters.state} onChange={(e) => setFilters({ ...filters, state: e.target.value })} style={selectStyle} aria-label="State"><option value="ALL">All states</option>{US_STATES.map((s) => <option key={s} value={s}>{s}</option>)}</select>
               <select value={filters.chamber} onChange={(e) => setFilters({ ...filters, chamber: e.target.value })} style={selectStyle} aria-label="Chamber"><option value="ALL">Both chambers</option><option value="Senate">Senate</option><option value="House">House</option></select>
               <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} style={selectStyle} aria-label="Status"><option value="ALL">Current + former</option><option value="current">Current</option><option value="former">Former</option></select>
-              <select value={filters.committee} onChange={(e) => setFilters({ ...filters, committee: e.target.value })} style={{ ...selectStyle, maxWidth: 260 }} aria-label="Committee"><option value="ALL">All committees</option>{committeeOptions.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+              <select value={filters.committee} onChange={(e) => setFilters({ ...filters, committee: e.target.value })} style={selectStyle} aria-label="Committee"><option value="ALL">All committees</option>{committeeOptions.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
               <select value={filters.sector} onChange={(e) => setFilters({ ...filters, sector: e.target.value })} style={selectStyle} aria-label="Sector"><option value="ALL">All sectors</option>{SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}</select>
-              <Btn small onClick={() => setFilters({ party: "ALL", state: "ALL", chamber: "ALL", status: "ALL", committee: "ALL", sector: "ALL" })}>Clear filters</Btn>
+              <Btn onClick={() => setFilters({ party: "ALL", state: "ALL", chamber: "ALL", status: "ALL", committee: "ALL", sector: "ALL" })}>Clear filters</Btn>
             </div>
 
             <div style={{ marginTop: 10, ...mono, color: T.muted, display: "flex", gap: 14, flexWrap: "wrap" }}>

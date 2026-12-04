@@ -15,7 +15,7 @@ import {
 import { fmtScore } from "../../data/accountability/score.js";
 import LegalNote from "../../components/accountability/LegalNote.jsx";
 import SampleDataBanner from "../../components/accountability/SampleDataBanner.jsx";
-import { COMPONENT_COLOR } from "../../components/accountability/ComponentBar.jsx";
+import { COMPONENT_COLOR, COMPONENT_TEXT_COLOR } from "../../components/accountability/ComponentBar.jsx";
 import { GradeBadge, Pill, Notice, Loading, ErrorBox, Collapsible, Segmented, ExternalLink, mono, card } from "../../components/accountability/ui.jsx";
 import PartyCompare from "./PartyCompare.jsx";
 
@@ -96,7 +96,7 @@ export default function Methodology() {
               <div style={{ display: "grid", gap: 10 }}>
                 {methodology.components.map((c) => (
                   <div key={c.key} style={{ ...card, padding: "14px 16px", display: "grid", gridTemplateColumns: "44px 1fr", gap: 14, borderLeft: `3px solid ${COMPONENT_COLOR[c.key] || T.border}` }}>
-                    <div style={{ fontFamily: T.fontMono, fontWeight: 900, fontSize: 16, color: COMPONENT_COLOR[c.key] || T.text }}>{c.key}</div>
+                    <div style={{ fontFamily: T.fontMono, fontWeight: 900, fontSize: 16, color: COMPONENT_TEXT_COLOR[c.key] || T.text }}>{c.key}</div>
                     <div>
                       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                         <strong style={{ color: T.text, fontSize: 15 }}>{c.label}</strong>

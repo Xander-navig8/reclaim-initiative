@@ -28,6 +28,10 @@ export default function ComponentToggles({ methodology, compact = false }) {
         border: `1px solid ${T.border}`,
         borderRadius: 8,
         padding: compact ? 14 : 18,
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        boxSizing: "border-box",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
@@ -46,8 +50,9 @@ export default function ComponentToggles({ methodology, compact = false }) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: compact ? "1fr" : "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: compact ? 8 : 12,
+          gridTemplateColumns: compact ? "minmax(0, 1fr)" : "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+          gap: 8,
+          alignItems: "stretch",
         }}
       >
         {COMPONENT_ORDER.map((k) => {
@@ -55,10 +60,12 @@ export default function ComponentToggles({ methodology, compact = false }) {
           const on = enabled.includes(k);
           const isDefaultPart = DEFAULT_COMPONENTS.includes(k);
           const label = (
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <span style={{ width: 9, height: 9, borderRadius: 2, background: COMPONENT_COLOR[k], display: "inline-block" }} />
-              <strong>{meta?.label || COMPONENT_SHORT[k]}</strong>
-              <span style={{ fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+              <span style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                <span style={{ width: 9, height: 9, borderRadius: 2, background: COMPONENT_COLOR[k], display: "inline-block", flexShrink: 0, marginTop: 4 }} />
+                <strong style={{ lineHeight: 1.3 }}>{meta?.label || COMPONENT_SHORT[k]}</strong>
+              </span>
+              <span style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans, paddingLeft: 17 }}>
                 {k} · max {meta?.max ?? "—"}
                 {!isDefaultPart && " · off by default"}
               </span>
@@ -66,14 +73,25 @@ export default function ComponentToggles({ methodology, compact = false }) {
           );
           const hint = COMPONENT_TOGGLE_LABEL[k] || (compact ? null : meta?.note);
           return (
-            <Switch
+            <div
               key={k}
-              id={`cmp-${k}`}
-              checked={on}
-              onChange={() => toggleComponent(k)}
-              label={label}
-              hint={hint}
-            />
+              style={{
+                padding: "10px 12px",
+                background: T.bg,
+                border: `1px solid ${on ? T.borderStrong : T.border}`,
+                borderLeft: `3px solid ${on ? COMPONENT_COLOR[k] : T.border}`,
+                borderRadius: 6,
+                minWidth: 0,
+              }}
+            >
+              <Switch
+                id={`cmp-${k}`}
+                checked={on}
+                onChange={() => toggleComponent(k)}
+                label={label}
+                hint={hint}
+              />
+            </div>
           );
         })}
       </div>

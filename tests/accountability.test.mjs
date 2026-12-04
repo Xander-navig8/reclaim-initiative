@@ -10,6 +10,7 @@ import { md5Hex, bucketFor } from "../src/data/accountability/md5.js";
 import { parseZip, resolveZip, parseGeoid, candidatesFromShardValue } from "../src/data/accountability/zipLookup.js";
 import { filingUrl, curatedDrawable, decodeEdge, edgeUsd, leanKey } from "../src/data/accountability/moneymap.js";
 import * as CONFIG from "../src/data/accountability/config.js";
+import { filterMembers, sortMembers, rankMap, defaultSortDir, isFiltered, DEFAULT_FILTERS } from "../src/data/accountability/table.js";
 
 const DATA = path.join(ROOT, "public", "data", "accountability");
 const fixture = JSON.parse(read("src/data/accountability/fixture.json"));
@@ -36,6 +37,43 @@ test("score: default set shows score_default; toggles recompute as a sum", () =>
   assert.equal(computeScore(row, ["S", "F"]), 24.3); // a default part is off → plain sum
   assert.equal(initials("Henry Cuellar"), "HC");
   assert.equal(initials('Henry C. "Hank" Johnson, Jr.'), "HJ");
+});
+
+test("table: search, filters, sort and rank (pure helpers)", () => {
+  const scored = fixture.members.map((m) => ({ ...m, _score: computeScore(m, CONFIG.DEFAULT_COMPONENTS) }));
+  // Search by name substring (case-insensitive), by state code, by bioguide.
+  const byName = filterMembers(scored, { search: "menendez" });
+  assert.deepEqual(byName.map((m) => m.bioguide).sort(), ["M000639", "M001226"]);
+  assert.deepEqual(filterMembers(scored, { search: " NJ " }).map((m) => m.state), ["NJ", "NJ", "NJ"]);
+  assert.deepEqual(filterMembers(scored, { search: "s001228" }).map((m) => m.name), ["Derek Schmidt"]);
+  assert.equal(filterMembers(scored, { search: "zzz-nobody" }).length, 0);
+  // Selects, and "I" means not R/D.
+  assert.ok(filterMembers(scored, { party: "R" }).every((m) => m.party === "R"));
+  assert.ok(filterMembers(scored, { party: "I" }).every((m) => !["R", "D"].includes(m.party)));
+  assert.ok(filterMembers(scored, { chamber: "Senate" }).every((m) => m.chamber === "Senate"));
+  assert.ok(filterMembers(scored, { committee: "HSWM" }).every((m) => m.committees_current.includes("HSWM")));
+  assert.equal(filterMembers(scored, { party: "R", state: "NJ" }).length, 0);
+  // Combined filters narrow, never widen; defaults are a no-op.
+  assert.equal(filterMembers(scored, DEFAULT_FILTERS).length, scored.length);
+  assert.ok(filterMembers(scored, { party: "D", chamber: "House" }).length <= filterMembers(scored, { party: "D" }).length);
+  assert.equal(isFiltered(DEFAULT_FILTERS), false);
+  assert.equal(isFiltered({ ...DEFAULT_FILTERS, search: "a" }), true);
+  // Sort: score desc by default, name asc, component columns, ties stable by score then name.
+  const byScore = sortMembers(scored, "score", "desc");
+  assert.equal(byScore[0].name, "Duncan Hunter");
+  assert.equal(byScore[0]._score, 53.0);
+  const byNameAsc = sortMembers(scored, "name", "asc");
+  assert.deepEqual(byNameAsc.map((m) => m.name), [...scored.map((m) => m.name)].sort((a, b) => a.localeCompare(b)));
+  const byS = sortMembers(scored, "S", "desc", ["O", "F", "Fam", "S", "C"]);
+  assert.ok(byS.every((m, i) => i === 0 || Number(byS[i - 1].components.S) >= Number(m.components.S)));
+  assert.equal(defaultSortDir("name"), "asc");
+  assert.equal(defaultSortDir("score"), "desc");
+  assert.equal(defaultSortDir("O"), "desc");
+  // Rank: ties share a rank, independent of filters.
+  const ranks = rankMap(scored);
+  assert.equal(ranks.get("H001048"), 1); // Duncan Hunter 53.0
+  assert.equal(ranks.get("M000639"), 1); // Sen. Menendez 53.0 (tie)
+  assert.equal(ranks.get("C001092"), 3); // Chris Collins 49.0
 });
 
 test("md5: RFC 1321 vectors and the bucket rule", () => {

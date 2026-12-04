@@ -63,7 +63,7 @@ export default function CorruptionScoreTab() {
   return (
     <>
       <section id="corruption-score" style={{ padding: "48px 24px 80px", background: T.bg2, borderTop: `1px solid ${T.border}`, borderBottom: `1px solid ${T.border}` }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1600, margin: "0 auto" }}>
           <SampleDataBanner />
           <SectionHeader
             eyebrow={SCORE_NAME}
@@ -105,7 +105,7 @@ export default function CorruptionScoreTab() {
 
           {members && (
             <>
-              <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, alignItems: "start" }}>
+              <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, alignItems: "stretch" }}>
                 <ComponentToggles methodology={methodology} />
                 <PartyCompare data={partyCompare} scope={scope} compact />
               </div>

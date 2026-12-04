@@ -49,28 +49,45 @@ export const card = {
   borderRadius: 8,
 };
 
+// Every form control in the accountability pages shares one height so rows
+// of mixed inputs, selects and buttons sit on the same baseline. 44px matches
+// the site-wide touch-target minimum in base.css.
+export const CONTROL_HEIGHT = 44;
+
 export const selectStyle = {
   background: T.surface,
-  border: `1px solid ${T.border}`,
+  border: `1px solid ${T.borderStrong}`,
   color: T.text,
-  padding: "10px 12px",
+  height: CONTROL_HEIGHT,
+  padding: "0 32px 0 12px",
   borderRadius: 4,
   fontFamily: T.fontSans,
-  fontSize: 13,
-  letterSpacing: "0.06em",
+  fontSize: 14,
+  letterSpacing: "0.02em",
   cursor: "pointer",
-  minWidth: 100,
+  minWidth: 0,
+  width: "100%",
+  appearance: "none",
+  WebkitAppearance: "none",
+  backgroundImage:
+    "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23AAB4C8' stroke-width='1.5'/></svg>\")",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "right 12px center",
+  boxSizing: "border-box",
 };
 
 export const inputStyle = {
   background: T.surface,
-  border: `1px solid ${T.border}`,
+  border: `1px solid ${T.borderStrong}`,
   color: T.text,
-  padding: "12px 16px",
+  height: CONTROL_HEIGHT,
+  padding: "0 14px",
   borderRadius: 4,
-  fontSize: 14,
+  fontSize: 15,
   fontFamily: T.fontSans,
   outline: "none",
+  boxSizing: "border-box",
+  width: "100%",
 };
 
 export function Eyebrow({ children, color = T.gold, style }) {
@@ -106,8 +123,12 @@ export function Pill({ children, color = T.muted, bg, title, style }) {
   );
 }
 
-export function PartyPill({ party }) {
-  return <Pill color={PARTY_COLOR(party)}>{party}</Pill>;
+export function PartyPill({ party, style }) {
+  return (
+    <Pill color={PARTY_COLOR(party)} style={{ minWidth: 28, textAlign: "center", ...style }}>
+      {party}
+    </Pill>
+  );
 }
 
 export function RevisedTag({ status, style }) {
@@ -148,32 +169,40 @@ export function GradeBadge({ grade, letter, small }) {
   );
 }
 
-/** Accessible switch. */
+/** Accessible switch: role="switch", keyboard-operable, labelled by its text. */
 export function Switch({ checked, onChange, label, hint, disabled, id }) {
+  const labelId = id ? `${id}-label` : undefined;
+  const toggle = () => !disabled && onChange(!checked);
   return (
-    <label
-      htmlFor={id}
+    <div
+      onClick={toggle}
       style={{
-        display: "inline-flex",
+        display: "flex",
         alignItems: "flex-start",
         gap: 10,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.5 : 1,
         userSelect: "none",
+        minWidth: 0,
       }}
     >
       <span
         role="switch"
         aria-checked={checked}
-        aria-labelledby={id ? `${id}-label` : undefined}
+        aria-labelledby={labelId}
+        aria-disabled={disabled || undefined}
         id={id}
+        className="acc-switch"
         tabIndex={disabled ? -1 : 0}
-        onClick={() => !disabled && onChange(!checked)}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggle();
+        }}
         onKeyDown={(e) => {
           if (disabled) return;
           if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
-            onChange(!checked);
+            toggle();
           }
         }}
         style={{
@@ -184,8 +213,9 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
           border: `1px solid ${checked ? T.gold : T.borderStrong}`,
           position: "relative",
           flexShrink: 0,
-          marginTop: 1,
+          marginTop: 2,
           transition: "background 0.15s",
+          boxSizing: "border-box",
         }}
       >
         <span
@@ -201,11 +231,12 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
           }}
         />
       </span>
-      <span style={{ fontSize: 13, color: T.text, lineHeight: 1.4, minWidth: 0 }}>
-        <span id={id ? `${id}-label` : undefined}>{label}</span>
+      <span id={labelId} style={{ fontSize: 15, color: T.text, lineHeight: 1.4, minWidth: 0 }}>
+        {label}
         {hint && <div style={{ fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
       </span>
-    </label>
+      <style>{`.acc-switch:focus-visible { outline: 2px solid ${T.gold}; outline-offset: 2px; }`}</style>
+    </div>
   );
 }
 
@@ -221,6 +252,9 @@ export function Segmented({ value, onChange, options, small }) {
         borderRadius: 6,
         padding: 3,
         flexWrap: "wrap",
+        minHeight: small ? 32 : CONTROL_HEIGHT,
+        boxSizing: "border-box",
+        alignItems: "center",
       }}
     >
       {options.map((o) => {
@@ -233,7 +267,8 @@ export function Segmented({ value, onChange, options, small }) {
             aria-pressed={active}
             title={o.title}
             style={{
-              padding: small ? "6px 10px" : "8px 14px",
+              padding: small ? "0 10px" : "0 14px",
+              height: small ? 24 : CONTROL_HEIGHT - 8,
               background: active ? T.gold : "transparent",
               color: active ? T.bg : T.textDim,
               border: "none",
@@ -257,7 +292,7 @@ export function Segmented({ value, onChange, options, small }) {
 export function InfoTip({ text, label = "i" }) {
   const [open, setOpen] = useState(false);
   return (
-    <span style={{ position: "relative", display: "inline-flex", marginLeft: 4 }}>
+    <span style={{ position: "relative", display: "inline-flex", marginLeft: 4, verticalAlign: "middle" }}>
       <button
         type="button"
         aria-label="More information"
@@ -371,7 +406,12 @@ export function Btn({ children, onClick, variant = "outline", small, type = "but
       disabled={disabled}
       title={title}
       style={{
-        padding: small ? "7px 12px" : "11px 18px",
+        padding: small ? "0 12px" : "0 18px",
+        height: small ? 32 : CONTROL_HEIGHT,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        whiteSpace: "nowrap",
         background: primary ? T.gold : "transparent",
         color: primary ? T.bg : T.text,
         border: `1px solid ${primary ? T.gold : T.borderStrong}`,

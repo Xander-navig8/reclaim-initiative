@@ -107,7 +107,7 @@ export function StatePicker({ seats, onPick, initialState = "" }) {
           setSt(e.target.value);
           onPick?.(e.target.value || null, null);
         }}
-        style={selectStyle}
+        style={{ ...selectStyle, width: "auto", minWidth: 220 }}
       >
         <option value="">Choose a state…</option>
         {states.map((s) => (
@@ -121,7 +121,7 @@ export function StatePicker({ seats, onPick, initialState = "" }) {
           aria-label="District"
           defaultValue=""
           onChange={(e) => onPick?.(st, e.target.value || null)}
-          style={selectStyle}
+          style={{ ...selectStyle, width: "auto", minWidth: 260 }}
         >
           <option value="">All districts in {st}</option>
           {districts.map((k) => (

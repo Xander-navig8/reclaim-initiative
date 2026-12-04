@@ -53,7 +53,7 @@ export default function Scorecard() {
 
       {/* Find your representatives (ZIP) — the lookup runs in the browser; see /scorecard/my-reps */}
       <section style={{ padding: "0 24px 40px" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1600, margin: "0 auto" }}>
           <ZipLookupBox compact />
         </div>
       </section>

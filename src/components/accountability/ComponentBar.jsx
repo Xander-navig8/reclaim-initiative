@@ -16,6 +16,10 @@ export const COMPONENT_COLOR = {
   W: "#7DD3A3",
 };
 
+// Same palette for small text labels (headers, chips); main's COMPONENT_COLOR is
+// already text-safe (redText / blueText), so this is an alias kept for callers.
+export const COMPONENT_TEXT_COLOR = COMPONENT_COLOR;
+
 /**
  * Stacked bar of the enabled components. `components` is the per-part points
  * object; `enabled` the list of keys that are on. Width is relative to `max`
