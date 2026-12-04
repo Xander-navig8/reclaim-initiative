@@ -410,3 +410,21 @@ No paste-ready text exists; everything here is DRAFT and uses only the figures i
   Guards 1–5 and the cost note ($0.1–2B/yr `[ROUGH ESTIMATE]` vs $11–75B/yr wholesale) are from S122
   / Idea 78 only.
 - Ch 37: one "Cross-References" line to Ch 38; nothing else in Ch 37 changed.
+
+---
+
+## Final Ch 15 / Ch 55 / Ch 56 pass and verification
+
+- `implementation.js` DELIVERS (Ch 56 page): "60–70% closure even under conservative projections" →
+  "About 55% … [recomputed …; was 60–70%]" to match the Ch 15 recompute (Task 8).
+- `npm test`: 25 tests pass (Task 0 0i.1–0i.7 + structured refs; Tasks 1–14). `npm run build` passes.
+- Headless render check of the review build: Ch 24 (five DRAFT badges), Ch 43, Ch 14 via the legacy
+  URL `/chapter/14` (redirects to Path to Surplus, i.e. the chapter that had that number), the
+  favorability matrix (Pending poll rows). Screenshots attached to the PR.
+
+## Live site vs `main` (not ported — for Xander to decide)
+
+The live bundle (`https://www.thereclaiminitiative.org/assets/index-CP1Q_j1Z.js`, fetched Dec 4
+2026) was compared string-by-string with a build of `main` (`c5897b9`). Live-only content exists
+and `main` is behind the live site; this branch was built from `main` and does not touch or port
+any of it. Full list in the PR description.

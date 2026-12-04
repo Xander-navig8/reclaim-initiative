@@ -314,7 +314,7 @@ export const DELIVERS = [
   {
     v: "$1.9T → Surplus",
     l: "Federal deficit closure",
-    s: "From a $1.9 trillion annual deficit to structural surplus within a single two-term presidency under midpoint assumptions (Ch 15). 60–70% closure even under conservative projections.",
+    s: "From a $1.9 trillion annual deficit to structural surplus within a single two-term presidency under midpoint assumptions (Ch 15). About 55% closure even under conservative projections [recomputed after the Task 8 tariff restatement in Ch 15; was 60–70%].",
   },
 ];
 
