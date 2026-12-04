@@ -1,0 +1,17 @@
+{
+  "name": "reclaim-ui-verify",
+  "private": true,
+  "type": "module",
+  "description": "Headless verification harness for the Reclaim Initiative redesign (text/number diff, markers, a11y, responsive, screenshots). Not part of the site bundle.",
+  "scripts": {
+    "snapshot": "node snapshot.mjs",
+    "diff": "node diff.mjs",
+    "axe": "node axe.mjs",
+    "keyboard": "node keyboard.mjs",
+    "shots": "node shots.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "puppeteer-core": "^24.0.0"
+  }
+}
