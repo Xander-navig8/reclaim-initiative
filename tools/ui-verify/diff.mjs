@@ -111,7 +111,7 @@ for (const route of routes) {
   let baseText = b.text;
   if (copyOption) {
     for (const [from, to] of allow.replacements) {
-      if (!baseText.includes(from)) lines.push(`WARN ${route}: copy-option replacement source not found: "${from.slice(0, 50)}"`);
+      if (route === "/" && !baseText.includes(from)) lines.push(`WARN ${route}: copy-option replacement source not found: "${from.slice(0, 50)}"`);
       baseText = baseText.split(from).join(to);
     }
   }

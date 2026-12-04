@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PILLAR_COLORS } from "../styles/theme.js";
 import { chapterPath } from "../data/chapter-slugs.js";
 import PillarIcon from "../ui/PillarIcon.jsx";
+import { HOME_COPY } from "../copy/home.js"; // [COPY OPTION — Xander to confirm]
 
 // The five pillars, surfaced as scannable chips. Five distinct hues
 // (theme.js PILLAR_COLORS — also used on /five-pillar-test) + a decorative icon.
@@ -29,13 +30,17 @@ export default function DoctrineCallout() {
         </h2>
 
         {/* Pillar chips — the five pillars made scannable */}
-        <ul className="pillar-chips">
+        <ul className="pillar-chips has-questions">
           {PILLARS.map((p) => (
             <li key={p.label} className="pillar-chip" style={{ "--pillar": PILLAR_COLORS[p.label] }}>
               <span className="pillar-chip-icon">
                 <PillarIcon name={p.label} />
               </span>
-              <span className="pillar-chip-name">{p.label}</span>
+              <span className="pillar-chip-text">
+                <span className="pillar-chip-name">{p.label}</span>
+                {/* [COPY OPTION — Xander to confirm] one-line test question (Ch 12 wording) */}
+                <span className="pillar-chip-q">{HOME_COPY.pillarQuestions[p.label]}</span>
+              </span>
             </li>
           ))}
         </ul>

@@ -2009,3 +2009,15 @@ textarea.field {
     50% { transform: translateX(4px); opacity: 1; }
   }
 }
+
+/* ── [COPY OPTION — Xander to confirm] ──────────────────────────────────── */
+.copy-option-tag {
+  margin-top: 24px;
+}
+.pillar-chips.has-questions .pillar-chip {
+  align-items: flex-start;
+  border-radius: var(--r-card);
+  padding: 12px 16px 12px 12px;
+  max-width: 300px;
+  text-align: left;
+}

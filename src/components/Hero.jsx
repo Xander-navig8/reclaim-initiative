@@ -6,6 +6,8 @@ import { CHAPTER_SLUGS } from "../data/chapter-slugs.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
 import { RECLAMATIONS } from "../data/reclamations.js";
 import PartBand from "../ui/PartBand.jsx";
+import CopyOptionTag from "../ui/CopyOptionTag.jsx";
+import { HOME_COPY } from "../copy/home.js"; // [COPY OPTION — Xander to confirm]
 
 // Chapter count from the slug map (one entry per chapter) so Home does not
 // import the 500 KB chapter text module.
@@ -44,9 +46,8 @@ export default function Hero() {
         <div className="hero-grid">
           {/* ── Zone 1: Headline + primary actions ─────────────────────── */}
           <div className="hero-copy">
-            <div className="eyebrow fadeUp hero-eyebrow">
-              Not left. Not right. Forward &mdash; and accountable.
-            </div>
+            {/* [COPY OPTION — Xander to confirm] was: "Not left. Not right. Forward — and accountable." */}
+            <div className="eyebrow fadeUp hero-eyebrow">{HOME_COPY.eyebrow}</div>
 
             <h1 className="hero-title serif fadeUp-1">
               Reclaim Our <em className="hero-title-em">Country.</em>
@@ -61,23 +62,26 @@ export default function Hero() {
             </p>
 
             {/* One descriptor line — folds in the differentiators */}
-            <p className="hero-desc fadeUp-2">
-              A complete, self-scored policy framework &mdash; 56 chapters, every
-              tradeoff disclosed, every bill measured against the Five-Pillar Law
-              Test.
-            </p>
+            {/* [COPY OPTION — Xander to confirm] was: "A complete, self-scored policy
+                framework — 56 chapters, every tradeoff disclosed, every bill measured
+                against the Five-Pillar Law Test." */}
+            <p className="hero-desc fadeUp-2">{HOME_COPY.descriptor}</p>
 
             {/* Primary actions — high on the page */}
             <div className="hero-ctas fadeUp-3">
               <Link to="/platform" className="btn btn-primary">
                 Read the Platform →
               </Link>
-              <Link to="/candidates" className="btn btn-outline">
-                Become a Candidate →
+              {/* [COPY OPTION — Xander to confirm] was: "Become a Candidate →" → /candidates */}
+              <Link to={HOME_COPY.secondaryCta.to} className="btn btn-outline">
+                {HOME_COPY.secondaryCta.label}
               </Link>
             </div>
 
             <div className="hero-links fadeUp-3">
+              <Link to={HOME_COPY.candidatesLink.to} className="btn-link">
+                {HOME_COPY.candidatesLink.label}
+              </Link>
               <a href="mailto:press@thereclaiminitiative.org" className="btn-link">
                 Press &amp; Organizers →
               </a>
@@ -127,6 +131,7 @@ export default function Hero() {
           </aside>
         </div>
 
+        <CopyOptionTag />
         <PartBand className="hero-band fadeUp-5" />
 
         {/* ── Zone 3: Operating principles ───────────────────────────── */}
