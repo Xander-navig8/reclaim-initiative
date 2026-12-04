@@ -69,7 +69,7 @@ export default function IssuePage() {
             <CategoryTag>{issue.category}</CategoryTag>
             {issue.status === "partial" && <GapTag />}
           </div>
-          <h1 style={{ margin: 0, fontSize: "clamp(32px, 4.6vw, 54px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.05, color: T.text }}>
+          <h1 className="section-title serif" style={{ margin: 0 }}>
             {issue.title}
           </h1>
           <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
@@ -142,7 +142,7 @@ export default function IssuePage() {
                       <span>
                         Source: <ChapterRefs text={f.source} />
                       </span>
-                      {f.label && <span style={{ fontFamily: T.fontMono, fontSize: 11 }}>{f.label}</span>}
+                      {f.label && <span style={{ fontFamily: T.fontMono, fontSize: 12 }}>{f.label}</span>}
                     </div>
                     {f.note && (
                       <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.55, color: T.muted }}>
@@ -180,7 +180,7 @@ export default function IssuePage() {
                   <span style={{ fontSize: 14, lineHeight: 1.55, color: T.textDim, display: "flex", flexDirection: "column", gap: 4 }}>
                     <span style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                       <SourceChip type={s.type} />
-                      <span style={{ fontFamily: T.fontMono, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted }}>
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted }}>
                         {ownerLabel(s.owners)}
                       </span>
                     </span>
@@ -211,7 +211,7 @@ export default function IssuePage() {
         {/* 6. Disclaimer footer */}
         <footer style={{ marginTop: 40, borderTop: `1px solid ${T.border}`, paddingTop: 20, fontSize: 13, lineHeight: 1.65, color: T.muted }}>
           <p style={{ margin: 0 }}>{store.data.disclaimer}</p>
-          <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 11 }}>
+          <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 12 }}>
             Numbering: {store.data.numbering}. Data generated {formatDate(store.data.generated)}.
           </p>
         </footer>
@@ -259,7 +259,7 @@ function NotFound({ id, toFill, issue }) {
   return (
     <Shell label="Issues">
       <Eyebrow style={{ marginBottom: 12 }}>{toFill ? "Coming soon" : "Not found"}</Eyebrow>
-      <h1 style={{ margin: 0, fontSize: 36, fontWeight: 900, letterSpacing: "-0.02em" }}>
+      <h1 className="section-title serif" style={{ margin: 0, fontSize: 36 }}>
         {toFill ? issue.title : "We don't have a page for that yet."}
       </h1>
       <p style={{ color: T.textDim, margin: "14px 0 24px", fontSize: 16, lineHeight: 1.6 }}>

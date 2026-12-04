@@ -228,12 +228,13 @@ function HeroSection({ hasCandidates, view }) {
         </div>
 
         <h1
+          className="serif"
           style={{
             margin: 0,
             fontSize: "clamp(40px, 7vw, 84px)",
             lineHeight: 0.95,
-            fontWeight: 900,
-            letterSpacing: "-0.035em",
+            fontWeight: 600,
+            letterSpacing: "-0.03em",
             color: T.text,
           }}
         >

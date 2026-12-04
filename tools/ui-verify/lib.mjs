@@ -38,7 +38,7 @@ export function serveDist(distDir, port = 0) {
     // Vercel analytics/speed-insights scripts do not exist in a static build;
     // answer 404 instead of the SPA fallback so they do not log syntax errors.
     if (url.startsWith("/_vercel/")) {
-      res.writeHead(404);
+      res.writeHead(204);
       return res.end();
     }
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = index;
@@ -86,7 +86,9 @@ export async function newPage(browser, { width = 1440, height = 900, allowOrigin
   await page.setRequestInterception(true);
   page.on("request", (req) => {
     const u = req.url();
-    if (allowOrigin && !u.startsWith(allowOrigin) && !u.startsWith("data:")) return req.abort();
+    // Empty 204 rather than abort: an aborted image/script logs a console
+    // error that the real site never produces.
+    if (allowOrigin && !u.startsWith(allowOrigin) && !u.startsWith("data:")) return req.respond({ status: 204, body: "" });
     return req.continue();
   });
   if (reducedMotion) {
@@ -146,6 +148,15 @@ export const STATIC_ROUTES = [
   "/employment",
   "/government-trust",
   "/taxation",
+  // Added in release-v3 (issue search, accountability, About, live port).
+  "/about",
+  "/search",
+  "/issues",
+  "/issues/health-costs",
+  "/scorecard/methodology",
+  "/scorecard/my-reps",
+  "/scorecard/member/C000127",
+  "/money-map",
 ];
 
 // Pages screenshotted / axe-checked (brief §4 Phase 0 and §6.4).
@@ -166,7 +177,7 @@ export const SHOT_ROUTES = [
   "/scorecard",
 ];
 
-export const AXE_ROUTES = ["/", "/platform", "/chapter/4", "/analysis", "/five-pillar-test", "/candidates"];
+export const AXE_ROUTES = ["/", "/platform", "/chapter/4", "/analysis", "/five-pillar-test", "/candidates", "/about", "/issues", "/issues/health-costs", "/search", "/scorecard", "/scorecard/methodology", "/money-map", "/fiscal", "/implementation"];
 
 // Runs inside the page. Returns text, digit multiset, marker counts and the
 // layout metrics the brief asks for (§6.1, §6.2, §6.5).

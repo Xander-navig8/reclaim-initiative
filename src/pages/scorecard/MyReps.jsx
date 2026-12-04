@@ -51,6 +51,7 @@ export default function MyReps() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 64px" }}>
         <SampleDataBanner />
         <SectionHeader
+          as="h1"
           eyebrow="Find your representatives"
           title="Your two senators and your House member, with their Corruption Score."
           intro="Type a ZIP code. The lookup runs in your browser from files we publish; nothing you type is sent to us."
@@ -203,7 +204,7 @@ function DistrictCards({ d, methodology, partyMeans }) {
               Last holder: <Link to={`/scorecard/member/${seat.previous[0].bioguide}`} style={{ color: T.gold }}>{seat.previous[0].name}</Link> ({seat.previous[0].party}), until {seat.previous[0].until} — {SCORE_NAME} {fmtScore(seat.previous[0].score)}.
             </div>
           )}
-          <div style={{ fontSize: 11, color: T.muted, marginTop: 8 }}>No special-election date is shown; the roster file is dated 2026-11-18.</div>
+          <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>No special-election date is shown; the roster file is dated 2026-11-18.</div>
         </div>
       ) : (
         (seat.holders || []).map((h) => (

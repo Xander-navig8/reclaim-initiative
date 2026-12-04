@@ -204,7 +204,7 @@ function Th({ label, k, sortKey, dir, onClick, tip, color }) {
           border: "none",
           color: active ? T.gold : color || T.muted,
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: 800,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
@@ -240,11 +240,11 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
         style={{ display: "block", padding: "14px 16px", background: T.surface, borderBottom: `1px solid ${T.border}`, color: T.text, textDecoration: "none" }}
       >
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, width: 24 }}>{rank}</span>
+          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, width: 24 }}>{rank}</span>
           <LazyPhoto bioguide={m.bioguide} name={m.name} size={40} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, fontWeight: 700 }}>{m.name}</div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
               <PartyPill party={m.party} /> {sub}
             </div>
           </div>
@@ -255,7 +255,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
           {compKeys.map((k) => (
-            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 10, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
+            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 12, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
               {COMPONENT_SHORT[k]} {fmtScore(m.components?.[k])}
             </span>
           ))}
@@ -294,7 +294,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
                 <Pill key={f} color={T.yellow} title={f}>{FLAG_LABEL[f] || f.replace(/_/g, " ")}</Pill>
               ))}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>{sub}</div>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>{sub}</div>
           </div>
         </div>
         <div><PartyPill party={m.party} /></div>
@@ -309,7 +309,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
             {fmtScore(m.components?.[k])}
           </div>
         ))}
-        <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>
+        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
           <span title="A: primary record" style={{ color: T.blue }}>A{ev.A ?? 0}</span>{" "}
           <span title="B: credible reporting" style={{ color: T.yellow }}>B{ev.B ?? 0}</span>{" "}
           <span title="C: allegation, not scored">C{ev.C ?? 0}</span>

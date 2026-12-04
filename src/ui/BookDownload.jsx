@@ -18,7 +18,6 @@ export default function BookDownload({ variant = "link", className = "" }) {
       download={BOOK_PDF_FILENAME}
       type="application/pdf"
       className={cls}
-      aria-label={`${BOOK_PDF_LABEL}, download`}
     >
       {BOOK_PDF_LABEL} ↓
     </a>

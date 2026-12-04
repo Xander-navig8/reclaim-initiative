@@ -96,7 +96,7 @@
 }
 .is-compare-table th[scope="row"] {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #8b96ab;

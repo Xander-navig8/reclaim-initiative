@@ -30,7 +30,7 @@ export default function IssuesIndex() {
       <PageBreadcrumb label="Issues A–Z" />
       <div style={{ ...WRAP, paddingTop: 28, paddingBottom: 80 }}>
         <Eyebrow style={{ marginBottom: 12 }}>Issue search</Eyebrow>
-        <h1 style={{ margin: "0 0 14px", fontSize: "clamp(30px, 4vw, 48px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
+        <h1 className="section-title serif" style={{ margin: "0 0 14px" }}>
           Issues A–Z
         </h1>
         <p style={{ margin: "0 0 22px", color: T.textDim, fontSize: 16, lineHeight: 1.6, maxWidth: 760 }}>
@@ -67,7 +67,7 @@ export default function IssuesIndex() {
                     fontWeight: 700,
                   }}
                 >
-                  {g.category} <span style={{ color: T.muted, marginLeft: 6, fontFamily: T.fontMono, fontSize: 11 }}>{g.items.length}</span>
+                  {g.category} <span style={{ color: T.muted, marginLeft: 6, fontFamily: T.fontMono, fontSize: 12 }}>{g.items.length}</span>
                 </a>
               ))}
               <a href="#reclaim-gaps" className="is-focusable" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "6px 14px", borderRadius: 999, border: `1px dashed ${T.borderStrong}`, color: T.textDim, fontSize: 13, fontWeight: 700 }}>
@@ -97,7 +97,7 @@ export default function IssuesIndex() {
                         </span>
                         <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
                           {it.status === "partial" && <GapTag />}
-                          <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, whiteSpace: "nowrap" }}>
+                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, whiteSpace: "nowrap" }}>
                             Ch {it.chapters.map((c) => c.ch).join(", ")}
                           </span>
                           <span aria-hidden style={{ color: T.muted }}>→</span>
@@ -156,7 +156,7 @@ export default function IssuesIndex() {
 
             <footer style={{ marginTop: 48, borderTop: `1px solid ${T.border}`, paddingTop: 18, fontSize: 13, lineHeight: 1.65, color: T.muted }}>
               <p style={{ margin: 0 }}>{store.data.disclaimer}</p>
-              <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 11 }}>
+              <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 12 }}>
                 Numbering: {store.data.numbering}. Data generated {formatDate(store.data.generated)}.
               </p>
             </footer>

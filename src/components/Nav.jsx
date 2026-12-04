@@ -172,7 +172,7 @@ export default function Nav() {
             <span style={{ color: "var(--fg)" }}>Initiative</span>
           </Link>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div className="nav-actions" style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {/* Desktop top bar (≥1000px): the four most-used menu destinations,
                 labels exactly as in the menu. Hidden on mobile via CSS. */}
             <nav className="topbar" aria-label="Primary">
@@ -228,7 +228,7 @@ export default function Nav() {
               }}
             >
               <BurgerIcon open={open} />
-              <span>{open ? "Close" : "Menu"}</span>
+              <span className="menu-label">{open ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>

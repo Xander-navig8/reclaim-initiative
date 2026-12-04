@@ -35,11 +35,11 @@ export default function MoneyMapList({ nodes, links, onSelectNode, onSelectLink,
                     <span style={{ width: 10, height: 10, borderRadius: "50%", background: color, flexShrink: 0 }} />
                     <button type="button" onClick={() => onSelectNode(n)} style={{ flex: 1, background: "none", border: "none", textAlign: "left", color: selectedId === n.id ? T.gold : T.text, fontSize: 13, fontWeight: 700, padding: 0, cursor: "pointer", minWidth: 0 }}>
                       <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n.name}</div>
-                      <div style={{ fontSize: 10.5, color: T.muted, fontFamily: T.fontMono, fontWeight: 500 }}>
+                      <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono, fontWeight: 500 }}>
                         {n.column === 2 ? `${n.party}-${n.state} · score ${fmtScore(n.score_default)}` : `${n.sector || n.type} · out ${fmtUsd(n.usd_out)}`}
                       </div>
                     </button>
-                    <button type="button" onClick={() => setOpen((o) => ({ ...o, [n.id]: !isOpen }))} aria-expanded={isOpen} style={{ background: "none", border: `1px solid ${T.border}`, color: T.muted, borderRadius: 4, padding: "4px 8px", fontSize: 11, fontFamily: T.fontMono, cursor: "pointer" }}>
+                    <button type="button" onClick={() => setOpen((o) => ({ ...o, [n.id]: !isOpen }))} aria-expanded={isOpen} style={{ background: "none", border: `1px solid ${T.border}`, color: T.muted, borderRadius: 4, padding: "4px 8px", fontSize: 12, fontFamily: T.fontMono, cursor: "pointer" }}>
                       {mine.length} link{mine.length === 1 ? "" : "s"} {isOpen ? "▲" : "▼"}
                     </button>
                   </div>
@@ -53,7 +53,7 @@ export default function MoneyMapList({ nodes, links, onSelectNode, onSelectLink,
                             <button type="button" onClick={() => onSelectLink(l)} style={{ width: "100%", background: T.bg, border: `1px ${l.kind === "ie_against" || l.kind === "curated_lead" ? "dashed" : "solid"} ${l.kind === "ie_against" ? T.red : T.border}`, borderRadius: 4, padding: "6px 10px", textAlign: "left", color: T.textDim, fontSize: 12, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                               <span style={{ color: T.muted }}>{dir}</span>
                               <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{other.name}</span>
-                              <span style={{ fontFamily: T.fontMono, fontSize: 10, color: NOT_COUNTED_KINDS.has(l.kind) ? T.red : T.muted, flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "40%" }}>{l.kindLabel}</span>
+                              <span style={{ fontFamily: T.fontMono, fontSize: 12, color: NOT_COUNTED_KINDS.has(l.kind) ? T.red : T.muted, flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "40%" }}>{l.kindLabel}</span>
                               <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.text }}>{l.usd != null ? fmtUsd(l.usd) : "—"}</span>
                             </button>
                           </li>

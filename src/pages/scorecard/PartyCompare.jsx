@@ -1,5 +1,5 @@
 import React from "react";
-import { T } from "../../styles/theme.js";
+import { T, textTone } from "../../styles/theme.js";
 import { SHOW_PROPOSED_METHOD } from "../../data/accountability/config.js";
 import { fmtScore } from "../../data/accountability/score.js";
 
@@ -29,7 +29,7 @@ export default function PartyCompare({ data, scope = "current", scenarios, compa
     <div style={{ ...card, padding: compact ? 16 : 22 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "baseline" }}>
         <div style={{ ...mono, color: T.gold, fontWeight: 800 }}>Republicans vs. Democrats · {scopeLabel}</div>
-        <div style={{ fontSize: 11, color: T.muted }}>Independents and one Libertarian are shown as counts only.</div>
+        <div style={{ fontSize: 12, color: T.muted }}>Independents and one Libertarian are shown as counts only.</div>
       </div>
 
       <div style={{ display: "grid", gap: 18, marginTop: 16 }}>
@@ -59,15 +59,15 @@ function ScenarioRow({ label, s, compact }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
           {["top20", "top50", "top100"].map((k) => (
             <div key={k} style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 6, padding: "10px 10px" }}>
-              <div style={{ ...mono, color: T.muted, fontSize: 10 }}>{k.replace("top", "Top ")}</div>
+              <div style={{ ...mono, color: T.muted, fontSize: 12 }}>{k.replace("top", "Top ")}</div>
               <div style={{ fontFamily: T.fontMono, fontSize: 14, fontWeight: 800, marginTop: 4, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                <span style={{ color: T.red }}>R {s[k]?.R ?? 0}</span>
-                <span style={{ color: T.blue }}>D {s[k]?.D ?? 0}</span>
+                <span style={{ color: textTone(T.red) }}>R {s[k]?.R ?? 0}</span>
+                <span style={{ color: textTone(T.blue) }}>D {s[k]?.D ?? 0}</span>
                 {s[k]?.I != null && <span style={{ color: T.yellow }}>I {s[k].I}</span>}
               </div>
             </div>
           ))}
-          <div style={{ gridColumn: "1 / -1", fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+          <div style={{ gridColumn: "1 / -1", fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
             n: R {R.n ?? "—"} · D {D.n ?? "—"}{I ? ` · I ${I.n} (mean ${fmt2(I.mean)})` : ""}
           </div>
         </div>

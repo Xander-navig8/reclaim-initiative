@@ -65,6 +65,7 @@ export default function Methodology() {
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 64px", overflowWrap: "anywhere" }}>
         <SampleDataBanner />
         <SectionHeader
+          as="h1"
           eyebrow="How the score works"
           title={`What the ${SCORE_NAME} is — and is not.`}
           intro="The score adds up documented money and conduct patterns from public records: court and DOJ records, House and Senate Ethics outcomes, FEC filings, STOCK Act reports and GAO earmark data. It is not an accusation of any crime. The same code runs for every member of both parties, and every point links to the record behind it."
@@ -155,7 +156,7 @@ export default function Methodology() {
                     <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: T.textDim, display: "grid", gap: 8 }}>
                       {flags.map((f) => (
                         <li key={f.code}>
-                          <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.yellow }}>{f.code}</span> — {f.text}
+                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.yellow }}>{f.code}</span> — {f.text}
                         </li>
                       ))}
                     </ul>
@@ -187,7 +188,7 @@ export default function Methodology() {
                   {meta?.counts && Object.entries(meta.counts).map(([k, v]) => `${k}: ${typeof v === "number" ? v.toLocaleString("en-US") : v}`).join(" · ")}
                 </div>
                 <div style={{ marginTop: 8, ...mono, color: T.muted }}>Source files and hashes (sha256 prefix)</div>
-                <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 11.5, marginTop: 4 }}>
+                <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 12, marginTop: 4 }}>
                   <tbody>
                     {meta?.sources && Object.entries(meta.sources).map(([k, s]) => (
                       <tr key={k} style={{ borderTop: `1px solid ${T.border}` }}>
@@ -211,7 +212,7 @@ export default function Methodology() {
                     <div>
                       Source: <ExternalLink href={meta.zip_lookup.source?.url}>{meta.zip_lookup.source?.file}</ExternalLink> — Census Bureau 2020 ZCTA → {meta.zip_lookup.source?.congress} Congressional District relationship file, last modified {meta.zip_lookup.source?.census_last_modified}.
                     </div>
-                    <div style={{ fontFamily: T.fontMono, fontSize: 11, wordBreak: "break-all" }}>sha256 {meta.zip_lookup.source?.sha256}</div>
+                    <div style={{ fontFamily: T.fontMono, fontSize: 12, wordBreak: "break-all" }}>sha256 {meta.zip_lookup.source?.sha256}</div>
                     <div>Shares are by {meta.zip_lookup.source?.share_basis}; parts under 0.5% are dropped. ZCTAs are the Census approximation of ZIP codes (2020 vintage).</div>
                     <div>{meta.zip_lookup.zctas_mapped?.toLocaleString("en-US")} ZIPs mapped; 441 districts, 439 with a sitting member (2 vacant in the roster of {meta.zip_lookup.roster_file_downloaded}); 539 current members = 100 senators + 439 House members including 6 delegates; every state has 2 senators.</div>
                     <div style={{ color: T.muted }}>{meta.zip_lookup.note}</div>
@@ -298,12 +299,12 @@ function Changelog({ changes, partyCompare, meta }) {
                 <div key={bg} style={{ ...card, padding: "12px 16px", fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
                   <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                     <Link to={`/scorecard/member/${bg}`} style={{ color: T.gold, fontWeight: 800 }}>{c.name}</Link>
-                    {c.old_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>was {fmtScore(c.old_score)}</span>}
-                    {c.new_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.text }}>now {fmtScore(c.new_score)}</span>}
+                    {c.old_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>was {fmtScore(c.old_score)}</span>}
+                    {c.new_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.text }}>now {fmtScore(c.new_score)}</span>}
                   </div>
                   {(c.rows || []).map((r, i) => (
                     <div key={i} style={{ marginTop: 6 }}>
-                      <GradeBadge grade={r.grade} small /> <span style={{ fontFamily: T.fontMono, fontSize: 11 }}>{fmtScore(r.points)} pts · {r.year}</span> — {r.text}{" "}
+                      <GradeBadge grade={r.grade} small /> <span style={{ fontFamily: T.fontMono, fontSize: 12 }}>{fmtScore(r.points)} pts · {r.year}</span> — {r.text}{" "}
                       {r.source_url && r.source_url.split(" ; ").map((u, j) => (
                         <span key={j}><ExternalLink href={u.trim()}>{j === 0 ? "View record" : "Second source"}</ExternalLink>{" "}</span>
                       ))}
@@ -365,7 +366,7 @@ function Changelog({ changes, partyCompare, meta }) {
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.muted }}>{fmtScore(m.old)}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.text }}>{fmtScore(m.new)}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: m.delta > 0 ? T.red : T.blue }}>{m.delta > 0 ? "+" : ""}{fmtScore(m.delta)}</td>
-                    <td style={{ padding: "6px 0 6px 8px", color: T.muted, fontFamily: T.fontMono, fontSize: 10.5 }}>{(m.codes || []).join(", ")}</td>
+                    <td style={{ padding: "6px 0 6px 8px", color: T.muted, fontFamily: T.fontMono, fontSize: 12 }}>{(m.codes || []).join(", ")}</td>
                   </tr>
                 ))}
               </tbody>
@@ -377,7 +378,7 @@ function Changelog({ changes, partyCompare, meta }) {
             )}
           </Collapsible>
         )}
-        <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>Generated {meta?.generated_at}.</div>
+        <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>Generated {meta?.generated_at}.</div>
       </div>
     </Block>
   );

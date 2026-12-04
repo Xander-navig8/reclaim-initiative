@@ -37,7 +37,7 @@ export const LEAN_COLOR = {
 
 export const mono = {
   fontFamily: T.fontMono,
-  fontSize: 11,
+  fontSize: 12,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
 };
@@ -88,7 +88,7 @@ export function Pill({ children, color = T.muted, bg, title, style }) {
         display: "inline-block",
         padding: "2px 8px",
         borderRadius: 4,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 800,
         fontFamily: T.fontMono,
         letterSpacing: "0.08em",
@@ -138,7 +138,7 @@ export function GradeBadge({ grade, letter, small }) {
         color: T.bg,
         fontFamily: T.fontMono,
         fontWeight: 900,
-        fontSize: small ? 10 : 11,
+        fontSize: 12,
         flexShrink: 0,
       }}
     >
@@ -164,6 +164,7 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
       <span
         role="switch"
         aria-checked={checked}
+        aria-labelledby={id ? `${id}-label` : undefined}
         id={id}
         tabIndex={disabled ? -1 : 0}
         onClick={() => !disabled && onChange(!checked)}
@@ -200,8 +201,8 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
         />
       </span>
       <span style={{ fontSize: 13, color: T.text, lineHeight: 1.4, minWidth: 0 }}>
-        {label}
-        {hint && <div style={{ fontSize: 11, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
+        <span id={id ? `${id}-label` : undefined}>{label}</span>
+        {hint && <div style={{ fontSize: 12, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
       </span>
     </label>
   );
@@ -236,7 +237,7 @@ export function Segmented({ value, onChange, options, small }) {
               color: active ? T.bg : T.textDim,
               border: "none",
               borderRadius: 4,
-              fontSize: small ? 11 : 12,
+              fontSize: 12,
               fontWeight: 800,
               letterSpacing: "0.04em",
               cursor: "pointer",
@@ -274,7 +275,7 @@ export function InfoTip({ text, label = "i" }) {
           border: `1px solid ${T.borderStrong}`,
           background: "transparent",
           color: T.muted,
-          fontSize: 10,
+          fontSize: 12,
           fontFamily: T.fontMono,
           fontWeight: 700,
           lineHeight: 1,
@@ -375,7 +376,7 @@ export function Btn({ children, onClick, variant = "outline", small, type = "but
         border: `1px solid ${primary ? T.gold : T.borderStrong}`,
         borderRadius: 4,
         fontWeight: 800,
-        fontSize: small ? 11 : 12,
+        fontSize: 12,
         textTransform: "uppercase",
         letterSpacing: "0.06em",
         cursor: disabled ? "not-allowed" : "pointer",
@@ -435,7 +436,7 @@ export function Collapsible({ title, children, defaultOpen = false, count }) {
             <span style={{ ...mono, color: T.muted, marginLeft: 10, fontWeight: 700 }}>{count}</span>
           )}
         </span>
-        <span style={{ color: T.muted, fontSize: 11 }}>{open ? "▲" : "▼"}</span>
+        <span style={{ color: T.muted, fontSize: 12 }}>{open ? "▲" : "▼"}</span>
       </button>
       {open && <div style={{ padding: 18 }}>{children}</div>}
     </div>

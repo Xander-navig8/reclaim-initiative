@@ -35,7 +35,7 @@ export default function EstimateBadge({ compact = false, inlineNote = false }) {
           borderRadius: 999,
           padding: compact ? "3px 9px" : "5px 11px",
           fontFamily: T.fontMono,
-          fontSize: compact ? 10 : 11,
+          fontSize: 12,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           fontWeight: 700,

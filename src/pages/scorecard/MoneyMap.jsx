@@ -398,7 +398,7 @@ export default function MoneyMap() {
         <header style={{ display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 480px" }}>
             <div style={{ ...mono, color: T.gold, fontWeight: 800, letterSpacing: "0.22em" }}>— Money Map</div>
-            <h1 style={{ margin: "10px 0 0", fontSize: "clamp(30px, 5vw, 52px)", fontWeight: 900, letterSpacing: "-0.03em", color: T.text, lineHeight: 1 }}>
+            <h1 className="section-title serif" style={{ margin: "10px 0 0" }}>
               Who funds whom, from FEC filings.
             </h1>
             <p style={{ margin: "14px 0 0", fontSize: 15, lineHeight: 1.6, color: T.textDim, maxWidth: 760 }}>
@@ -443,12 +443,12 @@ export default function MoneyMap() {
                           <button type="button" onClick={() => pickSearch(r)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", color: T.text, padding: "8px 10px", fontSize: 13, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                             <span style={{ width: 8, height: 8, borderRadius: "50%", background: LEAN_COLOR[r.node.column === 2 ? (r.node.party === "R" ? "red" : r.node.party === "D" ? "blue" : "yellow") : "grey"], flexShrink: 0 }} />
                             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.node.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
+                            <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
                           </button>
                         ) : (
                           <Link to={`/scorecard/member/${r.member.bioguide}`} style={{ display: "flex", gap: 8, padding: "8px 10px", fontSize: 13, color: T.textDim }}>
                             <span style={{ flex: 1 }}>{r.member.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted }}>no mapped money links · profile →</span>
+                            <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>no mapped money links · profile →</span>
                           </Link>
                         )}
                       </li>

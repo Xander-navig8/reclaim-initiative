@@ -56,7 +56,7 @@ export default function LegalNote({ compact = false }) {
           )}
           <span style={{ color: T.muted }}> (subject: "Scorecard correction")</span>.
         </p>
-        <div style={{ marginTop: 10, display: "flex", gap: 18, flexWrap: "wrap", fontSize: 11, color: T.muted, fontFamily: T.fontMono, letterSpacing: "0.06em" }}>
+        <div style={{ marginTop: 10, display: "flex", gap: 18, flexWrap: "wrap", fontSize: 12, color: T.muted, fontFamily: T.fontMono, letterSpacing: "0.06em" }}>
           <span>
             Corrections contact:{" "}
             {external ? (

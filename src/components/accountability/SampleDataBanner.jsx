@@ -17,7 +17,7 @@ export default function SampleDataBanner() {
         border: `1px solid ${T.yellowDim}`,
         borderRadius: 6,
         fontFamily: T.fontMono,
-        fontSize: 11,
+        fontSize: 12,
         letterSpacing: "0.08em",
         color: T.yellow,
       }}

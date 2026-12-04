@@ -74,7 +74,7 @@ export default function MemberProfile() {
                 <ul style={{ margin: 0, paddingLeft: 18 }}>
                   {p.flags.map((f, i) => (
                     <li key={i}>
-                      <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted }}>{f.code}</span> — {f.text}{" "}
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{f.code}</span> — {f.text}{" "}
                       {f.source_url && <ExternalLink href={f.source_url}>Source</ExternalLink>}
                     </li>
                   ))}
@@ -91,8 +91,8 @@ export default function MemberProfile() {
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 10, fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
                     {(p.revision.changes || []).map((c, i) => (
                       <li key={i}>
-                        <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.yellow }}>{c.code}</span>{" "}
-                        <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.text }}>
+                        <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.yellow }}>{c.code}</span>{" "}
+                        <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.text }}>
                           {c.points > 0 ? "+" : ""}{fmtScore(c.points)}
                         </span>{" "}
                         — {c.text} {c.source_url && <ExternalLink href={c.source_url}>Source</ExternalLink>}
@@ -100,7 +100,7 @@ export default function MemberProfile() {
                     ))}
                   </ul>
                   {p.revision.nov27_components && (
-                    <div style={{ marginTop: 12, fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+                    <div style={{ marginTop: 12, fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
                       Nov 27 parts: {Object.entries(p.revision.nov27_components).map(([k, v]) => `${k} ${fmtScore(v)}`).join(" · ")}
                     </div>
                   )}
@@ -144,7 +144,7 @@ function Header({ p, enabled, methodology }) {
       <LazyPhoto bioguide={p.bioguide} src={p.photo} name={p.name} size={88} eager />
       <div style={{ flex: "1 1 320px", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <h1 style={{ margin: 0, fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 900, color: T.text, letterSpacing: "-0.02em" }}>{p.name}</h1>
+          <h1 className="serif" style={{ margin: 0, fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 600, color: T.text, letterSpacing: "-0.02em", lineHeight: 1.05 }}>{p.name}</h1>
           <PartyPill party={p.party} />
           {p.status === "former" && <Pill color={T.muted}>Former</Pill>}
           {(p.flags || []).map((f) => (
@@ -164,9 +164,9 @@ function Header({ p, enabled, methodology }) {
         <div style={{ marginTop: 6, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 4 }}>
           <RevisedTag status={p.score_status} />
           {p.score_status !== "unchanged" && (
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>was {fmtScore(p.score_nov27_published)} on Nov 27</div>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>was {fmtScore(p.score_nov27_published)} on Nov 27</div>
           )}
-          <div style={{ fontSize: 11, color: T.muted }}>
+          <div style={{ fontSize: 12, color: T.muted }}>
             Evidence: <span style={{ color: T.blue }}>A {p.evidence_counts?.A ?? 0}</span> · <span style={{ color: T.yellow }}>B {p.evidence_counts?.B ?? 0}</span> · C {p.evidence_counts?.C ?? 0}
           </div>
         </div>
@@ -204,18 +204,18 @@ function Drivers({ p, enabled, showLeads }) {
             <li key={i} style={{ ...card, padding: "12px 16px", display: "grid", gridTemplateColumns: "64px 1fr", gap: 14, alignItems: "start", borderLeft: `3px solid ${COMPONENT_COLOR[d.component] || T.border}` }}>
               <div>
                 <div style={{ fontFamily: T.fontMono, fontSize: 18, fontWeight: 900, color: d.counts_in_default ? T.text : T.muted }}>{fmtScore(d.points)}</div>
-                <div style={{ fontFamily: T.fontMono, fontSize: 10, color: COMPONENT_COLOR[d.component], letterSpacing: "0.08em" }}>{COMPONENT_SHORT[d.component] || d.component}</div>
+                <div style={{ fontFamily: T.fontMono, fontSize: 12, color: COMPONENT_COLOR[d.component], letterSpacing: "0.08em" }}>{COMPONENT_SHORT[d.component] || d.component}</div>
               </div>
               <div style={{ fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 4 }}>
                   <GradeBadge grade={d.grade} letter={d.grade_letter} small />
-                  <span style={{ fontSize: 10.5, color: T.muted, fontFamily: T.fontMono }}>{d.grade}</span>
+                  <span style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>{d.grade}</span>
                   {!d.counts_in_default && <Pill color={T.muted}>not in default score</Pill>}
                   {d.revised && <Pill color={T.yellow}>added {d.revised}</Pill>}
                 </div>
                 {d.text}{" "}
                 {d.source_url && <ExternalLink href={d.source_url.split(" ; ")[0]}>View record</ExternalLink>}
-                {d.note && <div style={{ fontSize: 11, color: T.muted, marginTop: 4 }}>{d.note}</div>}
+                {d.note && <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>{d.note}</div>}
               </div>
             </li>
           ))}
@@ -238,8 +238,8 @@ function OfficialRecord({ p, showLeads }) {
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginBottom: 6 }}>
                 <Pill color={T.text}>{recordStatusWord(r.text)}</Pill>
                 <GradeBadge grade={r.grade} small />
-                {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>{r.year}</span>}
-                <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.text, fontWeight: 700 }}>{fmtScore(r.points)} pts</span>
+                {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{r.year}</span>}
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.text, fontWeight: 700 }}>{fmtScore(r.points)} pts</span>
               </div>
               {r.text}{" "}
               {r.source_url && r.source_url.split(" ; ").map((u, j) => (
@@ -330,7 +330,7 @@ function MoneyIn({ p }) {
                           <span style={{ flex: "1 1 200px", color: T.textDim }}>
                             {m.name} <span style={{ color: T.muted }}>· {m.sector || "sector n/a"}</span>
                           </span>
-                          <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>
+                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
                             2024 {fmtUsd(m.usd_2024)} · 2026 {fmtUsd(m.usd_2026)} · {m.filings} filing{m.filings === 1 ? "" : "s"}
                           </span>
                           <GradeBadge grade={m.grade} small />
@@ -381,7 +381,7 @@ function MoneyIn({ p }) {
                   </li>
                 ))}
               </ul>
-              <div style={{ fontSize: 11, color: T.muted, marginTop: 8 }}>Independent spending against a candidate is drawn on the map but never added to any total or score.</div>
+              <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>Independent spending against a candidate is drawn on the map but never added to any total or score.</div>
             </div>
           )}
 
@@ -404,7 +404,7 @@ function MoneyIn({ p }) {
                         <li key={i} style={{ padding: "8px 14px", borderTop: `1px solid ${T.border}`, fontSize: 12, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "baseline" }}>
                           <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.text, minWidth: 64 }}>{fmtUsd(edgeUsd(e))}</span>
                           <span style={{ flex: "1 1 200px", color: T.textDim }}>{e.srcNode?.name || `node ${e.src}`}</span>
-                          <span style={{ fontFamily: T.fontMono, fontSize: 10.5, color: T.muted }}>{e.filings} filing{e.filings === 1 ? "" : "s"}</span>
+                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{e.filings} filing{e.filings === 1 ? "" : "s"}</span>
                           <GradeBadge grade={e.grade} small />
                           <ExternalLink href={e.url}>FEC record</ExternalLink>
                           {e.srcNode?.fecId && <ExternalLink href={committeeUrl(e.srcNode.fecId)} style={{ color: T.textDim }}>{e.srcNode.fecId}</ExternalLink>}
@@ -468,7 +468,7 @@ function StockAndWealth({ p, enabled }) {
               {s.late_years?.length ? `; late in ${s.late_years.join(", ")}` : ""}.
               {s.late_ocr > 0 && ` ${s.late_ocr} of the late counts are OCR estimates from scanned paper reports.`}
               {s.doc && <> <ExternalLink href={s.doc}>Example report</ExternalLink></>}
-              <div style={{ fontSize: 11, color: T.muted, marginTop: 6 }}>Measures lateness of paperwork, not insider trading.</div>
+              <div style={{ fontSize: 12, color: T.muted, marginTop: 6 }}>Measures lateness of paperwork, not insider trading.</div>
             </>
           ) : (
             <span style={{ color: T.muted }}>No reported trades found in the parsed reports — insufficient data, not a clean record.</span>
@@ -484,7 +484,7 @@ function StockAndWealth({ p, enabled }) {
             <>
               Mid-range excess over benchmark: {w.mid_excess_usd != null ? fmtUsd(w.mid_excess_usd) : "—"}; lower bound{" "}
               {typeof w.low_bound_usd === "number" ? fmtUsd(w.low_bound_usd) : w.low_bound_usd || "—"}; points if on: {fmtScore(w.points_if_on)}.
-              <div style={{ fontSize: 11, color: T.muted, marginTop: 6 }}>
+              <div style={{ fontSize: 12, color: T.muted, marginTop: 6 }}>
                 Caveat: disclosure ranges are wide, the benchmark is a single market index, and the method is under review. Not part of the published score.
               </div>
             </>

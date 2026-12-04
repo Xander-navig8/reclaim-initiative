@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { T, TRI } from "../styles/theme.js";
+import { T, TRI, TRI_TEXT } from "../styles/theme.js";
 import {
   HELPS,
   THREATS,
@@ -1109,7 +1109,7 @@ function TestSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: TRI[i % TRI.length],
+                  color: TRI_TEXT[i % TRI_TEXT.length],
                   fontWeight: 900,
                   fontFamily: T.fontMono,
                   fontSize: 16,

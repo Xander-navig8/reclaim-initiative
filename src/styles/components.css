@@ -1267,6 +1267,17 @@ html[data-theme="paper"] .chip {
   flex-wrap: wrap;
   gap: 4px 20px;
 }
+/* Issue search box in the hero (issue-search-v3), left-aligned with the copy. */
+.hero-search {
+  margin-top: 28px;
+  max-width: 560px;
+}
+.hero-search-chips {
+  margin-top: 12px;
+}
+.hero-search-chips .is-chips {
+  justify-content: flex-start !important;
+}
 
 /* At-a-glance card */
 .glance-card {
@@ -2191,4 +2202,15 @@ textarea.field {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Narrow phones: logo + search + menu must fit in 390px. The menu button keeps
+   its aria-label; only the visible word is dropped. */
+@media (max-width: 430px) {
+  .nav-actions {
+    gap: 8px !important;
+  }
+  .menu-label {
+    display: none;
+  }
 }

@@ -29,7 +29,7 @@ export const FOUNDER = {
       "The Reclaim Initiative grew from a decade of studying how policy, markets, and public accountability intersect.",
   },
   linkedinLabel: "View LinkedIn ↗",
-  linkedinAria: "Xander Herbold on LinkedIn (opens in a new tab)",
+  linkedinAria: "View LinkedIn — Xander Herbold on LinkedIn (opens in a new tab)",
 };
 
 // Live contact block (home #contact aside) and the address every live

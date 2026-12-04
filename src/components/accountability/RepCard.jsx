@@ -54,7 +54,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
             <RevisedTag status={status} />
           </div>
           {partyMean != null && (
-            <div style={{ fontSize: 10.5, color: T.muted, marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>
               {holder?.party === "R" ? "R" : holder?.party === "D" ? "D" : "Party"} current-member mean {fmtScore(partyMean)}
             </div>
           )}
@@ -65,9 +65,9 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
         {profile ? (
           <ComponentBar components={profile.components} enabled={enabled} showLegend methodology={methodology} />
         ) : loading ? (
-          <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>Loading profile…</div>
+          <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>Loading profile…</div>
         ) : (
-          <div style={{ fontSize: 11, color: T.muted }}>
+          <div style={{ fontSize: 12, color: T.muted }}>
             Score shown from the seat roster; the full profile is not available{error ? "" : ""}.
           </div>
         )}
@@ -88,12 +88,12 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
                       <span style={{ color: T.muted }}> · {d.kind.replace(/_/g, " ")}</span>
                     </span>
                     <GradeBadge grade={d.grade} small />
-                    <ExternalLink href={d.link} style={{ fontSize: 11, whiteSpace: "nowrap" }}>Filing</ExternalLink>
+                    <ExternalLink href={d.link} style={{ fontSize: 12, whiteSpace: "nowrap" }}>Filing</ExternalLink>
                   </li>
                 ))}
               </ul>
             )}
-            <div style={{ fontSize: 11, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
+            <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
           </Section>
 
           <Section title="Official record (in the record's own words)">
@@ -106,8 +106,8 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
                     <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 4, flexWrap: "wrap" }}>
                       <Pill color={T.muted}>{recordStatusWord(r.text)}</Pill>
                       <GradeBadge grade={r.grade} small />
-                      {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted }}>{r.year}</span>}
-                      <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted }}>{fmtScore(r.points)} pts</span>
+                      {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{r.year}</span>}
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{fmtScore(r.points)} pts</span>
                     </div>
                     {r.text}{" "}
                     {r.source_url && <ExternalLink href={r.source_url.split(" ; ")[0]}>View record</ExternalLink>}

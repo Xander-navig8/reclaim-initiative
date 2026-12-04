@@ -87,12 +87,12 @@ function ColumnHeader({ issue, col, as: Tag = "div" }) {
         {COLUMN_LABELS[col]}
       </Tag>
       {clarity && (
-        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
+        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
           {clarity}
         </div>
       )}
       {col === "reclaim" && (
-        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
+        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
           Policy framework · not a party
         </div>
       )}
@@ -370,7 +370,7 @@ function ColumnSection({ issue, col, footnotes, headingLevel, sticky }) {
       <div style={{ ...columnSurface(col, "last"), borderRight: "none", padding: "4px 16px 16px" }}>
         {ROWS.map((row) => (
           <div key={row.key} style={{ paddingTop: 14 }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 10, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted, fontWeight: 700, marginBottom: 6 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted, fontWeight: 700, marginBottom: 6 }}>
               {row.label}
             </div>
             <Cell issue={issue} col={col} row={row.key} footnotes={footnotes} />

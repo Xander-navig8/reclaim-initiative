@@ -26,7 +26,7 @@ export default function Founder({ variant = "home" }) {
           <aside className="founder-aside" aria-label="Founder">
             <div>
               <div className="eyebrow founder-kicker">Founder</div>
-              <h3 className="founder-name serif">{FOUNDER.name}</h3>
+              <h2 className="founder-name serif">{FOUNDER.name}</h2>
               <p className="founder-title">{FOUNDER.title}</p>
             </div>
             <ul className="founder-roles label" aria-label="Roles">

@@ -67,7 +67,7 @@ export default function SearchPage() {
       <PageBreadcrumb label="Search" />
       <div style={{ ...WRAP, paddingTop: 28, paddingBottom: 80 }}>
         <Eyebrow style={{ marginBottom: 12 }}>Issue search</Eyebrow>
-        <h1 style={{ margin: "0 0 20px", fontSize: "clamp(30px, 4vw, 48px)", fontWeight: 900, letterSpacing: "-0.03em", lineHeight: 1.05 }}>
+        <h1 className="section-title serif" style={{ margin: "0 0 20px" }}>
           {q ? <>Results for “{q}”</> : "What's on your mind?"}
         </h1>
 

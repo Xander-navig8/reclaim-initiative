@@ -604,7 +604,7 @@ function MetricFootnote({ metric }) {
       style={{
         marginTop: 10,
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         color: T.muted,
         lineHeight: 1.5,
       }}
@@ -787,7 +787,7 @@ function PlatformShowdown() {
               style={{
                 marginTop: 16,
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 lineHeight: 1.6,
               }}
@@ -879,7 +879,7 @@ function ReclaimDelta({ metric }) {
   const rcl = metric.values[5];
   if (cbo == null || rcl == null) {
     return (
-      <div style={{ textAlign: "right", fontFamily: T.fontMono, fontSize: 11, color: T.muted, maxWidth: 260 }}>
+      <div style={{ textAlign: "right", fontFamily: T.fontMono, fontSize: 12, color: T.muted, maxWidth: 260 }}>
         RECLAIM vs CBO: {MARK.toFill(cbo == null ? metric.pending[0]?.replace(/^\[TO FILL — |\]$/g, "") : metric.pending[5]?.replace(/^\[TO FILL — |\]$/g, ""))}
       </div>
     );
@@ -1396,7 +1396,7 @@ export function FiscalSection() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 lineHeight: 1.6,
               }}
@@ -1538,12 +1538,12 @@ export function SurplusBars() {
               style={{ display: "grid", gridTemplateColumns: "70px 1fr 90px", gap: 10, alignItems: "center" }}
               title={d.pending}
             >
-              <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, letterSpacing: "0.06em" }}>{d.label}</div>
+              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.06em" }}>{d.label}</div>
               <div style={{ position: "relative", height: 20, background: T.bg, borderRadius: 3, border: `1px dashed ${T.borderStrong}` }}>
                 <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: T.borderStrong }} />
                 <div style={{ position: "absolute", left: "35%", width: "30%", height: "100%", background: T.borderStrong, opacity: 0.5, borderRadius: 3 }} />
               </div>
-              <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, textAlign: "right" }}>pending</div>
+              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, textAlign: "right" }}>pending</div>
             </div>
           );
         }
@@ -1748,7 +1748,7 @@ function SRASection() {
               style={{
                 marginTop: 12,
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 lineHeight: 1.6,
               }}
