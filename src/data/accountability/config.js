@@ -45,6 +45,18 @@ export const COMPONENT_SHORT = {
   W: "Wealth",
 };
 
+// Full, readable table-header labels (may wrap to two lines).
+export const COMPONENT_HEADER = {
+  O: "Official record",
+  F: "Favors",
+  Fam: "Family",
+  S: "Stock reports",
+  C: "Committee",
+  V: "Votes",
+  L: "Donors",
+  W: "Wealth",
+};
+
 export const COMPONENT_TOGGLE_LABEL = {
   V: "Votes toward donors, one-sided test, off since Dec 4",
   L: "Large-donor share (describes funding, not conduct)",

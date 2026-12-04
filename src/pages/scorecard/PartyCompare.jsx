@@ -26,7 +26,7 @@ export default function PartyCompare({ data, scope = "current", scenarios, compa
   const scopeLabel = scope === "all" ? "Everyone who served since 2015 (978)" : "Current members (539)";
 
   return (
-    <div style={{ ...card, padding: compact ? 16 : 22 }}>
+    <div style={{ ...card, padding: compact ? 16 : 22, height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "baseline" }}>
         <div style={{ ...mono, color: T.gold, fontWeight: 800 }}>Republicans vs. Democrats · {scopeLabel}</div>
         <div style={{ fontSize: 13, color: T.muted }}>Independents and one Libertarian are shown as counts only.</div>
@@ -40,7 +40,7 @@ export default function PartyCompare({ data, scope = "current", scenarios, compa
         })}
       </div>
 
-      <p style={{ margin: "16px 0 0", fontSize: 13, color: T.muted, lineHeight: 1.55 }}>
+      <p style={{ margin: "auto 0 0", paddingTop: 16, fontSize: 13, color: T.muted, lineHeight: 1.55 }}>
         Same code for every member. Means include zeros. Ties at the top-N cut-off can move a count by one.
       </p>
     </div>

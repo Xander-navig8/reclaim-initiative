@@ -105,7 +105,7 @@ export default function CorruptionScoreTab() {
 
           {members && (
             <>
-              <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, alignItems: "start" }}>
+              <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, alignItems: "stretch" }}>
                 <ComponentToggles methodology={methodology} />
                 <PartyCompare data={partyCompare} scope={scope} compact />
               </div>
