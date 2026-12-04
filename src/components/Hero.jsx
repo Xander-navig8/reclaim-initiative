@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { FAVORABILITY_SUMMARY } from "../data/favorability.js";
 import TriBand from "./TriBand.jsx";
+import SearchBox, { PopularChips } from "./SearchBox.jsx";
 
 const PRINCIPLES = [
   "Liberty first, accountability enforced.",
@@ -112,6 +113,15 @@ export default function Hero() {
             tradeoff disclosed, every bill measured against the Five-Pillar Law
             Test.
           </p>
+
+          {/* Issue search (Dec 2026) — type-ahead box + 6 popular-issue chips.
+              Data loads on first focus; see lib/issuesStore.js. */}
+          <div className="fadeUp-3" style={{ margin: "30px auto 0", maxWidth: 640 }}>
+            <SearchBox size="large" hotkeyPriority={2} />
+            <div style={{ marginTop: 12 }}>
+              <PopularChips />
+            </div>
+          </div>
 
           {/* Primary actions — high on the page */}
           <div
