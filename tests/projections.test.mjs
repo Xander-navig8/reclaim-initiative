@@ -280,8 +280,8 @@ test("6. no banned string on /analysis, /fiscal or /impact (owned files + derive
   // These pre-existing /impact strings are reported, not fixed; fail if new ones appear.
   const leftovers = [];
   scan("src/data/impact.js", read("src/data/impact.js").replace(/^\/\/.*$/gm, ""));
+  // content-fixes-v3 (P42) replaced the $196B SWF figure, so only CBO 155% remains.
   const EXPECTED_LEFTOVERS = [
-    "src/data/impact.js: /\\$196B/",
     "src/data/impact.js: /CBO 155%/",
   ];
   for (const h of hits) leftovers.push(h.split(" …")[0]);
