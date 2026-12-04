@@ -205,8 +205,10 @@ html[data-theme="paper"] .chip {
 .crumbs a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
-  margin: -12px 0;
+  min-width: 44px;
+  margin: -12px -4px;
   color: var(--fg-muted);
   text-decoration: none;
 }
