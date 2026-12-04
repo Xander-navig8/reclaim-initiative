@@ -21,7 +21,7 @@ test("household-rollup.js equals the model fixtures (integrated middle case; hou
   const y10 = R.TYPICAL_FAMILY.horizons.yr10;
   const y20 = R.TYPICAL_FAMILY.horizons.yr20;
   assert.equal(R.TYPICAL_FAMILY.income, hm.typical_family.income_2026);
-  // Survival Deduction option A (Dec 4 2026) supersedes the integrated typical-family nets; ranges kept from the integrated run.
+  // Survival Deduction (Dec 4 score of the shared-$60K variant) (Dec 4 2026) supersedes the integrated typical-family nets; ranges kept from the integrated run.
   const sd = fixture.survival_deduction_option_a;
   assert.equal(y10.net, sd.typical_family_net.yr10);
   assert.equal(y20.net, sd.typical_family_net.yr20);
@@ -41,7 +41,7 @@ test("household-rollup.js equals the model fixtures (integrated middle case; hou
   // Fifths: integrated where given (second to top), household model for the lowest.
   for (const h of ["yr10", "yr20"]) {
     for (let i = 1; i < 5; i++) {
-      if (i === 2) continue; // middle fifth: Survival Deduction option A values, checked below
+      if (i === 2) continue; // middle fifth: Survival Deduction (Dec 4 score of the shared-$60K variant) values, checked below
       assert.equal(R.QUINTILE_TAX[h][i], ig.fifths_all_in_tax[h][i], `tax ${h} fifth ${i}`);
       assert.equal(R.QUINTILE_NET[h][i], ig.fifths_net[h][i], `net ${h} fifth ${i}`);
     }

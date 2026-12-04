@@ -35,7 +35,7 @@ test("Task 3: per-child formula — editable parameter, bracket values, stacking
 test("Task 3: Survival Deduction household amounts set (Xander, Dec 4 2026)", () => {
   assert.equal(BASE_ADULT_DEDUCTION, 60000);
   assert.equal(householdDeduction(1, 2), 84000);
-  assert.equal(householdDeduction(2, 2), 84000);
+  assert.equal(householdDeduction(2, 2), 114000);
   assert.doesNotMatch(text(16), /28–57K|adjusted by region/);
 });
 

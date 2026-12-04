@@ -206,7 +206,7 @@ test("4. SurplusBars values equal Reclaim deficit % × CBO GDP (negative = defic
   }
   // Today = CBO FY2026: 5.8% × $31.9T = $1,850B; caption says $1.85T [CBO].
   assert.equal(bars[0].value, -1850);
-  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about 4.2% of GDP at Year 20 (pre-deduction range 0.2–5.7%), integrated middle case with the Survival Deduction option A [estimate]");
+  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about 4.2% of GDP at Year 20 (pre-deduction range 0.2–5.7%), integrated middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) [estimate]");
   // Integrated fiscal model, middle case (E21): 1.3 / 2.5 / 2.8 / 3.1 % → dollars (no −0).
   const want = ["yr5", "yr10", "yr15", "yr20"].map((h) => -Math.round((getCell(def, "rcl", h).value / 100) * CBO_GDP_T[h] * 1000) || 0).map((x) => x + 0);
   assert.deepEqual(bars.slice(1).map((b) => b.value), want);
@@ -377,7 +377,7 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   // Section 4: Reclaim spending path and the fiscal illustration.
   // DELTA_integrated (4 Dec 2026), middle case: spending, deficit, debt, wages, trust.
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.2, 22.2, 21.5, 21.0, 20.7]);
-  // Survival Deduction option A (Dec 4 2026) supersedes the integrated Yr 10 / Yr 20 cells; Yr 15 interpolated.
+  // Survival Deduction (Dec 4 score of the shared-$60K variant) (Dec 4 2026) supersedes the integrated Yr 10 / Yr 20 cells; Yr 15 interpolated.
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.4, 1.3, 3.2, 3.7, 4.2]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.8, 107.2, 108.9, 112.8, 116.7]);
   assert.deepEqual(A.FISCAL_METRICS.debt.alt, []);

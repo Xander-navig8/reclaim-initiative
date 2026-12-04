@@ -176,9 +176,9 @@ export const SCOREBOARD = [
       "rcl.yr5": "all-in rate not modeled before Year 10",
     },
     band: { rcl: { yr10: MIDDLE_FIFTH_TAX_RANGE.yr10, yr20: MIDDLE_FIFTH_TAX_RANGE.yr20 } },
-    tags: { rcl: "integrated audit, middle case, all federal taxes (income tax, payroll and Legacy-and-Floor Charge, FCT; after the $60K + $12K Survival Deduction, wage exemption and caregiver credit) [estimate]", cbo: "assumption: TPC 2026 current-law rate held flat" },
+    tags: { rcl: "integrated audit, middle case, all federal taxes (income tax, payroll and Legacy-and-Floor Charge, FCT; after the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored), wage exemption and caregiver credit) [estimate]", cbo: "assumption: TPC 2026 current-law rate held flat" },
     notes: [
-      "Total federal tax rate for the middle income fifth (income tax, payroll and Legacy-and-Floor Charge, FCT, after the $60K + $12K Survival Deduction, the wage exemption and the Ch 29 caregiver credit): 14.5% today (TPC 2026); Reclaim 15.3% at Year 10 (Survival Deduction option A; the pre-deduction integrated run gave 16.4%, 15.6–17.2%) and 12.9% (12.2–13.8%) at Year 20 (integrated audit, middle case) [estimate]. It rises at Year 10 because only about 40% of payroll has switched to SRAs while the Legacy-and-Floor Charge funds current retirees; by Year 20 about 94% has switched. Replaces the earlier income-tax-only rate (0.9% at Year 10).",
+      "Total federal tax rate for the middle income fifth (income tax, payroll and Legacy-and-Floor Charge, FCT, after the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored), the wage exemption and the Ch 29 caregiver credit): 14.5% today (TPC 2026); Reclaim 15.3% at Year 10 (Survival Deduction (Dec 4 score of the shared-$60K variant); the pre-deduction integrated run gave 16.4%, 15.6–17.2%) and 12.9% (12.2–13.8%) at Year 20 (integrated audit, middle case) [estimate]. It rises at Year 10 because only about 40% of payroll has switched to SRAs while the Legacy-and-Floor Charge funds current retirees; by Year 20 about 94% has switched. Replaces the earlier income-tax-only rate (0.9% at Year 10).",
     ],
   },
   // ── Savings, Poverty & Dependency ──
@@ -210,7 +210,7 @@ export const SCOREBOARD = [
     },
     band: { rcl: { yr10: [8.4, 9.5], yr20: [7.8, 9.4] } },
     tags: { rcl: "integrated audit, middle case, official measure [estimate]; Yr 1 / Yr 5 interpolated" },
-    notes: ["Today 10.2% = official measure, 2025 (Census P60-290); SPM 13.1% [primary].", "Reclaim: integrated audit, middle case, official measure (cautious–as-designed range: Yr 10 8.4–9.5%, Yr 20 7.8–9.4%). On the Supplemental Poverty Measure: 11.4% at Yr 10 with the Survival Deduction option A (pre-deduction 11.3%, range 10.4–12.4%) and 11.1% (10.0–12.4%) at Yr 20, vs 13.1% [estimate]."],
+    notes: ["Today 10.2% = official measure, 2025 (Census P60-290); SPM 13.1% [primary].", "Reclaim: integrated audit, middle case, official measure (cautious–as-designed range: Yr 10 8.4–9.5%, Yr 20 7.8–9.4%). On the Supplemental Poverty Measure: 11.4% at Yr 10 with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (pre-deduction 11.3%, range 10.4–12.4%) and 11.1% (10.0–12.4%) at Yr 20, vs 13.1% [estimate]."],
   },
   {
     key: "assistance", label: "Gov Assistance Recipients", unit: "M", invert: true, showdown: true,
@@ -317,7 +317,7 @@ export const SCOREBOARD = [
     band: { rcl: { yr5: [104.0, 109.8], yr10: [93.9, 112.1], yr15: [84.8, 118.9], yr20: [75.7, 129.3] } },
     tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: integrated fiscal model, middle case, re-run with the Survival Deduction option A ($60K + $12K, about 1.6% of GDP a year): 107.2% of GDP at Yr 5 (104.0–109.8), 108.9% at Yr 10 and 116.7% at Yr 20, vs CBO 120.2% and 144.5%; Yr 15 interpolated. The pre-deduction integrated path was 104.2% / 105.4% (ranges 93.9–112.1 and 75.7–129.3, kept as the band) [estimate].",
+      "Reclaim: integrated fiscal model, middle case, re-run with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored): 107.2% of GDP at Yr 5 (104.0–109.8), 108.9% at Yr 10 and 116.7% at Yr 20, vs CBO 120.2% and 144.5%; Yr 15 interpolated. The pre-deduction integrated path was 104.2% / 105.4% (ranges 93.9–112.1 and 75.7–129.3, kept as the band) [estimate].",
     ],
   },
   {
@@ -331,7 +331,7 @@ export const SCOREBOARD = [
     band: { rcl: { yr5: [0.2, 2.1], yr10: [0.7, 3.9], yr20: [0.2, 5.7] } },
     tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: integrated fiscal model, middle case with the Survival Deduction option A: 1.3% of GDP at Yr 5 (0.2–2.1), 3.2% at Yr 10 and 4.2% at Yr 20 (pre-deduction 2.5% and 3.1%, ranges 0.7–3.9 and 0.2–5.7 kept as the band); Yr 15 interpolated. The Yr 5 dip is the FCT arriving before the Legacy-and-Floor Charge. Positive = deficit [estimate].",
+      "Reclaim: integrated fiscal model, middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored): 1.3% of GDP at Yr 5 (0.2–2.1), 3.2% at Yr 10 and 4.2% at Yr 20 (pre-deduction 2.5% and 3.1%, ranges 0.7–3.9 and 0.2–5.7 kept as the band); Yr 15 interpolated. The Yr 5 dip is the FCT arriving before the Legacy-and-Floor Charge. Positive = deficit [estimate].",
     ],
   },
   {

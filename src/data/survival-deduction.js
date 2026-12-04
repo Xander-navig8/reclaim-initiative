@@ -1,17 +1,18 @@
-// Survival Deduction parameters (Ch 16). Option A, decided by Xander on
-// Dec 4 2026 (t197u/t198u/t199u): one national, standardized household amount
-// ($60,000, the same for a single adult or a couple sharing a home) plus
-// $12,000 per child or other dependent, indexed to chained CPI-U, phasing
-// down above $400,000 of household income at 20 cents per dollar but never
-// below today's standard deduction. No regional adjustment. Static cost
-// about $510 billion a year in 2026 (1.6% of GDP) [estimate; Tax-Calculator
-// microsimulation, Dec 2026].
+// Survival Deduction parameters (Ch 16). Design D, decided by Xander on
+// Dec 4 2026 (t197u/t198u/t199u, couple cap t203u): one national, standardized
+// amount of $60,000 per adult, with a married or live-in couple sharing a home
+// capped at $90,000 combined, plus $12,000 per child or other dependent on top
+// of the cap, indexed to chained CPI-U, phasing down above $400,000 of
+// household income at 20 cents per dollar but never below today's standard
+// deduction. No regional adjustment. Static cost about $620 billion a year in
+// 2026 (1.9% of GDP) [estimate; Tax-Calculator microsimulation, Dec 2026].
 export const PER_CHILD_DEDUCTION = 12000; // $/child (or other dependent)/year — Xander, Dec 4 2026 (t197u)
 
-// Household amount. A single adult and a couple sharing a home get the same
-// $60,000 (one household amount per home; partners split it as they choose).
-export const BASE_ADULT_DEDUCTION = 60000; // household amount for one adult — Xander t197u/t198u
-export const COUPLE_HOUSEHOLD_AMOUNT = 60000; // married or live-in couple sharing a home (option A: same as one adult)
+// Per-adult amount. Each adult has $60,000; a married or unmarried couple
+// sharing a home is capped at $90,000 combined (split as they choose), the same
+// whether or not they marry. Roommates and non-partner relatives keep $60,000 each.
+export const BASE_ADULT_DEDUCTION = 60000; // per adult — Xander t197u, t203u
+export const COUPLE_HOUSEHOLD_AMOUNT = 90000; // combined cap for a married or live-in couple sharing a home — Xander t203u
 export const PHASEOUT_START = 400000; // [DRAFT] household income where the deduction starts to phase down
 export const PHASEOUT_RATE = 0.2;
 
@@ -34,8 +35,8 @@ export function deductionValue(amount, marginalRate) {
   return Math.round(amount * marginalRate);
 }
 
-// Household deduction = one household amount (single adult or couple) plus
-// children × per-child. Returns null only if the base is unset.
+// Household deduction = $60,000 for one adult, or the $90,000 couple cap for
+// two partners, plus children × per-child. Returns null only if the base is unset.
 export function householdDeduction(adults, children, base = BASE_ADULT_DEDUCTION, perChild = PER_CHILD_DEDUCTION) {
   if (base == null) return null;
   return (adults >= 2 ? COUPLE_HOUSEHOLD_AMOUNT : base) + perChildTotal(children, perChild);

@@ -972,7 +972,7 @@ export const FAVORABILITY = [
     "partTitle": "The Economic Engine",
     "crossPartisan": {
       "republicans": "68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds.",
-      "democrats": "60% support. Tax-free necessities is the most progressive tax reform in American history. The Survival Deduction applies the same logic businesses use: write off operating expenses before calculating what you owe. Businesses deduct the cost of keeping their doors open — individuals should deduct the cost of staying alive. No income tax on the first $60K of household income, plus $12K per child. The income-tax cut is largest in the middle.",
+      "democrats": "60% support. Tax-free necessities is the most progressive tax reform in American history. The Survival Deduction applies the same logic businesses use: write off operating expenses before calculating what you owe. Businesses deduct the cost of keeping their doors open — individuals should deduct the cost of staying alive. No income tax on the first $60K per adult (capped at $90K for a couple), plus $12K per child. The income-tax cut is largest in the middle.",
       "independents": "70% support. Simpler, fairer, and generates surplus. The Survival Deduction mirrors business expense write-offs — if a company can deduct operating costs, a family can deduct the cost of staying alive. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
     },
     "opposition": {
