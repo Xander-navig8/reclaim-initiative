@@ -1,14 +1,13 @@
 // Accountability feature flags and decided constants (Dec 4, 2026).
-// Items marked [TO FILL — Xander to confirm] are built as the recommended
-// option and surfaced in the UI with that marker until confirmed.
+// All open items were confirmed by Xander on Dec 4, 2026.
 
 export const SCORE_NAME = "Corruption Score"; // decided by Xander, Dec 4
 export const SHOW_PROPOSED_METHOD = false; // audit's alternative method; not part of the Dec 4 decisions
 export const DEFAULT_COMPONENTS = ["O", "F", "Fam", "S", "C"]; // V, W and L are OFF (decided)
 export const SHOW_UNVERIFIED_LEADS_DEFAULT = false; // grade C / unconfirmed behind a switch (decided)
 export const DEFAULT_SCOPE = "current"; // decided; switch for "all since 2015"
-export const DONOR_SIZE_BY = "dollars"; // [TO FILL — Xander to confirm: dollars by default]
-export const CORRECTIONS_CONTACT = "[TO FILL — Xander to confirm]";
+export const DONOR_SIZE_BY = "dollars"; // decided by Xander, Dec 4: dollars by default, switch for derived score
+export const CORRECTIONS_CONTACT = "xander@navig8capital.com"; // decided by Xander, Dec 4
 export const CONGRESS_SHOWN = "119th"; // ZIP lookup; see brief §4A
 export const ZIP_ADDRESS_REFINE = true; // the Census Geocoder button; set false to remove it
 

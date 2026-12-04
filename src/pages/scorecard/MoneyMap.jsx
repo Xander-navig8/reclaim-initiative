@@ -467,7 +467,7 @@ export default function MoneyMap() {
                   id="mm-size"
                   checked={sizeBy === "derived"}
                   onChange={(v) => setSizeBy(v ? "derived" : "dollars")}
-                  label={<span>Size donor/PAC circles by derived donor score <Pill color={T.yellow} style={{ whiteSpace: "normal" }}>[TO FILL — Xander to confirm: dollars by default]</Pill></span>}
+                  label="Size donor/PAC circles by derived donor score"
                   hint={sizeBy === "derived" ? methodology?.donor_node_score : "Default: circle size = mapped dollars out. The derived score uses recipients' scores and is partly circular."}
                 />
               </div>

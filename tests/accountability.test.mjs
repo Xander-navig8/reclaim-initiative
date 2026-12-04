@@ -23,7 +23,8 @@ test("config: Dec 4 decisions are encoded", () => {
   assert.equal(CONFIG.SHOW_UNVERIFIED_LEADS_DEFAULT, false);
   assert.equal(CONFIG.DEFAULT_SCOPE, "current");
   assert.equal(CONFIG.DONOR_SIZE_BY, "dollars");
-  assert.match(CONFIG.CORRECTIONS_CONTACT, /TO FILL/);
+  assert.equal(CONFIG.CORRECTIONS_CONTACT, "xander@navig8capital.com");
+  assert.doesNotMatch(JSON.stringify(CONFIG), /TO FILL/);
 });
 
 test("score: default set shows score_default; toggles recompute as a sum", () => {

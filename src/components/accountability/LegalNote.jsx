@@ -58,7 +58,12 @@ export default function LegalNote({ compact = false }) {
         </p>
         <div style={{ marginTop: 10, display: "flex", gap: 18, flexWrap: "wrap", fontSize: 11, color: T.muted, fontFamily: T.fontMono, letterSpacing: "0.06em" }}>
           <span>
-            Corrections contact: <span style={{ color: T.yellow }}>{CORRECTIONS_CONTACT}</span>
+            Corrections contact:{" "}
+            {external ? (
+              <a href={href} style={{ color: T.gold, textDecoration: "underline", textUnderlineOffset: 3 }}>{CORRECTIONS_CONTACT}</a>
+            ) : (
+              <span style={{ color: T.yellow }}>{CORRECTIONS_CONTACT}</span>
+            )}
           </span>
           {meta?.generated_at && <span>Last corrected: {fmtDate(meta.generated_at)}</span>}
           {meta?.data_as_of && <span>Data as of: {meta.data_as_of}</span>}

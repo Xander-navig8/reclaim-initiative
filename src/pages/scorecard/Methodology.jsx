@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { T } from "../../styles/theme.js";
 import PageBreadcrumb from "../../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../../components/Reclamations.jsx";
-import { SCORE_NAME, SHOW_PROPOSED_METHOD, CONGRESS_SHOWN } from "../../data/accountability/config.js";
+import { SCORE_NAME, SHOW_PROPOSED_METHOD, CONGRESS_SHOWN, CORRECTIONS_CONTACT } from "../../data/accountability/config.js";
 import {
   loadMethodology,
   loadMeta,
@@ -132,6 +132,13 @@ export default function Methodology() {
                 <li>A gift to a PAC is not a vote on how the PAC later spends it. Pass-through estimates are labeled as estimates and never summed into “gave”.</li>
                 <li>People and their companies are separate nodes on the money map (Miriam Adelson vs. Las Vegas Sands; Richard vs. Elizabeth Uihlein). They are never merged.</li>
                 <li>Official-record items are shown in the record's own words: “referral (not a finding)”, “indicted (allegation)”, “pardoned”, “dismissed/cleared”.</li>
+                <li>
+                  Found an error? Email{" "}
+                  <a href={`mailto:${CORRECTIONS_CONTACT}?subject=${encodeURIComponent("Scorecard correction")}`} style={{ color: T.gold, textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    {CORRECTIONS_CONTACT}
+                  </a>{" "}
+                  with the subject “Scorecard correction”. We check the record and correct it; the last-corrected date is shown in the footer of every page.
+                </li>
                 <li>Donor and PAC scores on the map are “derived” from recipients' scores and labeled as such. {methodology.donor_node_score}</li>
               </ul>
             </Block>
