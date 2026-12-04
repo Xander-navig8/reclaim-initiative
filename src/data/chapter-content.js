@@ -2485,7 +2485,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Cross-ownership limits are trending but not enacted. A federal ban on large institutional investors buying more existing single-family homes became law in July 2026 (P.L. 119-101, Section 1001, effective January 7, 2027, repealed after 15 years); the down payment floor and ownership registry here extend it to smaller owners. The 30-day first-time buyer window is novel. Anti-leveraged extraction provisions have partial precedent (Warren’s Stop Wall Street Looting Act). The unified anti-monopoly framework spanning financial ownership, housing, and PE extraction is structurally new."
+          "Classification: Novel combination. Cross-ownership limits have been proposed by economists but not enacted. A federal ban on large institutional investors buying more existing single-family homes became law in July 2026 (P.L. 119-101, Section 1001, effective January 7, 2027, repealed after 15 years); the down payment floor and ownership registry here extend it to smaller owners. A 30-day first look for owner-occupant buyers already exists for Fannie Mae’s foreclosed-home sales; extending it to any listing an institutional investor bids on is new. Anti-leveraged extraction provisions have partial precedent (Warren’s Stop Wall Street Looting Act). The unified anti-monopoly framework spanning financial ownership, housing, and PE extraction is structurally new."
         ]
       },
       {
