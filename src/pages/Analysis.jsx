@@ -5,25 +5,37 @@ import {
   PLATFORMS,
   SHOWDOWN,
   SHOWDOWN_HEADLINES,
+  SHOWDOWN_HEADLINES_INTRO,
+  SHOWDOWN_HEADLINES_TITLE,
   SRA,
   HOUSEHOLDS,
   HORIZON_LABELS,
-  NET_WORTH_FINAL,
-  NET_WORTH_FINAL_BY_HORIZON,
   INCOME_BY_HORIZON,
+  INCOME_BADGE_DEFINITION,
   ANALYSIS_HEADLINE_STATS,
   TREND_ATLAS,
   TREND_HORIZONS,
   FISCAL_METRICS,
   FISCAL_METRIC_ORDER,
   FISCAL_PLATFORMS,
+  WIN_COUNTS,
+  formatMetric,
+  surplusBars,
+  SURPLUS_CAPTION,
+  FISCAL_ILLUSTRATION,
+  FISCAL_TARGET_LINES,
+  PATH_TO_SURPLUS_TITLE,
+  PATH_TO_SURPLUS_INTRO,
+  MARK,
+  UNSCORED_SUBTITLE,
+  ALL_SOURCES,
 } from "../data/analysis.js";
+import { findWinners } from "../data/projections/winners.js";
 import {
   BarGroup,
   LineSeries,
   ChartLegend,
   DivergingBars,
-  CompareBars,
   IncomeBars,
 } from "../components/charts.jsx";
 import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "../components/HorizonToggle.jsx";
@@ -134,8 +146,18 @@ function Hero() {
             fontWeight: 700,
           }}
         >
-          Reclaim wins 75 of 88 total scoreboard contests across all time
-          horizons — 2.6× all other platforms combined (28).
+          {WIN_COUNTS.hero}
+        </p>
+        <p
+          style={{
+            margin: "12px auto 0",
+            maxWidth: 800,
+            color: T.muted,
+            fontSize: 12,
+            fontFamily: T.fontMono,
+          }}
+        >
+          Baselines: CBO Feb 2026, CMS, KFF, Census, Pew, JCHS (sources under each chart). {UNSCORED_SUBTITLE}
         </p>
         <div
           style={{
@@ -272,7 +294,7 @@ function TrendAtlas() {
         <SectionHead
           eyebrow="How Reclaim Delivers · Platform Showdown"
           title="Wages, Earnings & Spending Power. Savings, Poverty & Dependency. Housing, Small Business & Growth. Fiscal Health, Trust & Freedom."
-          intro="Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO baseline. Toggle the horizon to compare snapshots at Year 1, Year 5, Year 10, and Year 20. The Reclaim trajectory is the only one that delivers rising real wages, falling cost of living, surplus territory, and a declining debt-to-GDP curve simultaneously."
+          intro={`Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO Feb 2026 baseline (CMS, KFF, Census, Pew and JCHS where CBO has no series). Toggle the horizon to compare snapshots at Year 1, Year 5, Year 10, and Year 20. In these projections the Reclaim trajectory is the only one that delivers rising real wages, a falling cost burden, a narrowing deficit and a declining debt-to-GDP curve simultaneously; the Reclaim debt and deficit lines are a labelled illustration until the v3 model is scored. ${UNSCORED_SUBTITLE}`}
         />
 
         <div
@@ -564,12 +586,39 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
         highlightIdx={horizonIdx}
         ariaLabel={`${metric.label} trajectory across six platforms (snapshot at ${horizonShort})`}
       />
+      <MetricFootnote metric={metric} />
     </div>
   );
 }
 
-// For non-Yr20 horizons we don't have curated headlines in the source, so
-// derive them from the metric values: "<Metric> <Reclaim val> vs CBO <CBO val>".
+// Visible labels under every small-multiple: the Reclaim series tag (or the
+// "unscored" label), any [TO FILL] cells, and the metric's source notes.
+function MetricFootnote({ metric }) {
+  const pend = [];
+  (metric.pending || []).forEach((row, pi) => {
+    const hs = row.map((r, hi) => (r && hi > 0 ? TREND_HORIZONS[hi] : null)).filter(Boolean);
+    if (hs.length) pend.push(`${PLATFORMS[pi].label} ${hs.join("/")}: ${MARK.toFill(row.find(Boolean))}`);
+  });
+  return (
+    <div
+      style={{
+        marginTop: 10,
+        fontFamily: T.fontMono,
+        fontSize: 10,
+        color: T.muted,
+        lineHeight: 1.5,
+      }}
+    >
+      Reclaim series: {metric.tag ? (metric.tag.startsWith("[") ? metric.tag : `[${metric.tag}]`) : MARK.unscored}.
+      {pend.length > 0 && <> Pending: {pend.join("; ")}.</>}
+      {metric.notes.length > 0 && <> {metric.notes.join(" ")}</>}
+    </div>
+  );
+}
+
+// Headlines are derived from the metric values at the selected horizon:
+// "<Metric> <Reclaim val> vs CBO <CBO val>" (the Yr 20 set is pre-generated
+// in analysis.js from the same table).
 function autoHeadlines(group, horizonIdx) {
   return group.metrics.map((m) => {
     const r = m.byPlatform[5][horizonIdx];
@@ -642,12 +691,14 @@ function PlatformShowdown() {
   const block = SHOWDOWN[year];
   const m = block.metrics.find((mm) => mm.key === metric) || block.metrics[0];
 
+  // [TO FILL] cells (null) draw no bar; they are listed under the chart.
   const series = PLATFORMS.map((p, i) => ({
     label: p.label,
     value: m.values[i],
     color: p.color,
     highlight: p.key === "rcl",
-  }));
+  })).filter((s) => s.value != null);
+  const pendingBars = PLATFORMS.map((p, i) => (m.values[i] == null ? `${p.label}: ${m.pending[i]}` : null)).filter(Boolean);
 
   return (
     <section
@@ -662,7 +713,7 @@ function PlatformShowdown() {
         <SectionHead
           eyebrow="Full Scoreboard · 22 Metrics · 4 Time Horizons"
           title="All six platforms, head-to-head. Year 1, Year 5, Year 10, Year 20."
-          intro="GREEN = WINNER for that metric at that time horizon. Year 1: Reclaim 14 | Lib 3 | CBO 3 | GOP 1 | Soc 1 | Dem 0. Year 20: Reclaim 20 | Lib 2 | GOP 0 | Dem 0 | Soc 0 | CBO 0. Cumulative 75 of 88 contests won by Reclaim."
+          intro={`${WIN_COUNTS.showdownIntro} ${UNSCORED_SUBTITLE}`}
         />
 
         <div
@@ -730,8 +781,22 @@ function PlatformShowdown() {
               height={260}
               unit={m.unit}
               ariaLabel={`${block.label} ${m.label} comparison`}
-              formatValue={(v) => fmtShowdownValue(v, m.unit)}
+              formatValue={(v) => formatMetric(m.key, v)}
             />
+            <div
+              style={{
+                marginTop: 16,
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                color: T.muted,
+                lineHeight: 1.6,
+              }}
+            >
+              {pendingBars.length > 0 && <div>Pending — {pendingBars.join("; ")}.</div>}
+              {m.tags[5] && <div>Reclaim value: {m.tags[5].startsWith("[") ? m.tags[5] : `[${m.tags[5]}]`}.</div>}
+              {m.notes.length > 0 && <div>{m.notes.join(" ")}</div>}
+              <div>{m.source === "deck" ? ALL_SOURCES.deck : `${ALL_SOURCES[m.source]} ${ALL_SOURCES.deck}`}</div>
+            </div>
           </div>
 
           <ShowdownTable block={block} />
@@ -802,7 +867,14 @@ function MetricTabs({ metrics, active, onChange }) {
 function ReclaimDelta({ metric }) {
   const cbo = metric.values[0];
   const rcl = metric.values[5];
-  if (cbo == null || rcl == null || (cbo === 0 && rcl === 0)) return null;
+  if (cbo == null || rcl == null) {
+    return (
+      <div style={{ textAlign: "right", fontFamily: T.fontMono, fontSize: 11, color: T.muted, maxWidth: 260 }}>
+        RECLAIM vs CBO: {MARK.toFill(cbo == null ? metric.pending[0]?.replace(/^\[TO FILL — |\]$/g, "") : metric.pending[5]?.replace(/^\[TO FILL — |\]$/g, ""))}
+      </div>
+    );
+  }
+  if (cbo === 0 && rcl === 0) return null;
   const delta = rcl - cbo;
   const pct = cbo !== 0 ? ((delta / Math.abs(cbo)) * 100).toFixed(1) : delta > 0 ? "+∞" : "0";
   const positive = metric.invert ? delta < 0 : delta > 0;
@@ -830,26 +902,8 @@ function ReclaimDelta({ metric }) {
   );
 }
 
-function fmtShowdownValue(v, unit) {
-  if (unit === "$T") return `$${v}T`;
-  if (unit === "$K") return `$${v}K`;
-  if (unit === "$/yr") return `$${v.toLocaleString()}`;
-  if (unit === "idx") return String(v);
-  if (unit === "Δ") return `${v > 0 ? "+" : ""}${v}`;
-  if (unit === "M") return `${v}M`;
-  if (unit === "%") return `${v}%`;
-  return String(v);
-}
-
-function findWinnerIdx(values, invert) {
-  let best = invert ? Infinity : -Infinity;
-  let idx = -1;
-  values.forEach((v, i) => {
-    if (invert ? v < best : v > best) { best = v; idx = i; }
-  });
-  return idx;
-}
-
+// Tie-aware: every platform sharing the best value is highlighted, and a
+// shared contest counts for no one (see projections/winners.js).
 function ShowdownTable({ block }) {
   return (
     <div
@@ -889,7 +943,8 @@ function ShowdownTable({ block }) {
           ))}
         </div>
         {block.metrics.map((m, ri) => {
-          const winIdx = findWinnerIdx(m.values, m.invert);
+          const { winners } = findWinners(m.values, m.invert);
+          const shared = winners.length > 1;
           return (
             <div
               key={ri}
@@ -924,36 +979,97 @@ function ShowdownTable({ block }) {
                     ({m.unit})
                   </span>
                 )}
+                {shared && (
+                  <span
+                    style={{
+                      marginLeft: 8,
+                      color: T.muted,
+                      fontFamily: T.fontMono,
+                      fontSize: 10,
+                      letterSpacing: "0.08em",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    shared
+                  </span>
+                )}
               </div>
               {m.values.map((v, ci) => {
-                const isWinner = ci === winIdx;
+                const isWinner = winners.includes(ci);
                 const isReclaim = ci === 5;
+                const pending = v == null;
                 return (
                   <div
                     key={ci}
+                    title={pending ? m.pending[ci] : m.tags[ci] || undefined}
                     style={{
                       padding: "12px 16px",
                       fontFamily: T.fontMono,
-                      fontSize: 13,
+                      fontSize: pending ? 10 : 13,
                       fontWeight: isReclaim || isWinner ? 900 : 600,
-                      color: isWinner
+                      color: pending
+                        ? T.muted
+                        : isWinner
                         ? T.sage
                         : isReclaim
                         ? T.gold
                         : T.textDim,
                       textAlign: "right",
                       background: isWinner
-                        ? "rgba(137,166,115,0.08)"
+                        ? shared
+                          ? "rgba(137,166,115,0.04)"
+                          : "rgba(137,166,115,0.08)"
                         : "transparent",
                     }}
                   >
-                    {fmtShowdownValue(v, m.unit)}
+                    {pending ? "[TO FILL]" : formatMetric(m.key, v)}
+                    {!pending && m.tags[ci] && <span style={{ color: T.muted }}> †</span>}
                   </div>
                 );
               })}
             </div>
           );
         })}
+      </div>
+      <div
+        style={{
+          padding: "14px 16px",
+          borderTop: `1px solid ${T.border}`,
+          fontFamily: T.fontMono,
+          fontSize: 10,
+          color: T.muted,
+          lineHeight: 1.6,
+        }}
+      >
+        <div>
+          GREEN = best value; "shared" rows highlight every platform at the best value and count for no one. † = labelled cell
+          (hover for the label). [TO FILL] = pending cell. {UNSCORED_SUBTITLE}
+        </div>
+        {block.metrics
+          .filter((m) => m.notes.length || m.tags.some(Boolean) || m.pending.some(Boolean))
+          .map((m) => {
+            // Group platforms that share the same label / pending reason.
+            const groupBy = (arr) => {
+              const g = new Map();
+              arr.forEach((txt, i) => {
+                if (!txt) return;
+                const norm = txt.startsWith("[") ? txt : `[${txt}]`;
+                g.set(norm, [...(g.get(norm) || []), PLATFORMS[i].label]);
+              });
+              return [...g.entries()].map(([txt, ps]) => `${ps.join(", ")} ${txt}`);
+            };
+            const tagList = groupBy(m.tags);
+            const pendList = groupBy(m.pending);
+            return (
+              <div key={m.key} style={{ marginTop: 4 }}>
+                <span style={{ color: T.textDim }}>{m.label}:</span> {[...tagList, ...pendList].join("; ")}
+                {m.notes.length ? ` ${m.notes.join(" ")}` : ""}
+              </div>
+            );
+          })}
+        <div style={{ marginTop: 6 }}>
+          Sources: {ALL_SOURCES.cbo} {ALL_SOURCES.cms} {ALL_SOURCES.kff} {ALL_SOURCES.census} {ALL_SOURCES.pew} {ALL_SOURCES.bea} {ALL_SOURCES.deck}
+        </div>
       </div>
     </div>
   );
@@ -965,9 +1081,9 @@ function ShowdownHeadlines() {
     <section style={{ padding: "80px 24px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Year 20 — Full Platform Maturity"
-          title="Cost of living cut by more than half. Every working American a capital owner through SRA."
-          intro="SWF at $2.8T generating $196B/yr. Income tax rates at 8–12%. Debt falling toward 55–78% of GDP. Each card is the Reclaim Year-20 result against the CBO baseline drawn from the same projection model."
+          eyebrow="Year 20 — Full Platform Maturity · Reclaim projection, unscored"
+          title={SHOWDOWN_HEADLINES_TITLE}
+          intro={SHOWDOWN_HEADLINES_INTRO}
         />
         <div
           style={{
@@ -1099,7 +1215,7 @@ function FiscalTeaser() {
             fontWeight: 800,
           }}
         >
-          National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10.
+          {PATH_TO_SURPLUS_TITLE}
         </h3>
         <p
           style={{
@@ -1109,7 +1225,7 @@ function FiscalTeaser() {
             lineHeight: 1.6,
           }}
         >
-          Five-metric toggle — National Debt, Healthcare Costs, Real Wages, Inflation, and Housing Affordability — with all six platform trajectories on a single axis.
+          National Debt and Inflation toggles with all six platform trajectories on a single axis, against the CBO Feb 2026 baseline. Reclaim debt and deficit lines are shown as a labelled illustration until the v3 model is scored.
         </p>
         <span
           style={{
@@ -1147,10 +1263,10 @@ export function FiscalSection() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Path to Surplus & National Debt Trajectory"
-          title="National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10 (midpoint)."
+          title={PATH_TO_SURPLUS_TITLE}
           intro={
             <LinkifyChapters
-              text="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 15, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20. Toggle the chart below to see how the same divergence shows up in healthcare costs, wages, inflation, and housing affordability."
+              text={`${PATH_TO_SURPLUS_INTRO} Toggle the chart below to see the same six platforms on inflation.`}
               accent={T.gold}
             />
           }
@@ -1294,11 +1410,24 @@ export function FiscalSection() {
                   fontWeight: 800,
                 }}
               >
-                $1.4T deficit → +$300B surplus
+                {SURPLUS_CAPTION}
               </h4>
             </div>
 
             <SurplusBars />
+
+            <div
+              style={{
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                color: T.muted,
+                lineHeight: 1.6,
+              }}
+            >
+              Bars = Reclaim deficit % of GDP × CBO nominal GDP for that year (negative = deficit). Reclaim Year 5–20 values are the
+              illustration below; a pending cell would render as a grey bar. {FISCAL_ILLUSTRATION.label}{" "}
+              <LinkifyChapters text={FISCAL_ILLUSTRATION.text} accent={T.gold} />
+            </div>
 
             <div
               style={{
@@ -1314,14 +1443,13 @@ export function FiscalSection() {
             >
               <span style={{ color: T.gold }}># Year 20 fiscal target</span>
               <br />
-              spending ≤ 20% of GDP (18% target)
+              {FISCAL_TARGET_LINES.spending}
               <br />
-              deficit_to_gdp = −0.5%{" "}
-              <span style={{ color: T.sage }}>(surplus)</span>
+              {FISCAL_TARGET_LINES.deficit}
               <br />
-              debt_to_gdp = 66% (vs CBO 155%)
+              {FISCAL_TARGET_LINES.debt}
               <br />
-              interest_savings = $40–50B per $1T paid down
+              {FISCAL_TARGET_LINES.interest}
             </div>
           </div>
         </div>
@@ -1418,18 +1546,30 @@ function FiscalMetricToggle({ active, onChange }) {
   );
 }
 
-function SurplusBars() {
-  const data = [
-    { label: "Year 0",  value: -1400, neg: true },
-    { label: "Year 5",  value: -800,  neg: true },
-    { label: "Year 10", value: -200,  neg: true },
-    { label: "Year 15", value: 100,   neg: false },
-    { label: "Year 20", value: 300,   neg: false },
-  ];
-  const max = Math.max(...data.map((d) => Math.abs(d.value)));
+// Bars are deficit % of GDP × CBO nominal GDP from the scoreboard deficit
+// series (projections/fiscal.js). No dollar value is typed here.
+export function SurplusBars() {
+  const data = surplusBars().map((d) => ({ ...d, neg: d.value != null && d.value < 0 }));
+  const max = Math.max(1, ...data.map((d) => Math.abs(d.value ?? 0)));
   return (
     <div style={{ display: "grid", gap: 8 }}>
       {data.map((d, i) => {
+        if (d.value == null) {
+          return (
+            <div
+              key={i}
+              style={{ display: "grid", gridTemplateColumns: "70px 1fr 90px", gap: 10, alignItems: "center" }}
+              title={d.pending}
+            >
+              <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, letterSpacing: "0.06em" }}>{d.label}</div>
+              <div style={{ position: "relative", height: 20, background: T.bg, borderRadius: 3, border: `1px dashed ${T.borderStrong}` }}>
+                <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: T.borderStrong }} />
+                <div style={{ position: "absolute", left: "35%", width: "30%", height: "100%", background: T.borderStrong, opacity: 0.5, borderRadius: 3 }} />
+              </div>
+              <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, textAlign: "right" }}>pending</div>
+            </div>
+          );
+        }
         const pct = (Math.abs(d.value) / max) * 50;
         return (
           <div
@@ -1493,7 +1633,7 @@ function SurplusBars() {
                 textAlign: "right",
               }}
             >
-              {d.value > 0 ? "+" : ""}${d.value}B
+              {d.value > 0 ? "+" : "−"}${Math.abs(d.value).toLocaleString()}B{d.tag ? " †" : ""}
             </div>
           </div>
         );
@@ -1509,8 +1649,8 @@ function SRASection() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="S&amp;P 500 Market Impact & SRA Capital Injection"
-          title="$1.42T/yr redirected from SS IOUs into real market investments."
-          intro="Same 12.4% payroll deduction — yours instead of the government's. SRA projections use 10% blended returns (conservative for a diversified, age-targeted portfolio with $1.42T/yr structural market injection)."
+          title="$1.42T/yr redirected at full transition (Year 25+); phased in by age cohort from Year 5."
+          intro={`${SRA.payrollNote}. ${SRA.returnsNote} Timing follows Ch 32's own Timeline: Years 5–24 payroll redirection by age cohort; the $1.42T/yr flow applies at Year 25+.`}
         />
 
         <div
@@ -1551,29 +1691,41 @@ function SRASection() {
                 fontWeight: 800,
               }}
             >
-              $0 → $40T over 20 years
+              {SRA.cumulativeTitle}
             </h4>
             <LineSeries
-              xLabels={["Today", ...SRA.cumulative.map((d) => d.year)]}
+              xLabels={["Today", ...SRA.cumulativeChart.map((d) => d.year)]}
               series={[
                 {
-                  label: "Cumulative ($T)",
+                  label: "4% real (baseline, $T)",
                   color: T.gold,
-                  values: [0, ...SRA.cumulative.map((d) => d.value)],
+                  values: [0, ...SRA.cumulativeChart.map((d) => d.low)],
                   highlight: true,
+                },
+                {
+                  label: "10% nominal (upper band, $T)",
+                  color: T.goldDim,
+                  values: [0, ...SRA.cumulativeChart.map((d) => d.high)],
+                  dashed: true,
                 },
               ]}
               height={260}
               yMin={0}
               yMax={45}
               formatY={(v) => `$${Math.round(v)}T`}
-              ariaLabel="Cumulative SRA capital in markets"
+              ariaLabel="Cumulative SRA capital in markets (4% real to 10% nominal band)"
+            />
+            <ChartLegend
+              series={[
+                { label: "4% real baseline", color: T.gold, highlight: true },
+                { label: "10% nominal (upper band)", color: T.goldDim, dashed: true },
+              ]}
             />
             <div
               style={{
                 marginTop: 20,
                 display: "grid",
-                gridTemplateColumns: "repeat(4, 1fr)",
+                gridTemplateColumns: "repeat(5, 1fr)",
                 gap: 1,
                 background: T.border,
                 border: `1px solid ${T.border}`,
@@ -1581,7 +1733,7 @@ function SRASection() {
                 overflow: "hidden",
               }}
             >
-              {SRA.cumulative.map((d, i) => (
+              {SRA.cumulativeChart.map((d, i) => (
                 <div
                   key={i}
                   style={{
@@ -1593,12 +1745,12 @@ function SRASection() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: 900,
                       color: T.gold,
                     }}
                   >
-                    ${d.value}T
+                    {d.low === d.high ? `$${d.low}T` : `$${d.low}–${d.high}T`}
                   </div>
                   <div
                     style={{
@@ -1614,6 +1766,17 @@ function SRASection() {
                   </div>
                 </div>
               ))}
+            </div>
+            <div
+              style={{
+                marginTop: 12,
+                fontFamily: T.fontMono,
+                fontSize: 11,
+                color: T.muted,
+                lineHeight: 1.6,
+              }}
+            >
+              {SRA.cumulativeNote} Cohort flows: $0 through Year 5; the diverted payroll flow reaches about 1.8% of GDP at Year 10 and 4.1% at Year 20 [estimate].
             </div>
           </div>
 
@@ -1649,7 +1812,7 @@ function SRASection() {
                   fontWeight: 800,
                 }}
               >
-                S&amp;P 500 annual return Yr 20: 9–11% (Reclaim) vs 7% (CBO).
+                {SRA.spProjection.headline}
               </h4>
               <p
                 style={{
@@ -1663,8 +1826,10 @@ function SRASection() {
                 <LinkifyChapters
                   text="Ch 32 SRA"
                   accent={T.gold}
-                />: $1.42T/yr structural market injection, $40T cumulative
-                in markets by Year 20. Corporate revenue from wage-driven
+                />: payroll redirection phased in by age cohort from Year 5
+                ($1.42T/yr only at full transition, Year 25+), about
+                ${Math.round(SRA.cumulativeChart[4].low)}–{Math.round(SRA.cumulativeChart[4].high)}T cumulative
+                in markets by Year 20 [estimate]. Corporate revenue from wage-driven
                 consumption (
                 <LinkifyChapters text="Ch 17" accent={T.gold} />,{" "}
                 <LinkifyChapters text="Ch 31" accent={T.gold} />), energy
@@ -1772,7 +1937,7 @@ function SRASection() {
                 lineHeight: 1.6,
               }}
             >
-              {SRA.payrollNote}
+              {SRA.payrollNote}. {SRA.byHouseholdCaption}
             </div>
           </div>
         </div>
@@ -1913,11 +2078,11 @@ function HouseholdView({ h }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 44,
+              fontSize: h.multiplePending ? 14 : 44,
               fontWeight: 900,
-              color: T.gold,
+              color: h.multiplePending ? T.muted : T.gold,
               letterSpacing: "-0.03em",
-              lineHeight: 1,
+              lineHeight: 1.2,
               marginTop: 4,
             }}
           >
@@ -2078,17 +2243,17 @@ function HouseholdView({ h }) {
       >
         <ChartCard
           title="Annual Advantage vs Status Quo"
-          subtitle={`Year-by-year delta — Yr 20: +$${h.advantage[4]}K/year`}
+          subtitle={`${h.advantageDefinition} — Yr 20: +$${Math.round(h.advantage[4])}K/year (computed from the tables above)`}
         >
           <AdvantageBars values={h.advantage} />
         </ChartCard>
 
         <ChartCard
           title="Year 20 Tax Snapshot"
-          subtitle={h.yr20Tax.net}
+          subtitle={`${h.yr20Tax.net} — net = sum of the bars`}
         >
           <DivergingBars
-            items={h.yr20Tax.breakdown}
+            items={h.yr20Tax.breakdown.filter((r) => typeof r.value === "number")}
             ariaLabel={`${h.bracket} Year 20 tax snapshot`}
           />
           <div
@@ -2101,6 +2266,13 @@ function HouseholdView({ h }) {
             }}
           >
             Red = paid · Green = saved through Survival Deduction & Credits
+            {h.yr20Tax.breakdown
+              .filter((r) => typeof r.value !== "number")
+              .map((r) => (
+                <div key={r.label} style={{ marginTop: 6, color: T.textDim }}>
+                  <LinkifyChapters text={r.label} accent={T.gold} /> — {r.pending} (no value; excluded from the sum)
+                </div>
+              ))}
           </div>
         </ChartCard>
       </div>
@@ -2152,7 +2324,7 @@ function AdvantageBars({ values }) {
                 fontWeight: i === values.length - 1 ? 800 : 600,
               }}
             >
-              {v > 0 ? `+$${v}K` : "$0K"}
+              {v > 0 ? `+$${Math.round(v)}K` : v < 0 ? `−$${Math.round(-v)}K` : "$0K"}
             </div>
             <div
               style={{
@@ -2231,6 +2403,8 @@ function NetWorthFinal() {
   const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
   const horizonInfo = getHorizon(horizon);
   const rows = INCOME_BY_HORIZON[horizon];
+  const yr20 = INCOME_BY_HORIZON.yr20;
+  const beyond = yr20.filter((r) => r.gapK > r.rcl - r.sq).length;
   return (
     <section style={{ padding: "80px 24px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
@@ -2240,12 +2414,12 @@ function NetWorthFinal() {
             horizon === "yr1"
               ? "Year 1: WES, Survival Deduction, and CDCTC start raising every bracket — even before FCT and SRA fully kick in."
               : horizon === "yr5"
-              ? "Year 5: WES raise credits, FCT, and the capped domestic-production appropriation compound. Reclaim incomes are pulling away from the status quo."
+              ? "Year 5: WES raise credits and the FCT compound; domestic-production support runs as a capped appropriation. Reclaim incomes are pulling away from the status quo. [DRAFT]"
               : horizon === "yr10"
-              ? "Year 10: SWF generates $73–196B/yr. Wage-driven recovery in full effect. Reclaim incomes 25–35% above status quo across the board."
-              : "Year 20: Every bracket earns more under Reclaim — and the cost-side wins (FCT-free necessities, healthcare reform, tax cuts) push the Total Annual Advantage well beyond the raw income gap."
+              ? "Year 10: Wage-driven recovery in full effect. Reclaim incomes 25–35% above status quo across the board. [DRAFT]"
+              : `Year 20: Every bracket earns more under Reclaim — and the cost-side wins (FCT-free necessities, healthcare reform, tax cuts) push the discretionary-income gap beyond the raw income gap in ${beyond} of ${yr20.length} brackets.`
           }
-          intro={`Read each row as: starting income today (grey), Status Quo at ${horizonInfo.long} (red), Reclaim at ${horizonInfo.long} (gold). The trailing badge is the Total Annual Advantage from "How Reclaim Delivers" — it includes income gains AND cost-side wins (FCT-free necessities, healthcare reform, tax reductions), so it is larger than the raw RCL − SQ income delta.`}
+          intro={`Read each row as: starting income today (grey), Status Quo at ${horizonInfo.long} (red), Reclaim at ${horizonInfo.long} (gold). The trailing badge is the ${INCOME_BADGE_DEFINITION}; it includes cost-side wins as well as the raw RCL − SQ income delta. ${UNSCORED_SUBTITLE}`}
         />
         <div
           style={{
@@ -2367,24 +2541,27 @@ function Methodology() {
           }}
         >
           <p style={{ margin: 0 }}>
-            Every household bracket sees massive improvement under Reclaim — from
-            low-income single parents to high earners. The gains compound over
-            time as structural reforms mature. Reclaim wins 75 of 88 scoreboard
-            contests — 2.6× all other platforms combined.
+            Every household bracket sees improvement under Reclaim in these
+            projections — from low-income single parents to high earners. The
+            gains compound over time as structural reforms mature. {WIN_COUNTS.methodology}
           </p>
           <p style={{ margin: 0 }}>
             Household necessity spending anchored to BLS Consumer Expenditure
             Survey 2023. Reclaim cost reductions applied per-chapter
-            trajectories with defensible CAGRs (2.5–3.5%). Status quo uses CBO
-            baseline assumptions (~1.0–1.5% real wage growth, 2.5–3.0%
-            inflation). Tax calculations trace to specific credits, deductions,
-            and rate schedules per chapter. SRA projections use 10% blended
-            returns (conservative for diversified, age-targeted portfolio with
-            $1.42T/yr structural market injection).
+            trajectories with CAGRs of 2.5–3.5% (Reclaim projection, unscored).
+            Status quo uses the CBO Feb 2026 baseline (real wages about +0.7%/yr
+            = ECI wages ÷ CPI-U; CPI-U 2.3% over 2031–36). Tax calculations
+            trace to specific credits, deductions, and rate schedules per
+            chapter; the v3 per-child Survival Deduction (Ch 16) and the
+            Legacy-and-Floor Charge (Ch 32) are not yet scored into the tables.{" "}
+            {SRA.returnsNote}
           </p>
           <p style={{ margin: 0 }}>
-            Every number in this document traces to a specific Reclaim chapter.
-            No benefit is asserted without architectural support.
+            Every baseline value on this page cites CBO (Feb 2026), CMS, KFF,
+            Census, Pew or JCHS under its chart. Party and Reclaim columns are
+            Reclaim projections, unscored; every count, total and headline is
+            computed from one data table (src/data/projections), never typed
+            twice. Where a value has no source yet, the page shows [TO FILL].
           </p>
         </div>
         <div style={{ marginTop: 32 }}>

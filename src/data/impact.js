@@ -20,15 +20,20 @@
 //           reductions accelerating."
 //   Yr 20 — "SWF at $2.8T generating $196B/yr. Income tax rates at 8–12%.
 //           Every working American a capital owner through SRA."
+import { WIN_COUNTS } from "./projections/winners.js";
+
+// Win counts are computed (tie-aware) from the scoreboard table in
+// ./projections — never typed here (audit P01–P03).
+const WINS = WIN_COUNTS.impactByHorizon;
 
 export const IMPACT_STATS = [
   {
-    l: "Scoreboard contests won by Reclaim this horizon",
+    l: "Scoreboard contests won outright by Reclaim this horizon",
     byHorizon: {
-      yr1:  { v: "14 of 22", s: "vs Lib 3 · CBO 3 · GOP 1 · Soc 1 · Dem 0. Reclaim starts strong despite transition friction." },
-      yr5:  { v: "20 of 22", s: "vs Lib 2 · GOP 0 · Dem 0 · Soc 0 · CBO 0. Architecture separating from single-lever approaches." },
-      yr10: { v: "21 of 22", s: "vs Lib 1 · GOP 0 · Dem 0 · Soc 0 · CBO 0. Compounding architecture kicks in." },
-      yr20: { v: "20 of 22", s: "Cumulative 75 of 88 contests across all four horizons — 5.8× all other platforms combined (13)." },
+      yr1:  { v: WINS.yr1.v,  s: `${WINS.yr1.vs}. Reclaim starts strong despite transition friction.` },
+      yr5:  { v: WINS.yr5.v,  s: `${WINS.yr5.vs}. Architecture separating from single-lever approaches.` },
+      yr10: { v: WINS.yr10.v, s: `${WINS.yr10.vs}. Compounding architecture kicks in.` },
+      yr20: { v: WINS.yr20.v, s: WIN_COUNTS.impactYr20 },
     },
   },
   {
