@@ -220,7 +220,7 @@ function Th({ label, k, sortKey, dir, onClick, tip, color }) {
         }}
       >
         {label}
-        {active && <span style={{ fontSize: 8 }}>{dir === "asc" ? "▲" : "▼"}</span>}
+        {active && <span style={{ fontSize: 12 }}>{dir === "asc" ? "▲" : "▼"}</span>}
       </button>
       {tip && <InfoTip text={tip} />}
     </div>
@@ -310,7 +310,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
           </div>
         ))}
         <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
-          <span title="A: primary record" style={{ color: T.blue }}>A{ev.A ?? 0}</span>{" "}
+          <span title="A: primary record" style={{ color: T.blueText }}>A{ev.A ?? 0}</span>{" "}
           <span title="B: credible reporting" style={{ color: T.yellow }}>B{ev.B ?? 0}</span>{" "}
           <span title="C: allegation, not scored">C{ev.C ?? 0}</span>
         </div>

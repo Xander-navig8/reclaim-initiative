@@ -50,16 +50,16 @@ export default function MoneyMapList({ nodes, links, onSelectNode, onSelectLink,
                         const dir = l.srcNode.id === n.id ? "→" : "←";
                         return (
                           <li key={l.id}>
-                            <button type="button" onClick={() => onSelectLink(l)} style={{ width: "100%", background: T.bg, border: `1px ${l.kind === "ie_against" || l.kind === "curated_lead" ? "dashed" : "solid"} ${l.kind === "ie_against" ? T.red : T.border}`, borderRadius: 4, padding: "6px 10px", textAlign: "left", color: T.textDim, fontSize: 12, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
+                            <button type="button" onClick={() => onSelectLink(l)} style={{ width: "100%", background: T.bg, border: `1px ${l.kind === "ie_against" || l.kind === "curated_lead" ? "dashed" : "solid"} ${l.kind === "ie_against" ? T.redText : T.border}`, borderRadius: 4, padding: "6px 10px", textAlign: "left", color: T.textDim, fontSize: 12, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                               <span style={{ color: T.muted }}>{dir}</span>
                               <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{other.name}</span>
-                              <span style={{ fontFamily: T.fontMono, fontSize: 12, color: NOT_COUNTED_KINDS.has(l.kind) ? T.red : T.muted, flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "40%" }}>{l.kindLabel}</span>
+                              <span style={{ fontFamily: T.fontMono, fontSize: 12, color: NOT_COUNTED_KINDS.has(l.kind) ? T.redText : T.muted, flexShrink: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "40%" }}>{l.kindLabel}</span>
                               <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.text }}>{l.usd != null ? fmtUsd(l.usd) : "—"}</span>
                             </button>
                           </li>
                         );
                       })}
-                      {mine.some((l) => l.kind === "ie_against") && <li><Pill color={T.red}>Spending against is never counted</Pill></li>}
+                      {mine.some((l) => l.kind === "ie_against") && <li><Pill color={T.redText}>Spending against is never counted</Pill></li>}
                     </ul>
                   )}
                 </div>

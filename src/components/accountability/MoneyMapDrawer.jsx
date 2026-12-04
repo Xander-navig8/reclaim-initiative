@@ -123,7 +123,7 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
         <div style={{ fontSize: 12, color: T.textDim, marginTop: 6 }}>
           Counted flows shown: <strong style={{ color: T.text, fontFamily: T.fontMono }}>{fmtUsd(totalCounted)}</strong>
           {against.length > 0 && (
-            <span style={{ color: T.red }}> · {against.length} spending-against link{against.length === 1 ? "" : "s"} shown separately, never summed</span>
+            <span style={{ color: T.redText }}> · {against.length} spending-against link{against.length === 1 ? "" : "s"} shown separately, never summed</span>
           )}
         </div>
         <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>{PAC_GIFT_NOTE} A donor's own gift and a PAC's total are always separate numbers.</div>
@@ -152,7 +152,7 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
                 {allEdgesTable.map((l, i) => {
                   const other = l.srcNode.id === node.id ? l.dstNode : l.srcNode;
                   return (
-                    <tr key={i} style={{ borderTop: `1px solid ${T.border}`, color: l.kind === "ie_against" ? T.red : T.textDim }}>
+                    <tr key={i} style={{ borderTop: `1px solid ${T.border}`, color: l.kind === "ie_against" ? T.redText : T.textDim }}>
                       <td style={{ padding: "5px 8px" }}>{other.name}</td>
                       <td style={{ padding: "5px 8px", fontFamily: T.fontMono, fontSize: 12 }}>{l.kind.replace(/_/g, " ")}{l.kind === "ie_against" ? " (not counted)" : ""}</td>
                       <td style={{ padding: "5px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.text }}>{fmtUsd(l.usd)}</td>
@@ -178,7 +178,7 @@ export function LinkDrawer({ link, onClose }) {
       <DrawerShell title={`${c.src_name || c.src} → ${c.dst_name || c.dst}`} subtitle={`Hand-graded link · ${c.display === "unverified_lead" ? "Unverified lead — not a finding" : "Fact (A/B, confirmed, money)"}`} onClose={onClose}>
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           <GradeBadge grade={c.grade} letter={c.grade_letter} />
-          <Pill color={c.status === "confirmed" ? T.blue : T.muted}>{c.status}</Pill>
+          <Pill color={c.status === "confirmed" ? T.blueText : T.muted}>{c.status}</Pill>
           <Pill color={c.display === "fact" ? T.textDim : T.muted}>{c.display.replace(/_/g, " ")}</Pill>
         </div>
         <div style={{ marginTop: 10 }}>
@@ -209,8 +209,8 @@ export function LinkDrawer({ link, onClose }) {
     <DrawerShell title={`${src.name} → ${dst.name}`} subtitle={KIND_LABEL[link.kind] || link.kind} onClose={onClose}>
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         <GradeBadge grade={e.grade} />
-        <Pill color={T.blue}>FEC itemized · fact</Pill>
-        {against && <Pill color={T.red}>Spending AGAINST — not counted</Pill>}
+        <Pill color={T.blueText}>FEC itemized · fact</Pill>
+        {against && <Pill color={T.redText}>Spending AGAINST — not counted</Pill>}
       </div>
       <div style={{ marginTop: 10 }}>
         <Row k="2024 cycle" v={fmtUsdFull(e.usd_2024)} />

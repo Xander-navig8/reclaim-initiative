@@ -101,7 +101,7 @@ export default function Methodology() {
                       <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                         <strong style={{ color: T.text, fontSize: 15 }}>{c.label}</strong>
                         <Pill color={T.muted}>max {c.max}</Pill>
-                        <Pill color={c.default ? T.blue : T.yellow}>{c.default ? "on by default" : "off by default"}</Pill>
+                        <Pill color={c.default ? T.blueText : T.yellow}>{c.default ? "on by default" : "off by default"}</Pill>
                       </div>
                       <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.6, color: T.textDim }}>{c.note}</p>
                     </div>
@@ -361,11 +361,11 @@ function Changelog({ changes, partyCompare, meta }) {
                 {list.slice(0, shown).map((m) => (
                   <tr key={m.bioguide} style={{ borderTop: `1px solid ${T.border}` }}>
                     <td style={{ padding: "6px 8px 6px 0" }}><Link to={`/scorecard/member/${m.bioguide}`} style={{ color: T.gold }}>{m.name}</Link></td>
-                    <td style={{ padding: "6px 8px", color: m.party === "R" ? T.red : m.party === "D" ? T.blue : T.yellow, fontFamily: T.fontMono }}>{m.party}</td>
+                    <td style={{ padding: "6px 8px", color: m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.yellow, fontFamily: T.fontMono }}>{m.party}</td>
                     <td style={{ padding: "6px 8px", color: T.muted }}>{m.status}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.muted }}>{fmtScore(m.old)}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.text }}>{fmtScore(m.new)}</td>
-                    <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: m.delta > 0 ? T.red : T.blue }}>{m.delta > 0 ? "+" : ""}{fmtScore(m.delta)}</td>
+                    <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: m.delta > 0 ? T.redText : T.blue }}>{m.delta > 0 ? "+" : ""}{fmtScore(m.delta)}</td>
                     <td style={{ padding: "6px 0 6px 8px", color: T.muted, fontFamily: T.fontMono, fontSize: 12 }}>{(m.codes || []).join(", ")}</td>
                   </tr>
                 ))}

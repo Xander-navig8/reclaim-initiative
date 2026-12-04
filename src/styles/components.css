@@ -1920,6 +1920,8 @@ textarea.field {
 .seg-tabs {
   display: flex;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   padding: 4px 2px 8px;
   scrollbar-width: thin;
@@ -2083,6 +2085,7 @@ textarea.field {
    screens (fixes the /implementation horizontal overflow at 390px). */
 .grid-2 > *,
 .grid-4 > *,
+.sra-grid > *,
 .hero-stats > * {
   min-width: 0;
 }

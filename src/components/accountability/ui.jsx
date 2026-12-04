@@ -25,7 +25,7 @@ export function useMediaQuery(query) {
 // matching the rest of the site. Nothing here touches the global theme.
 
 export const PARTY_COLOR = (party) =>
-  party === "R" ? T.red : party === "D" ? T.blue : T.yellow;
+  party === "R" ? T.redText : party === "D" ? T.blueText : T.yellow;
 
 export const LEAN_COLOR = {
   red: T.red,
@@ -121,7 +121,7 @@ export function RevisedTag({ status, style }) {
 /** A/B/C evidence grade badge. C is never shown as fact. */
 export function GradeBadge({ grade, letter, small }) {
   const l = (letter || String(grade || "").trim()[0] || "?").toUpperCase();
-  const color = l === "A" ? T.blue : l === "B" ? T.yellow : l === "C" ? T.muted : T.muted;
+  const color = l === "A" ? T.blueText : l === "B" ? T.yellow : l === "C" ? T.muted : T.muted;
   const label = l === "A" ? "Primary record" : l === "B" ? "Credible reporting citing records" : l === "C" ? "Allegation — not a finding" : "Ungraded";
   return (
     <span

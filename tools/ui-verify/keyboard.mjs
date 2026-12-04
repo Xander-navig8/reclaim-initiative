@@ -30,7 +30,7 @@ const hiddenHit = seq.filter((s) => s.includes("visible=false")).length;
 console.log(hiddenHit ? `FAIL: ${hiddenHit} focus stops on invisible elements` : "ok: every focus stop is visible");
 
 // Menu: open with keyboard, check focus enters, Tab trap, Escape returns.
-const menuBtn = await page.$('button[aria-expanded]');
+const menuBtn = await page.$('button[aria-controls="site-menu"]');
 if (menuBtn) {
   await menuBtn.focus();
   await page.keyboard.press("Enter");
@@ -49,8 +49,8 @@ if (menuBtn) {
   console.log(`shift+tab stays inside: ${backInside ? "ok" : "FAIL"}`);
   await page.keyboard.press("Escape");
   await new Promise((r) => setTimeout(r, 300));
-  const returned = await page.evaluate(() => document.activeElement === document.querySelector('button[aria-expanded]'));
-  const closed = await page.evaluate(() => document.querySelector('button[aria-expanded]').getAttribute("aria-expanded") === "false");
+  const returned = await page.evaluate(() => document.activeElement === document.querySelector('button[aria-controls="site-menu"]'));
+  const closed = await page.evaluate(() => document.querySelector('button[aria-controls="site-menu"]').getAttribute("aria-expanded") === "false");
   console.log(`escape closes (${closed}) and returns focus to Menu button (${returned}): ${closed && returned ? "ok" : "FAIL"}`);
   const dialogInert = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); return d ? d.hasAttribute("inert") : null; });
   console.log(`closed dialog is inert: ${dialogInert}`);

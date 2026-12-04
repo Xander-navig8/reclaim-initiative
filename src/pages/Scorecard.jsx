@@ -330,15 +330,15 @@ function SummaryStats() {
     ? [
         { value: MEMBERS.length, label: "Members Scored", color: T.gold },
         { value: scoreToGrade(Number(avgScore)).grade, label: "Average Grade", sub: `Score: ${avgScore}`, color: T.text },
-        { value: byParty.R, label: "Avg Republican", color: T.red },
-        { value: byParty.D, label: "Avg Democrat", color: T.blue },
+        { value: byParty.R, label: "Avg Republican", color: T.redText },
+        { value: byParty.D, label: "Avg Democrat", color: T.blueText },
         { value: gradeDistro.A + gradeDistro.B, label: "A or B Grade", sub: `${gradeDistro.D + gradeDistro.F} D or F`, color: T.green },
       ]
     : [
         { value: MEMBERS.length, label: "Members Listed", color: T.gold },
         { value: CONGRESS_META.billsMapped, label: "Bills Mapped", sub: "mapping in progress", color: T.text },
-        { value: "—", label: "Avg Republican", sub: "available once mapping is complete", color: T.red },
-        { value: "—", label: "Avg Democrat", sub: "available once mapping is complete", color: T.blue },
+        { value: "—", label: "Avg Republican", sub: "available once mapping is complete", color: T.redText },
+        { value: "—", label: "Avg Democrat", sub: "available once mapping is complete", color: T.blueText },
       ];
 
   return (
@@ -649,7 +649,7 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
 
 function MemberRow({ member: m, onClick }) {
   const grade = scoreToGrade(m.score);
-  const partyColor = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+  const partyColor = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
   // Render one variant per viewport so each row carries exactly one photo.
   const mobile = useMediaQuery("(max-width: 900px)");
 
@@ -929,7 +929,7 @@ function MemberPhoto({ bioguide, size, name }) {
 
 function MemberDetail({ member: m, onClose }) {
   const grade = scoreToGrade(m.score);
-  const partyColor = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+  const partyColor = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
 
   return (
     <div
@@ -1268,7 +1268,7 @@ function StateView({ onSelect }) {
 
             {stateMap[selectedState].map((m) => {
               const g = scoreToGrade(m.score);
-              const pc = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+              const pc = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
               return (
                 <div
                   key={m.bioguide}
@@ -1576,7 +1576,7 @@ function CandidateTable({ onSelect }) {
 
 function CandidateRow({ candidate: c, onClick }) {
   const grade = scoreToGrade(c.score);
-  const partyColor = c.party === "R" ? T.red : c.party === "D" ? T.blue : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
+  const partyColor = c.party === "R" ? T.redText : c.party === "D" ? T.blueText : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
   const basisLabel = SCORING_BASIS_LABELS[c.scoringBasis] || c.scoringBasis;
   const mobile = useMediaQuery("(max-width: 900px)");
 
@@ -1732,7 +1732,7 @@ function CandidatePhoto({ photo, size, name }) {
 
 function CandidateDetail({ candidate: c, onClose }) {
   const grade = scoreToGrade(c.score);
-  const partyColor = c.party === "R" ? T.red : c.party === "D" ? T.blue : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
+  const partyColor = c.party === "R" ? T.redText : c.party === "D" ? T.blueText : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
 
   return (
     <div

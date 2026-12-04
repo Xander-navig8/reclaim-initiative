@@ -81,7 +81,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
 
       {/* Column headers */}
       {["Where money starts", "PACs, super PACs, parties, conduits", "Members of Congress"].map((label, i) => (
-        <text key={label} x={COL_X[i]} y={18} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={10} letterSpacing="0.16em">
+        <text key={label} x={COL_X[i]} y={18} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.16em">
           {label.toUpperCase()}
         </text>
       ))}
@@ -115,12 +115,12 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
                 pointerEvents="none"
               />
               {l.kind === "ie_against" && isHot && (
-                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.red} fontFamily={T.fontMono} fontSize={9} letterSpacing="0.1em" pointerEvents="none">
+                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.red} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em" pointerEvents="none">
                   SPENDING AGAINST — NOT COUNTED
                 </text>
               )}
               {l.kind === "curated_lead" && isHot && (
-                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={9} letterSpacing="0.1em" pointerEvents="none">
+                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em" pointerEvents="none">
                   UNVERIFIED LEAD — NOT A FINDING
                 </text>
               )}
@@ -167,7 +167,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
               >
                 {truncate(label, maxChars)}
                 {sub && (
-                  <tspan fill={T.muted} fontFamily={T.fontMono} fontSize={9}>
+                  <tspan fill={T.muted} fontFamily={T.fontMono} fontSize={12}>
                     {"  "}{sub}
                   </tspan>
                 )}

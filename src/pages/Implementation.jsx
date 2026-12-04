@@ -1104,7 +1104,7 @@ function TestSection() {
                   width: 44,
                   height: 44,
                   borderRadius: "50%",
-                  background: `${TRI[i % TRI.length]}33`,
+                  background: T.bg,
                   border: `1px solid ${TRI[i % TRI.length]}`,
                   display: "flex",
                   alignItems: "center",

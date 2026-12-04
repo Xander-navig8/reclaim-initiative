@@ -95,9 +95,9 @@ export default function IssuesIndex() {
                           {it.title}
                           {it.status === "TO FILL" && <span style={{ marginLeft: 8, color: T.muted, fontWeight: 500 }}>Coming soon</span>}
                         </span>
-                        <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 0 }}>
+                        <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 1, flexWrap: "wrap", justifyContent: "flex-end", minWidth: 0 }}>
                           {it.status === "partial" && <GapTag />}
-                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, whiteSpace: "nowrap" }}>
+                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
                             Ch {it.chapters.map((c) => c.ch).join(", ")}
                           </span>
                           <span aria-hidden style={{ color: T.muted }}>→</span>

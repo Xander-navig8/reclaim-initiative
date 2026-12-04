@@ -196,7 +196,7 @@ function DistrictCards({ d, methodology, partyMeans }) {
       {shareLine && <Pill color={T.yellow} style={{ justifySelf: "start", whiteSpace: "normal" }}>{shareLine}</Pill>}
       {seat.vacant ? (
         <div style={{ ...card, padding: 18 }}>
-          <div style={{ ...mono, color: T.red, fontWeight: 800 }}>This seat is vacant</div>
+          <div style={{ ...mono, color: T.redText, fontWeight: 800 }}>This seat is vacant</div>
           <div style={{ fontSize: 15, fontWeight: 800, color: T.text, marginTop: 6 }}>{label}</div>
           <div style={{ fontSize: 13, color: T.textDim, marginTop: 8, lineHeight: 1.55 }}>{seat.note}</div>
           {seat.previous?.length > 0 && (
@@ -321,11 +321,11 @@ function DistrictList({ districts }) {
           <div key={d.key} style={{ display: "flex", gap: 12, alignItems: "center", padding: "10px 16px", borderBottom: `1px solid ${T.border}`, fontSize: 13 }}>
             <span style={{ fontFamily: T.fontMono, color: T.muted, minWidth: 64 }}>{d.key}</span>
             {d.seat?.vacant ? (
-              <span style={{ color: T.red }}>Vacant — {d.seat.note}</span>
+              <span style={{ color: T.redText }}>Vacant — {d.seat.note}</span>
             ) : h ? (
               <>
                 <Link to={`/scorecard/member/${h.bioguide}`} style={{ color: T.gold, fontWeight: 700, flex: 1 }}>{h.name}</Link>
-                <span style={{ color: h.party === "R" ? T.red : h.party === "D" ? T.blue : T.yellow, fontFamily: T.fontMono }}>{h.party}</span>
+                <span style={{ color: h.party === "R" ? T.redText : h.party === "D" ? T.blueText : T.yellow, fontFamily: T.fontMono }}>{h.party}</span>
                 <span style={{ fontFamily: T.fontMono, color: T.text, fontWeight: 800 }}>{fmtScore(h.score)}</span>
               </>
             ) : (

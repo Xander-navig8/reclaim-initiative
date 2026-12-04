@@ -97,11 +97,11 @@ function BarGroups({ R, D }) {
         const y0 = gi * groupH + 6;
         return (
           <g key={g.label}>
-            <text x={0} y={y0 + barH + 2} fill={T.muted} fontFamily={T.fontMono} fontSize={10} letterSpacing="0.1em">{g.label.toUpperCase()}</text>
+            <text x={0} y={y0 + barH + 2} fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em">{g.label.toUpperCase()}</text>
             <rect x={padL} y={y0} width={scale(g.r)} height={barH} rx={2} fill={T.red} opacity={0.9} />
-            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>R {fmt2(g.r)}</text>
+            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={12} fontWeight={700}>R {fmt2(g.r)}</text>
             <rect x={padL} y={y0 + barH + gap} width={scale(g.d)} height={barH} rx={2} fill={T.blue} opacity={0.9} />
-            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>D {fmt2(g.d)}</text>
+            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={12} fontWeight={700}>D {fmt2(g.d)}</text>
           </g>
         );
       })}

@@ -81,11 +81,11 @@ export default function ZipLookupBox({ compact = false, autoFocus = false, onSub
         </Btn>
       </div>
       {error && (
-        <div role="alert" style={{ fontSize: 12, color: T.red }}>
+        <div role="alert" style={{ fontSize: 12, color: T.redText }}>
           {error}
         </div>
       )}
-      <div style={{ fontSize: compact ? 10.5 : 12, color: T.muted, lineHeight: 1.5 }}>{ZIP_PRIVACY_NOTE}</div>
+      <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>{ZIP_PRIVACY_NOTE}</div>
     </form>
   );
 }

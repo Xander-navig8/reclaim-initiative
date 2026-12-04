@@ -167,7 +167,7 @@ function Header({ p, enabled, methodology }) {
             <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>was {fmtScore(p.score_nov27_published)} on Nov 27</div>
           )}
           <div style={{ fontSize: 12, color: T.muted }}>
-            Evidence: <span style={{ color: T.blue }}>A {p.evidence_counts?.A ?? 0}</span> · <span style={{ color: T.yellow }}>B {p.evidence_counts?.B ?? 0}</span> · C {p.evidence_counts?.C ?? 0}
+            Evidence: <span style={{ color: T.blueText }}>A {p.evidence_counts?.A ?? 0}</span> · <span style={{ color: T.yellow }}>B {p.evidence_counts?.B ?? 0}</span> · C {p.evidence_counts?.C ?? 0}
           </div>
         </div>
       </div>
@@ -370,7 +370,7 @@ function MoneyIn({ p }) {
 
           {against.length > 0 && (
             <div style={{ border: `1px dashed ${T.red}`, borderRadius: 8, padding: "12px 16px" }}>
-              <div style={{ ...mono, color: T.red, fontWeight: 800, marginBottom: 8 }}>Spending AGAINST this member (not counted)</div>
+              <div style={{ ...mono, color: T.redText, fontWeight: 800, marginBottom: 8 }}>Spending AGAINST this member (not counted)</div>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6, fontSize: 13 }}>
                 {against.map((m, i) => (
                   <li key={i} style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "baseline" }}>
@@ -395,8 +395,8 @@ function MoneyIn({ p }) {
             {grouped && (
               <div style={{ display: "grid", gap: 12, marginTop: 8 }}>
                 {Object.entries(grouped).map(([kind, items]) => (
-                  <div key={kind} style={{ ...card, overflow: "hidden", borderStyle: kind === "ie_against" ? "dashed" : "solid", borderColor: kind === "ie_against" ? T.red : T.border }}>
-                    <div style={{ padding: "8px 14px", background: T.surface2, ...mono, color: kind === "ie_against" ? T.red : T.textDim, fontWeight: 800 }}>
+                  <div key={kind} style={{ ...card, overflow: "hidden", borderStyle: kind === "ie_against" ? "dashed" : "solid", borderColor: kind === "ie_against" ? T.redText : T.border }}>
+                    <div style={{ padding: "8px 14px", background: T.surface2, ...mono, color: kind === "ie_against" ? T.redText : T.textDim, fontWeight: 800 }}>
                       {KIND_LABEL[kind] || kind} · top {Math.min(15, items.length)} of {items.length}{kind === "ie_against" ? " · not counted" : ""}
                     </div>
                     <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>

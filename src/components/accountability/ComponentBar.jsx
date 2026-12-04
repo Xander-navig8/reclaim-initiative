@@ -3,11 +3,13 @@ import { T } from "../../styles/theme.js";
 import { COMPONENT_SHORT } from "../../data/accountability/config.js";
 import { orderedComponents, fmtScore } from "../../data/accountability/score.js";
 
+// Text-safe red/blue (the redesign's --red-text / --blue-text): these keys are
+// also printed as 12px chip labels, where the raw tri-colours fall under AA.
 export const COMPONENT_COLOR = {
-  O: T.red,
+  O: T.redText,
   F: T.yellow,
   Fam: "#F08A4B",
-  S: T.blue,
+  S: T.blueText,
   C: "#5FB3C9",
   V: "#A78BFA",
   L: T.muted,
