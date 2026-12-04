@@ -1613,7 +1613,7 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The United States is the only OECD nation without a national consumption tax. The current revenue system depends overwhelmingly on income taxation, which punishes productive labor, creates enormous compliance costs ($400B+ annually), and generates a $696 billion tax gap — the difference between what’s owed and what’s collected. The income tax code is 75,000+ pages. 170+ countries operate value-added tax systems. America funds its government by taxing work. Every other developed nation funds its government by taxing consumption."
+          "The United States is the only OECD nation without a national consumption tax. The current revenue system depends overwhelmingly on income taxation, which punishes productive labor, creates enormous compliance costs ($400B+ annually), and generates a $696 billion tax gap (IRS projection for tax year 2022, Publication 5869, Oct 2024) — the difference between what’s owed and what’s collected. The income tax code is 75,000+ pages. 170+ countries operate value-added tax systems. America funds its government by taxing work. Every other developed nation funds its government by taxing consumption."
         ]
       },
       {
