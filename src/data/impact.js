@@ -48,7 +48,7 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 14, surplus reached within 6–10 years under midpoint assumptions." },
+      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus reached within 6–10 years under midpoint assumptions." },
       yr5:  { v: "88–96%",  s: "vs CBO 107% baseline. Architecture pulls debt below 100% of GDP for the first time." },
       yr10: { v: "75–88%",  s: "vs CBO 115% baseline. SWF generating $73–196B/yr replacing borrowed dollars." },
       yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF generating $196B/yr." },
@@ -89,7 +89,7 @@ export const IMPACT_STATS = [
 ];
 
 export const TICKER_FACTS = [
-  "54 chapters, 9 parts, 12 Reclamations, 1 governing logic",
+  "56 chapters, 9 parts, 12 Reclamations, 1 governing logic",
   "85% favorability on Anti-Corruption — the platform's #1 chapter",
   "Every new law must clear the Five-Pillar Test: Freedom, Finances, Health, Transparency, or Smaller Government",
   "Corporate fiduciary duty re-anchored to employees and consumers — not shareholders",
@@ -116,18 +116,18 @@ export const TICKER_FACTS = [
 export const TOP_CHAPTERS = [
   { rank: "#1",  ch: "Ch 4",  title: "Anti-Corruption & Radical Transparency",          score: "85%" },
   { rank: "#2",  ch: "Ch 7",  title: "Democratic Reform & Political Accountability",    score: "82%" },
-  { rank: "#3",  ch: "Ch 51", title: "Veterans' Mental Health & Suicide Prevention",    score: "82%" },
-  { rank: "#4",  ch: "Ch 32", title: "Healthcare Cost Control & Preventive Care",       score: "80%" },
-  { rank: "#5",  ch: "Ch 26", title: "Fiscal Accountability & Results-Based Budgeting", score: "78%" },
+  { rank: "#3",  ch: "Ch 53", title: "Veterans' Mental Health & Suicide Prevention",    score: "82%" },
+  { rank: "#4",  ch: "Ch 33", title: "Healthcare Cost Control & Preventive Care",       score: "80%" },
+  { rank: "#5",  ch: "Ch 27", title: "Fiscal Accountability & Results-Based Budgeting", score: "78%" },
   { rank: "#6",  ch: "Ch 10", title: "Digital Privacy & Data Sovereignty",              score: "76%" },
   { rank: "#7",  ch: "Ch 1",  title: "The Reclaim Doctrine",                            score: "72%" },
-  { rank: "#8",  ch: "Ch 14", title: "Path to Surplus",                                 score: "72%" },
-  { rank: "#9",  ch: "Ch 21", title: "Corporate Stabilization Without Bailouts",        score: "72%" },
-  { rank: "#10", ch: "Ch 27", title: "National Debt & Fiscal Honesty",                  score: "72%" },
+  { rank: "#8",  ch: "Ch 15", title: "Path to Surplus",                                 score: "72%" },
+  { rank: "#9",  ch: "Ch 22", title: "Corporate Stabilization Without Bailouts",        score: "72%" },
+  { rank: "#10", ch: "Ch 28", title: "National Debt & Fiscal Honesty",                  score: "72%" },
 ];
 
 // ═══════════════════════════════════════════════════════════════
-// SRA COMPOUND INTEREST CALCULATOR (Ch 31)
+// SRA COMPOUND INTEREST CALCULATOR (Ch 32)
 // ═══════════════════════════════════════════════════════════════
 //
 // Unified five-tier architecture — three modeled buckets:
@@ -154,7 +154,7 @@ export const TOP_CHAPTERS = [
 //
 // Redistribution supplements combine three revenue streams:
 //   1. Solidarity threshold pool (Tier 1 redirections)
-//   2. Sovereign Wealth Fund disbursements (Ch 15 SWF)
+//   2. Sovereign Wealth Fund disbursements (Ch 16 SWF)
 //   3. Federal "Survival SRA" supplement for bottom 40% (FCT/tariff funded)
 
 const CONTRIBUTION_RATE = 0.124;
@@ -266,7 +266,7 @@ function fmtSRATotal(bracketIdx, horizon) {
 // Each bracket has byHorizon: { yr1, yr5, yr10, yr20 }
 //   adv = TOTAL ANNUAL ADVANTAGE row (Reclaim vs Status Quo)
 //   sqDisc / rclDisc = BOTTOM LINE row (Status Quo vs Reclaim disposable)
-//   sra = SRA Balance (Ch 30) row at that horizon
+//   sra = SRA Balance (Ch 31) row at that horizon
 //   earn = Reclaim Income at that horizon (EARNINGS row)
 //   discRcl / discSq = Discretionary income ($K) from visual analysis deck
 //   effRateRcl / effRateSq = Effective tax rate (%) from visual analysis deck

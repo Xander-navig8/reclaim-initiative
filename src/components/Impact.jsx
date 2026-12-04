@@ -391,7 +391,7 @@ function RetirementAnalysis() {
           }}
         >
           <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
-            Graduated Solidarity Threshold · Ch 31
+            Graduated Solidarity Threshold · Ch 32
           </div>
           <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
             <strong style={{ color: T.text }}>There is no cap.</strong> The SRA keeps growing indefinitely — full market
@@ -400,7 +400,7 @@ function RetirementAnalysis() {
             balance crosses $500K and scales linearly to 60% at $3M. Voluntary contributions above the SS cap
             are <strong style={{ color: T.gold }}>100% retained, tax-free, with no redistribution</strong>. Redirected
             mandatory contributions fund three combined streams: the solidarity pool, Sovereign Wealth Fund
-            disbursements (Ch 15), and a federal Survival SRA supplement for the bottom 40% of earners.
+            disbursements (Ch 16), and a federal Survival SRA supplement for the bottom 40% of earners.
           </p>
 
           {/* Graduated scale visual */}
@@ -488,7 +488,7 @@ function RetirementAnalysis() {
           }}
         >
           <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
-            Unified Five-Tier Architecture · Ch 31
+            Unified Five-Tier Architecture · Ch 32
           </div>
           <p style={{ margin: "0 0 16px 0", fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
             The SRA absorbs <strong>401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA</strong> functions into one account.
@@ -586,7 +586,7 @@ function RetirementAnalysis() {
           }}
         >
           <strong style={{ fontStyle: "normal", color: T.textDim }}>Methodology:</strong>{" "}
-          Unified SRA architecture (Ch 31) modeled as three buckets: Tier 1 Mandatory (12.4% on wages up
+          Unified SRA architecture (Ch 32) modeled as three buckets: Tier 1 Mandatory (12.4% on wages up
           to SS wage base $168,600, indexed at ~2.5%/yr AWI, subject to graduated solidarity threshold
           $500K–$3M, 5%–60%), Tier 2 Voluntary (per-bracket default rate of salary, capped at $30K/yr
           combined 401(k)+IRA limit, 100% retained), Tier 3 Employer Match (per-bracket default rate of
@@ -596,7 +596,7 @@ function RetirementAnalysis() {
           multiple (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb
           monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). All buckets invested at
           7% blended market returns. Tiers 2 and 3 are NOT subject to solidarity. Redistribution
-          supplements combine three streams — solidarity pool, SWF disbursements (Ch 15), and federal
+          supplements combine three streams — solidarity pool, SWF disbursements (Ch 16), and federal
           Survival SRA (FCT/tariff funded) — ramping from yr 3 to maturity by yr 15. Existing 401(k)/IRA
           balances UNTOUCHED. Voluntary tax-free rollover only. No new legacy accounts after Year 5.
           Social Security present value uses SSA-projected monthly benefit × 240 months (20yr payout),
@@ -947,7 +947,7 @@ function HouseholdTable() {
             {
               l: `${hLong} Retirement Account Balance`,
               tooltip:
-                "Sovereign Retirement Account balance at this horizon — Ch 31's individually owned investment account, replacing Social Security's 1–2% return with 7%+ market growth.",
+                "Sovereign Retirement Account balance at this horizon — Ch 32's individually owned investment account, replacing Social Security's 1–2% return with 7%+ market growth.",
             },
           ].map((h, i) => (
             <div
@@ -1100,7 +1100,7 @@ function HouseholdTable() {
         <strong style={{ color: T.textDim, fontStyle: "normal" }}>
           Retirement Account Balance
         </strong>{" "}
-        = the individually owned Sovereign Retirement Account from Chapter 31,
+        = the individually owned Sovereign Retirement Account from Chapter 32,
         replacing Social Security's 1–2% return with 7%+ market growth.
         <br />
         <br />

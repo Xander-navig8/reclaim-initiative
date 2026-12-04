@@ -15,6 +15,7 @@ import {
   PART_AVERAGE,
 } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LAYOUT PRIMITIVES
@@ -88,7 +89,7 @@ function Card({ children, color = T.gold, padding = 28, style }) {
 function ChapterPill({ ch }) {
   return (
     <Link
-      to={`/chapter/${ch}`}
+      to={chapterPath(ch)}
       style={{
         display: "inline-block",
         padding: "4px 10px",
@@ -275,9 +276,9 @@ function HelpsSection() {
     <section style={{ padding: "112px 24px", borderBottom: `1px solid ${T.border}` }}>
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Chapter 53 · Who This Helps"
+          eyebrow="Chapter 55 · Who This Helps"
           title="Ten constituencies. Each gets named. Each gets a chapter list."
-          intro="The Reclaim Initiative exists because something was taken from working Americans — not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 54-chapter framework is an act of reclamation."
+          intro="The Reclaim Initiative exists because something was taken from working Americans — not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter framework is an act of reclamation."
           accent={T.gold}
         />
 
@@ -398,7 +399,7 @@ function ThreatsSection() {
     >
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Chapter 53 · Who This Threatens"
+          eyebrow="Chapter 55 · Who This Threatens"
           title="Eleven institutions. An estimated $1–2 trillion of annual extraction."
           intro="The following institutions and industries extract value through corruption, regulatory capture, opacity, and dependency-based business models. Their resistance to this platform is not a flaw in the design — it is evidence of structural accuracy. They're fighting to keep what they took from you."
           accent={T.red}
@@ -721,7 +722,7 @@ function SequencingSection() {
               return (
                 <Link
                   key={ch + name}
-                  to={`/chapter/${num}`}
+                  to={chapterPath(num)}
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
@@ -800,7 +801,7 @@ function SequencingSection() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SECTION 5 — RECLAIMED (intro to Chapter 54)
+// SECTION 5 — RECLAIMED (intro to Chapter 56)
 // ─────────────────────────────────────────────────────────────────────────────
 
 function ReclaimedSection() {
@@ -814,7 +815,7 @@ function ReclaimedSection() {
     >
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Chapter 54 · A Government You Own"
+          eyebrow="Chapter 56 · A Government You Own"
           title="The Reclaim Initiative exists because something was taken."
           intro="Not by foreign armies or natural disasters — but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this platform is an act of reclamation. Not nostalgia. Forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results."
           accent={T.gold}
@@ -893,7 +894,7 @@ function ReclaimedSection() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SECTION 6 — WHAT 54 CHAPTERS DELIVER
+// SECTION 6 — WHAT 56 CHAPTERS DELIVER
 // ─────────────────────────────────────────────────────────────────────────────
 
 function DeliversSection() {
@@ -908,7 +909,7 @@ function DeliversSection() {
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Engineering Targets"
-          title="What 54 chapters deliver at full implementation."
+          title="What 56 chapters deliver at full implementation."
           intro="At full 20-year implementation, this platform projects spending from 24% to 15% of GDP, healthcare costs cut 30–40% through transparency and competition, $22.4 trillion in unfunded liabilities eliminated, and a path from $1.9 trillion annual deficit to structural surplus within a single two-term presidency. These aren't campaign promises. They're engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one."
           accent={T.gold}
         />

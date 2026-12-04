@@ -2,12 +2,12 @@ import React from "react";
 import ImpactTopicPage from "../components/ImpactTopicPage.jsx";
 
 const CHAPTERS = [
-  { ch: 17, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Tariff-recycled domestic supply expansion. Sustained sub-2% inflation without rate-hike-induced recessions." },
-  { ch: 18, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, tariff-driven dollar demand, and confidence restoration." },
-  { ch: 19, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit authority. Money creation constrained to market-priced collateral. Emergency lending disclosed within 12 months." },
-  { ch: 25, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Constitutional 0% tax on survival necessities. FCT removes the bottom of the CPI basket from the tax base entirely." },
-  { ch: 39, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
-  { ch: 23, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
+  { ch: 18, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Tariff-recycled domestic supply expansion. Sustained sub-2% inflation without rate-hike-induced recessions." },
+  { ch: 19, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, tariff-driven dollar demand, and confidence restoration." },
+  { ch: 20, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit authority. Money creation constrained to market-priced collateral. Emergency lending disclosed within 12 months." },
+  { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Constitutional 0% tax on survival necessities. FCT removes the bottom of the CPI basket from the tax base entirely." },
+  { ch: 40, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
 ];
 
 export default function Inflation() {

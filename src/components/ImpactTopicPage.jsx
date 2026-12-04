@@ -5,6 +5,7 @@ import PageBreadcrumb from "./PageBreadcrumb.jsx";
 import { PLATFORMS, FISCAL_METRICS, FISCAL_PLATFORMS } from "../data/analysis.js";
 import { LineSeries, ChartLegend } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 export default function ImpactTopicPage({
   breadcrumb,
@@ -207,7 +208,7 @@ export default function ImpactTopicPage({
             {chapters.map((c) => (
               <Link
                 key={c.ch}
-                to={`/chapter/${c.ch}`}
+                to={chapterPath(c.ch)}
                 style={{
                   background: T.surface,
                   border: `1px solid ${T.border}`,

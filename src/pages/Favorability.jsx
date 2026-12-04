@@ -14,6 +14,7 @@ import {
 } from "../data/favorability.js";
 import { HELPS, THREATS } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // Tier → color (red/yellow/blue/grey) mapped to the platform's tri-color palette.
 const TIER_COLORS = {
@@ -104,7 +105,7 @@ function Hero() {
               boxShadow: `0 0 12px ${T.gold}`,
             }}
           />
-          Complete Platform Favorability Analysis · 54 Chapters · Every Policy Scored
+          Complete Platform Favorability Analysis · 56 Chapters (54 scored, 2 pending poll)
         </div>
         <h1
           style={{
@@ -159,7 +160,7 @@ function Hero() {
               letterSpacing: "0.06em",
             }}
           >
-            Skip to the full 54-chapter matrix ↓
+            Skip to the full 56-chapter matrix ↓
           </a>
         </div>
       </div>
@@ -172,7 +173,7 @@ function HeadlineStats() {
   const stats = [
     {
       v: `${FAVORABILITY_SUMMARY.avgFavorability}%`,
-      l: "Average favorability across all 54 chapters",
+      l: "Average favorability across the 54 scored chapters (2 pending poll)",
       s: "Cross-partisan support score, source-published.",
       c: T.gold,
     },
@@ -463,7 +464,7 @@ function TierDistribution() {
                     {chaps.map((ch) => (
                       <Link
                         key={ch.ch}
-                        to={`/chapter/${ch.ch}`}
+                        to={chapterPath(ch.ch)}
                         style={{
                           display: "flex",
                           justifyContent: "space-between",
@@ -640,7 +641,7 @@ function PartAverages() {
                 fontSize: 13,
               }}
             >
-              Average across all 54 chapters
+              Average across the 54 scored chapters (2 pending poll)
             </div>
             <PartCell value={FAVORABILITY_SUMMARY.avgFavorability} color={T.gold} bold />
             <PartCell value={FAVORABILITY_SUMMARY.avgGOP} color={T.red} bold />
@@ -883,7 +884,7 @@ function RankedTabs() {
           {data.map((r, i) => (
             <Link
               key={i}
-              to={`/chapter/${r.ch}`}
+              to={chapterPath(r.ch)}
               className="rank-row"
               style={{
                 display: "grid",
@@ -970,20 +971,27 @@ function RankedTabs() {
   );
 }
 
+// null/undefined = "Pending poll" (new chapters with no favorability data; excluded
+// from every average, ranking and tier count).
 function ScoreCell({ value, color, bold }) {
+  const pending = value == null;
   return (
     <div
       style={{
         ...partCell,
         padding: "14px 16px",
         fontFamily: T.fontMono,
-        color,
+        color: pending ? T.muted : color,
         fontWeight: bold ? 900 : 700,
+        fontSize: pending ? 10 : undefined,
+        letterSpacing: pending ? "0.06em" : undefined,
+        textTransform: pending ? "uppercase" : undefined,
         textAlign: "right",
         justifyContent: "flex-end",
       }}
+      title={pending ? "Pending poll — not yet scored" : undefined}
     >
-      {value}%
+      {pending ? "Pending poll" : `${value}%`}
     </div>
   );
 }
@@ -1044,7 +1052,7 @@ function PartisanGapsSection() {
             return (
               <Link
                 key={i}
-                to={`/chapter/${g.ch}`}
+                to={chapterPath(g.ch)}
                 style={{
                   display: "grid",
                   gridTemplateColumns: "0.7fr 2fr 1fr 1fr 0.7fr",
@@ -1191,7 +1199,7 @@ function StakeholderMap() {
         <SectionHead
           eyebrow="Stakeholder Map · Who's With Us — Who's Against Us"
           title="Every policy creates winners and losers. We name both."
-          intro="Chapter 53 maps every group that benefits and every group that's threatened — and explains exactly why. No other platform publishes this list. Transparency about opposition is the strongest proof of credibility."
+          intro="Chapter 55 maps every group that benefits and every group that's threatened — and explains exactly why. No other platform publishes this list. Transparency about opposition is the strongest proof of credibility."
         />
 
         {/* Allies / Opponents tab toggle */}
@@ -1366,7 +1374,7 @@ function StakeholderMap() {
                 {item.chapters.map((ch) => (
                   <Link
                     key={ch}
-                    to={`/chapter/${ch}`}
+                    to={chapterPath(ch)}
                     style={{
                       fontFamily: T.fontMono,
                       fontSize: 10,
@@ -1441,8 +1449,15 @@ function FullMatrix() {
     let rows = FAVORABILITY.slice();
     if (filterPart !== "ALL") rows = rows.filter((r) => r.partRoman === filterPart);
     if (filterTier !== "ALL") rows = rows.filter((r) => r.tier === filterTier);
-    if (sort === "total-desc") rows.sort((a, b) => b.total - a.total);
-    else if (sort === "total-asc") rows.sort((a, b) => a.total - b.total);
+    // Pending-poll rows (total == null) always sort to the end.
+    const byTotal = (dir) => (a, b) => {
+      if (a.total == null && b.total == null) return a.ch - b.ch;
+      if (a.total == null) return 1;
+      if (b.total == null) return -1;
+      return dir === "desc" ? b.total - a.total : a.total - b.total;
+    };
+    if (sort === "total-desc") rows.sort(byTotal("desc"));
+    else if (sort === "total-asc") rows.sort(byTotal("asc"));
     else rows.sort((a, b) => a.ch - b.ch);
     return rows;
   }, [filterPart, filterTier, sort]);
@@ -1452,7 +1467,7 @@ function FullMatrix() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Complete Platform Favorability Matrix"
-          title="All 54 chapters. Sortable. Filterable. Every number from the source."
+          title="All 56 chapters (54 scored, 2 pending poll). Sortable. Filterable. Every number from the source."
           intro="Click any row to open the full chapter. Every favorability score, every tier, every cross-partisan appeal note traces back to a specific source document."
         />
 
@@ -1574,8 +1589,11 @@ function FullMatrix() {
           }}
         >
           Hand-authored row marker: Ch 12 (The Five-Pillar Law Test) was added
-          on top of the canonical 54-chapter matrix and is flagged with the
-          "Novel" tag and the project-forecast favorability values.
+          on top of the canonical 54-chapter source matrix and is flagged with the
+          "Novel" tag and the project-forecast favorability values. Ch 14
+          (Undivided Allegiance) and Ch 43 (Weather Modification), added December
+          2026, show "Pending poll": no favorability has been polled for them,
+          and they are excluded from every average, ranking and tier count.
         </div>
       </div>
 
@@ -1641,7 +1659,7 @@ function FilterSelect({ label, value, onChange, options }) {
 
 function MatrixRow({ row, last }) {
   const [open, setOpen] = useState(false);
-  const tierColor = TIER_COLORS[row.tier];
+  const tierColor = TIER_COLORS[row.tier] || T.muted;
 
   return (
     <>
@@ -1730,7 +1748,7 @@ function MatrixRow({ row, last }) {
             textTransform: "uppercase",
           }}
         >
-          Tier {row.tier}
+          {row.tier === "TBD" || row.tier == null ? "Tier TBD" : `Tier ${row.tier}`}
         </div>
       </div>
       {open && (
@@ -1808,7 +1826,7 @@ function MatrixRow({ row, last }) {
           )}
           <div style={{ marginTop: 14 }}>
             <Link
-              to={`/chapter/${row.ch}`}
+              to={chapterPath(row.ch)}
               style={{
                 fontFamily: T.fontMono,
                 fontSize: 12,
@@ -1929,7 +1947,7 @@ function Footer() {
               textDecoration: "none",
             }}
           >
-            Read the 54-chapter platform →
+            Read the 56-chapter platform →
           </Link>
           <Link
             to="/analysis"

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
 import { SectionHeader } from "./Reclamations.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 export default function Platform() {
   const [active, setActive] = useState(PLATFORM_PARTS[0].id);
@@ -20,7 +21,7 @@ export default function Platform() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
           eyebrow="The Complete Platform"
-          title="54 Chapters · 9 Parts · The Complete Platform"
+          title="56 Chapters · 9 Parts · The Complete Platform"
           intro="Every chapter must trace back to the doctrine. If it can't, it doesn't belong here. Each chapter is a complete policy white paper with implementation timelines, metrics & accountability, novelty classification, favorability assessment, and cross-partisan appeal."
         />
 
@@ -184,7 +185,7 @@ export default function Platform() {
 function ChapterCard({ chapter }) {
   return (
     <Link
-      to={`/chapter/${chapter.ch}`}
+      to={chapterPath(chapter.ch)}
       style={{
         display: "block",
         textAlign: "left",

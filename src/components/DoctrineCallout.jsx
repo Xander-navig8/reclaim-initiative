@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // The five pillars, surfaced as scannable chips instead of inline colored
 // words. Colors map to the tri-color brand (freedom/red, finances/yellow,
@@ -151,7 +152,7 @@ export default function DoctrineCallout() {
             See the Five-Pillar Law Test →
           </Link>
           <Link
-            to="/chapter/12"
+            to={chapterPath(12)}
             style={{
               padding: "13px 24px",
               border: `1.5px solid ${T.borderStrong}`,

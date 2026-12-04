@@ -5,6 +5,7 @@ import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../components/Reclamations.jsx";
 import { RECLAMATIONS } from "../data/reclamations.js";
 import TriBand from "../components/TriBand.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 const PILLARS = [
   { n: "01", name: "Freedom", accent: T.red, question: "Does this expand or contract individual liberty?" },
@@ -128,7 +129,7 @@ function HeroSection() {
             fontWeight: 500,
           }}
         >
-          The Reclaim Initiative gives candidates a policy framework backed by 54
+          The Reclaim Initiative gives candidates a policy framework backed by 56
           chapters of analysis, 22 fiscal projections, and cross-partisan
           favorability data. Adopt what works. Win on substance.
         </p>
@@ -422,7 +423,7 @@ function BriefsSection() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
           eyebrow="Policy Briefs · 12 Reclamations"
-          title="Each Reclamation is a campaign message with 54 chapters of evidence behind it."
+          title="Each Reclamation is a campaign message with 56 chapters of evidence behind it."
           intro="Download the brief for any Reclamation. Each one includes the core message, the driving chapters, key fiscal projections, and favorability data across all voter segments. Use them in debates, town halls, mailers, and policy statements."
         />
 
@@ -492,7 +493,7 @@ function BriefsSection() {
 
                 <div style={{ display: "flex", gap: 8, alignSelf: "end", flexWrap: "wrap" }}>
                   <Link
-                    to={`/chapter/${chapterNums[0] || 1}`}
+                    to={chapterPath(chapterNums[0] || 1)}
                     style={{
                       flex: 1,
                       textAlign: "center",
@@ -532,7 +533,7 @@ function BriefsSection() {
 
 function EndorsementTracker() {
   const placeholders = [
-    { name: "Your Name Here", district: "Your District", adopted: 54 },
+    { name: "Your Name Here", district: "Your District", adopted: 56 },
     { name: "Your Name Here", district: "Your District", adopted: 32 },
     { name: "Your Name Here", district: "Your District", adopted: 12 },
   ];
@@ -605,7 +606,7 @@ function EndorsementTracker() {
                 ))}
               </div>
               <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
-                {p.adopted} / 54 CHAPTERS
+                {p.adopted} / 56 CHAPTERS
               </div>
             </div>
           ))}

@@ -5,8 +5,14 @@
 // Novelty Classifications for the 19 chapters lacking one in the source
 // (Parts IV/V/VIII policy chapters + Part IX closing essays) are
 // hand-authored — applied via scripts/add-novelty-classifications.mjs.
-// Do not edit by hand — regenerate via: node scripts/extract-chapters.mjs
-//                              then:   node scripts/add-novelty-classifications.mjs
+// Historically regenerated via: node scripts/extract-chapters.mjs
+//                         then:   node scripts/add-novelty-classifications.mjs
+// December 2026 (v3 build): this file is now HAND-MAINTAINED. Task 0 renumbered
+// the chapters (new Ch 14 Undivided Allegiance and Ch 43 Weather Modification;
+// Nov-2026 live Ch 14–41 -> +1, Ch 42–54 -> +2) and rewrote every in-text
+// "Ch N" reference to the new numbers. `oldCh` is the untouched V4.0 source
+// number (nothing reads it). The generator scripts above predate this
+// renumbering: do NOT re-run them over this file.
 
 export const CHAPTERS = [
   {
@@ -17,7 +23,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "To establish the foundational philosophy, core identity, and governing logic of The Reclaim Initiative. The Reclaim Doctrine is not a policy — it is the operating system from which every policy is generated, tested, and enforced. Every chapter in this 54-chapter platform must trace back to the doctrine. If it can’t, it doesn’t belong here."
+          "To establish the foundational philosophy, core identity, and governing logic of The Reclaim Initiative. The Reclaim Doctrine is not a policy — it is the operating system from which every policy is generated, tested, and enforced. Every chapter in this 56-chapter platform must trace back to the doctrine. If it can’t, it doesn’t belong here."
         ]
       },
       {
@@ -48,9 +54,9 @@ export const CHAPTERS = [
           "• 5. Decentralized Power. Strong states, limited federal government. Federal authority is restricted to defense, borders, currency stability, interstate commerce, and constitutional rights enforcement. No lifetime appointments anywhere in government. Federal agencies relocate to the communities they serve. Washington answers to America.",
           "• 6. Anti-Corruption Governance. Term limits for all elected and appointed positions. Complete ban on stock trading by officials and regulators. Super PACs abolished. Lobbying severely restricted. All political donations disclosed in real-time on immutable ledgers. Whistleblower protections with financial incentives. Departmental budget liability for lawsuit settlements. Qualified immunity abolished.",
           "• 7. Financial Sovereignty. Individual Americans own their retirement, their data, and the economic value they create. Social Security transitions to individually owned accounts. Personal data is legal property with mandatory compensation. The Federal Reserve operates under public audit with money creation constraints. Currency stability is maintained through productive investment, not printing.",
-                    "• 8. Government Efficiency as Obligation. The federal government currently consumes roughly 24% of GDP. The Reclaim Initiative holds that everything government needs to accomplish can be achieved through reallocation and waste elimination at a fraction of current consumption — targeting 15% of GDP long-term.",
+          "• 8. Government Efficiency as Obligation. The federal government currently consumes roughly 24% of GDP. The Reclaim Initiative holds that everything government needs to accomplish can be achieved through reallocation and waste elimination at a fraction of current consumption — targeting 15% of GDP long-term.",
           "The Twelve Reclamations",
-          "The Reclaim Framework organizes the party’s 54-chapter platform into twelve action-oriented Reclamations. Each Reclamation names something specific that was lost, who lost it, and how this platform takes it back. Every chapter, every policy, and every campaign message maps to at least one Reclamation.",
+          "The Reclaim Framework organizes the party’s 56-chapter platform into twelve action-oriented Reclamations. Each Reclamation names something specific that was lost, who lost it, and how this platform takes it back. Every chapter, every policy, and every campaign message maps to at least one Reclamation.",
           "• RECLAIM OUR POWER — What was lost: Citizen control of government lost to career politicians, donor networks, lobbyists. — \\\"They work for you. Start acting like it.\\\"",
           "• RECLAIM OUR MONEY — What was lost: Purchasing power destroyed by deficit spending, money printing, unaccountable Fed. — \\\"Every dollar they print steals from the one in your pocket.\\\"",
           "• RECLAIM THE DREAM — What was lost: The American Dream hollowed by predatory lending, wage stagnation, welfare traps. — \\\"One income used to buy a house. We're bringing that back.\\\"",
@@ -86,7 +92,7 @@ export const CHAPTERS = [
         "heading": "Metrics & Accountability",
         "paragraphs": [
           "• Number of platform policies traceable to at least one governing principle (target: 100%)",
-          "• Internal consistency audit pass rate across all 54 chapters",
+          "• Internal consistency audit pass rate across all 56 chapters",
           "• Cross-partisan favorability score maintained above 65% overall",
           "• Public engagement metrics on Twelve Reclamations messaging campaigns",
           "• Candidate policy literacy scores on doctrine principles"
@@ -95,7 +101,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "The Reclaim Doctrine as a standalone philosophy is a framework — it draws on standard liberty-first principles that have deep roots in American political thought. However, the specific combination of liberty-first philosophy paired with aggressive accountability enforcement, the integration of Results-First Compassion as a governing doctrine (not just rhetoric), and the Government Efficiency as Obligation framing are structurally novel in their codification. No prior U.S. political party has published a doctrine requiring every policy to trace back to enumerated governing principles, with non-conforming policies subject to removal. The self-auditing requirement is unique. The Twelve Reclamations messaging architecture — organizing an entire 54-chapter platform around a single action verb with audience-segmented messaging — has no direct precedent in published U.S. political strategy."
+          "The Reclaim Doctrine as a standalone philosophy is a framework — it draws on standard liberty-first principles that have deep roots in American political thought. However, the specific combination of liberty-first philosophy paired with aggressive accountability enforcement, the integration of Results-First Compassion as a governing doctrine (not just rhetoric), and the Government Efficiency as Obligation framing are structurally novel in their codification. No prior U.S. political party has published a doctrine requiring every policy to trace back to enumerated governing principles, with non-conforming policies subject to removal. The self-auditing requirement is unique. The Twelve Reclamations messaging architecture — organizing an entire 56-chapter platform around a single action verb with audience-segmented messaging — has no direct precedent in published U.S. political strategy."
         ]
       },
       {
@@ -134,7 +140,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Republicans & Conservatives: Defends gun rights without compromise, free speech without exception, strong borders with merit-based immigration, fiscal discipline with a real spending cap, military strength without endless war, deregulation with enforcement, and decentralized power. Unlike traditional conservatism, it pairs these with enforcement against corruption, monopolies, and abuse.",
           "• Democrats & Progressives: Anti-corruption enforcement, healthcare cost control, environmental protection through evidence-based chemical reduction, worker protection through retention incentives, media accountability, digital privacy, criminal justice reform, and limits on corporate exploitation — without censorship or expansive bureaucracy.",
-          "• Independents & the Politically Homeless: For the 40–45% of Americans who identify as independent: transparency instead of spin, accountability instead of ideology, ownership instead of dependency, and results instead of rhetoric. The only platform with 53 detailed policy chapters, implementation timelines, accountability metrics, and honest acknowledgment of tradeoffs."
+          "• Independents & the Politically Homeless: For the 40–45% of Americans who identify as independent: transparency instead of spin, accountability instead of ideology, ownership instead of dependency, and results instead of rhetoric. The only platform with [TO FILL — Xander: correct count] detailed policy chapters, implementation timelines, accountability metrics, and honest acknowledgment of tradeoffs."
         ]
       }
     ]
@@ -147,7 +153,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "To standardize interpretive guardrails across all 54 policy chapters. This chapter ensures philosophical consistency, constitutional durability, and clear boundaries on government power while preserving flexibility for implementation. It is the internal quality control mechanism — the thing that keeps the platform from contradicting itself."
+          "To standardize interpretive guardrails across all 56 policy chapters. This chapter ensures philosophical consistency, constitutional durability, and clear boundaries on government power while preserving flexibility for implementation. It is the internal quality control mechanism — the thing that keeps the platform from contradicting itself."
         ]
       },
       {
@@ -159,7 +165,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I. Foundational Principles (Non-Negotiable) These are the ten governing principles from Chapter 1, restated here as binding interpretive standards for all 54 chapters. Note: Chapter 1 also defines eight structural pillars (organizational commitments) and twelve reclamations (messaging architecture). Only the ten principles below carry binding interpretive force across the platform:",
+          "I. Foundational Principles (Non-Negotiable) These are the ten governing principles from Chapter 1, restated here as binding interpretive standards for all 56 chapters. Note: Chapter 1 also defines eight structural pillars (organizational commitments) and twelve reclamations (messaging architecture). Only the ten principles below carry binding interpretive force across the platform:",
           "• Freedom is prioritized over safety, paired with personal responsibility.",
           "• Economic strength is the primary social policy.",
           "• Transparency replaces trust; all institutions are auditable.",
@@ -169,7 +175,7 @@ export const CHAPTERS = [
           "• Facts and results outweigh ideology and rhetoric.",
           "• No institution is sacred or immune from scrutiny.",
           "• Compassion is measured by outcomes, not enrollment or spending levels.",
-          "• Government efficiency is an obligation owed to taxpayers, not a partisan agenda. II. Standardized Guardrail Language All 54 chapters are subject to the following interpretive standards:",
+          "• Government efficiency is an obligation owed to taxpayers, not a partisan agenda. II. Standardized Guardrail Language All 56 chapters are subject to the following interpretive standards:",
           "• All policies shall be interpreted to expand individual liberty wherever possible.",
           "• No policy may restrict enumerated constitutional rights unless required to prevent direct, demonstrable harm.",
           "• Government authority applies to conduct and outcomes, not beliefs or speech.",
@@ -190,7 +196,7 @@ export const CHAPTERS = [
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Consistency framework formally adopted as binding internal standard. All 54 chapters audited for conformity. Conflict resolution procedures established. Results-First Compassion guardrails integrated into welfare, education, disability, and foreign aid chapters.",
+          "• Phase 1 (0–12 Months): Consistency framework formally adopted as binding internal standard. All 56 chapters audited for conformity. Conflict resolution procedures established. Results-First Compassion guardrails integrated into welfare, education, disability, and foreign aid chapters.",
           "• Phase 2 (1–3 Years): Automated consistency checking tools deployed for all new policy proposals. Government Efficiency guardrails applied to all budget decisions. Benefit cliff analysis required for every assistance program design. Sunset review process operational for all regulations.",
           "• Phase 3 (3–10 Years): Framework embedded in legislative drafting standards. Published consistency reports issued annually. External review boards assess guardrail adherence. Framework refined based on implementation data."
         ]
@@ -297,13 +303,13 @@ export const CHAPTERS = [
           "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff reinvestment, IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
           "• Tax-Free Necessities — constitutional-level protection exempting groceries, medicine, childcare, and basic utilities from all federal taxation",
           "• The Employer Raise Credit — making it cheaper for employers to give raises than to absorb turnover, through 1.10x deductions and tax-free profit sharing",
-          "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 54 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
+          "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 56 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Full novelty classification published for all 54 chapters. Each chapter labeled with its precedent status, international comparisons, and risk assessment. Public transparency dashboard launched showing what’s proven, what’s experimental, and what we’re monitoring.",
+          "• Phase 1 (0–12 Months): Full novelty classification published for all 56 chapters. Each chapter labeled with its precedent status, international comparisons, and risk assessment. Public transparency dashboard launched showing what’s proven, what’s experimental, and what we’re monitoring.",
           "• Phase 2 (1–3 Years): Pilot programs launched for Category 3 novel proposals wherever possible before full-scale implementation. Data collection frameworks established. International advisory consultations for policies based on foreign precedent. Annual review cycle for reclassifying policies as data accumulates.",
           "• Phase 3 (3–10 Years): Full implementation of proven and partially-proven policies. Novel policies either validated by pilot data and scaled, or reformed based on results. Continuous transparency reporting. No policy receives permanent status without performance data."
         ]
@@ -363,7 +369,7 @@ export const CHAPTERS = [
           "• Democrats: Values the evidence-based approach and willingness to learn from international precedent. The transparency framework mirrors progressive calls for data-driven policy.",
           "• Independents: This is the most independent-friendly chapter in the platform. 72% estimated support. The intellectual honesty is exactly what the politically homeless have been asking for — a party that admits what it doesn’t know and designs systems to learn.",
           "Part I Summary: First Principles at a Glance",
-          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining 50 chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
+          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining [TO FILL — Xander: correct count] chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
           "Ch Title Novelty Favor. Tier Key Novel Element 1 The Reclaim Doctrine Framework 72% Tier 1 Self-auditing doctrine; Twelve Reclamations messaging 2 Core Principles & Consistency Rare 68% Tier 2 Binding guardrails; benefit cliff prohibition 3 What Is New / Proven Framework 65% Tier 2 Novelty transparency; pilot-before-scale",
           "Combined Cross-Partisan Average Part I overall: 68% estimated favorability. Strongest with independents (74% average) and Republicans (71% average). Democratic appeal at 62% average, driven primarily by the benefit cliff elimination and evidence-based approach. The “liberty-first” framing is the primary drag on Democratic favorability, which is addressed by leading with accountability enforcement in messaging.",
           "What Part I Establishes for the Rest of the Platform",
@@ -1297,10 +1303,28 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 58% GOP support reflects the tension between anti-corruption sentiment and resistance to paying politicians more. Lead with the lockdown, not the salary: “No more insider trading. No more revolving door. We pay them enough that they have no excuse to cheat — and then we lock them down so they can’t.” Democrats: 62% Democratic support. Anti-corruption enforcement that goes beyond rhetoric. The lockdown eliminates the corporate influence pipeline that progressives have fought for decades. Independents: 68% support — the highest segment. Independents understand the business logic: you get what you pay for. Pay for integrity, enforce integrity, and stop pretending that $174K attracts people who can resist $5M lobbying offers.",
-          "Part II Summary: Reclaiming Power at a Glance",
-          "Part II contains ten chapters that restructure the relationship between citizens and their government. From anti-corruption transparency to digital privacy to government efficiency, these chapters collectively dismantle institutional immunity and restore citizen ownership of governance.",
-          "Ch Title Novelty Favor Tier Key Novel Element Economic Impact 4 Anti-Corruption Proven 85% Tier 1 Immutable ledgers $50-100B audit savings 5 Population Branch Novel 55% Tier 3 Fourth branch Deterrence value 6 NVNC & Constituent Recall Novel 48% Tier 4 Citizen dissolution + 60% recall Zero unless triggered 7 Democratic Reform Proven 82% Tier 1 CU overturn + 90-day window $4-6B dark money eliminated 8 Media Accountability Rare 52% Tier 3 Personal licensing $78B misinfo cost reduced 9 Deregulation + Enforce Rare/Novel 68% Tier 2 Fewer rules + prison $630-840B compliance saved 10 Digital Privacy Rare/Novel 76% Tier 1 Data as property $200B+ data economy reformed 11 Govt Efficiency Rare 66% Tier 2 Quarter-Dollar Doctrine $400-700B waste recoverable 12 Five-Pillar Law Test Novel 78% Tier 1 Binding 5-pillar legislative gate Legislative accountability 13 Politician Pay Rare 62% Tier 2 Singapore model + 20% cap $5-15B insider distortions eliminated",
+          "Republicans: 58% GOP support reflects the tension between anti-corruption sentiment and resistance to paying politicians more. Lead with the lockdown, not the salary: “No more insider trading. No more revolving door. We pay them enough that they have no excuse to cheat — and then we lock them down so they can’t.” Democrats: 62% Democratic support. Anti-corruption enforcement that goes beyond rhetoric. The lockdown eliminates the corporate influence pipeline that progressives have fought for decades. Independents: 68% support — the highest segment. Independents understand the business logic: you get what you pay for. Pay for integrity, enforce integrity, and stop pretending that $174K attracts people who can resist $5M lobbying offers."
+        ]
+      }
+    ]
+  },
+  {
+    "ch": 14,
+    "title": "Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office",
+    "isNew": true,
+    "pending": true,
+    "sections": [
+      {
+        "heading": "Status",
+        "paragraphs": [
+          "Pending — chapter text is supplied by Task 2 of the December 2026 build. [design choice — Xander can move] Placement: Part II, last chapter."
+        ]
+      },
+      {
+        "heading": "Part II Summary: Reclaiming Power at a Glance",
+        "paragraphs": [
+          "Part II contains eleven chapters that restructure the relationship between citizens and their government. From anti-corruption transparency to digital privacy to government efficiency, these chapters collectively dismantle institutional immunity and restore citizen ownership of governance.",
+          "Ch Title Novelty Favor Tier Key Novel Element Economic Impact 4 Anti-Corruption Proven 85% Tier 1 Immutable ledgers $50-100B audit savings 5 Population Branch Novel 55% Tier 3 Fourth branch Deterrence value 6 NVNC & Constituent Recall Novel 48% Tier 4 Citizen dissolution + 60% recall Zero unless triggered 7 Democratic Reform Proven 82% Tier 1 CU overturn + 90-day window $4-6B dark money eliminated 8 Media Accountability Rare 52% Tier 3 Personal licensing $78B misinfo cost reduced 9 Deregulation + Enforce Rare/Novel 68% Tier 2 Fewer rules + prison $630-840B compliance saved 10 Digital Privacy Rare/Novel 76% Tier 1 Data as property $200B+ data economy reformed 11 Govt Efficiency Rare 66% Tier 2 Quarter-Dollar Doctrine $400-700B waste recoverable 12 Five-Pillar Law Test Novel 78% Tier 1 Binding 5-pillar legislative gate Legislative accountability 13 Politician Pay Rare 62% Tier 2 Singapore model + 20% cap $5-15B insider distortions eliminated 14 Undivided Allegiance Rare Pending poll - Reasonable-steps sole allegiance + lifetime foreign-paycheck ban ~$20-30M/yr enforcement [estimate]",
           "Combined Cross-Partisan Average Part II overall: 67.2% estimated favorability. Led by Anti-Corruption (85%), Democratic Reform (82%), Five-Pillar Law Test (78%), and Digital Privacy (76%) as Tier 1 anchors. Media Accountability (52%) and NVNC (48%) are the lowest-favorability chapters but serve as aspirational architecture — the fire extinguishers the system needs but will resist installing.",
           "Part II’s Structural Contribution to the Platform",
           "• Eliminates institutional immunity across all branches of government",
@@ -1318,7 +1342,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 14,
+    "ch": 15,
     "oldCh": 13,
     "title": "Path to Surplus — Fiscal Trajectory & Deficit Elimination",
     "sections": [
@@ -1389,7 +1413,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. The unified three-bucket fiscal model integrating all 54 chapters into a single deficit-elimination trajectory with conservative/midpoint/optimistic bands has no precedent in any published political platform."
+          "Classification: Novel synthesis. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. The unified three-bucket fiscal model integrating all 56 chapters into a single deficit-elimination trajectory with conservative/midpoint/optimistic bands has no precedent in any published political platform."
         ]
       },
       {
@@ -1431,7 +1455,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 15,
+    "ch": 16,
     "oldCh": 14,
     "title": "The Sovereignty Revenue Model",
     "sections": [
@@ -1525,14 +1549,14 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 16,
+    "ch": 17,
     "oldCh": 15,
     "title": "Structural Wage Growth & Worker Economic Security",
     "sections": [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This chapter removes the structural barriers that suppress wages: information asymmetry, wage theft, employer monopsony, benefit lock-in, and profit hoarding. Combined with Chapter 30’s employer incentive mechanisms, it creates the conditions for wages to rise with productivity for the first time in 40+ years."
+          "This chapter removes the structural barriers that suppress wages: information asymmetry, wage theft, employer monopsony, benefit lock-in, and profit hoarding. Combined with Chapter 31’s employer incentive mechanisms, it creates the conditions for wages to rise with productivity for the first time in 40+ years."
         ]
       },
       {
@@ -1616,7 +1640,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 17,
+    "ch": 18,
     "oldCh": 16,
     "title": "Inflation Suppression & Fiscal Discipline",
     "sections": [
@@ -1699,7 +1723,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 18,
+    "ch": 19,
     "oldCh": 17,
     "title": "Currency Stability & Inflation Reversal",
     "sections": [
@@ -1789,7 +1813,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 19,
+    "ch": 20,
     "oldCh": 18,
     "title": "Federal Reserve Reform & Monetary Accountability",
     "sections": [
@@ -1873,7 +1897,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 20,
+    "ch": 21,
     "oldCh": 19,
     "title": "Tariff-Backed Domestic Reinvestment",
     "sections": [
@@ -1892,7 +1916,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. Automatic Reinvestment Revenue flows directly to domestic production expansion. Cannot be diverted to general fund, pork, or unrelated spending. Direct pipeline from tariff to factory. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 25 offset consumer burden."
+          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. Automatic Reinvestment Revenue flows directly to domestic production expansion. Cannot be diverted to general fund, pork, or unrelated spending. Direct pipeline from tariff to factory. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 26 offset consumer burden."
         ]
       },
       {
@@ -1958,7 +1982,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 21,
+    "ch": 22,
     "oldCh": 20,
     "title": "Corporate Stabilization Without Bailouts",
     "sections": [
@@ -2044,7 +2068,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 22,
+    "ch": 23,
     "oldCh": 21,
     "title": "The Invisible Surcharge — Seller-Blind Financing & Corporate Debt Discipline",
     "sections": [
@@ -2130,7 +2154,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 23,
+    "ch": 24,
     "oldCh": 22,
     "title": "Housing, Credit & Loan Market Stabilization",
     "sections": [
@@ -2214,7 +2238,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 24,
+    "ch": 25,
     "oldCh": 23,
     "title": "Anti-Monopoly & Homeownership Protection",
     "sections": [
@@ -2299,7 +2323,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 25,
+    "ch": 26,
     "oldCh": 24,
     "title": "Tax-Free Necessities & Federal Consumption Tax",
     "sections": [
@@ -2385,7 +2409,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 26,
+    "ch": 27,
     "oldCh": 25,
     "title": "Fiscal Accountability, Legislative Impact Standards & Results-Based Budgeting",
     "sections": [
@@ -2471,7 +2495,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 27,
+    "ch": 28,
     "oldCh": 26,
     "title": "National Debt & Fiscal Honesty",
     "sections": [
@@ -2491,10 +2515,10 @@ export const CHAPTERS = [
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "Honest Accounting Publish the real national debt including unfunded liabilities ($22.4T Social Security + Medicare). Real-time public debt dashboard. Annual “Debt State of the Union” address required by statute.",
-          "Structural Debt Reduction The Path to Surplus framework (Chapter 14) is the debt reduction mechanism. Surplus years dedicated to debt paydown. Every dollar of surplus above operating needs applied to principal. Target: debt-to-GDP below 75% within 15 years, below 50% within 25 years.",
+          "Structural Debt Reduction The Path to Surplus framework (Chapter 15) is the debt reduction mechanism. Surplus years dedicated to debt paydown. Every dollar of surplus above operating needs applied to principal. Target: debt-to-GDP below 75% within 15 years, below 50% within 25 years.",
           "Generational Fairness Every American born today inherits approximately $114,000 in national debt. This is taxation without representation — literally. Future generations cannot vote on the borrowing done in their name.",
           "The Reclaim Initiative holds that this is a moral failure, not just a fiscal one.",
-          "Social Security Transition as Debt Solution The SRA transition (Chapter 31) eliminates $22.4 trillion in unfunded liabilities over 24 years. This single reform addresses the largest structural driver of long-term fiscal insolvency.",
+          "Social Security Transition as Debt Solution The SRA transition (Chapter 32) eliminates $22.4 trillion in unfunded liabilities over 24 years. This single reform addresses the largest structural driver of long-term fiscal insolvency.",
           "Interest Savings Cascade Every $1T in debt reduction saves $40–50B/yr in interest. As surplus enables paydown, interest savings compound and accelerate further reduction — a virtuous cycle replacing the current vicious one."
         ]
       },
@@ -2560,7 +2584,7 @@ export const CHAPTERS = [
           "Republicans: 75% support. Fiscal responsibility is supposed to be a conservative value. This makes it real with honest numbers, structural solutions, and accountability. Democrats: 62% support. Every progressive priority competes for dollars against $1T+ in annual interest. Debt reduction frees resources. And the generational fairness argument resonates — taxing children who can’t vote is not progressive. Independents: 74% support. The math speaks for itself. $38.4 trillion in debt is a bipartisan failure. This is a bipartisan solution.",
           "Part III Summary: The Economic Engine at a Glance",
           "Part III contains fourteen chapters that construct the platform’s complete fiscal and economic architecture. From deficit elimination to revenue redesign to structural wage growth to housing stabilization, these chapters collectively demonstrate how the platform pays for itself and creates compounding prosperity.",
-          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 13 Path to Surplus Novel synth 68% T2 3-bucket model $1.9T deficit→surplus 14 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 15 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge 10–18% real growth Yr10 16 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 17 Currency Stability Rare 65% T2 5-channel reversal Dollar strengthening 18 Fed Reform Proven/Novel 62% T2 Money creation limits $16.1T secret lending ended 19 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 20 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 21 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 22 Housing & Credit Novel 70% T1 Portable mortgages $30–50B GDP unlock 23 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 24 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 25 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 26 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
+          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 15 Path to Surplus Novel synth 68% T2 3-bucket model $1.9T deficit→surplus 16 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 17 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge 10–18% real growth Yr10 18 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 19 Currency Stability Rare 65% T2 5-channel reversal Dollar strengthening 20 Fed Reform Proven/Novel 62% T2 Money creation limits $16.1T secret lending ended 21 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 22 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 23 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 24 Housing & Credit Novel 70% T1 Portable mortgages $30–50B GDP unlock 25 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 26 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 27 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 28 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
           "Combined Cross-Partisan Average Part III overall: 68% estimated favorability. Led by Tax-Free Necessities (82%), Fiscal Accountability (78%), and Inflation Suppression (72%) as Tier 1 anchors. Tariff Reinvestment (58%) is the most polarizing chapter due to the 30-point Republican-Democrat gap. The Economic Engine establishes the mathematical credibility that makes every subsequent policy chapter fundable.",
           "Part III’s Structural Contribution",
           "• Closes the $1.9T deficit and achieves surplus within 6–10 years (midpoint)",
@@ -2578,7 +2602,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 28,
+    "ch": 29,
     "oldCh": 27,
     "title": "Family Sovereignty & Single-Income Household Viability",
     "sections": [
@@ -2635,7 +2659,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 29,
+    "ch": 30,
     "oldCh": 28,
     "title": "Childcare & Family Economic Policy",
     "sections": [
@@ -2695,7 +2719,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 30,
+    "ch": 31,
     "oldCh": 29,
     "title": "Stakeholder Fiduciary Duty & Workforce Reform",
     "sections": [
@@ -2727,7 +2751,7 @@ export const CHAPTERS = [
           "II. Employer Raise Credit System — Universal credit bands: Below $40K = 100% credit on raises. $40–$50K = 90%. $50–$60K = 80%. Age-based enhancement kicks in above $60K for workers below target pay. The credit makes giving raises cheaper than employee turnover ($25K average replacement cost). An employer giving a $4,000 raise to a $35K worker gets $4,000 back — making the raise free and reducing turnover costs simultaneously.",
           "III. Benefits Transition Bridge — A worker earning $30K receiving $12K in benefits who gets raised to $38K currently loses $14K in benefits — net income drops by $2K. Under the Bridge: benefits phase out at 50 cents per dollar of wage increase over 24 months instead of hard cutoffs. Automatic activation through IRS payroll data. Estimated cost: $3–7B annually against $153B in annual taxpayer subsidies it helps eliminate.",
           "IV. Sovereign Retirement Account Employer Sliding Scale — SRA employer contribution decreases 0.5% per decade from age 30: 6.2% at under-30 down to 4.2% at 60+. Employee contribution remains 6.2% regardless. Creates a built-in age discrimination eliminator — older workers are structurally cheaper to employ. Combined with WES age diversity scoring, this creates positive financial incentive to hire experienced workers.",
-          "V. SRA Tier 3 Employer Match Credit — Under the unified retirement architecture (Ch 32), employers may voluntarily match Tier 2 employee SRA contributions up to 6% of salary. WES-qualifying employers (Gold tier or higher) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. This pairs the Employer Raise Credit (raises) with the match credit (retirement contributions) so WES employers can stack both benefits on the same low-wage worker. Maximum 2-year vesting; match contributions are 100% retained by the worker with no solidarity redistribution.",
+          "V. SRA Tier 3 Employer Match Credit — Under the unified retirement architecture (Ch 33), employers may voluntarily match Tier 2 employee SRA contributions up to 6% of salary. WES-qualifying employers (Gold tier or higher) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. This pairs the Employer Raise Credit (raises) with the match credit (retirement contributions) so WES employers can stack both benefits on the same low-wage worker. Maximum 2-year vesting; match contributions are 100% retained by the worker with no solidarity redistribution.",
           "VI. Fiduciary Duty Expansion — Corporate fiduciary duty expanded from shareholders-only to include employees and customers alongside shareholders. Enforcement through WES integration: safe harbor provisions tied to WES scores. Companies meeting WES Silver or above are presumed compliant. Phased activation by company size — starting with 10,000+ employees, expanding to 500+ over 15 years. Permanent small business exemption.",
           "VII. Workforce Responsibility Assessment — When a profitable company scores below 30 on WES and a significant portion of its workforce draws public assistance, a Workforce Responsibility Assessment calculates total public assistance drawn and presents an improvement plan: raise wages to reduce dependency by a defined percentage within 24 months, or face recoupment as a Workforce Responsibility Fee. Does not apply below defined revenue thresholds — targets profitable corporations externalizing labor costs."
         ]
@@ -2754,7 +2778,7 @@ export const CHAPTERS = [
     "isReanchored": true
   },
   {
-    "ch": 31,
+    "ch": 32,
     "oldCh": 30,
     "title": "Unified Retirement Architecture: SRA Absorbs 401(k) and IRA",
     "sections": [
@@ -2776,7 +2800,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "Tier 1 — Mandatory SRA Base. 12.4% payroll contribution (6.2% employer + 6.2% employee) on wages up to the current Social Security wage base ($168,600 in year 0, indexed to the Average Wage Index at ~2.5%/yr). Mirrors today's SS payroll tax structure — no one pays more mandatory retirement tax than they do today. Subject to the Graduated Solidarity Threshold described below. This tier replaces Social Security and is the floor every working American gets.",
           "Tier 2 — Voluntary SRA Boost. On top of Tier 1, workers may defer up to $30,000/year in additional voluntary contributions. This cap combines today's 401(k) employee deferral ($23,000) and IRA contribution ($7,000) into one unified number, indexed annually. Workers choose Traditional (pre-tax) or Roth (post-tax) treatment per contribution, same as today. Age 50+ catch-up: $10,000/year additional. Age 60+ super catch-up: $15,000/year additional. Voluntary contributions are 100% retained by the worker, with no solidarity redistribution, and grow tax-advantaged.",
-          "Tier 3 — Employer Match. Employers may voluntarily match Tier 2 employee contributions up to 6% of salary. Vesting is capped at 2 years — no more 6-year cliff games. WES-qualifying employers (Workforce Excellence Score Gold tier or higher, Ch 31) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. Match contributions are 100% retained by the worker, no solidarity, no vesting once the 2-year window is cleared.",
+          "Tier 3 — Employer Match. Employers may voluntarily match Tier 2 employee contributions up to 6% of salary. Vesting is capped at 2 years — no more 6-year cliff games. WES-qualifying employers (Workforce Excellence Score Gold tier or higher, Ch 32) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. Match contributions are 100% retained by the worker, no solidarity, no vesting once the 2-year window is cleared.",
           "Tier 4 — Self-Directed Sleeve. Workers may self-direct up to 25% of their SRA balance — individual stocks, real estate, alternatives — under prudent-investor rules and disclosure standards. This absorbs the flexibility that IRAs do well, without maintaining a parallel account. The remaining 75% stays in age-appropriate diversified default portfolios (target-date glide path or equivalent).",
           "Tier 5 — SRA-SE (Self-Employed Variant). Covers the 16M+ self-employed Americans currently using SEP-IRA, Solo 401(k), or SIMPLE IRA. Same 12.4% mandatory Tier 1 (self-employed pay both halves, matching today's SECA structure), full Tier 2 voluntary access, plus a quarterly contribution interface designed for variable income. Replaces all three small-business retirement products with one account."
         ]
@@ -2866,7 +2890,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 32,
+    "ch": 33,
     "oldCh": 31,
     "title": "Healthcare Cost Control & Preventive Care",
     "sections": [
@@ -2889,7 +2913,7 @@ export const CHAPTERS = [
           "The Invisible Surcharge chapter’s Seller-Blind Doctrine applies here: healthcare priced to cash cost-plus-margin, not financing capacity.",
           "Administrative Simplification Simplify insurance coding through Medicare standards. Cap non-service-related administrative expenses. Target: reduce admin costs from 30–34% to 12–15% at peer-nation levels. McKinsey estimates U.S. admin costs are $265B above benchmarked norms.",
           "Preventive Care Expansion Cover annual mental and physical health checkups. Expand nurse practitioner-led clinics in underserved areas. Preventive care is cheaper than treatment — but the current system profits from disease, not prevention. This flips the incentive.",
-          "Pharmaceutical Competition Import international drugs from EU/Japan/Canada-approved markets. Ban direct-to-consumer pharmaceutical advertising ($30B/year redirected to R&D). Open exploratory treatment pathways for terminal patients. FDA reform (Ch 33) eliminates pay-to-play approval structure.",
+          "Pharmaceutical Competition Import international drugs from EU/Japan/Canada-approved markets. Ban direct-to-consumer pharmaceutical advertising ($30B/year redirected to R&D). Open exploratory treatment pathways for terminal patients. FDA reform (Ch 34) eliminates pay-to-play approval structure.",
           "Medicare Reimbursement Reform Reform Medicare rates to reflect actual cost of care and incentivize efficiency over volume. Reduce hospital cost-shifting to private payers. Integrate with lifestyle medicine expansion. Lifestyle & Integrative Medicine Expand coverage for evidence-based lifestyle interventions, integrative medicine, and chronic disease prevention programs. 61% Type 2 diabetes remission through lifestyle intervention alone (Virta Health data). The system currently pays for insulin but not the dietary intervention that eliminates the need for it."
         ]
       },
@@ -2914,7 +2938,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 33,
+    "ch": 34,
     "oldCh": 32,
     "title": "FDA Accountability & Drug Innovation Reform",
     "sections": [
@@ -2962,7 +2986,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 34,
+    "ch": 35,
     "oldCh": 33,
     "title": "Education Reform & School Efficiency",
     "sections": [
@@ -3007,7 +3031,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 35,
+    "ch": 36,
     "oldCh": 34,
     "title": "Student Loan & Higher Education Rationalization",
     "sections": [
@@ -3054,7 +3078,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 36,
+    "ch": 37,
     "oldCh": 35,
     "title": "Welfare Exit & Economic Independence",
     "sections": [
@@ -3075,8 +3099,8 @@ export const CHAPTERS = [
         "paragraphs": [
           "Lump-Sum Investment Model Instead of dripping benefits indefinitely, qualifying welfare recipients receive a lump-sum investment combined with a structured exit plan. The investment goes toward: vocational training, education, housing deposit, transportation, childcare bridge, small business startup, or a combination. Administered with a certified financial advisor — not a government bureaucrat. The advisor helps build a financial plan that transitions the recipient to self-sufficiency within a defined timeline. Education & Job Placement Pipeline Every welfare exit plan includes a credentialed pathway — trade certification, associate degree, professional licensure, or apprenticeship placement. Connected directly to employer demand through the WES framework: employers participating in WES receive hiring incentives for welfare exit graduates. The pipeline doesn’t just train people — it places them.",
           "Benefits Cliff Elimination All benefit phase-outs converted from hard cutoffs to gradual tapers. A worker earning $1 more never loses more than 50 cents in benefits.",
-          "The Benefits Transition Bridge from Ch 30 integrates directly: WES-driven wage increases trigger automatic benefit phase-down over 24 months instead of instant termination.",
-          "Childcare Integration Every parent entering the welfare exit program receives childcare placement as part of their employment pathway (Ch 29 integration). The single largest barrier to welfare exit for parents is childcare. Remove the barrier, remove the excuse, provide the pathway."
+          "The Benefits Transition Bridge from Ch 31 integrates directly: WES-driven wage increases trigger automatic benefit phase-down over 24 months instead of instant termination.",
+          "Childcare Integration Every parent entering the welfare exit program receives childcare placement as part of their employment pathway (Ch 30 integration). The single largest barrier to welfare exit for parents is childcare. Remove the barrier, remove the excuse, provide the pathway."
         ]
       },
       {
@@ -3100,7 +3124,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 37,
+    "ch": 38,
     "oldCh": 36,
     "title": "Disability Reform & Livable Benefits",
     "sections": [
@@ -3148,14 +3172,14 @@ export const CHAPTERS = [
         "paragraphs": [
           "Conservative: Fraud eliminated, accountability enforced, recovery incentivized — no one gets paid to stay broken. Progressive: Benefits raised to livable levels, geographic equity, no punishment for trying to get better. Independent: Both parties have failed disabled Americans for decades. One side wants to cut benefits, the other wants to expand bureaucracy. This raises benefits AND eliminates fraud. Novel concept. Favorability ~62% Tier 2 — Sovereign Disability Income ($62K+), geographic COL, recovery without punishment.",
           "End of Part IV",
-          "Part V: Food, Energy & Physical Reality — Chapters 37–40 The Reclaim Initiative",
+          "Part V: Food, Energy & Physical Reality — Chapters 39–43 The Reclaim Initiative",
           "• Reclaim Our Country. A Government You Own — Not One That Owns You."
         ]
       }
     ]
   },
   {
-    "ch": 38,
+    "ch": 39,
     "oldCh": 37,
     "title": "Food Sovereignty, Farming & Public Health Standards",
     "sections": [
@@ -3264,7 +3288,7 @@ export const CHAPTERS = [
           "• Large-format grocery chains benefiting from consolidated supplier pricing",
           "• Food additive and preservative industry lobbying groups",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 38",
+          "• Chapter 39",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3278,7 +3302,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 39,
+    "ch": 40,
     "oldCh": 38,
     "title": "Energy Independence & Pro-Nuclear Infrastructure",
     "sections": [
@@ -3364,7 +3388,7 @@ export const CHAPTERS = [
           "• Environmental organizations ideologically opposed to nuclear despite carbon performance",
           "• Anti-nuclear advocacy groups citing Chernobyl and Fukushima (both outdated design arguments)",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 39",
+          "• Chapter 40",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3378,7 +3402,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 40,
+    "ch": 41,
     "oldCh": 39,
     "title": "Infrastructure That Pays for Itself",
     "sections": [
@@ -3477,7 +3501,7 @@ export const CHAPTERS = [
           "• Environmental groups opposed to NEPA reform (despite it enabling clean energy infrastructure faster)",
           "• Established contractors with current procurement advantage",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 40",
+          "• Chapter 41",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3491,7 +3515,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 41,
+    "ch": 42,
     "oldCh": 40,
     "title": "Insurance, Natural Disasters & Resilience",
     "sections": [
@@ -3582,7 +3606,7 @@ export const CHAPTERS = [
           "• State and local governments dependent on federal disaster grants rather than loans",
           "• Private insurers lobbying against reserve requirements",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 41"
+          "• Chapter 42"
         ]
       },
       {
@@ -3594,7 +3618,21 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 42,
+    "ch": 43,
+    "title": "Weather Modification, Geoengineering & Atmospheric Accountability",
+    "isNew": true,
+    "pending": true,
+    "sections": [
+      {
+        "heading": "Status",
+        "paragraphs": [
+          "Pending — chapter text is supplied by Task 1 of the December 2026 build. [design choice — Xander can move] Placement: Part V, last chapter."
+        ]
+      }
+    ]
+  },
+  {
+    "ch": 44,
     "oldCh": 41,
     "title": "Immigration & Border Rationalization",
     "sections": [
@@ -3684,17 +3722,17 @@ export const CHAPTERS = [
           "• H-1B-dependent tech companies and outsourcing firms",
           "• Business lobbies profiting from unauthorized labor",
           "• Some humanitarian organizations opposing any restriction How to Sell It to Opponents “Legal: faster. Illegal: stopped. H-1B abuse: taxed. Foreign farmland buying: banned. We’re not restricting immigration — we’re restructuring it. Merit-based systems produce higher GDP per immigrant. Ask Canada and Australia. Rational, not racist.” Cross-References",
-          "• Ch 16: Structural Wage Growth (employer accountability reinforces retention model)",
+          "• Ch 17: Structural Wage Growth (employer accountability reinforces retention model)",
           "• Ch 9: Deregulation With Enforcement (employer violation framework)",
-          "• Ch 44: Military Restraint (reduced foreign interventions reduce displacement)",
-          "• Ch 45: Foreign Aid Reform (emergency humanitarian aid addresses displacement at origin)",
+          "• Ch 46: Military Restraint (reduced foreign interventions reduce displacement)",
+          "• Ch 47: Foreign Aid Reform (emergency humanitarian aid addresses displacement at origin)",
           "• Ch 5: Population Branch (emergency immigration surges require approval)"
         ]
       }
     ]
   },
   {
-    "ch": 43,
+    "ch": 45,
     "oldCh": 42,
     "title": "Gun Rights With Responsibility",
     "sections": [
@@ -3780,15 +3818,15 @@ export const CHAPTERS = [
           "• Gun ban organizations who view anything short of bans as insufficient",
           "• Some NRA hardliners opposing universal checks and reference systems How to Sell It to Opponents “No weapon bans. Zero. Free background check on every transfer. Two references — same as a job application. Safe storage — responsible owners already do this. Armed security at every school — because we protect banks with armed guards and kids with ‘gun-free zone’ signs. This is what responsibility looks like.” Cross-References",
           "• Ch 10: Digital Privacy (no surveillance-based enforcement)",
-          "• Ch 46: Criminal Justice (victim-based incarceration framework)",
-          "• Ch 34: Education Reform (school infrastructure and safety)",
+          "• Ch 48: Criminal Justice (victim-based incarceration framework)",
+          "• Ch 35: Education Reform (school infrastructure and safety)",
           "• Ch 9: Deregulation With Enforcement (accountability framework)"
         ]
       }
     ]
   },
   {
-    "ch": 44,
+    "ch": 46,
     "oldCh": 43,
     "title": "Military Restraint & National Defense",
     "sections": [
@@ -3871,17 +3909,17 @@ export const CHAPTERS = [
           "• Neoconservative hawks favoring global military presence",
           "• Foreign policy establishment invested in current posture",
           "• Allied nations currently getting free security guarantees How to Sell It to Opponents “$800 billion a year and they can’t pass an audit. 750 bases in 80 countries and 30,000 veterans sleeping on the streets. We’re not cutting the military — we’re cutting the waste and spending it on the people who actually serve. Strongest military on earth, plus the discipline to stop wasting it on wars that don’t end.” Cross-References",
-          "• Ch 42: Immigration (reduced foreign interventions reduce displacement)",
-          "• Ch 45: Foreign Aid (military restraint complements surplus-gated aid)",
-          "• Ch 51: Veterans’ Mental Health (direct beneficiary of reinvested savings)",
-          "• Ch 14: Path to Surplus (defense savings contribute to fiscal trajectory)",
+          "• Ch 44: Immigration (reduced foreign interventions reduce displacement)",
+          "• Ch 47: Foreign Aid (military restraint complements surplus-gated aid)",
+          "• Ch 53: Veterans’ Mental Health (direct beneficiary of reinvested savings)",
+          "• Ch 15: Path to Surplus (defense savings contribute to fiscal trajectory)",
           "• Ch 5: Population Branch (war authorization mechanism)"
         ]
       }
     ]
   },
   {
-    "ch": 45,
+    "ch": 47,
     "oldCh": 44,
     "title": "Foreign Aid Reform — Americans First, Aid When Earned",
     "sections": [
@@ -3927,7 +3965,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• 0–12 Months: Comprehensive audit of all foreign aid programs. Non-emergency aid suspension enacted pending surplus. Emergency aid (Tier 1) accountability strengthened immediately. Domestic redirection priorities established.",
           "• 1–3 Years: Domestic redirection operational — funds flowing to infrastructure and veteran care. Accountability requirements enforced for all remaining emergency aid. Outcome benchmarks published for all programs.",
-          "• 3–10 Years: Foreign aid policy normalized: surplus-dependent, accountable, and outcome-based. When the U.S. achieves surplus (per Ch 14 trajectory), aid resumes from a position of fiscal strength with full transparency."
+          "• 3–10 Years: Foreign aid policy normalized: surplus-dependent, accountable, and outcome-based. When the U.S. achieves surplus (per Ch 15 trajectory), aid resumes from a position of fiscal strength with full transparency."
         ]
       },
       {
@@ -3938,7 +3976,7 @@ export const CHAPTERS = [
           "• Aid program audit findings and outcome benchmarks",
           "• Domestic redirection amounts and deployment effectiveness",
           "• Emergency aid response times and effectiveness metrics",
-          "• Recipient-country governance improvement indicators Economic Impact $60–70 billion per year redirected from deficit-funded foreign aid to domestic priorities. At scale, this funds: significant infrastructure investment (Ch 40), veteran care expansion (Ch 44/51), and debt reduction (Ch 27). The surplus trigger creates a virtuous cycle: fiscal discipline produces the surplus that enables generosity from strength. Tier 1 emergency aid (~$5B/year) continues regardless, ensuring America always responds to genuine catastrophes."
+          "• Recipient-country governance improvement indicators Economic Impact $60–70 billion per year redirected from deficit-funded foreign aid to domestic priorities. At scale, this funds: significant infrastructure investment (Ch 41), veteran care expansion (Ch 46/53), and debt reduction (Ch 28). The surplus trigger creates a virtuous cycle: fiscal discipline produces the surplus that enables generosity from strength. Tier 1 emergency aid (~$5B/year) continues regardless, ensuring America always responds to genuine catastrophes."
         ]
       },
       {
@@ -3959,12 +3997,12 @@ export const CHAPTERS = [
           "• International development NGOs dependent on U.S. funding",
           "• Allied nations receiving U.S. military aid",
           "• Some humanitarian organizations viewing any reduction as abandonment How to Sell It to Opponents “We’re not ending foreign aid. We’re ending borrowed foreign aid. When there’s an earthquake, we show up — always. But we’re done borrowing from China to give to countries that can’t account for where the money went. Fix our roads, house our veterans, pay down our debt. Then help from strength, not weakness.” Cross-References",
-          "• Ch 14: Path to Surplus (surplus trigger enables Tier 2/3 aid)",
-          "• Ch 44: Military Restraint (reduced interventions reduce displacement)",
-          "• Ch 42: Immigration (emergency aid addresses displacement at origin)",
-          "• Ch 27: National Debt (redirected aid contributes to paydown)",
-          "• Ch 26: Fiscal Accountability (aid transparency and outcome requirements)",
-          "Part VI Summary & Strategic Assessment Part VI covers four chapters addressing the politically hottest topics in American discourse: immigration, guns, military spending, and foreign aid. Every one of these issues is dominated by performative extremes. The Reclaim approach cuts through the theater with data, accountability, and incentive alignment. Combined Favorability Chapter Total GOP DEM IND Ch 42: Immigration 62% 78% 42% 65% Ch 43: Gun Rights 65% 60% 68% 70% Ch 44: Military Restraint 65% 58% 70% 68% Ch 45: Foreign Aid Reform 58% 68% 42% 62% PART VI AVERAGE 62.5% 66.0% 55.5% 66.3% Strategic Notes",
+          "• Ch 15: Path to Surplus (surplus trigger enables Tier 2/3 aid)",
+          "• Ch 46: Military Restraint (reduced interventions reduce displacement)",
+          "• Ch 44: Immigration (emergency aid addresses displacement at origin)",
+          "• Ch 28: National Debt (redirected aid contributes to paydown)",
+          "• Ch 27: Fiscal Accountability (aid transparency and outcome requirements)",
+          "Part VI Summary & Strategic Assessment Part VI covers four chapters addressing the politically hottest topics in American discourse: immigration, guns, military spending, and foreign aid. Every one of these issues is dominated by performative extremes. The Reclaim approach cuts through the theater with data, accountability, and incentive alignment. Combined Favorability Chapter Total GOP DEM IND Ch 44: Immigration 62% 78% 42% 65% Ch 45: Gun Rights 65% 60% 68% 70% Ch 46: Military Restraint 65% 58% 70% 68% Ch 47: Foreign Aid Reform 58% 68% 42% 62% PART VI AVERAGE 62.5% 66.0% 55.5% 66.3% Strategic Notes",
           "• Widest Partisan Splits: Part VI has the widest average partisan gap in the platform. Immigration (78% GOP / 42% DEM) and Foreign Aid (68% GOP / 42% DEM) are the two most polarized chapters. Gun Rights (60% GOP / 68% DEM) is the rare chapter that polls higher with Democrats — because no-ban + universal checks is closer to what most Democratic voters actually want than what Democratic politicians offer.",
           "• Independent Goldmine: Part VI averages 66.3% with Independents — higher than either partisan base. These are the voters stuck between two extremes who are looking for exactly this: rational positions that don’t require tribal loyalty to either party.",
           "• Gun Rights Is the Sleeper: At 65% overall and 70% Independent, this chapter breaks the binary. No bans + free universal checks + school security is a position that neither party offers but that most Americans already hold. This is the debate-stage surprise.",
@@ -3976,7 +4014,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 46,
+    "ch": 48,
     "oldCh": 45,
     "title": "Criminal Justice Reform",
     "sections": [
@@ -4088,17 +4126,17 @@ export const CHAPTERS = [
           "• Tough-on-crime traditionalists (\"soft on crime\" framing — countered by life sentences for predators)",
           "• Prosecutors (discretion reduced, mandatory minimums removed)",
           "• Police unions (performance metrics replacing activity metrics) How to Sell It to Opponents “Not soft on crime. MORE punishment for violent criminals — life without parole for child predators. But caging a guy for a plant while rapists plea down to probation? That’s not tough on crime. That’s a business model. 89% of burglaries go unsolved while cops write tickets. We’re reallocating, not defunding.” Cross-References",
-          "• Ch 43: Gun Rights (owner accountability framework)",
-          "• Ch 48: Government Liability (qualified immunity abolition, departmental budget liability)",
+          "• Ch 45: Gun Rights (owner accountability framework)",
+          "• Ch 50: Government Liability (qualified immunity abolition, departmental budget liability)",
           "• Ch 9: Deregulation With Enforcement (outcome-based accountability framework)",
-          "• Ch 36: Welfare Exit (reentry programs as independence pathways)",
-          "• Ch 51: Veterans’ Mental Health (treatment pipeline for veteran addiction/PTSD)"
+          "• Ch 37: Welfare Exit (reentry programs as independence pathways)",
+          "• Ch 53: Veterans’ Mental Health (treatment pipeline for veteran addiction/PTSD)"
         ]
       }
     ]
   },
   {
-    "ch": 47,
+    "ch": 49,
     "oldCh": 46,
     "title": "Reproductive Rights & Bodily Sovereignty",
     "sections": [
@@ -4176,15 +4214,15 @@ export const CHAPTERS = [
           "• Some progressive activists (12-week limit seen as restriction)",
           "• States-rights advocates opposing federal floor How to Sell It to Opponents “Your body, your choice. Government doesn’t fund it, doesn’t ban it. Same principle as guns: a right, plus responsibility. The 12-week line isn’t religion — it’s neuroscience. The brainstem comes online at 12 weeks. 92% of abortions already happen before then. Every European democracy draws this line. And we’re fixing adoption so women who want that path actually have it.” Cross-References",
           "• Ch 10: Digital Privacy & Data Sovereignty (bodily sovereignty as parallel principle)",
-          "• Ch 28: Family Sovereignty (family formation support)",
-          "• Ch 29: Childcare & Family Economic Policy (support infrastructure)",
-          "• Ch 32: Healthcare (medical necessity framework)"
+          "• Ch 29: Family Sovereignty (family formation support)",
+          "• Ch 30: Childcare & Family Economic Policy (support infrastructure)",
+          "• Ch 33: Healthcare (medical necessity framework)"
         ]
       }
     ]
   },
   {
-    "ch": 48,
+    "ch": 50,
     "oldCh": 47,
     "title": "Government Liability, Qualified Immunity Abolition & Union Accountability",
     "sections": [
@@ -4262,7 +4300,7 @@ export const CHAPTERS = [
           "• Government employee unions broadly (accountability standard applies universally)",
           "• Some law enforcement leadership (budget exposure from settlements)",
           "• Officers with misconduct histories (insurance costs, accountability exposure) How to Sell It to Opponents “Cop violates your rights? Right now, YOU pay the settlement from YOUR taxes. The cop keeps their job. The department keeps their budget. Under this framework, the department pays from ITS budget. Suddenly leadership has a financial reason to hire better and train more. Good cops benefit. Bad cops get priced out. Same system doctors have used for decades.” Cross-References",
-          "• Ch 46: Criminal Justice (outcome-based policing, clearance rate accountability)",
+          "• Ch 48: Criminal Justice (outcome-based policing, clearance rate accountability)",
           "• Ch 9: Deregulation With Enforcement (personal liability for executives)",
           "• Ch 4: Anti-Corruption & Transparency (government accountability framework)",
           "• Ch 11: Government Efficiency (budget accountability mechanisms)"
@@ -4271,7 +4309,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 49,
+    "ch": 51,
     "oldCh": 48,
     "title": "Consumer Protection & Product Accountability",
     "sections": [
@@ -4354,12 +4392,12 @@ export const CHAPTERS = [
           "• Corporate defense attorneys and arbitration industry",
           "• Trade associations representing planned obsolescence-dependent sectors How to Sell It to Opponents “You bought it. You own it. You fix it. No company gets to bury your right to sue in fine print. No product should be designed to break on purpose. No warranty should disappear because you used an independent mechanic. This is what a free market with real rules looks like.” Cross-References",
           "• Ch 9: Deregulation With Enforcement (personal liability framework for executives)",
-          "• Ch 24: Anti-Monopoly (manufacturer market power constraints)",
-          "• Ch 48: Government Liability (accountability principle applied to private sector)",
-          "• Ch 38: Food Sovereignty (product transparency parallels)",
-          "• Ch 50: AI & Automation (algorithmic accountability as parallel consumer protection)",
-          "Part VII Summary & Strategic Assessment Part VII is the platform’s accountability gauntlet. Every chapter demands the same thing from a different power center: if you have authority over people, you answer for how you use it. Prisons answer for outcomes, not occupancy. Government answers for misconduct from its own budget. Corporations answer for defective products in court, not secret arbitration. And individual sovereignty over your own body is established as a constitutional floor. Combined Favorability Chapter Total GOP DEM IND Ch 46: Criminal Justice 68% 55% 80% 72% Ch 47: Reproductive Rights 58% 35% 80% 62% Ch 48: Govt Liability / QI 62% 52% 72% 65% Ch 49: Consumer Protection 72% 65% 78% 75% PART VII AVERAGE 65.0% 51.8% 77.5% 68.5% Strategic Notes",
-          "• Consumer Protection Is the Anchor: At 72% overall and 75% Independent, Chapter 49 is Part VII’s strongest card. “You bought it, you own it, you fix it” resonates universally. Lead campaign messaging with this chapter when discussing Part VII.",
+          "• Ch 25: Anti-Monopoly (manufacturer market power constraints)",
+          "• Ch 50: Government Liability (accountability principle applied to private sector)",
+          "• Ch 39: Food Sovereignty (product transparency parallels)",
+          "• Ch 52: AI & Automation (algorithmic accountability as parallel consumer protection)",
+          "Part VII Summary & Strategic Assessment Part VII is the platform’s accountability gauntlet. Every chapter demands the same thing from a different power center: if you have authority over people, you answer for how you use it. Prisons answer for outcomes, not occupancy. Government answers for misconduct from its own budget. Corporations answer for defective products in court, not secret arbitration. And individual sovereignty over your own body is established as a constitutional floor. Combined Favorability Chapter Total GOP DEM IND Ch 48: Criminal Justice 68% 55% 80% 72% Ch 49: Reproductive Rights 58% 35% 80% 62% Ch 50: Govt Liability / QI 62% 52% 72% 65% Ch 51: Consumer Protection 72% 65% 78% 75% PART VII AVERAGE 65.0% 51.8% 77.5% 68.5% Strategic Notes",
+          "• Consumer Protection Is the Anchor: At 72% overall and 75% Independent, Chapter 51 is Part VII’s strongest card. “You bought it, you own it, you fix it” resonates universally. Lead campaign messaging with this chapter when discussing Part VII.",
           "• Criminal Justice Bridges the Gap: 68% overall with a 55% GOP / 80% DEM split. The “life without parole for child predators” anchor is essential — it neutralizes every “soft on crime” attack and gives conservative voters permission to support the reform elements. Without that anchor, this chapter drops 10+ points with Republicans.",
           "• Reproductive Rights Is the Lightning Rod: 58% total, but the 35% GOP / 80% DEM split is the widest partisan gap in the entire platform (45 percentage points). This chapter will generate the most primary-season friction. The neuroscience framing and adoption pathway are the mitigation tools — but there is no way to make a 12-week federal floor popular with religious conservatives. Own the position and defend it from biology, not politics.",
           "• Government Liability Is Quietly Powerful: 62% total, but the coalition is unusual: ACLU + Cato Institute + fiscal hawks + police reform advocates. The “cop violates rights, YOUR taxes pay” framing converts skeptics. Budget liability is the mechanism that makes all other police reform credible.",
@@ -4370,7 +4408,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 50,
+    "ch": 52,
     "oldCh": 49,
     "title": "AI, Automation & Innovation Accountability",
     "sections": [
@@ -4487,7 +4525,7 @@ export const CHAPTERS = [
           "RECLAMATION ALIGNMENT Reclaim Power",
           "• Reclaim Truth",
           "• Reclaim Your Voice",
-          "THE RECLAIM INITIATIVE CHAPTER 51 — NEW CHAPTER Veterans’ Mental Health & Suicide Prevention"
+          "THE RECLAIM INITIATIVE CHAPTER 53 — NEW CHAPTER Veterans’ Mental Health & Suicide Prevention"
         ]
       },
       {
@@ -4499,7 +4537,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 51,
+    "ch": 53,
     "oldCh": 50,
     "title": "Veterans’ Mental Health & Suicide Prevention",
     "sections": [
@@ -4526,7 +4564,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I — Funding Reallocation from Defense Savings Chapter 44 (Military Restraint & National Defense) identifies $100–200B in annual savings through strategic retrenchment: overseas base consolidation, allied cost-sharing renegotiation, and force restructuring. A defined allocation from those savings — minimum 5% of documented annual defense savings — is mandated to veteran mental health and transition services. This is not a new line item. It is a reallocation from the same budget that created the need.",
+          "I — Funding Reallocation from Defense Savings Chapter 46 (Military Restraint & National Defense) identifies $100–200B in annual savings through strategic retrenchment: overseas base consolidation, allied cost-sharing renegotiation, and force restructuring. A defined allocation from those savings — minimum 5% of documented annual defense savings — is mandated to veteran mental health and transition services. This is not a new line item. It is a reallocation from the same budget that created the need.",
           "• Mandatory 5% minimum allocation from annual documented defense savings to veteran mental health infrastructure",
           "• Additional $3B/year in VA mental health staffing funded from existing VA administrative overhead reduction (see Chapter 11: Government Efficiency)",
           "• No cap on emergency mental health intervention funding — crisis response is not discretionary II — Access Reform: Eliminating the Wait The VA wait time problem is a death sentence for veterans in acute crisis. The current average of 20–30 days for a mental health appointment is clinically unacceptable. For veterans experiencing suicidal ideation, the window for intervention is hours, not weeks.",
@@ -4589,7 +4627,7 @@ export const CHAPTERS = [
           "RECLAMATION ALIGNMENT Reclaim Veterans",
           "• Reclaim Health",
           "• Reclaim Our Country",
-          "THE RECLAIM INITIATIVE CHAPTER 52 Federal Agency Decentralization — Deconstructing DC"
+          "THE RECLAIM INITIATIVE CHAPTER 54 Federal Agency Decentralization — Deconstructing DC"
         ]
       },
       {
@@ -4601,7 +4639,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 52,
+    "ch": 54,
     "oldCh": 51,
     "title": "Federal Agency Decentralization",
     "sections": [
@@ -4709,7 +4747,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 53,
+    "ch": 55,
     "oldCh": 52,
     "title": "Who This Helps, Who It Threatens — and Why",
     "sections": [
@@ -4718,41 +4756,41 @@ export const CHAPTERS = [
         "paragraphs": [
           "If nobody in power opposes a reform platform, the platform isn’t reforming anything.",
           "This chapter does two things no major political party in America has ever done. First, it names—by category, not in vague terms—every group of Americans this platform is built to serve. Second, it names every institution, industry, and power center that stands to lose under it. Then it tells you exactly why they’ll fight, how they’ll attack, and why the math still favors the people.",
-          "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 54-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
-          "Who This Helps Workers Stable employment through retention incentives (Ch 16, 30), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 31), protection during downturns through corporate stabilization without bailouts (Ch 21), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
-          "Key Chapters: Ch 16, 21, 30, 31 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 24). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 16). Access to capital through housing and credit reform (Ch 23). Tax-free necessities reducing employee cost-of-living pressure (Ch 25). No more competing against corporations getting bailouts you’ll never see (Ch 21).",
-          "Key Chapters: Ch 9, 16, 21, 23, 24, 25 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Interest-to-principal caps ending the front-loaded interest scam. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 24).",
-          "The Invisible Surcharge chapter (Ch 22) exposing how hidden debt costs every household $1,382/year before they buy anything.",
-          "Key Chapters: Ch 22, 23, 24 Patients Transparent healthcare pricing—94% of Americans support this (Ch 32). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 33). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
-          "Key Chapters: Ch 32, 33 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 20). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 38). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
-          "Key Chapters: Ch 20, 38 Veterans Expanded healthcare and mental health services including the first dedicated Veterans’ Mental Health & Suicide Prevention chapter in any party platform (Ch 51). Housing support. Job placement. A military that no longer sends them to wars nobody voted for (Ch 44). Pentagon audit accountability so their sacrifice isn’t funding contractor waste.",
-          "Key Chapters: Ch 44, 51 Parents Safe food without banned chemicals (Ch 38). School meals made from scratch, not reheated industrial product (Ch 34). Digital privacy protections for children (Ch 10). Education spending directed to classrooms—not admin—65 cents of every dollar never reaches a student (Ch 34). Childcare economic policy that doesn’t punish families for having kids (Ch 29). Family Sovereignty doctrine protecting parental authority (Ch 28).",
-          "Key Chapters: Ch 10, 28, 29, 34, 38 Students & Young Workers Student loan reform requiring schools to share the loss when degrees don’t lead to jobs (Ch 35). Education that ties funding to outcomes, not enrollment (Ch 34). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 31). Tax-free necessities reducing cost of living while building careers (Ch 25).",
-          "Key Chapters: Ch 25, 31, 34, 35 Disabled Americans Livable benefits—$62K Sovereign Disability Income calibrated to geographic cost of living, not a poverty-level national flat rate (Ch 37). Recovery pathways with nutritionists, financial coaches, and treatment plans. A system that doesn’t punish you for trying to work by yanking benefits the moment you earn $1 over the cliff. Zero tolerance for fraud. Dignity as the baseline.",
-          "Key Chapters: Ch 37 Every Taxpayer Government that delivers more for less. Spending cut from 24% to 15% of GDP—not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 14). National debt paydown strategy that’s honest about tradeoffs (Ch 27).",
-          "Key Chapters: Ch 11, 13, 14, 27",
+          "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
+          "Who This Helps Workers Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
+          "Key Chapters: Ch 17, 22, 31, 32 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 25). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 17). Access to capital through housing and credit reform (Ch 24). Tax-free necessities reducing employee cost-of-living pressure (Ch 26). No more competing against corporations getting bailouts you’ll never see (Ch 22).",
+          "Key Chapters: Ch 9, 17, 22, 24, 25, 26 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Interest-to-principal caps ending the front-loaded interest scam. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25).",
+          "The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
+          "Key Chapters: Ch 23, 24, 25 Patients Transparent healthcare pricing—94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 34). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
+          "Key Chapters: Ch 33, 34 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
+          "Key Chapters: Ch 21, 39 Veterans Expanded healthcare and mental health services including the first dedicated Veterans’ Mental Health & Suicide Prevention chapter in any party platform (Ch 53). Housing support. Job placement. A military that no longer sends them to wars nobody voted for (Ch 46). Pentagon audit accountability so their sacrifice isn’t funding contractor waste.",
+          "Key Chapters: Ch 46, 53 Parents Safe food without banned chemicals (Ch 39). School meals made from scratch, not reheated industrial product (Ch 35). Digital privacy protections for children (Ch 10). Education spending directed to classrooms—not admin—65 cents of every dollar never reaches a student (Ch 35). Childcare economic policy that doesn’t punish families for having kids (Ch 30). Family Sovereignty doctrine protecting parental authority (Ch 29).",
+          "Key Chapters: Ch 10, 29, 30, 35, 39 Students & Young Workers Student loan reform requiring schools to share the loss when degrees don’t lead to jobs (Ch 36). Education that ties funding to outcomes, not enrollment (Ch 35). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 32). Tax-free necessities reducing cost of living while building careers (Ch 26).",
+          "Key Chapters: Ch 26, 32, 35, 36 Disabled Americans Livable benefits—$62K Sovereign Disability Income calibrated to geographic cost of living, not a poverty-level national flat rate (Ch 38). Recovery pathways with nutritionists, financial coaches, and treatment plans. A system that doesn’t punish you for trying to work by yanking benefits the moment you earn $1 over the cliff. Zero tolerance for fraud. Dignity as the baseline.",
+          "Key Chapters: Ch 38 Every Taxpayer Government that delivers more for less. Spending cut from 24% to 15% of GDP—not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that’s honest about tradeoffs (Ch 28).",
+          "Key Chapters: Ch 11, 13, 15, 28",
           "Who This Threatens The following institutions and industries extract an estimated $1–2 trillion annually through corruption, regulatory capture, opacity, and dependency-based business models. Their resistance to this platform is not a flaw in the design—it is evidence of structural accuracy. They’re fighting to keep what they took from you.",
           "Career Politicians Who have never held a real job, depend on donor networks to maintain power, and treat public office as a career path rather than public service. Term limits (Ch 7), donation bans, trading prohibitions (Ch 4), and the Population Branch’s oversight authority (Ch 5) end the self-perpetuating political class.",
           "The National Vote of No Confidence (Ch 6) gives citizens the emergency brake politicians will never install themselves.",
           "Threatened By: Ch 4, 5, 6, 7, 13 Lobbyists & Super PAC Operators Whose entire industry—$4.1 billion annually in disclosed lobbying alone—is abolished under this platform. Campaign finance reform, mandatory cooling-off periods, and radical transparency make influence-peddling unprofitable. The platform doesn’t just regulate lobbying—it structurally eliminates the business model.",
-          "Threatened By: Ch 4, 7, 26 Federal Reserve Officials Operating without public scrutiny, trading stocks while setting monetary policy, and distributing $16.1 trillion in secret lending during crises while American savers earn near-zero.",
-          "Federal Reserve Reform (Ch 19) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
-          "Threatened By: Ch 18, 19 Corporate Executives & Too-Big-to-Fail Banks Accustomed to bailouts without consequences, planned obsolescence without liability, and regulatory capture as a business strategy. Corporate Stabilization (Ch 21) replaces blank-check bailouts with conditional frameworks. Consumer Protection (Ch 49) enforces right-to-repair and anti-planned-obsolescence.",
-          "The Invisible Surcharge (Ch 22) exposes how corporate debt costs get passed to every household.",
-          "Threatened By: Ch 21, 22, 24, 49 Pharmaceutical Companies Profiting from FDA pay-to-play where the regulator is funded by the companies it regulates, blocking international competition so Americans pay 3x Canadian prices, and spending more on marketing than research. FDA reform (Ch 33) ends industry funding of regulators, enables international drug reciprocity, and creates competition that hasn’t existed in the American pharmaceutical market.",
-          "Threatened By: Ch 32, 33 Private Prison Operators Whose revenue model literally depends on putting Americans in cages.",
-          "The No-Victim, No-Cage Doctrine (Ch 46) eliminates incarceration for victimless offenses, converts private facilities to treatment centers, and removes the financial incentive to lobby for harsher sentencing. An industry that profits from human captivity has no place in a free country.",
-          "Threatened By: Ch 46 Defense Contractors Dependent on $800+ billion in annual spending that can’t pass an audit, and wars that serve shareholders rather than national security.",
-          "Military Restraint (Ch 44) mandates Pentagon audit compliance, ends blank-check spending, and requires congressional war authorization for every conflict.",
-          "Foreign Aid Reform (Ch 45) stops the money pipeline that funds geopolitical adventures nobody voted for.",
-          "Threatened By: Ch 44, 45 Media Conglomerates Operating without disclosure requirements, ownership transparency, or algorithmic accountability. Media Accountability (Ch 8) distinguishes news from commentary, requires ownership disclosure, and creates consequences for deliberate misinformation presented as journalism. Say whatever you want—but call it news, follow rules.",
+          "Threatened By: Ch 4, 7, 27 Federal Reserve Officials Operating without public scrutiny, trading stocks while setting monetary policy, and distributing $16.1 trillion in secret lending during crises while American savers earn near-zero.",
+          "Federal Reserve Reform (Ch 20) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
+          "Threatened By: Ch 19, 20 Corporate Executives & Too-Big-to-Fail Banks Accustomed to bailouts without consequences, planned obsolescence without liability, and regulatory capture as a business strategy. Corporate Stabilization (Ch 22) replaces blank-check bailouts with conditional frameworks. Consumer Protection (Ch 51) enforces right-to-repair and anti-planned-obsolescence.",
+          "The Invisible Surcharge (Ch 23) exposes how corporate debt costs get passed to every household.",
+          "Threatened By: Ch 22, 23, 25, 51 Pharmaceutical Companies Profiting from FDA pay-to-play where the regulator is funded by the companies it regulates, blocking international competition so Americans pay 3x Canadian prices, and spending more on marketing than research. FDA reform (Ch 34) ends industry funding of regulators, enables international drug reciprocity, and creates competition that hasn’t existed in the American pharmaceutical market.",
+          "Threatened By: Ch 33, 34 Private Prison Operators Whose revenue model literally depends on putting Americans in cages.",
+          "The No-Victim, No-Cage Doctrine (Ch 48) eliminates incarceration for victimless offenses, converts private facilities to treatment centers, and removes the financial incentive to lobby for harsher sentencing. An industry that profits from human captivity has no place in a free country.",
+          "Threatened By: Ch 48 Defense Contractors Dependent on $800+ billion in annual spending that can’t pass an audit, and wars that serve shareholders rather than national security.",
+          "Military Restraint (Ch 46) mandates Pentagon audit compliance, ends blank-check spending, and requires congressional war authorization for every conflict.",
+          "Foreign Aid Reform (Ch 47) stops the money pipeline that funds geopolitical adventures nobody voted for.",
+          "Threatened By: Ch 46, 47 Media Conglomerates Operating without disclosure requirements, ownership transparency, or algorithmic accountability. Media Accountability (Ch 8) distinguishes news from commentary, requires ownership disclosure, and creates consequences for deliberate misinformation presented as journalism. Say whatever you want—but call it news, follow rules.",
           "Threatened By: Ch 8 Big Tech & Data Brokers Your data built trillion-dollar companies. You got $0.",
-          "Digital Privacy & Data Sovereignty (Ch 10) treats personal data as property, requires compensation for its use, and creates enforcement mechanisms that the EU has but America has never implemented. AI Accountability (Ch 50) adds algorithmic transparency and outcome liability.",
-          "Threatened By: Ch 10, 50 Government Employee Unions Shielding misconduct from accountability, resisting performance-based evaluation, and operating as political entities under the protection of collective bargaining. Government Liability (Ch 48) abolishes qualified immunity, ties departmental budgets to misconduct costs, and reforms union accountability so protection serves the public interest—not institutional self-preservation.",
-          "Threatened By: Ch 48 Any Institution That Profits from Complexity, Opacity, or Dependency The insurance companies denying claims through administrative attrition (Ch 41). The universities charging $80K/year for degrees that don’t lead to jobs (Ch 35). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 36). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
-          "Threatened By: Ch 9, 11, 35, 36, 41",
-          "Why They’ll Fight — and Why the Math Still Favors the People The combined lobbying, campaign finance, and institutional advocacy budget of the groups threatened by this platform exceeds $15 billion annually. They control media narratives, fund opposition research, and have structural advantages in every branch of government. This is not a hypothetical—it’s a description of the current operating environment. But here’s the math that matters: the platform’s top five chapters by favorability—Anti-Corruption (85%), Democratic Reform (82%), Veterans’ Mental Health (82%), Healthcare Cost Control (80%), and Fiscal Accountability (78%)—each command supermajority support across every partisan segment. You don’t need to convince people these are good ideas. You need to show them someone is finally willing to do it. Every chapter is published in full, with timelines and tradeoffs disclosed. Nothing is hidden, watered down, or held in reserve. But not every chapter starts at the same support level. Some are easy to pass — supermajority backing across every partisan segment (Chapters 4, 7, 31, 50). Some are politically harder — structurally transformative reforms with the heaviest lift (Chapters 5, 6, 17). We don’t hide that. We say it out loud.",
-          "Complete Platform Favorability Matrix 54 Chapters",
+          "Digital Privacy & Data Sovereignty (Ch 10) treats personal data as property, requires compensation for its use, and creates enforcement mechanisms that the EU has but America has never implemented. AI Accountability (Ch 52) adds algorithmic transparency and outcome liability.",
+          "Threatened By: Ch 10, 52 Government Employee Unions Shielding misconduct from accountability, resisting performance-based evaluation, and operating as political entities under the protection of collective bargaining. Government Liability (Ch 50) abolishes qualified immunity, ties departmental budgets to misconduct costs, and reforms union accountability so protection serves the public interest—not institutional self-preservation.",
+          "Threatened By: Ch 50 Any Institution That Profits from Complexity, Opacity, or Dependency The insurance companies denying claims through administrative attrition (Ch 42). The universities charging $80K/year for degrees that don’t lead to jobs (Ch 36). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 37). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
+          "Threatened By: Ch 9, 11, 36, 37, 42",
+          "Why They’ll Fight — and Why the Math Still Favors the People The combined lobbying, campaign finance, and institutional advocacy budget of the groups threatened by this platform exceeds $15 billion annually. They control media narratives, fund opposition research, and have structural advantages in every branch of government. This is not a hypothetical—it’s a description of the current operating environment. But here’s the math that matters: the platform’s top five chapters by favorability—Anti-Corruption (85%), Democratic Reform (82%), Veterans’ Mental Health (82%), Healthcare Cost Control (80%), and Fiscal Accountability (78%)—each command supermajority support across every partisan segment. You don’t need to convince people these are good ideas. You need to show them someone is finally willing to do it. Every chapter is published in full, with timelines and tradeoffs disclosed. Nothing is hidden, watered down, or held in reserve. But not every chapter starts at the same support level. Some are easy to pass — supermajority backing across every partisan segment (Chapters 4, 7, 32, 52). Some are politically harder — structurally transformative reforms with the heaviest lift (Chapters 5, 6, 18). We don’t hide that. We say it out loud.",
+          "Complete Platform Favorability Matrix 56 Chapters (54 scored, 2 pending poll)",
           "• V4 Numbering",
           "• Estimated Favorability by Party",
           "Estimates based on Gallup, Pew, Marist, KFF, BSG/FWD.us, Bisconti, Consumer Reports, and YouGov polling on comparable policies, 2023–2025. Novelty discount of 10–15% applied for unfamiliar proposals. Polling-to-ballot gap of 5–15% where ballot data exists. All estimates assume neutral framing—real-world favorability will be lower for policies drawing heavy opposition spending.",
@@ -4760,50 +4798,50 @@ export const CHAPTERS = [
           "Part I — First Principles Part Average: 68.3% Total | 71.3% R | 61.7% D | 74% I",
           "Chapter Tag Total GOP DEM IND Tier Ch 1: The Reclaim Doctrine Framework 72% 82% 58% 78% Tier 1 Ch 2: Core Principles & Consistency Framework Rare 68% 72% 62% 72% Tier 2 Ch 3: What Is New, What Is Proven Framework 65% 60% 65% 72% Tier 2",
           "Part II — Reclaiming Power Part Average: 67.2% Total | 68.0% R | 64.4% D | 71.2% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 4: Anti-Corruption & Radical Transparency Proven 85% 82% 86% 88% Tier 1 Ch 5: The Population Branch Novel 55% 48% 58% 62% Tier 3 Ch 6: National Vote of No Confidence Novel 48% 42% 50% 55% Tier 4 Ch 7: Democratic Reform & Political Accountability Proven 82% 86% 80% 84% Tier 1 Ch 8: Media Accountability & Information Integrity Rare 52% 45% 58% 55% Tier 3 Ch 9: Deregulation With Enforcement Rare 68% 78% 55% 72% Tier 2 Ch 10: Digital Privacy & Data Sovereignty Rare 76% 77% 78% 80% Tier 1 Ch 11: Government Efficiency — The Obligation Doctrine Rare 66% 82% 45% 68% Tier 2 Ch 12: The Five-Pillar Law Test Proven 78% 82% 72% 80% Tier 1 Ch 13: Politician Pay & Financial Isolation Rare 62% 58% 62% 68% Tier 2",
+          "Chapter Tag Total GOP DEM IND Tier Ch 4: Anti-Corruption & Radical Transparency Proven 85% 82% 86% 88% Tier 1 Ch 5: The Population Branch Novel 55% 48% 58% 62% Tier 3 Ch 6: National Vote of No Confidence Novel 48% 42% 50% 55% Tier 4 Ch 7: Democratic Reform & Political Accountability Proven 82% 86% 80% 84% Tier 1 Ch 8: Media Accountability & Information Integrity Rare 52% 45% 58% 55% Tier 3 Ch 9: Deregulation With Enforcement Rare 68% 78% 55% 72% Tier 2 Ch 10: Digital Privacy & Data Sovereignty Rare 76% 77% 78% 80% Tier 1 Ch 11: Government Efficiency — The Obligation Doctrine Rare 66% 82% 45% 68% Tier 2 Ch 12: The Five-Pillar Law Test Proven 78% 82% 72% 80% Tier 1 Ch 13: Politician Pay & Financial Isolation Rare 62% 58% 62% 68% Tier 2 Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office Rare Pending poll Pending poll Pending poll Pending poll Tier TBD",
           "Part III — The Economic Engine Part Average: 65.1% Total | 68.3% R | 59.1% D | 68.1% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 14: Path to Surplus Proven 72% 80% 60% 75% Tier 1 Ch 15: The Sovereignty Revenue Model Novel 65% 68% 58% 68% Tier 2 Ch 16: Structural Wage Growth & WES Novel 64% 70% 55% 68% Tier 2 Ch 17: Inflation Suppression & Fiscal Discipline Proven 53% 62% 42% 55% Tier 3 Ch 18: Currency Stability & Inflation Reversal Rare 50% 55% 42% 52% Tier 3 Ch 19: Federal Reserve Reform Rare 57% 62% 48% 60% Tier 3 Ch 20: Tariff-Backed Domestic Reinvestment Proven 58% 72% 42% 58% Tier 3 Ch 21: Corporate Stabilization Without Bailouts Novel 72% 70% 72% 75% Tier 1 Ch 22: The Invisible Surcharge Novel 70% 68% 70% 74% Tier 1 Ch 23: Housing, Credit & Loan Market Stabilization Novel 70% 65% 72% 72% Tier 1 Ch 24: Anti-Monopoly & Homeownership Protection Novel 66% 62% 68% 70% Tier 2 Ch 25: Tax-Free Necessities & Federal Consumption Tax Novel 65% 62% 64% 70% Tier 2 Ch 26: Fiscal Accountability & Results-Based Budgeting Proven 78% 82% 72% 80% Tier 1 Ch 27: National Debt & Fiscal Honesty Proven 72% 78% 62% 76% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 15: Path to Surplus Proven 72% 80% 60% 75% Tier 1 Ch 16: The Sovereignty Revenue Model Novel 65% 68% 58% 68% Tier 2 Ch 17: Structural Wage Growth & WES Novel 64% 70% 55% 68% Tier 2 Ch 18: Inflation Suppression & Fiscal Discipline Proven 53% 62% 42% 55% Tier 3 Ch 19: Currency Stability & Inflation Reversal Rare 50% 55% 42% 52% Tier 3 Ch 20: Federal Reserve Reform Rare 57% 62% 48% 60% Tier 3 Ch 21: Tariff-Backed Domestic Reinvestment Proven 58% 72% 42% 58% Tier 3 Ch 22: Corporate Stabilization Without Bailouts Novel 72% 70% 72% 75% Tier 1 Ch 23: The Invisible Surcharge Novel 70% 68% 70% 74% Tier 1 Ch 24: Housing, Credit & Loan Market Stabilization Novel 70% 65% 72% 72% Tier 1 Ch 25: Anti-Monopoly & Homeownership Protection Novel 66% 62% 68% 70% Tier 2 Ch 26: Tax-Free Necessities & Federal Consumption Tax Novel 65% 62% 64% 70% Tier 2 Ch 27: Fiscal Accountability & Results-Based Budgeting Proven 78% 82% 72% 80% Tier 1 Ch 28: National Debt & Fiscal Honesty Proven 72% 78% 62% 76% Tier 1",
           "Part IV — Work, Health & Human Capital Part Average: 65.5% Total | 67.2% R | 62.4% D | 68.3% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 28: Family Sovereignty Novel 66% 72% 58% 68% Tier 2 Ch 29: Childcare & Family Economic Policy Rare 68% 62% 74% 70% Tier 2 Ch 30: Labor, Wages & Workforce Utilization Novel 62% 70% 52% 65% Tier 2 Ch 31: Unified Retirement Architecture (SRA) Novel 62% 65% 58% 66% Tier 2 Ch 32: Healthcare Cost Control & Preventive Care Proven 80% 78% 82% 82% Tier 1 Ch 33: FDA Accountability & Drug Innovation Rare 65% 68% 62% 68% Tier 2 Ch 34: Education Reform & School Efficiency Rare 68% 72% 62% 70% Tier 2 Ch 35: Student Loan & Higher Ed Rationalization Rare 66% 62% 68% 70% Tier 2 Ch 36: Welfare Exit & Economic Independence Rare 60% 68% 48% 64% Tier 2 Ch 37: Disability Reform & Livable Benefits Novel 58% 55% 60% 60% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 29: Family Sovereignty Novel 66% 72% 58% 68% Tier 2 Ch 30: Childcare & Family Economic Policy Rare 68% 62% 74% 70% Tier 2 Ch 31: Labor, Wages & Workforce Utilization Novel 62% 70% 52% 65% Tier 2 Ch 32: Unified Retirement Architecture (SRA) Novel 62% 65% 58% 66% Tier 2 Ch 33: Healthcare Cost Control & Preventive Care Proven 80% 78% 82% 82% Tier 1 Ch 34: FDA Accountability & Drug Innovation Rare 65% 68% 62% 68% Tier 2 Ch 35: Education Reform & School Efficiency Rare 68% 72% 62% 70% Tier 2 Ch 36: Student Loan & Higher Ed Rationalization Rare 66% 62% 68% 70% Tier 2 Ch 37: Welfare Exit & Economic Independence Rare 60% 68% 48% 64% Tier 2 Ch 38: Disability Reform & Livable Benefits Novel 58% 55% 60% 60% Tier 3",
           "Part V — Food, Energy & Physical Reality Part Average: 65.3% Total | 68.3% R | 61% D | 67.5% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 38: Food Sovereignty, Farming & Public Health Rare 70% 62% 78% 72% Tier 1 Ch 39: Energy Independence & Pro-Nuclear Proven 61% 74% 46% 64% Tier 2 Ch 40: Infrastructure That Pays for Itself Proven 72% 75% 68% 74% Tier 1 Ch 41: Insurance, Natural Disasters & Resilience Proven 58% 62% 52% 60% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 39: Food Sovereignty, Farming & Public Health Rare 70% 62% 78% 72% Tier 1 Ch 40: Energy Independence & Pro-Nuclear Proven 61% 74% 46% 64% Tier 2 Ch 41: Infrastructure That Pays for Itself Proven 72% 75% 68% 74% Tier 1 Ch 42: Insurance, Natural Disasters & Resilience Proven 58% 62% 52% 60% Tier 3 Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability Rare Pending poll Pending poll Pending poll Pending poll Tier TBD",
           "Part VI — Borders, Rights & Security Part Average: 65.5% Total | 69.5% R | 58% D | 68.8% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 42: Immigration & Border Rationalization Proven 62% 78% 42% 65% Tier 2 Ch 43: Gun Rights With Responsibility Proven 65% 60% 68% 70% Tier 2 Ch 44: Military Restraint & National Defense Proven 65% 58% 70% 68% Tier 2 Ch 45: Foreign Aid Reform — Americans First Proven 70% 82% 52% 72% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 44: Immigration & Border Rationalization Proven 62% 78% 42% 65% Tier 2 Ch 45: Gun Rights With Responsibility Proven 65% 60% 68% 70% Tier 2 Ch 46: Military Restraint & National Defense Proven 65% 58% 70% 68% Tier 2 Ch 47: Foreign Aid Reform — Americans First Proven 70% 82% 52% 72% Tier 1",
           "Part VII — Justice, Rights & Accountability Part Average: 65% Total | 51.8% R | 77.5% D | 68.5% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 46: Criminal Justice & No-Victim, No-Cage Rare 68% 55% 80% 72% Tier 2 Ch 47: Reproductive Rights & Bodily Sovereignty Proven 58% 35% 80% 62% Tier 3 Ch 48: Government Liability & QI Abolition Rare 62% 52% 72% 65% Tier 2 Ch 49: Consumer Protection & Product Accountability Rare 72% 65% 78% 75% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 48: Criminal Justice & No-Victim, No-Cage Rare 68% 55% 80% 72% Tier 2 Ch 49: Reproductive Rights & Bodily Sovereignty Proven 58% 35% 80% 62% Tier 3 Ch 50: Government Liability & QI Abolition Rare 62% 52% 72% 65% Tier 2 Ch 51: Consumer Protection & Product Accountability Rare 72% 65% 78% 75% Tier 1",
           "Part VIII — Technology & The Future Part Average: 65.7% Total | 67.3% R | 62% D | 67.3% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 50: AI, Automation & Innovation Accountability Rare 60% 52% 66% 62% Tier 2 Ch 51: Veterans’ Mental Health & Suicide Prevention Proven 82% 85% 80% 82% Tier 1 Ch 52: Federal Agency Decentralization Rare 55% 65% 40% 58% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 52: AI, Automation & Innovation Accountability Rare 60% 52% 66% 62% Tier 2 Ch 53: Veterans’ Mental Health & Suicide Prevention Proven 82% 85% 80% 82% Tier 1 Ch 54: Federal Agency Decentralization Rare 55% 65% 40% 58% Tier 3",
           "Part IX — Implementation & Reality Part Average: 69% Total | 67% R | 65% D | 75% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 53: Who This Helps, Who It Threatens — and Why Novel 68% 66% 65% 74% Tier 2 Ch 54: A Government You Own — Not One That Owns You Framework 70% 68% 65% 76% Tier 1",
-          "Platform-Wide Favorability Summary Metric Total Republican Democrat Independent Average Across All 54 Chapters 65.7% 66.8% 62.3% 69.0% Part I: First Principles 68.3% 71.3% 61.7% 74% Part II: Reclaiming Power 66% 66.4% 63.6% 70.2% Part III: The Economic Engine 65.1% 68.3% 59.1% 68.1% Part IV: Work, Health & Human Capital 64.1% 66.5% 60.4% 66.9% Part V: Food, Energy & Physical Reality 65.3% 68.3% 61% 67.5% Part VI: Borders, Rights & Security 65.5% 69.5% 58% 68.8% Part VII: Justice, Rights & Accountability 65% 51.8% 77.5% 68.5% Part VIII: Technology & The Future 65.7% 67.3% 62% 67.3% Part IX: Implementation & Reality 69% 67% 65% 75%",
+          "Chapter Tag Total GOP DEM IND Tier Ch 55: Who This Helps, Who It Threatens — and Why Novel 68% 66% 65% 74% Tier 2 Ch 56: A Government You Own — Not One That Owns You Framework 70% 68% 65% 76% Tier 1",
+          "Platform-Wide Favorability Summary Metric Total Republican Democrat Independent Average Across All 54 Scored Chapters (2 pending poll) 65.7% 66.8% 62.3% 69.0% Part I: First Principles 68.3% 71.3% 61.7% 74% Part II: Reclaiming Power 66% 66.4% 63.6% 70.2% Part III: The Economic Engine 65.1% 68.3% 59.1% 68.1% Part IV: Work, Health & Human Capital 64.1% 66.5% 60.4% 66.9% Part V: Food, Energy & Physical Reality 65.3% 68.3% 61% 67.5% Part VI: Borders, Rights & Security 65.5% 69.5% 58% 68.8% Part VII: Justice, Rights & Accountability 65% 51.8% 77.5% 68.5% Part VIII: Technology & The Future 65.7% 67.3% 62% 67.3% Part IX: Implementation & Reality 69% 67% 65% 75%",
           "Tier Distribution Tier 1 (70%+) Tier 2 (60-69%) Tier 3 (50-59%) Tier 4 (<50%) 18 chapters (33%) 25 chapters (46%) 10 chapters (19%) 1 chapter (2%)",
-          "Top 10 Chapters by Total Favorability Rank Chapter Total GOP DEM IND Tier #1 Ch 4: Anti-Corruption & Radical Transparency 85% 82% 86% 88% Tier 1 #2 Ch 7: Democratic Reform & Political Accountability 82% 86% 80% 84% Tier 1 #3 Ch 51: Veterans’ Mental Health & Suicide Prevention 82% 85% 80% 82% Tier 1 #4 Ch 32: Healthcare Cost Control & Preventive Care 80% 78% 82% 82% Tier 1 #5 Ch 12: The Five-Pillar Law Test 78% 82% 72% 80% Tier 1 #5 Ch 26: Fiscal Accountability & Results-Based Budgeting 78% 82% 72% 80% Tier 1 #7 Ch 10: Digital Privacy & Data Sovereignty 76% 77% 78% 80% Tier 1 #8 Ch 1: The Reclaim Doctrine 72% 82% 58% 78% Tier 1 #9 Ch 14: Path to Surplus 72% 80% 60% 75% Tier 1 #9 Ch 21: Corporate Stabilization Without Bailouts 72% 70% 72% 75% Tier 1 #9 Ch 27: National Debt & Fiscal Honesty 72% 78% 62% 76% Tier 1",
-          "Bottom 10 Chapters by Total Favorability (Hardest Sells) Rank Chapter Total GOP DEM IND Tier #54 Ch 6: National Vote of No Confidence 48% 42% 50% 55% Tier 4 #53 Ch 18: Currency Stability & Inflation Reversal 50% 55% 42% 52% Tier 3 #52 Ch 8: Media Accountability & Information Integrity 52% 45% 58% 55% Tier 3 #51 Ch 17: Inflation Suppression & Fiscal Discipline 53% 62% 42% 55% Tier 3 #50 Ch 52: Federal Agency Decentralization 55% 65% 40% 58% Tier 3 #49 Ch 5: The Population Branch 55% 48% 58% 62% Tier 3 #48 Ch 19: Federal Reserve Reform 57% 62% 48% 60% Tier 3 #47 Ch 47: Reproductive Rights & Bodily Sovereignty 58% 35% 80% 62% Tier 3 #46 Ch 41: Insurance, Natural Disasters & Resilience 58% 62% 52% 60% Tier 3 #45 Ch 37: Disability Reform & Livable Benefits 58% 55% 60% 60% Tier 3",
-          "Biggest Partisan Gaps (Republican vs. Democrat) Chapter GOP DEM Gap Leans Total Ch 47: Reproductive Rights & Bodily Sovereignty 35% 80% D+45pp Democrat 58% Ch 11: Government Efficiency — The Obligation Doctrine 82% 45% R+37pp Republican 66% Ch 42: Immigration & Border Rationalization 78% 42% R+36pp Republican 62% Ch 20: Tariff-Backed Domestic Reinvestment 72% 42% R+30pp Republican 58% Ch 45: Foreign Aid Reform — Americans First 82% 52% R+30pp Republican 70% Ch 39: Energy Independence & Pro-Nuclear 74% 46% R+28pp Republican 61% Ch 46: Criminal Justice & No-Victim, No-Cage 55% 80% D+25pp Democrat 68% Ch 52: Federal Agency Decentralization 65% 40% R+25pp Republican 55% Ch 1: The Reclaim Doctrine 82% 58% R+24pp Republican 72% Ch 9: Deregulation With Enforcement 78% 55% R+23pp Republican 68% Ch 14: Path to Surplus 80% 60% R+20pp Republican 72% Ch 17: Inflation Suppression & Fiscal Discipline 62% 42% R+20pp Republican 53%",
-          "Strategic Messaging Sequencing Lead With These (70%+ Support): Anti-Corruption Ch 4 (85%), Democratic Reform Ch 7 (82%), Veterans’ Mental Health Ch 51 (82%), Healthcare Cost Control Ch 32 (80%), Fiscal Accountability Ch 26 (78%), Digital Privacy Ch 10 (76%), Five-Pillar Law Test Ch 12 (78%), Path to Surplus Ch 14 (72%), Infrastructure Ch 40 (72%), Consumer Protection Ch 49 (72%), Corporate Accountability Ch 21 (72%).",
-          "Hardest to Pass (Below 55%): Vote of No Confidence Ch 6 (48%), Currency Stability Ch 18 (50%), Media Licensing Ch 8 (52%), Inflation Suppression Ch 17 (53%), Population Branch Ch 5 (55%), Agency Decentralization Ch 52 (55%).",
-          "Republican Red Meat (75%+ GOP): Democratic Reform Ch 7 (86%), Veterans Ch 51 (85%), Anti-Corruption Ch 4 (82%), Govt Efficiency Ch 11 (82%), Fiscal Accountability Ch 26 (82%), Five-Pillar Law Test Ch 12 (82%), Foreign Aid Ch 45 (82%), Path to Surplus Ch 14 (80%), Immigration Ch 42 (78%), Deregulation Ch 9 (78%), National Debt Ch 27 (78%).",
-          "Democrat Blue Meat (75%+ DEM): Anti-Corruption Ch 4 (86%), Healthcare Ch 32 (82%), Criminal Justice Ch 46 (80%), Reproductive Rights Ch 47 (80%), Veterans Ch 51 (80%), Digital Privacy Ch 10 (78%), Food Safety Ch 38 (78%), Consumer Protection Ch 49 (78%), Childcare Ch 29 (74%), Housing Ch 23 (72%).",
-          "Independent Capture (75%+ IND): Anti-Corruption Ch 4 (88%), Democratic Reform Ch 7 (84%), Veterans Ch 51 (82%), Healthcare Ch 32 (82%), Fiscal Accountability Ch 26 (80%), Digital Privacy Ch 10 (80%), Five-Pillar Law Test Ch 12 (80%), Reclaim Doctrine Ch 1 (78%), National Debt Ch 27 (76%), A Government You Own Ch 54 (76%), Timelines Ch 53 (76%)."
+          "Top 10 Chapters by Total Favorability Rank Chapter Total GOP DEM IND Tier #1 Ch 4: Anti-Corruption & Radical Transparency 85% 82% 86% 88% Tier 1 #2 Ch 7: Democratic Reform & Political Accountability 82% 86% 80% 84% Tier 1 #3 Ch 53: Veterans’ Mental Health & Suicide Prevention 82% 85% 80% 82% Tier 1 #4 Ch 33: Healthcare Cost Control & Preventive Care 80% 78% 82% 82% Tier 1 #5 Ch 12: The Five-Pillar Law Test 78% 82% 72% 80% Tier 1 #5 Ch 27: Fiscal Accountability & Results-Based Budgeting 78% 82% 72% 80% Tier 1 #7 Ch 10: Digital Privacy & Data Sovereignty 76% 77% 78% 80% Tier 1 #8 Ch 1: The Reclaim Doctrine 72% 82% 58% 78% Tier 1 #9 Ch 15: Path to Surplus 72% 80% 60% 75% Tier 1 #9 Ch 22: Corporate Stabilization Without Bailouts 72% 70% 72% 75% Tier 1 #9 Ch 28: National Debt & Fiscal Honesty 72% 78% 62% 76% Tier 1",
+          "Bottom 10 Chapters by Total Favorability (Hardest Sells) Rank Chapter Total GOP DEM IND Tier #54 Ch 6: National Vote of No Confidence 48% 42% 50% 55% Tier 4 #53 Ch 19: Currency Stability & Inflation Reversal 50% 55% 42% 52% Tier 3 #52 Ch 8: Media Accountability & Information Integrity 52% 45% 58% 55% Tier 3 #51 Ch 18: Inflation Suppression & Fiscal Discipline 53% 62% 42% 55% Tier 3 #50 Ch 54: Federal Agency Decentralization 55% 65% 40% 58% Tier 3 #49 Ch 5: The Population Branch 55% 48% 58% 62% Tier 3 #48 Ch 20: Federal Reserve Reform 57% 62% 48% 60% Tier 3 #47 Ch 49: Reproductive Rights & Bodily Sovereignty 58% 35% 80% 62% Tier 3 #46 Ch 42: Insurance, Natural Disasters & Resilience 58% 62% 52% 60% Tier 3 #45 Ch 38: Disability Reform & Livable Benefits 58% 55% 60% 60% Tier 3",
+          "Biggest Partisan Gaps (Republican vs. Democrat) Chapter GOP DEM Gap Leans Total Ch 49: Reproductive Rights & Bodily Sovereignty 35% 80% D+45pp Democrat 58% Ch 11: Government Efficiency — The Obligation Doctrine 82% 45% R+37pp Republican 66% Ch 44: Immigration & Border Rationalization 78% 42% R+36pp Republican 62% Ch 21: Tariff-Backed Domestic Reinvestment 72% 42% R+30pp Republican 58% Ch 47: Foreign Aid Reform — Americans First 82% 52% R+30pp Republican 70% Ch 40: Energy Independence & Pro-Nuclear 74% 46% R+28pp Republican 61% Ch 48: Criminal Justice & No-Victim, No-Cage 55% 80% D+25pp Democrat 68% Ch 54: Federal Agency Decentralization 65% 40% R+25pp Republican 55% Ch 1: The Reclaim Doctrine 82% 58% R+24pp Republican 72% Ch 9: Deregulation With Enforcement 78% 55% R+23pp Republican 68% Ch 15: Path to Surplus 80% 60% R+20pp Republican 72% Ch 18: Inflation Suppression & Fiscal Discipline 62% 42% R+20pp Republican 53%",
+          "Strategic Messaging Sequencing Lead With These (70%+ Support): Anti-Corruption Ch 4 (85%), Democratic Reform Ch 7 (82%), Veterans’ Mental Health Ch 53 (82%), Healthcare Cost Control Ch 33 (80%), Fiscal Accountability Ch 27 (78%), Digital Privacy Ch 10 (76%), Five-Pillar Law Test Ch 12 (78%), Path to Surplus Ch 15 (72%), Infrastructure Ch 41 (72%), Consumer Protection Ch 51 (72%), Corporate Accountability Ch 22 (72%).",
+          "Hardest to Pass (Below 55%): Vote of No Confidence Ch 6 (48%), Currency Stability Ch 19 (50%), Media Licensing Ch 8 (52%), Inflation Suppression Ch 18 (53%), Population Branch Ch 5 (55%), Agency Decentralization Ch 54 (55%).",
+          "Republican Red Meat (75%+ GOP): Democratic Reform Ch 7 (86%), Veterans Ch 53 (85%), Anti-Corruption Ch 4 (82%), Govt Efficiency Ch 11 (82%), Fiscal Accountability Ch 27 (82%), Five-Pillar Law Test Ch 12 (82%), Foreign Aid Ch 47 (82%), Path to Surplus Ch 15 (80%), Immigration Ch 44 (78%), Deregulation Ch 9 (78%), National Debt Ch 28 (78%).",
+          "Democrat Blue Meat (75%+ DEM): Anti-Corruption Ch 4 (86%), Healthcare Ch 33 (82%), Criminal Justice Ch 48 (80%), Reproductive Rights Ch 49 (80%), Veterans Ch 53 (80%), Digital Privacy Ch 10 (78%), Food Safety Ch 39 (78%), Consumer Protection Ch 51 (78%), Childcare Ch 30 (74%), Housing Ch 24 (72%).",
+          "Independent Capture (75%+ IND): Anti-Corruption Ch 4 (88%), Democratic Reform Ch 7 (84%), Veterans Ch 53 (82%), Healthcare Ch 33 (82%), Fiscal Accountability Ch 27 (80%), Digital Privacy Ch 10 (80%), Five-Pillar Law Test Ch 12 (80%), Reclaim Doctrine Ch 1 (78%), National Debt Ch 28 (76%), A Government You Own Ch 56 (76%), Timelines Ch 55 (76%)."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Framework. Chapter 54 is not a policy proposal — it is the platform's targeting audit. Every major political party publishes a platform; none have published, in a single chapter, the named constituencies the platform is built to serve and the named institutions that stand to lose under it, alongside the why. The transparency standard — declaring up front who fights this and why — is structurally novel in U.S. political documents. The chapter classifies, it does not propose; the policies it references live in Chapters 1–52."
+          "Classification: Framework. Chapter 55 is not a policy proposal — it is the platform's targeting audit. Every major political party publishes a platform; none have published, in a single chapter, the named constituencies the platform is built to serve and the named institutions that stand to lose under it, alongside the why. The transparency standard — declaring up front who fights this and why — is structurally novel in U.S. political documents. The chapter classifies, it does not propose; the policies it references live in Chapters 1–54."
         ]
       }
     ]
   },
   {
-    "ch": 54,
+    "ch": 56,
     "oldCh": 53,
     "title": "A Government You Own — Not One That Owns You",
     "sections": [
       {
         "heading": "Intro",
         "paragraphs": [
-          "The Reclaim Initiative exists because something was taken. Not by foreign armies or natural disasters—but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. The purchasing power of your dollar. The ownership of your retirement. The safety of your food. The privacy of your data. The accountability of your representatives. The efficiency of your infrastructure. The strength of your borders. The future your kids were supposed to inherit. Every policy in this platform is an act of reclamation. Not nostalgia—not a return to some imagined golden age—but the forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results. What 54 Chapters Deliver At full 20-year implementation, this platform projects spending from 24% to 15% of GDP—$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment. Healthcare costs cut 30–40% through transparency and competition. $22.4 trillion in unfunded liabilities eliminated through retirement ownership transition and fiscal discipline. A path from $1.9 trillion annual deficit to structural surplus within a two-term presidency. These aren’t campaign promises. They’re engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one.",
+          "The Reclaim Initiative exists because something was taken. Not by foreign armies or natural disasters—but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. The purchasing power of your dollar. The ownership of your retirement. The safety of your food. The privacy of your data. The accountability of your representatives. The efficiency of your infrastructure. The strength of your borders. The future your kids were supposed to inherit. Every policy in this platform is an act of reclamation. Not nostalgia—not a return to some imagined golden age—but the forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results. What 56 Chapters Deliver At full 20-year implementation, this platform projects spending from 24% to 15% of GDP—$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment. Healthcare costs cut 30–40% through transparency and competition. $22.4 trillion in unfunded liabilities eliminated through retirement ownership transition and fiscal discipline. A path from $1.9 trillion annual deficit to structural surplus within a two-term presidency. These aren’t campaign promises. They’re engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one.",
           "The Governing Logic Every policy traces back to seven principles—the Executive Spine: 1.",
           "The Problem: Structural decay through opacity, misaligned incentives, and institutional immunity. 2.",
           "The Principle: Sovereignty in governance, not government in people. Compassion measured by results, not intentions. 3.",
@@ -4819,7 +4857,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Framework. Chapter 55 is the platform's closing manifesto and engineering-target summary. It is not a policy proposal — it is the operating-system thesis statement and the public commitment ledger: 24% to 15% of GDP, 30–40% healthcare cost reduction, $22.4T in unfunded liabilities eliminated, surplus within a single two-term presidency. The novelty is meta: publishing engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every chapter is structurally new for a U.S. political platform. The policies that deliver these targets are scored individually in their respective chapters."
+          "Classification: Framework. Chapter 56 is the platform's closing manifesto and engineering-target summary. It is not a policy proposal — it is the operating-system thesis statement and the public commitment ledger: 24% to 15% of GDP, 30–40% healthcare cost reduction, $22.4T in unfunded liabilities eliminated, surplus within a single two-term presidency. The novelty is meta: publishing engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every chapter is structurally new for a U.S. political platform. The policies that deliver these targets are scored individually in their respective chapters."
         ]
       }
     ]

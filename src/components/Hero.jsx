@@ -20,7 +20,7 @@ const PRINCIPLES = [
 //      as evidence rather than competing with the headline.
 //   3. Operating principles — a numbered, hairline-separated list.
 // Removed (Jul 2026): the bottom trust-signal stat grid (it duplicated the
-// "54 chapters / 65.7%" numbers already shown) and the tiny bottom thesis line
+// "56 chapters / 65.7%" numbers already shown) and the tiny bottom thesis line
 // (the thesis is now the headline subhead).
 export default function Hero() {
   const fav = FAVORABILITY_SUMMARY;
@@ -108,7 +108,7 @@ export default function Hero() {
               color: T.muted,
             }}
           >
-            A complete, self-scored policy framework &mdash; 54 chapters, every
+            A complete, self-scored policy framework &mdash; 56 chapters, every
             tradeoff disclosed, every bill measured against the Five-Pillar Law
             Test.
           </p>
@@ -249,7 +249,7 @@ export default function Hero() {
                 marginTop: 10,
               }}
             >
-              Average favorability across all {fav.totalChapters} chapters
+              Average favorability across the {fav.scoredChapters} scored chapters ({fav.pendingPollChapters} pending poll)
             </div>
           </div>
 

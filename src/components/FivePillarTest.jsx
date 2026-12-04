@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // Five-Pillar Law Test — derived verbatim from Chapter 12.
 // Every federal law, rule, executive order, or regulation must score positive
@@ -10,7 +11,7 @@ import { T } from "../styles/theme.js";
 //
 // `chapters` lists the platform chapters that directly drive each pillar.
 // Chapters appear under multiple pillars when they advance more than one
-// (Ch 28, Ch 31, etc.). Order: most-load-bearing first within each pillar.
+// (Ch 29, Ch 32, etc.). Order: most-load-bearing first within each pillar.
 const PILLARS = [
   {
     n: "01",
@@ -21,12 +22,12 @@ const PILLARS = [
       "Does this expand or contract individual liberty — speech, due process, property rights, freedom from surveillance? Restrictions allowed only with a demonstrable harm prevented and an automatic sunset.",
     chapters: [
       { n: 10, label: "Digital Privacy & Surveillance" },
-      { n: 47, label: "Bodily Sovereignty" },
-      { n: 43, label: "Gun Rights with Responsibility" },
-      { n: 46, label: "Criminal Justice Reform" },
-      { n: 31, label: "Unified Retirement Architecture" },
-      { n: 28, label: "Family Sovereignty" },
-      { n: 50, label: "AI & Automation Accountability" },
+      { n: 49, label: "Bodily Sovereignty" },
+      { n: 45, label: "Gun Rights with Responsibility" },
+      { n: 48, label: "Criminal Justice Reform" },
+      { n: 32, label: "Unified Retirement Architecture" },
+      { n: 29, label: "Family Sovereignty" },
+      { n: 52, label: "AI & Automation Accountability" },
     ],
   },
   {
@@ -37,14 +38,14 @@ const PILLARS = [
     body:
       "Does this raise or lower the after-tax, after-cost-of-living disposable income of the median household? Modeled across five household brackets — low-income, average, family-of-four, professional, top-1–2%.",
     chapters: [
-      { n: 16, label: "Structural Wage Growth" },
-      { n: 25, label: "Tax-Free Necessities & FCT" },
-      { n: 15, label: "Sovereignty Revenue Model" },
-      { n: 22, label: "Seller-Blind Financing" },
-      { n: 23, label: "Housing & Credit Stabilization" },
-      { n: 31, label: "Unified Retirement Architecture" },
-      { n: 28, label: "Single-Income Viability" },
-      { n: 17, label: "Inflation Suppression" },
+      { n: 17, label: "Structural Wage Growth" },
+      { n: 26, label: "Tax-Free Necessities & FCT" },
+      { n: 16, label: "Sovereignty Revenue Model" },
+      { n: 23, label: "Seller-Blind Financing" },
+      { n: 24, label: "Housing & Credit Stabilization" },
+      { n: 32, label: "Unified Retirement Architecture" },
+      { n: 29, label: "Single-Income Viability" },
+      { n: 18, label: "Inflation Suppression" },
     ],
   },
   {
@@ -55,12 +56,12 @@ const PILLARS = [
     body:
       "Does this measurably improve or harm population-level health outcomes? Scored against peer-nation comparators — life expectancy, all-cause mortality, chronic disease incidence, mental-health prevalence, environmental exposure.",
     chapters: [
-      { n: 32, label: "Healthcare Cost Control" },
-      { n: 33, label: "FDA Accountability" },
-      { n: 38, label: "Food Sovereignty & Standards" },
-      { n: 39, label: "Energy & Clean Air" },
-      { n: 49, label: "Consumer Protection" },
-      { n: 51, label: "Veterans' Mental Health" },
+      { n: 33, label: "Healthcare Cost Control" },
+      { n: 34, label: "FDA Accountability" },
+      { n: 39, label: "Food Sovereignty & Standards" },
+      { n: 40, label: "Energy & Clean Air" },
+      { n: 51, label: "Consumer Protection" },
+      { n: 53, label: "Veterans' Mental Health" },
     ],
   },
   {
@@ -76,9 +77,9 @@ const PILLARS = [
       { n: 7, label: "Democratic Reform" },
       { n: 8, label: "Media Accountability" },
       { n: 13, label: "Politician Pay & Isolation" },
-      { n: 19, label: "Federal Reserve Reform" },
-      { n: 26, label: "Legislative Impact Standards" },
-      { n: 48, label: "Qualified Immunity Abolition" },
+      { n: 20, label: "Federal Reserve Reform" },
+      { n: 27, label: "Legislative Impact Standards" },
+      { n: 50, label: "Qualified Immunity Abolition" },
     ],
   },
   {
@@ -90,13 +91,13 @@ const PILLARS = [
       "Does this measurably reduce federal spending, agency headcount, program count, or government's footprint? Adds points for cuts, sunsets, consolidation, and elimination of redundancy. Subtracts points for new permanent appropriations, agency expansion, or duplicative bureaucracy.",
     chapters: [
       { n: 11, label: "Government Efficiency Doctrine" },
-      { n: 14, label: "Path to Surplus" },
-      { n: 27, label: "National Debt & Fiscal Honesty" },
-      { n: 52, label: "Agency Decentralization" },
-      { n: 44, label: "Military Restraint" },
-      { n: 45, label: "Foreign Aid Reform" },
-      { n: 40, label: "Infrastructure That Pays for Itself" },
-      { n: 26, label: "Mandatory Spending Offsets" },
+      { n: 15, label: "Path to Surplus" },
+      { n: 28, label: "National Debt & Fiscal Honesty" },
+      { n: 54, label: "Agency Decentralization" },
+      { n: 46, label: "Military Restraint" },
+      { n: 47, label: "Foreign Aid Reform" },
+      { n: 41, label: "Infrastructure That Pays for Itself" },
+      { n: 27, label: "Mandatory Spending Offsets" },
     ],
   },
 ];
@@ -430,7 +431,7 @@ function ChapterList({ pillar }) {
         {pillar.chapters.map((c) => (
           <li key={`${pillar.n}-${c.n}`}>
             <Link
-              to={`/chapter/${c.n}`}
+              to={chapterPath(c.n)}
               style={{
                 display: "flex",
                 alignItems: "baseline",
@@ -638,7 +639,7 @@ function Footer() {
         </div>
       </div>
       <Link
-        to="/chapter/12"
+        to={chapterPath(12)}
         style={{
           padding: "14px 24px",
           background: T.gold,

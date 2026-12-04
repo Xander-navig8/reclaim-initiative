@@ -9,6 +9,7 @@ import {
   POLICY_STACK,
   SECTION_COPY,
 } from "../data/economy.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 const HORIZONS = ["yr1", "yr5", "yr10", "yr20"];
 const X_LABELS = ["Yr 1", "Yr 5", "Yr 10", "Yr 20"];
@@ -374,7 +375,7 @@ export default function Economy() {
               {
                 title: "Tax Simplification",
                 desc: "FCT replaces the 74,000-page income tax code. Small businesses file one return, not twelve. Compliance costs drop by 60–80%.",
-                ch: 15,
+                ch: 16,
               },
               {
                 title: "$2.1T Regulatory Burden Lifted",
@@ -384,7 +385,7 @@ export default function Economy() {
               {
                 title: "Equal Emergency Credit",
                 desc: "In 2008, big banks got $700B in TARP while small businesses got nothing. Structured stabilization provides equal access to emergency credit.",
-                ch: 21,
+                ch: 22,
               },
               {
                 title: "Wealthier Customer Base",
@@ -408,7 +409,7 @@ export default function Economy() {
                   {d.title}
                   {d.ch && (
                     <Link
-                      to={`/chapter/${d.ch}`}
+                      to={chapterPath(d.ch)}
                       style={{
                         marginLeft: 8,
                         fontFamily: T.fontMono,
@@ -619,7 +620,7 @@ export default function Economy() {
             {ECONOMY_CHAPTERS.map((ch) => (
               <Link
                 key={ch.ch}
-                to={`/chapter/${ch.ch}`}
+                to={chapterPath(ch.ch)}
                 style={{
                   background: T.surface,
                   border: `1px solid ${T.border}`,

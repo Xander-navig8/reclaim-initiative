@@ -63,7 +63,7 @@ export const TRI = [T.red, T.yellow, T.blue];
 
 export const TAGLINE = "Reclaim Our Country.";
 export const SLOGAN = "Reclaim Our Country.";
-// Chapter 54's thesis — retained as a supporting sub-line beneath the primary
+// Chapter 56's thesis — retained as a supporting sub-line beneath the primary
 // tagline (was the primary tagline prior to Jul 2026).
 export const THESIS = "A Government You Own \u2014 Not One That Owns You.";
 export const INITIATIVE_NAME = "THE RECLAIM INITIATIVE";

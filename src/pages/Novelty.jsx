@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { CHAPTERS } from "../data/chapter-content.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // ---------------------------------------------------------------------------
 // Novelty tier system
@@ -569,7 +570,7 @@ function ChapterCard({ item, accent }) {
           Ch {String(item.ch).padStart(2, "0")}
         </div>
         <Link
-          to={`/chapter/${item.ch}`}
+          to={chapterPath(item.ch)}
           style={{
             color: T.text,
             fontWeight: 800,
@@ -641,7 +642,7 @@ function ChapterCard({ item, accent }) {
           {open ? "Show Less" : "Read Full Classification"}
         </button>
         <Link
-          to={`/chapter/${item.ch}`}
+          to={chapterPath(item.ch)}
           style={{
             color: accent,
             fontSize: 12,

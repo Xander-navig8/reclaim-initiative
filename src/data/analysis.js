@@ -233,8 +233,8 @@ export const FISCAL_METRICS = {
     eyebrow: "National Debt — % of GDP",
     headline: "Lib 73 · RCL 66 own the downside. Soc 188 · DEM 163 · CBO 155 keep climbing.",
     intro:
-      "Six platforms on the same axis. Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20. Libertarian reaches 73% via aggressive cuts. Both Democratic and Socialist platforms drive debt past CBO. Per Ch 14, Reclaim's $1.9T deficit closes within a single two-term presidency under midpoint assumptions.",
-    chapter: 14,
+      "Six platforms on the same axis. Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20. Libertarian reaches 73% via aggressive cuts. Both Democratic and Socialist platforms drive debt past CBO. Per Ch 15, Reclaim's $1.9T deficit closes within a single two-term presidency under midpoint assumptions.",
+    chapter: 15,
     baselineLabel: "CBO Baseline",
     series: [
       { year: "Today", cbo: 100, gop: 100, dem: 100, lib: 100, soc: 100, rcl: 100 },
@@ -265,8 +265,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Healthcare Cost — Median Family · Premium + Out-of-Pocket",
     headline: "RCL $16K. M4A/Soc $25K. CBO Status Quo $89K.",
     intro:
-      "Median family healthcare spending today is roughly $26K/yr (KFF 2024). Status-quo trajectory triples it by Year 20. Per Ch 32, Reclaim's insurance profit caps, transparent pricing, Seller-Blind Doctrine, and preventive-care reimbursement parity cut household costs 30–40% at full implementation. M4A/Socialist achieves ~$25K via single-payer cost-shifting (taxes replace premiums). GOP/Lib reduce somewhat via deregulation. DEM modestly expands ACA.",
-    chapter: 32,
+      "Median family healthcare spending today is roughly $26K/yr (KFF 2024). Status-quo trajectory triples it by Year 20. Per Ch 33, Reclaim's insurance profit caps, transparent pricing, Seller-Blind Doctrine, and preventive-care reimbursement parity cut household costs 30–40% at full implementation. M4A/Socialist achieves ~$25K via single-payer cost-shifting (taxes replace premiums). GOP/Lib reduce somewhat via deregulation. DEM modestly expands ACA.",
+    chapter: 33,
     baselineLabel: "Status Quo (CBO/NHE)",
     series: [
       { year: "Today", cbo: 26, gop: 26, dem: 26, lib: 26, soc: 26, rcl: 26 },
@@ -288,7 +288,7 @@ export const FISCAL_METRICS = {
       cbo: "Status Quo $89K",
     },
     note:
-      "Status-quo trajectory: 6.5% CAGR per CMS National Health Expenditure projections. Reclaim trajectory: 30–40% structural cost reduction via Ch 32 + Ch 33 (FDA reform) + Ch 38 (food sovereignty / chronic-disease reduction). Socialist trajectory: M4A shifts spending from premiums to taxes (net household cost lower than CBO but higher than RCL).",
+      "Status-quo trajectory: 6.5% CAGR per CMS National Health Expenditure projections. Reclaim trajectory: 30–40% structural cost reduction via Ch 33 + Ch 34 (FDA reform) + Ch 39 (food sovereignty / chronic-disease reduction). Socialist trajectory: M4A shifts spending from premiums to taxes (net household cost lower than CBO but higher than RCL).",
   },
   wages: {
     key: "wages",
@@ -297,8 +297,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Real Wage Growth — Cumulative % vs Today",
     headline: "RCL +120%. Lib +55%. DEM +46%. GOP +38%. Soc +32%. CBO +24%.",
     intro:
-      "Real median wages have grown ~0.5%/yr over the past four decades under the status quo. Per Ch 16, the Workforce Excellence Score, criminal wage-theft enforcement, antitrust against labor cartels, portable benefits, and tax-free profit sharing restore structural wage growth to 4–5%/yr — compounding to roughly +120% real growth over 20 years. Libertarian deregulation accelerates productivity but lacks the cost-of-living reforms that protect real wages. Socialist trajectory front-loads then stalls as welfare expansion suppresses labor-market dynamism.",
-    chapter: 16,
+      "Real median wages have grown ~0.5%/yr over the past four decades under the status quo. Per Ch 17, the Workforce Excellence Score, criminal wage-theft enforcement, antitrust against labor cartels, portable benefits, and tax-free profit sharing restore structural wage growth to 4–5%/yr — compounding to roughly +120% real growth over 20 years. Libertarian deregulation accelerates productivity but lacks the cost-of-living reforms that protect real wages. Socialist trajectory front-loads then stalls as welfare expansion suppresses labor-market dynamism.",
+    chapter: 17,
     baselineLabel: "Status Quo (CBO/BLS)",
     series: [
       { year: "Today", cbo: 0,  gop: 0,  dem: 0,  lib: 0,  soc: 0,  rcl: 0   },
@@ -320,7 +320,7 @@ export const FISCAL_METRICS = {
       cbo: "Status Quo +24%",
     },
     note:
-      "Status-quo trajectory: BLS real-wage trend, 0.5–1.5%/yr. Reclaim trajectory: Ch 16 wage architecture + Ch 22 (Seller-Blind Financing reduces cost of living) + Ch 25 (FCT eliminates tax on necessities). Other platforms derived from SHOWDOWN Real Wage Growth annualized rates per horizon.",
+      "Status-quo trajectory: BLS real-wage trend, 0.5–1.5%/yr. Reclaim trajectory: Ch 17 wage architecture + Ch 23 (Seller-Blind Financing reduces cost of living) + Ch 26 (FCT eliminates tax on necessities). Other platforms derived from SHOWDOWN Real Wage Growth annualized rates per horizon.",
   },
   inflation: {
     key: "inflation",
@@ -329,8 +329,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Inflation — Year-over-Year CPI",
     headline: "Lib 1.5%. RCL 1.0%. CBO 2.5%. Soc 3.0%+.",
     intro:
-      "CBO long-run inflation assumption is 2.3–2.5% under stable Fed targeting. Per Ch 17 (Inflation Suppression) and Ch 25 (FCT removes necessities from the tax base), Reclaim's structural inflation falls below 2% as housing supply expands (Ch 23), energy costs decline (Ch 39), and the FCT survival-tier zero-rates the bottom-of-CPI items. Libertarian deregulation also reduces cost-of-living inflation. Socialist trajectory shows transient price-control distortion and supply suppression. GOP/DEM remain near baseline.",
-    chapter: 17,
+      "CBO long-run inflation assumption is 2.3–2.5% under stable Fed targeting. Per Ch 18 (Inflation Suppression) and Ch 26 (FCT removes necessities from the tax base), Reclaim's structural inflation falls below 2% as housing supply expands (Ch 24), energy costs decline (Ch 40), and the FCT survival-tier zero-rates the bottom-of-CPI items. Libertarian deregulation also reduces cost-of-living inflation. Socialist trajectory shows transient price-control distortion and supply suppression. GOP/DEM remain near baseline.",
+    chapter: 18,
     baselineLabel: "Status Quo (CBO)",
     series: [
       { year: "Today", cbo: 3.0, gop: 3.0, dem: 3.0, lib: 3.0, soc: 3.0, rcl: 3.0 },
@@ -361,8 +361,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Housing Affordability — Price-to-Income Multiple",
     headline: "Lib 3.3x · RCL 3.5x return to historical norm. CBO 6.5x · DEM 5.5x stay broken.",
     intro:
-      "U.S. median home price is roughly 5.5x median household income today — historically high. Per Ch 23 (Housing & Credit Stabilization), Reclaim's cost-anchored appraisals, total-cost disclosure, and Seller-Blind financing return the multiple to the 3.0–3.5x range that defined the 1960s–1990s norm. Libertarian zoning deregulation gets there via supply alone. Socialist rent controls plus public construction partially help. GOP/DEM make marginal progress.",
-    chapter: 23,
+      "U.S. median home price is roughly 5.5x median household income today — historically high. Per Ch 24 (Housing & Credit Stabilization), Reclaim's cost-anchored appraisals, total-cost disclosure, and Seller-Blind financing return the multiple to the 3.0–3.5x range that defined the 1960s–1990s norm. Libertarian zoning deregulation gets there via supply alone. Socialist rent controls plus public construction partially help. GOP/DEM make marginal progress.",
+    chapter: 24,
     baselineLabel: "Status Quo (Census/HUD)",
     series: [
       { year: "Today", cbo: 5.5, gop: 5.5, dem: 5.5, lib: 5.5, soc: 5.5, rcl: 5.5 },
@@ -384,7 +384,7 @@ export const FISCAL_METRICS = {
       cbo: "Status Quo 6.5x",
     },
     note:
-      "Affordability multiple = median single-family home price ÷ median household income. Historical U.S. norm (1960s–1990s): 2.8–3.5x. Reclaim returns to that band via Ch 22 (Seller-Blind Financing) + Ch 23 (Housing & Credit Stabilization). Libertarian achieves comparable affordability through zoning deregulation alone.",
+      "Affordability multiple = median single-family home price ÷ median household income. Historical U.S. norm (1960s–1990s): 2.8–3.5x. Reclaim returns to that band via Ch 23 (Seller-Blind Financing) + Ch 24 (Housing & Credit Stabilization). Libertarian achieves comparable affordability through zoning deregulation alone.",
   },
   col: {
     key: "col",
@@ -393,8 +393,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Overall Cost of Living — Composite Index (Today = 100)",
     headline: "RCL 47. Lib 73. DEM 83. GOP 87. CBO 124.",
     intro:
-      "A composite index tracking total household cost burden — housing, healthcare, food, energy, transport, and taxes — normalized to 100 at today's baseline. Status quo drifts to 124 as structural inflation compounds. Reclaim's structural reforms across Ch 17 (Inflation Suppression), Ch 22 (Seller-Blind Financing), Ch 23 (Housing), Ch 25 (FCT survival deduction), Ch 32 (Healthcare), and Ch 39 (Energy) drive the composite to 47 by Year 20 — a 53% reduction in real cost burden.",
-    chapter: 17,
+      "A composite index tracking total household cost burden — housing, healthcare, food, energy, transport, and taxes — normalized to 100 at today's baseline. Status quo drifts to 124 as structural inflation compounds. Reclaim's structural reforms across Ch 18 (Inflation Suppression), Ch 23 (Seller-Blind Financing), Ch 24 (Housing), Ch 26 (FCT survival deduction), Ch 33 (Healthcare), and Ch 40 (Energy) drive the composite to 47 by Year 20 — a 53% reduction in real cost burden.",
+    chapter: 18,
     baselineLabel: "Status Quo (CBO/BLS)",
     series: [
       { year: "Today", cbo: 100, gop: 100, dem: 100, lib: 100, soc: 100, rcl: 100 },
@@ -425,8 +425,8 @@ export const FISCAL_METRICS = {
     eyebrow: "Employment Rate — % of Labor Force Employed",
     headline: "RCL 97.0%. Lib 96.8%. GOP 96.4%. DEM 96.2%. CBO 95.5%. Soc 94.2%.",
     intro:
-      "AI and automation are projected to displace 30–40% of current job tasks by 2045. Under the status quo, no structural mechanism exists to convert displaced workers into new roles — unemployment drifts sideways while underemployment rises. Reclaim's Ch 50 (33% Labor Reinvestment Rule) forces companies that automate to reinvest one-third of labor savings into workforce transition, retraining, and new-role creation. Combined with Ch 16 (portable benefits and the Benefits Transition Bridge), Ch 30 (fiduciary duty to employees first), Ch 20 (workforce utilization rules that disqualify automation-displacement from tariff reinvestment), and structural demand from 130 million new SRA capital owners, the platform creates net job growth despite accelerating automation — reaching 97.0% employment by Year 20.",
-    chapter: 50,
+      "AI and automation are projected to displace 30–40% of current job tasks by 2045. Under the status quo, no structural mechanism exists to convert displaced workers into new roles — unemployment drifts sideways while underemployment rises. Reclaim's Ch 52 (33% Labor Reinvestment Rule) forces companies that automate to reinvest one-third of labor savings into workforce transition, retraining, and new-role creation. Combined with Ch 17 (portable benefits and the Benefits Transition Bridge), Ch 31 (fiduciary duty to employees first), Ch 21 (workforce utilization rules that disqualify automation-displacement from tariff reinvestment), and structural demand from 130 million new SRA capital owners, the platform creates net job growth despite accelerating automation — reaching 97.0% employment by Year 20.",
+    chapter: 52,
     baselineLabel: "Status Quo (BLS)",
     series: [
       { year: "Today", cbo: 95.5, gop: 95.7, dem: 95.6, lib: 95.4, soc: 95.2, rcl: 95.8 },
@@ -448,7 +448,7 @@ export const FISCAL_METRICS = {
       soc: "Socialist 94.2%",
     },
     note:
-      "Employment rate = 100 − unemployment rate. Values derived from SHOWDOWN unemployment metric (inverted). Reclaim trajectory driven by Ch 50 (33% Labor Reinvestment Rule), Ch 16 (workforce transition infrastructure), Ch 30 (employee-first fiduciary duty), Ch 20 (automation-displacement disqualification), and structural demand from SRA capital injection + tax simplification.",
+      "Employment rate = 100 − unemployment rate. Values derived from SHOWDOWN unemployment metric (inverted). Reclaim trajectory driven by Ch 52 (33% Labor Reinvestment Rule), Ch 17 (workforce transition infrastructure), Ch 31 (employee-first fiduciary duty), Ch 21 (automation-displacement disqualification), and structural demand from SRA capital injection + tax simplification.",
   },
   trust: {
     key: "trust",
@@ -457,7 +457,7 @@ export const FISCAL_METRICS = {
     eyebrow: "Trust in Government — % Who Trust Federal Government",
     headline: "RCL 52%. GOP 28%. DEM 27%. Soc 27%. Lib 26%. CBO 15%.",
     intro:
-      "Public trust in the federal government has collapsed from 77% in 1964 to roughly 20% today — the lowest sustained level in American history. No mainstream platform addresses the structural causes: unaccountable officials, opaque spending, rigged elections, and zero consequences for institutional failure. Reclaim creates a constitutional fourth branch of government — the Population Branch (Ch 5) — giving citizens direct authority to propose legislation and veto enacted bills with a 60% supermajority. Combined with radical transparency (Ch 4), abolished qualified immunity (Ch 48), term limits and gerrymandering elimination (Ch 7), and the Five-Pillar Law Test requiring every statute to demonstrably benefit citizens (Ch 12), the platform projects trust rising from 20% to 52% by Year 20 — the highest level since the 1970s.",
+      "Public trust in the federal government has collapsed from 77% in 1964 to roughly 20% today — the lowest sustained level in American history. No mainstream platform addresses the structural causes: unaccountable officials, opaque spending, rigged elections, and zero consequences for institutional failure. Reclaim creates a constitutional fourth branch of government — the Population Branch (Ch 5) — giving citizens direct authority to propose legislation and veto enacted bills with a 60% supermajority. Combined with radical transparency (Ch 4), abolished qualified immunity (Ch 50), term limits and gerrymandering elimination (Ch 7), and the Five-Pillar Law Test requiring every statute to demonstrably benefit citizens (Ch 12), the platform projects trust rising from 20% to 52% by Year 20 — the highest level since the 1970s.",
     chapter: 5,
     baselineLabel: "Status Quo (Gallup/Pew)",
     series: [
@@ -480,7 +480,7 @@ export const FISCAL_METRICS = {
       cbo: "Status Quo 15%",
     },
     note:
-      "Trust measured as % of citizens who trust the federal government to do what is right 'most of the time' or 'just about always' — Gallup/Pew longitudinal methodology. Values from SHOWDOWN 'Trust in Government' metric. Reclaim trajectory driven by the Population Branch (Ch 5), Anti-Corruption & Radical Transparency (Ch 4), Democratic Reform (Ch 7), Five-Pillar Law Test (Ch 12), and Qualified Immunity Abolition (Ch 48).",
+      "Trust measured as % of citizens who trust the federal government to do what is right 'most of the time' or 'just about always' — Gallup/Pew longitudinal methodology. Values from SHOWDOWN 'Trust in Government' metric. Reclaim trajectory driven by the Population Branch (Ch 5), Anti-Corruption & Radical Transparency (Ch 4), Democratic Reform (Ch 7), Five-Pillar Law Test (Ch 12), and Qualified Immunity Abolition (Ch 50).",
   },
   taxation: {
     key: "taxation",
@@ -490,7 +490,7 @@ export const FISCAL_METRICS = {
     headline: "RCL 10%. Lib 10%. GOP 15%. DEM 20%. CBO 22%. Soc 30%.",
     intro:
       "The current federal income tax code is 75,000+ pages. Americans spend $400 billion per year just complying with it. Businesses deduct every necessary expense before paying tax — individuals don't. The Reclaim Initiative fixes both sides: the Survival Deduction ($28–57K) lets individuals write off the cost of staying alive the same way businesses write off operating costs. The Federal Consumption Tax replaces complexity with a one-page tiered system (0% on necessities, 9% standard, 18–25% vice, 25% luxury). For businesses, regulatory compliance costs drop by $630–840B through Ch 9 streamlining, and small businesses under $25M retain full interest deductibility. The effective personal income tax rate drops from 22% to 10% by Year 20 — while total federal revenue increases.",
-    chapter: 15,
+    chapter: 16,
     baselineLabel: "Status Quo (CBO/IRS)",
     series: [
       { year: "Today", cbo: 22, gop: 21, dem: 22, lib: 18, soc: 24, rcl: 20 },
@@ -512,7 +512,7 @@ export const FISCAL_METRICS = {
       soc: "Socialist 30%",
     },
     note:
-      "Effective income tax rate for median-income households. Values from SHOWDOWN 'Income Tax Rate' metric. Reclaim trajectory driven by the Survival Deduction (Ch 15), Federal Consumption Tax replacing income tax complexity (Ch 25), Sovereign Wealth Fund revenue reducing tax dependence (Ch 15), and regulatory compliance cost savings (Ch 9). Lower rates paired with higher total revenue through consumption tax, tariff revenue, and tax gap closure.",
+      "Effective income tax rate for median-income households. Values from SHOWDOWN 'Income Tax Rate' metric. Reclaim trajectory driven by the Survival Deduction (Ch 16), Federal Consumption Tax replacing income tax complexity (Ch 26), Sovereign Wealth Fund revenue reducing tax dependence (Ch 16), and regulatory compliance cost savings (Ch 9). Lower rates paired with higher total revenue through consumption tax, tariff revenue, and tax gap closure.",
   },
 };
 

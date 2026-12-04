@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T, TRI } from "../styles/theme.js";
 import { RECLAMATIONS, EXECUTIVE_SPINE } from "../data/reclamations.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 const accentFor = (i) => TRI[i % TRI.length];
 
@@ -275,7 +276,7 @@ function ReclamationCard({ reclamation, accent }) {
 function ChapterPill({ ch, accent }) {
   return (
     <Link
-      to={`/chapter/${ch}`}
+      to={chapterPath(ch)}
       style={{
         display: "inline-block",
         padding: "3px 9px",

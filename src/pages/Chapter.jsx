@@ -1,11 +1,16 @@
 import React, { useMemo } from "react";
-import { Link, useParams, useNavigate } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { T, TRI } from "../styles/theme.js";
 import {
   getChapter,
   getAdjacentChapters,
 } from "../data/chapter-content.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
+import {
+  chapterPath,
+  resolveChapterParam,
+  TOTAL_CHAPTERS,
+} from "../data/chapter-slugs.js";
 import TriBand from "../components/TriBand.jsx";
 
 // Map a chapter number to its parent Part for breadcrumb display.
@@ -27,8 +32,11 @@ function findSummary(chNum) {
 
 export default function Chapter() {
   const { ch } = useParams();
-  const navigate = useNavigate();
-  const chNum = parseInt(ch, 10);
+  // Canonical URL is /chapter/<slug>. Legacy numeric URLs (/chapter/N, N = 1..54)
+  // keep their pre-December-2026 meaning and are redirected to the slug of the
+  // chapter that had that number (Task 0, step 0h, option R1).
+  const resolved = useMemo(() => resolveChapterParam(ch), [ch]);
+  const chNum = resolved.kind === "chapter" ? resolved.ch : NaN;
 
   const chapter = useMemo(() => getChapter(chNum), [chNum]);
   const { prev, next } = useMemo(
@@ -37,6 +45,9 @@ export default function Chapter() {
   );
   const part = useMemo(() => findPart(chNum), [chNum]);
   const summary = useMemo(() => findSummary(chNum), [chNum]);
+
+  if (resolved.kind === "redirect") return <Navigate to={resolved.to} replace />;
+  if (resolved.kind === "index") return <Navigate to="/platform" replace />;
 
   if (!chapter) {
     return (
@@ -65,8 +76,8 @@ export default function Chapter() {
             Chapter {ch} doesn't exist.
           </h1>
           <p style={{ color: T.textDim, marginBottom: 32 }}>
-            The platform has 54 chapters, numbered 1 through 54. Try the
-            platform index instead.
+            The platform has {TOTAL_CHAPTERS} chapters, numbered 1 through{" "}
+            {TOTAL_CHAPTERS}. Try the platform index instead.
           </p>
           <Link
             to="/platform"
@@ -88,6 +99,7 @@ export default function Chapter() {
   const accent = TRI[(chNum - 1) % TRI.length];
   const isNew = chapter.isNew === true;
   const isReanchored = chapter.isReanchored === true;
+  const isPendingPoll = summary?.pendingPoll === true || chapter.pending === true;
 
   return (
     <main style={{ background: T.bg, color: T.text, paddingTop: 80 }}>
@@ -103,6 +115,7 @@ export default function Chapter() {
           accent={accent}
           isNew={isNew}
           isReanchored={isReanchored}
+          isPendingPoll={isPendingPoll}
         />
 
         {summary?.body && (
@@ -186,7 +199,7 @@ function Breadcrumb({ part }) {
   );
 }
 
-function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored }) {
+function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored, isPendingPoll }) {
   return (
     <header className="chapter-header" style={{ marginBottom: 24 }}>
       <div
@@ -257,6 +270,24 @@ function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored }) {
             }}
           >
             Re-Anchored
+          </span>
+        )}
+        {isPendingPoll && (
+          <span
+            title="Favorability has not been polled for this chapter. It is excluded from every average, ranking and tier count."
+            style={{
+              fontFamily: T.fontMono,
+              fontSize: 11,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+              fontWeight: 800,
+              padding: "4px 10px",
+              borderRadius: 999,
+              border: `1px solid ${T.muted}`,
+              color: T.muted,
+            }}
+          >
+            Pending poll
           </span>
         )}
       </div>
@@ -398,7 +429,7 @@ function Pagination({ prev, next, accent }) {
     >
       {prev ? (
         <ChapterLink
-          to={`/chapter/${prev.ch}`}
+          to={chapterPath(prev.ch)}
           eyebrow="← Previous"
           ch={prev.ch}
           title={prev.title}
@@ -409,7 +440,7 @@ function Pagination({ prev, next, accent }) {
       )}
       {next ? (
         <ChapterLink
-          to={`/chapter/${next.ch}`}
+          to={chapterPath(next.ch)}
           eyebrow="Next →"
           ch={next.ch}
           title={next.title}
@@ -445,7 +476,7 @@ function Pagination({ prev, next, accent }) {
           e.currentTarget.style.borderColor = T.border;
         }}
       >
-        ← Back to the 54-Chapter Platform
+        ← Back to the {TOTAL_CHAPTERS}-Chapter Platform
       </Link>
     </nav>
   );

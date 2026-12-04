@@ -68,7 +68,7 @@ export default function Footer() {
                 maxWidth: 360,
               }}
             >
-              The Reclaim Initiative · 54 Chapters · 9 Parts · 12 Reclamations.
+              The Reclaim Initiative · 56 Chapters · 9 Parts · 12 Reclamations.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ export default function Footer() {
             links={[
               ["The Five-Pillar Law Test", "/five-pillar-test"],
               ["The Twelve Reclamations", "/reclamations"],
-              ["Complete Platform · All 54 Chapters", "/platform"],
+              ["Complete Platform · All 56 Chapters", "/platform"],
               ["IX. Implementation & Reality", "/implementation"],
             ]}
           />

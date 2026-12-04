@@ -287,7 +287,7 @@ function MenuOverlay({ open, onClose, location, onLinkClick }) {
               color: T.muted,
             }}
           >
-            — The Reclaim Initiative · 54 Chapters · 12 Reclamations
+            — The Reclaim Initiative · 56 Chapters · 12 Reclamations
           </div>
         </div>
       </div>

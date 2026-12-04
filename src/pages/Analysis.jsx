@@ -1150,7 +1150,7 @@ export function FiscalSection() {
           title="National debt falls from 100%+ to 55–78% of GDP. Surplus territory by Year 6–10 (midpoint)."
           intro={
             <LinkifyChapters
-              text="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 14, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20. Toggle the chart below to see how the same divergence shows up in healthcare costs, wages, inflation, and housing affordability."
+              text="Reclaim crosses below today's 100% baseline by Year 5 and reaches 66% by Year 20 while the CBO baseline crosses 155%. Per Ch 15, the $1.9T deficit closes within a single two-term presidency under midpoint assumptions; surplus reaches roughly $700B by Year 20. Toggle the chart below to see how the same divergence shows up in healthcare costs, wages, inflation, and housing affordability."
               accent={T.gold}
             />
           }
@@ -1661,17 +1661,17 @@ function SRASection() {
               >
                 Driven by{" "}
                 <LinkifyChapters
-                  text="Ch 31 SRA"
+                  text="Ch 32 SRA"
                   accent={T.gold}
                 />: $1.42T/yr structural market injection, $40T cumulative
                 in markets by Year 20. Corporate revenue from wage-driven
                 consumption (
-                <LinkifyChapters text="Ch 16" accent={T.gold} />,{" "}
-                <LinkifyChapters text="Ch 30" accent={T.gold} />), energy
+                <LinkifyChapters text="Ch 17" accent={T.gold} />,{" "}
+                <LinkifyChapters text="Ch 31" accent={T.gold} />), energy
                 investment (
-                <LinkifyChapters text="Ch 39" accent={T.gold} />), and
+                <LinkifyChapters text="Ch 40" accent={T.gold} />), and
                 consumption growth (
-                <LinkifyChapters text="Ch 25" accent={T.gold} />) reinforce
+                <LinkifyChapters text="Ch 26" accent={T.gold} />) reinforce
                 the curve.
               </p>
             </div>
@@ -2404,7 +2404,7 @@ function Methodology() {
               letterSpacing: "0.06em",
             }}
           >
-            See the 54-chapter platform →
+            See the 56-chapter platform →
           </Link>
         </div>
       </div>
