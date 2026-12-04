@@ -511,7 +511,7 @@ export default function Economy() {
           >
             <StatCallout value="$1.42T/yr" label="Locked-in annual equity demand" />
             <StatCallout value="59.5" label="Earliest tax-free withdrawal age" />
-            <StatCallout value="$2.8T" label="SWF countercyclical buyer · Yr 20" />
+            <StatCallout value="$0.7T" label="SWF countercyclical buyer · Yr 20 (2026 $, estimate)" />
           </div>
         </div>
       </section>
