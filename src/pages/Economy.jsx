@@ -431,10 +431,15 @@ export default function Economy() {
                     <Link
                       to={chapterPath(d.ch)}
                       style={{
-                        marginLeft: 8,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        minHeight: 44,
+                        minWidth: 44,
+                        marginLeft: 4,
+                        padding: "0 8px",
                         fontFamily: T.fontMono,
                         fontSize: 12,
-                        color: T.muted,
+                        color: T.textDim,
                         textDecoration: "none",
                       }}
                     >
