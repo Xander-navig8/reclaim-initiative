@@ -15,6 +15,7 @@ import {
   PART_AVERAGE,
 } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -547,7 +548,7 @@ function WhyTheyFight() {
                   lineHeight: 1.4,
                 }}
               >
-                {f.l}
+                <MarkerText text={f.l} />
               </div>
               <p
                 style={{
@@ -945,7 +946,7 @@ function DeliversSection() {
                   lineHeight: 1.4,
                 }}
               >
-                {d.l}
+                <MarkerText text={d.l} />
               </div>
               <p
                 style={{

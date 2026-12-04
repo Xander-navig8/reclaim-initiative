@@ -14,6 +14,7 @@ import {
 } from "../data/favorability.js";
 import { HELPS, THREATS } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
 
 // Tier → color (red/yellow/blue/grey) mapped to the platform's tri-color palette.
@@ -1879,7 +1880,7 @@ function CPCell({ color, label, body }) {
         {label}
       </div>
       <div style={{ color: T.textDim, fontSize: 13, lineHeight: 1.6 }}>
-        {body}
+        <MarkerText text={body} />
       </div>
     </div>
   );

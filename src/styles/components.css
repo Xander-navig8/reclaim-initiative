@@ -1879,3 +1879,133 @@ textarea.field {
 .topbar-link.is-active {
   color: var(--accent);
 }
+
+/* ── Analysis: segmented metric tabs + six-platform table ───────────────── */
+.seg-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.seg-tab {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.seg-tab:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+.seg-tab.is-selected {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: var(--surface-2);
+}
+
+.showdown {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.showdown-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  /* edge shadows that fade as the content reaches each side */
+  background:
+    linear-gradient(90deg, var(--surface) 30%, rgba(19, 28, 46, 0)) left / 40px 100% no-repeat local,
+    linear-gradient(270deg, var(--surface) 30%, rgba(19, 28, 46, 0)) right / 40px 100% no-repeat local,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) left / 18px 100% no-repeat scroll,
+    linear-gradient(270deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) right / 18px 100% no-repeat scroll;
+}
+.showdown-table {
+  min-width: 840px;
+}
+.showdown-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.6fr) repeat(6, minmax(96px, 1fr));
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+.showdown-row:last-child {
+  border-bottom: 0;
+}
+.showdown-row:not(.showdown-head):hover,
+.showdown-row:not(.showdown-head):focus-within {
+  background: var(--surface-2);
+}
+.showdown-head {
+  background: var(--bg-2);
+}
+/* Opaque tints so sticky columns do not show scrolled cells through them. */
+.showdown-cell.is-winner {
+  background: color-mix(in srgb, var(--tier-green) 12%, var(--surface));
+}
+.showdown-cell.is-reclaim.is-winner {
+  background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+}
+.showdown-cell {
+  padding: 12px 16px;
+  min-width: 0;
+}
+.showdown-cell.is-metric {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--border);
+}
+.showdown-head .showdown-cell.is-metric {
+  background: var(--bg-2);
+}
+.showdown-row:not(.showdown-head):hover .showdown-cell.is-metric,
+.showdown-row:not(.showdown-head):focus-within .showdown-cell.is-metric {
+  background: var(--surface-2);
+}
+@media (max-width: 768px) {
+  /* Metric column pinned left, Reclaim pinned right: both visible by default,
+     the other platforms scroll between them. A chevron cues the scroll. */
+  .showdown-row {
+    grid-template-columns: 140px repeat(6, minmax(96px, 1fr));
+  }
+  .showdown-cell.is-reclaim {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: -1px 0 0 var(--border);
+  }
+  .showdown-cell.is-reclaim.is-winner {
+    background: color-mix(in srgb, var(--gold) 12%, var(--surface));
+  }
+  .showdown-head .showdown-cell.is-reclaim {
+    background: var(--bg-2);
+  }
+  .showdown::after {
+    content: "\\2192";
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gold);
+    pointer-events: none;
+    animation: showdown-cue 1.6s ease-in-out infinite;
+  }
+  @keyframes showdown-cue {
+    0%, 100% { transform: translateX(0); opacity: 0.7; }
+    50% { transform: translateX(4px); opacity: 1; }
+  }
+}

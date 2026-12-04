@@ -61,8 +61,8 @@ export function BarGroup({
             top: zeroY,
             left: 0,
             right: 0,
-            height: 1,
-            background: "rgba(255,255,255,0.12)",
+            height: 2,
+            background: "rgba(255,255,255,0.28)",
             zIndex: 1,
           }}
         >

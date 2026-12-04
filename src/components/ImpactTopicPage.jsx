@@ -5,6 +5,7 @@ import PageBreadcrumb from "./PageBreadcrumb.jsx";
 import { PLATFORMS, FISCAL_METRICS, FISCAL_PLATFORMS } from "../data/analysis.js";
 import { LineSeries, ChartLegend } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
 
 export default function ImpactTopicPage({
@@ -260,7 +261,7 @@ export default function ImpactTopicPage({
                 <div
                   style={{ fontSize: 13, color: T.textDim, lineHeight: 1.5 }}
                 >
-                  {c.desc}
+                  <MarkerText text={c.desc} />
                 </div>
               </Link>
             ))}

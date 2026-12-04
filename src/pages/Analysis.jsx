@@ -772,29 +772,39 @@ function YearTabs({ active, onChange }) {
 }
 
 function MetricTabs({ metrics, active, onChange }) {
+  const refs = React.useRef([]);
+  const onKeyDown = (e, idx) => {
+    let next = null;
+    if (e.key === "ArrowRight") next = (idx + 1) % metrics.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + metrics.length) % metrics.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = metrics.length - 1;
+    if (next == null) return;
+    e.preventDefault();
+    onChange(metrics[next].key);
+    const el = refs.current[next];
+    if (el) el.focus();
+  };
   return (
-    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-      {metrics.map((m) => (
-        <button
-          key={m.key}
-          onClick={() => onChange(m.key)}
-          style={{
-            padding: "8px 14px",
-            background: active === m.key ? T.surface2 : "transparent",
-            color: active === m.key ? T.gold : T.muted,
-            border: `1px solid ${
-              active === m.key ? T.gold : T.border
-            }`,
-            borderRadius: 4,
-            fontSize: 12,
-            fontWeight: 700,
-            cursor: "pointer",
-            transition: "all 0.2s",
-          }}
-        >
-          {m.label}
-        </button>
-      ))}
+    <div role="tablist" aria-label="Metric" className="seg-tabs">
+      {metrics.map((m, i) => {
+        const selected = active === m.key;
+        return (
+          <button
+            key={m.key}
+            ref={(el) => (refs.current[i] = el)}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
+            className={`seg-tab${selected ? " is-selected" : ""}`}
+            onClick={() => onChange(m.key)}
+            onKeyDown={(e) => onKeyDown(e, i)}
+          >
+            {m.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -820,7 +830,7 @@ function ReclaimDelta({ metric }) {
         style={{
           fontSize: 22,
           fontWeight: 900,
-          color: positive ? T.sage : T.crimsonHi,
+          color: positive ? T.gold : T.redText,
         }}
       >
         {delta > 0 ? "+" : ""}
@@ -851,109 +861,80 @@ function findWinnerIdx(values, invert) {
 }
 
 function ShowdownTable({ block }) {
+  // Winner cells: green (the section intro says "GREEN = WINNER"); the Reclaim
+  // column is always gold, winner or not.
+  const WIN = T.tierGreen;
   return (
-    <div
-      style={{
-        background: T.surface,
-        border: `1px solid ${T.border}`,
-        borderRadius: 8,
-        overflow: "hidden",
-        overflowX: "auto",
-      }}
-    >
-      <div style={{ minWidth: 840 }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.6fr repeat(6, 1fr)",
-            background: T.bg2,
-            borderBottom: `1px solid ${T.border}`,
-          }}
-        >
-          {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
-            <div
-              key={i}
-              style={{
-                padding: "14px 16px",
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                fontWeight: 800,
-                color: i === 6 ? T.gold : T.muted,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                textAlign: i === 0 ? "left" : "right",
-              }}
-            >
-              {h}
-            </div>
-          ))}
-        </div>
-        {block.metrics.map((m, ri) => {
-          const winIdx = findWinnerIdx(m.values, m.invert);
-          return (
-            <div
-              key={ri}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1.6fr repeat(6, 1fr)",
-                borderBottom:
-                  ri < block.metrics.length - 1
-                    ? `1px solid ${T.border}`
-                    : "none",
-              }}
-            >
+    <div className="showdown">
+      <div className="showdown-scroll">
+        <div className="showdown-table" role="table" aria-label={block.title || "Six-platform comparison"}>
+          <div className="showdown-row showdown-head" role="row">
+            {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
               <div
+                key={i}
+                role="columnheader"
+                className={`showdown-cell${i === 0 ? " is-metric" : ""}${i === 6 ? " is-reclaim" : ""}`}
                 style={{
-                  padding: "12px 16px",
-                  fontSize: 13,
-                  color: T.text,
-                  fontWeight: 700,
+                  fontFamily: T.fontMono,
+                  fontSize: 12,
+                  fontWeight: 800,
+                  color: i === 6 ? T.gold : T.muted,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  textAlign: i === 0 ? "left" : "right",
                 }}
               >
-                {m.label}
-                {m.unit && (
-                  <span
-                    style={{
-                      marginLeft: 8,
-                      color: T.muted,
-                      fontFamily: T.fontMono,
-                      fontSize: 12,
-                      fontWeight: 600,
-                    }}
-                  >
-                    ({m.unit})
-                  </span>
-                )}
+                {h}
               </div>
-              {m.values.map((v, ci) => {
-                const isWinner = ci === winIdx;
-                const isReclaim = ci === 5;
-                return (
-                  <div
-                    key={ci}
-                    style={{
-                      padding: "12px 16px",
-                      fontFamily: T.fontMono,
-                      fontSize: 13,
-                      fontWeight: isReclaim || isWinner ? 900 : 600,
-                      color: isWinner
-                        ? T.sage
-                        : isReclaim
-                        ? T.gold
-                        : T.textDim,
-                      textAlign: "right",
-                      background: isWinner
-                        ? "rgba(137,166,115,0.08)"
-                        : "transparent",
-                    }}
-                  >
-                    {fmtShowdownValue(v, m.unit)}
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+            ))}
+          </div>
+          {block.metrics.map((m, ri) => {
+            const winIdx = findWinnerIdx(m.values, m.invert);
+            return (
+              <div key={ri} className="showdown-row" role="row">
+                <div
+                  role="rowheader"
+                  className="showdown-cell is-metric"
+                  style={{ fontSize: 13, color: T.text, fontWeight: 700 }}
+                >
+                  {m.label}
+                  {m.unit && (
+                    <span
+                      style={{
+                        marginLeft: 8,
+                        color: T.muted,
+                        fontFamily: T.fontMono,
+                        fontSize: 12,
+                        fontWeight: 600,
+                      }}
+                    >
+                      ({m.unit})
+                    </span>
+                  )}
+                </div>
+                {m.values.map((v, ci) => {
+                  const isWinner = ci === winIdx;
+                  const isReclaim = ci === 5;
+                  return (
+                    <div
+                      key={ci}
+                      role="cell"
+                      className={`showdown-cell data${isReclaim ? " is-reclaim" : ""}${isWinner ? " is-winner" : ""}`}
+                      style={{
+                        fontSize: 13,
+                        fontWeight: isReclaim || isWinner ? 900 : 600,
+                        color: isReclaim ? T.gold : isWinner ? WIN : T.textDim,
+                        textAlign: "right",
+                      }}
+                    >
+                      {fmtShowdownValue(v, m.unit)}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -2018,7 +1999,7 @@ function HouseholdView({ h }) {
               },
               {
                 label: "RECLAIM",
-                color: T.sage,
+                color: T.gold,
                 values: h.discretionary.rcl,
                 highlight: true,
               },
@@ -2030,7 +2011,7 @@ function HouseholdView({ h }) {
           <ChartLegend
             series={[
               { label: "Status Quo", color: T.muted, dashed: true },
-              { label: "RECLAIM", color: T.sage, highlight: true },
+              { label: "RECLAIM", color: T.gold, highlight: true },
             ]}
           />
         </ChartCard>
