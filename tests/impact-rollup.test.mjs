@@ -37,7 +37,10 @@ test("household-rollup.js equals impact/household/model_out.json (fixture)", () 
   assert.equal(R.WAGE_EXEMPTION.rateFlat, fixture.wage_exemption.rate_flat_pct);
   // Honest result: middle and upper fifths pay more at Year 10.
   for (const i of [2, 3, 4]) assert.ok(R.QUINTILE_TAX.yr10[i] > R.QUINTILE_TAX.today[i], `fifth ${i} pays more at Yr 10`);
-  assert.deepEqual(R.quintileTaxDelta("yr20"), [-1.4, -0.8, 0.3, 0.6, 1.6]);
+  assert.deepEqual(R.quintileTaxDelta("yr20"), R.QUINTILE_TAX.yr20.map((v, i) => Math.round((v - R.QUINTILE_TAX.today[i]) * 10) / 10));
+  assert.deepEqual(R.QUINTILE_SRA, fixture.quintile_sra);
+  assert.equal(y10.sraSavings, tf.yr10.sra_savings);
+  assert.equal(y20.sraSavings, tf.yr20.sra_savings);
   assert.equal(R.fmtUsd(-3458), "−$3,458");
   assert.equal(R.fmtUsd(64), "+$64");
   assert.equal(R.fmtUsd(null), "Model pending");

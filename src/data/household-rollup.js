@@ -35,19 +35,21 @@ export const TYPICAL_FAMILY = {
     yr1: null,
     yr5: null,
     yr10: {
-      taxes: -3458,
-      wages: 3207,
+      taxes: -2457,
+      wages: 3250,
       health: 315,
-      net: 64,
-      range: [-2695, 3273],
-      homebuyer: { housing: 3310, net: 3375, range: [-2029, 6877] },
+      net: 1108,
+      range: [-1762, 4336],
+      sraSavings: 2389,
+      homebuyer: { housing: 3310, net: 4419, range: [-1096, 7940] },
     },
     yr20: {
-      taxes: -273,
-      wages: 4763,
+      taxes: 637,
+      wages: 4819,
       health: 420,
-      net: 4910,
-      range: [599, 10217],
+      net: 5876,
+      range: [1622, 11316],
+      sraSavings: 5544,
       homebuyer: null,
     },
   },
@@ -64,23 +66,32 @@ export const QUINTILE_SHORT = ["Lowest", "Second", "Middle", "Fourth", "Top"];
 // today (TPC, 2026 current law) and Reclaim with the revenue-neutral exemption.
 export const QUINTILE_TAX = {
   today: [4.62, 9.82, 14.5, 17.7, 25.26],
-  yr10: [5.9, 12.5, 18.3, 21.7, 28.6],
-  yr20: [3.2, 9.0, 14.8, 18.3, 26.9],
+  yr10: [2.4, 10.9, 17.2, 20.9, 28.3],
+  yr20: [-0.3, 7.4, 13.8, 17.6, 26.6],
 };
+// Middle-fifth range (cautious–as-designed) at each horizon.
+export const MIDDLE_FIFTH_TAX_RANGE = { yr10: [15.6, 18.5], yr20: [12.2, 15.0] };
 
 // Net change per household (tax + wages, excluding health and housing), 2026 $.
 export const QUINTILE_NET = {
-  yr10: [350, 526, -251, -1202, -7056],
-  yr20: [1124, 3093, 4490, 7044, 7533],
+  yr10: [1021, 1332, 793, 175, -5353],
+  yr20: [1804, 3913, 5456, 8269, 9257],
+};
+
+// Own SRA deposits per household by fifth (2026 $ a year): owned savings,
+// not income and not tax, shown as a separate line.
+export const QUINTILE_SRA = {
+  yr10: [380, 1267, 2389, 4203, 7177],
+  yr20: [882, 2938, 5544, 9752, 16650],
 };
 
 export const MIDDLE_FIFTH_INDEX = 2;
 
 export const ROLLUP_HEADLINE =
-  "Counting every new tax, the typical family comes out about even at Year 10 and about $4,900 a year ahead by Year 20 (2026 dollars) [estimate].";
+  "Counting every new tax, the typical family comes out about $1,100 a year ahead at Year 10 and about $5,900 a year ahead by Year 20 (2026 dollars) [estimate].";
 
 export const ROLLUP_HONEST =
-  "The middle and upper fifths pay more federal tax at Year 10; the typical family is about even at Year 10 and ahead by Year 20 [estimate].";
+  "The middle and upper fifths still pay more federal tax at Year 10; the typical family is modestly ahead at Year 10 (the range includes a loss) and ahead by Year 20; families with children do better [estimate].";
 
 const r1 = (v) => Math.round(v * 10) / 10;
 export const quintileTaxDelta = (h) => QUINTILE_TAX[h].map((v, i) => r1(v - QUINTILE_TAX.today[i]));
