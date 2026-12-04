@@ -467,7 +467,7 @@ export default function MoneyMap() {
                   id="mm-size"
                   checked={sizeBy === "derived"}
                   onChange={(v) => setSizeBy(v ? "derived" : "dollars")}
-                  label={<span>Size donor/PAC circles by derived donor score <Pill color={T.yellow}>[TO FILL — Xander to confirm: dollars by default]</Pill></span>}
+                  label={<span>Size donor/PAC circles by derived donor score <Pill color={T.yellow} style={{ whiteSpace: "normal" }}>[TO FILL — Xander to confirm: dollars by default]</Pill></span>}
                   hint={sizeBy === "derived" ? methodology?.donor_node_score : "Default: circle size = mapped dollars out. The derived score uses recipients' scores and is partly circular."}
                 />
               </div>
@@ -501,7 +501,7 @@ export default function MoneyMap() {
 
             {/* Canvas + drawer */}
             <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: selected ? "minmax(0, 1fr) 360px" : "minmax(0, 1fr)", gap: 16, alignItems: "start" }} className="mm-grid">
-              <div style={{ ...card, padding: effectiveMode === "map" ? 8 : 12, overflow: "hidden" }}>
+              <div style={{ ...card, padding: effectiveMode === "map" ? 8 : 12, overflow: "hidden", minWidth: 0 }}>
                 {effectiveMode === "map" ? (
                   <MoneyMapCanvas
                     nodes={visibleNodes}

@@ -5,6 +5,7 @@ import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../components/Reclamations.jsx";
 import TriBand from "../components/TriBand.jsx";
 import ZipLookupBox from "../components/accountability/ZipLookupBox.jsx";
+import { useMediaQuery } from "../components/accountability/ui.jsx";
 import { SCORE_NAME } from "../data/accountability/config.js";
 // The Corruption Score tab (Dec 4, 2026) is lazy: its code and data load only
 // when the tab is shown, so the main bundle does not grow with it.
@@ -48,7 +49,7 @@ export default function Scorecard() {
   return (
     <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
       <PageBreadcrumb label="Congressional Scorecard" />
-      <HeroSection hasCandidates={hasCandidates} />
+      <HeroSection hasCandidates={hasCandidates} view={view} />
 
       {/* Find your representatives (ZIP) — the lookup runs in the browser; see /scorecard/my-reps */}
       <section style={{ padding: "0 24px 40px" }}>
@@ -72,6 +73,8 @@ export default function Scorecard() {
             borderRadius: 8,
             padding: 4,
             width: "fit-content",
+            maxWidth: "100%",
+            flexWrap: "wrap",
           }}
         >
           {[
@@ -193,7 +196,8 @@ function AlignmentNotice() {
 
 /* ─── Hero ─────────────────────────────────────────────────────────── */
 
-function HeroSection({ hasCandidates }) {
+function HeroSection({ hasCandidates, view }) {
+  const corruption = view === "corruption";
   return (
     <section
       style={{
@@ -221,7 +225,7 @@ function HeroSection({ hasCandidates }) {
             background: "rgba(244,196,48,0.06)",
           }}
         >
-          119th Congress · {MEMBERS.length} Members Scored
+          {corruption ? "119th Congress · 539 current members · 978 since 2015" : `119th Congress · ${MEMBERS.length} Members Scored`}
         </div>
 
         <h1
@@ -256,7 +260,7 @@ function HeroSection({ hasCandidates }) {
 
         <div style={{ marginTop: 40, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
           <a
-            href="#members"
+            href={corruption ? "#corruption-score" : "#members"}
             style={{
               padding: "14px 24px",
               background: T.gold,
@@ -272,7 +276,7 @@ function HeroSection({ hasCandidates }) {
             Search Members
           </a>
           <a
-            href="#methodology"
+            href={corruption ? "/scorecard/methodology" : "#methodology"}
             style={{
               padding: "14px 24px",
               background: "transparent",
@@ -646,11 +650,13 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
 function MemberRow({ member: m, onClick }) {
   const grade = scoreToGrade(m.score);
   const partyColor = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+  // Render one variant per viewport so each row carries exactly one photo.
+  const mobile = useMediaQuery("(max-width: 900px)");
 
   return (
     <>
       {/* Desktop row */}
-      <div
+      {!mobile && <div
         onClick={onClick}
         style={{
           display: "grid",
@@ -741,13 +747,13 @@ function MemberRow({ member: m, onClick }) {
             </div>
           );
         })}
-      </div>
+      </div>}
 
       {/* Mobile card */}
-      <div
+      {mobile && <div
         onClick={onClick}
         style={{
-          display: "none",
+          display: "block",
           background: T.surface,
           padding: "16px 20px",
           borderBottom: `1px solid ${T.border}`,
@@ -801,14 +807,7 @@ function MemberRow({ member: m, onClick }) {
             </span>
           ))}
         </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .score-table-row { display: none !important; }
-          .score-table-card { display: block !important; }
-        }
-      `}</style>
+      </div>}
     </>
   );
 }
@@ -1579,11 +1578,12 @@ function CandidateRow({ candidate: c, onClick }) {
   const grade = scoreToGrade(c.score);
   const partyColor = c.party === "R" ? T.red : c.party === "D" ? T.blue : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
   const basisLabel = SCORING_BASIS_LABELS[c.scoringBasis] || c.scoringBasis;
+  const mobile = useMediaQuery("(max-width: 900px)");
 
   return (
     <>
       {/* Desktop row */}
-      <div
+      {!mobile && <div
         onClick={onClick}
         style={{
           display: "grid",
@@ -1649,12 +1649,12 @@ function CandidateRow({ candidate: c, onClick }) {
             </div>
           );
         })}
-      </div>
+      </div>}
 
       {/* Mobile card */}
-      <div
+      {mobile && <div
         onClick={onClick}
-        style={{ display: "none", background: T.surface, padding: "16px 20px", borderBottom: `1px solid ${T.border}`, cursor: "pointer" }}
+        style={{ display: "block", background: T.surface, padding: "16px 20px", borderBottom: `1px solid ${T.border}`, cursor: "pointer" }}
         className="cand-table-card"
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
@@ -1676,14 +1676,7 @@ function CandidateRow({ candidate: c, onClick }) {
             </span>
           ))}
         </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .cand-table-row { display: none !important; }
-          .cand-table-card { display: block !important; }
-        }
-      `}</style>
+      </div>}
     </>
   );
 }

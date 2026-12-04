@@ -62,7 +62,7 @@ export default function Methodology() {
   return (
     <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
       <PageBreadcrumb label={`${SCORE_NAME} methodology`} />
-      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 64px" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 64px", overflowWrap: "anywhere" }}>
         <SampleDataBanner />
         <SectionHeader
           eyebrow="How the score works"
@@ -180,7 +180,7 @@ export default function Methodology() {
                   {meta?.counts && Object.entries(meta.counts).map(([k, v]) => `${k}: ${typeof v === "number" ? v.toLocaleString("en-US") : v}`).join(" · ")}
                 </div>
                 <div style={{ marginTop: 8, ...mono, color: T.muted }}>Source files and hashes (sha256 prefix)</div>
-                <table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 11.5, marginTop: 4 }}>
+                <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 11.5, marginTop: 4 }}>
                   <tbody>
                     {meta?.sources && Object.entries(meta.sources).map(([k, s]) => (
                       <tr key={k} style={{ borderTop: `1px solid ${T.border}` }}>
@@ -190,7 +190,7 @@ export default function Methodology() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </table></div>
                 <p style={{ margin: "10px 0 0", color: T.muted }}>
                   Public records behind the items: FEC bulk filings (committee, receipts, disbursements, independent expenditures, 24T earmarks), federal court dockets (govinfo / PACER), DOJ press releases, House and Senate Ethics Committee reports and OCE referrals, House and Senate STOCK Act periodic transaction reports, GAO earmark tables, and USAspending non-competed award data.
                 </p>
@@ -258,7 +258,7 @@ function Changelog({ changes, partyCompare, meta }) {
 
   return (
     <Block id="changelog" title="Changelog: what changed since the Nov 27 audit" intro={`Revised ${changes?.revised_on || "2026-12-04"}. Every changed member keeps the old number on their profile ("was X on Nov 27") and lists the change codes with their text and source. The recency and 2024–26 numbers from Nov 27 were not recomputed and are not shown; only the lifetime score is.`}>
-      <div style={{ display: "grid", gap: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
         <Notice color={T.yellow} title="Resolved on Dec 4, 2026">
           <ul style={{ margin: 0, paddingLeft: 18 }}>
             {RESOLVED_DEC4.map((r, i) => <li key={i}>{r}</li>)}
@@ -272,7 +272,7 @@ function Changelog({ changes, partyCompare, meta }) {
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
               {codes.map(([code, n]) => (
-                <Pill key={code} color={T.textDim} title={code}>{CHANGE_CODE_LABEL[code] || code}: {n}</Pill>
+                <Pill key={code} color={T.textDim} title={code} style={{ whiteSpace: "normal" }}>{CHANGE_CODE_LABEL[code] || code}: {n}</Pill>
               ))}
             </div>
             {changes.decisions?.length > 0 && (
@@ -337,7 +337,7 @@ function Changelog({ changes, partyCompare, meta }) {
                 {codes.map(([code]) => <option key={code} value={code}>{CHANGE_CODE_LABEL[code] || code}</option>)}
               </select>
             </div>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+            <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
               <thead>
                 <tr style={{ ...mono, color: T.muted, textAlign: "left" }}>
                   <th style={{ padding: "6px 8px 6px 0", fontWeight: 700 }}>Member</th>
@@ -362,7 +362,7 @@ function Changelog({ changes, partyCompare, meta }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
             {shown < list.length && (
               <button type="button" onClick={() => setShown((n) => n + 50)} style={{ marginTop: 10, background: "none", border: `1px solid ${T.borderStrong}`, color: T.text, padding: "8px 14px", borderRadius: 4, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>
                 Show {Math.min(50, list.length - shown)} more

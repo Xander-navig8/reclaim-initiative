@@ -191,8 +191,8 @@ function DistrictCards({ d, methodology, partyMeans }) {
   const roleLabel = d.kind === "delegate" ? `${seat.holders?.[0]?.title || "Delegate"}, non-voting, ${stName}` : d.kind === "at_large" ? `Representative, ${stName} (At-large)` : `Representative, ${d.key}`;
 
   return (
-    <div style={{ display: "grid", gap: 10 }}>
-      {shareLine && <Pill color={T.yellow} style={{ justifySelf: "start" }}>{shareLine}</Pill>}
+    <div style={{ display: "grid", gap: 10, alignContent: "start" }}>
+      {shareLine && <Pill color={T.yellow} style={{ justifySelf: "start", whiteSpace: "normal" }}>{shareLine}</Pill>}
       {seat.vacant ? (
         <div style={{ ...card, padding: 18 }}>
           <div style={{ ...mono, color: T.red, fontWeight: 800 }}>This seat is vacant</div>

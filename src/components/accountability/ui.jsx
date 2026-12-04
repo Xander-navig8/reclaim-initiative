@@ -1,5 +1,25 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { T } from "../../styles/theme.js";
+
+/** True when the media query matches; updates on change. SSR-safe default false. */
+export function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia ? window.matchMedia(query).matches : false,
+  );
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+    const mq = window.matchMedia(query);
+    const fn = (e) => setMatches(e.matches);
+    setMatches(mq.matches);
+    if (mq.addEventListener) mq.addEventListener("change", fn);
+    else mq.addListener(fn);
+    return () => {
+      if (mq.removeEventListener) mq.removeEventListener("change", fn);
+      else mq.removeListener(fn);
+    };
+  }, [query]);
+  return matches;
+}
 
 // Small shared primitives for the accountability pages. Inline styles with T,
 // matching the rest of the site. Nothing here touches the global theme.
@@ -179,7 +199,7 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
           }}
         />
       </span>
-      <span style={{ fontSize: 13, color: T.text, lineHeight: 1.4 }}>
+      <span style={{ fontSize: 13, color: T.text, lineHeight: 1.4, minWidth: 0 }}>
         {label}
         {hint && <div style={{ fontSize: 11, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
       </span>

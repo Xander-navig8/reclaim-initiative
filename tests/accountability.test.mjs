@@ -30,8 +30,9 @@ test("score: default set shows score_default; toggles recompute as a sum", () =>
   const row = { score_default: 26.5, components: { O: 0, F: 9.3, Fam: 0.5, S: 15, C: 1.4, V: 10, L: 9, W: 4.9 } };
   assert.equal(isDefaultSet(["C", "S", "Fam", "F", "O"]), true);
   assert.equal(computeScore(row, CONFIG.DEFAULT_COMPONENTS), 26.5);
-  assert.equal(computeScore(row, [...CONFIG.DEFAULT_COMPONENTS, "V"]), 36.2);
+  assert.equal(computeScore(row, [...CONFIG.DEFAULT_COMPONENTS, "V"]), 36.5); // published 26.5 + V 10
   assert.equal(computeScore(row, ["O"]), 0);
+  assert.equal(computeScore(row, ["S", "F"]), 24.3); // a default part is off → plain sum
   assert.equal(initials("Henry Cuellar"), "HC");
   assert.equal(initials('Henry C. "Hank" Johnson, Jr.'), "HJ");
 });

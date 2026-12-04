@@ -32,7 +32,7 @@ function titleCase(s) {
   return String(s || "")
     .toLowerCase()
     .replace(/\b([a-z])/g, (m) => m.toUpperCase())
-    .replace(/\b(Pac|Llc|Inc|Dba|Afp|Nrcc|Dccc|Hmp|Seiu|Ibew|Aipac|Udp|Usa|Us)\b/g, (m) => m.toUpperCase());
+    .replace(/\b(Pac|Llc|Inc|Dba|Nrcc|Dccc|Hmp|Seiu|Ibew|Aipac|Udp|Usa|Us)\b/g, (m) => m.toUpperCase());
 }
 
 /**
@@ -139,7 +139,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
           const selected = selectedId === n.id;
           const labelRight = n.column !== 0;
           const label = n.column === 2 ? n.name : titleCase(n.name);
-          const maxChars = n.column === 1 ? 40 : 28;
+          const maxChars = n.column === 1 ? 32 : 26;
           const sub = n.column === 2 ? `${n.party || ""}${n.state ? `-${n.state}` : ""} · ${n.score_default != null ? n.score_default.toFixed(1) : "—"}` : null;
           return (
             <g key={n.id} style={{ cursor: "pointer" }} onClick={() => onSelectNode(n)} onMouseEnter={() => setHover(`n:${n.id}`)} onMouseLeave={() => setHover(null)}>

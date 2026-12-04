@@ -8,11 +8,21 @@ export function isDefaultSet(enabled) {
 }
 
 // The published total is score_default. When the default set is on, show it as
-// is; otherwise sum the enabled components (0 floor, 1 decimal).
+// is. When the default parts are all on and extra parts (V, L, W) are added,
+// add them to the published total so the base number matches what is
+// published (the default parts sum to within ~0.7 of score_default because of
+// rounding and the 0 floor). Only when a default part is switched off do we
+// fall back to the plain sum of the enabled components (0 floor, 1 decimal).
 export function computeScore(row, enabled) {
   if (!row) return 0;
   if (isDefaultSet(enabled)) return Number(row.score_default ?? 0);
   const comps = row.components || {};
+  const hasAllDefaults = DEFAULT_COMPONENTS.every((k) => enabled.includes(k));
+  if (hasAllDefaults) {
+    let extra = 0;
+    for (const k of enabled) if (!DEFAULT_COMPONENTS.includes(k)) extra += Number(comps[k] || 0);
+    return Math.max(0, Math.round((Number(row.score_default ?? 0) + extra) * 10) / 10);
+  }
   let sum = 0;
   for (const k of enabled) sum += Number(comps[k] || 0);
   return Math.max(0, Math.round(sum * 10) / 10);

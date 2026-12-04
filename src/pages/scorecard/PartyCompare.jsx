@@ -2,6 +2,9 @@ import React from "react";
 import { T } from "../../styles/theme.js";
 import { SHOW_PROPOSED_METHOD } from "../../data/accountability/config.js";
 import { fmtScore } from "../../data/accountability/score.js";
+
+// Means and medians are published to two decimals (e.g. D 8.63 / R 9.06).
+const fmt2 = (n) => (n == null || Number.isNaN(Number(n)) ? "—" : Number(n).toFixed(2));
 import { mono, card } from "../../components/accountability/ui.jsx";
 
 const SCENARIO_LABEL = {
@@ -51,9 +54,9 @@ function ScenarioRow({ label, s, compact }) {
   return (
     <div style={{ borderTop: `1px solid ${T.border}`, paddingTop: 14 }}>
       <div style={{ fontSize: 13, fontWeight: 800, color: T.text, marginBottom: 10 }}>{label}</div>
-      <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr" : "1.2fr 1fr", gap: 18, alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: compact ? "minmax(0, 1fr)" : "minmax(0, 1.2fr) minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
         <BarGroups R={R} D={D} />
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
           {["top20", "top50", "top100"].map((k) => (
             <div key={k} style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 6, padding: "10px 10px" }}>
               <div style={{ ...mono, color: T.muted, fontSize: 10 }}>{k.replace("top", "Top ")}</div>
@@ -65,7 +68,7 @@ function ScenarioRow({ label, s, compact }) {
             </div>
           ))}
           <div style={{ gridColumn: "1 / -1", fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
-            n: R {R.n ?? "—"} · D {D.n ?? "—"}{I ? ` · I ${I.n} (mean ${fmtScore(I.mean)})` : ""}
+            n: R {R.n ?? "—"} · D {D.n ?? "—"}{I ? ` · I ${I.n} (mean ${fmt2(I.mean)})` : ""}
           </div>
         </div>
       </div>
@@ -89,16 +92,16 @@ function BarGroups({ R, D }) {
   const groupH = barH * 2 + gap + 16;
   const scale = (v) => ((Number(v) || 0) / max) * (W - padL - padR);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Mean R ${fmtScore(R.mean)}, D ${fmtScore(D.mean)}; median R ${fmtScore(R.median)}, D ${fmtScore(D.median)}`} style={{ display: "block", maxWidth: W }}>
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Mean R ${fmt2(R.mean)}, D ${fmt2(D.mean)}; median R ${fmt2(R.median)}, D ${fmt2(D.median)}`} style={{ display: "block", maxWidth: W }}>
       {groups.map((g, gi) => {
         const y0 = gi * groupH + 6;
         return (
           <g key={g.label}>
             <text x={0} y={y0 + barH + 2} fill={T.muted} fontFamily={T.fontMono} fontSize={10} letterSpacing="0.1em">{g.label.toUpperCase()}</text>
             <rect x={padL} y={y0} width={scale(g.r)} height={barH} rx={2} fill={T.red} opacity={0.9} />
-            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>R {fmtScore(g.r)}</text>
+            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>R {fmt2(g.r)}</text>
             <rect x={padL} y={y0 + barH + gap} width={scale(g.d)} height={barH} rx={2} fill={T.blue} opacity={0.9} />
-            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>D {fmtScore(g.d)}</text>
+            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={11} fontWeight={700}>D {fmt2(g.d)}</text>
           </g>
         );
       })}

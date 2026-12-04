@@ -6,7 +6,7 @@ import { useComponentToggles } from "../../data/accountability/prefs.js";
 import { computeScore, fmtScore, orderedComponents } from "../../data/accountability/score.js";
 import LazyPhoto from "../../components/accountability/LazyPhoto.jsx";
 import { COMPONENT_COLOR } from "../../components/accountability/ComponentBar.jsx";
-import { PartyPill, RevisedTag, Pill, InfoTip, Btn, selectStyle, inputStyle, mono } from "../../components/accountability/ui.jsx";
+import { PartyPill, RevisedTag, Pill, InfoTip, Btn, selectStyle, inputStyle, mono, useMediaQuery } from "../../components/accountability/ui.jsx";
 
 const PAGE = 50;
 
@@ -103,6 +103,8 @@ export default function CorruptionScoreTable({ members, methodology, committees 
 
   const gridCols = `48px 2.4fr 0.5fr 0.5fr 0.7fr 0.8fr repeat(${compKeys.length}, 0.65fr) 0.9fr`;
   const visible = filtered.slice(0, shown);
+  // One markup variant per viewport so each row renders exactly one photo.
+  const mobile = useMediaQuery("(max-width: 900px)");
 
   return (
     <div>
@@ -167,7 +169,7 @@ export default function CorruptionScoreTable({ members, methodology, committees 
           <div style={{ padding: "40px 20px", textAlign: "center", color: T.muted, fontSize: 14 }}>No members match your filters.</div>
         )}
         {visible.map((m) => (
-          <Row key={m.bioguide} m={m} rank={rankOf.get(m.bioguide)} compKeys={compKeys} gridCols={gridCols} />
+          <Row key={m.bioguide} m={m} rank={rankOf.get(m.bioguide)} compKeys={compKeys} gridCols={gridCols} mobile={mobile} />
         ))}
       </div>
 
@@ -225,14 +227,47 @@ function Th({ label, k, sortKey, dir, onClick, tip, color }) {
   );
 }
 
-function Row({ m, rank, compKeys, gridCols }) {
+function Row({ m, rank, compKeys, gridCols, mobile }) {
   const flags = m.flag_codes || [];
   const ev = m.evidence_counts || {};
   const to = `/scorecard/member/${m.bioguide}`;
   const sub = `${m.state} · ${m.chamber}${m.status === "former" ? ` · former (${m.first_year}–${m.last_year})` : ""}`;
-  return (
-    <>
+  if (mobile) {
+    return (
       <Link
+        to={to}
+        className="cs-card"
+        style={{ display: "block", padding: "14px 16px", background: T.surface, borderBottom: `1px solid ${T.border}`, color: T.text, textDecoration: "none" }}
+      >
+        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, width: 24 }}>{rank}</span>
+          <LazyPhoto bioguide={m.bioguide} name={m.name} size={40} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: 15, fontWeight: 700 }}>{m.name}</div>
+            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+              <PartyPill party={m.party} /> {sub}
+            </div>
+          </div>
+          <div style={{ textAlign: "right" }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 20, fontWeight: 900 }}>{fmtScore(m._score)}</div>
+            <RevisedTag status={m.score_status} />
+          </div>
+        </div>
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
+          {compKeys.map((k) => (
+            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 10, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
+              {COMPONENT_SHORT[k]} {fmtScore(m.components?.[k])}
+            </span>
+          ))}
+          {flags.map((f) => (
+            <Pill key={f} color={T.yellow}>{FLAG_LABEL[f] || f}</Pill>
+          ))}
+        </div>
+      </Link>
+    );
+  }
+  return (
+    <Link
         to={to}
         className="cs-row"
         style={{
@@ -280,39 +315,6 @@ function Row({ m, rank, compKeys, gridCols }) {
           <span title="C: allegation, not scored">C{ev.C ?? 0}</span>
         </div>
       </Link>
-
-      {/* Mobile card */}
-      <Link
-        to={to}
-        className="cs-card"
-        style={{ display: "none", padding: "14px 16px", background: T.surface, borderBottom: `1px solid ${T.border}`, color: T.text, textDecoration: "none" }}
-      >
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <span style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted, width: 24 }}>{rank}</span>
-          <LazyPhoto bioguide={m.bioguide} name={m.name} size={40} />
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 15, fontWeight: 700 }}>{m.name}</div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-              <PartyPill party={m.party} /> {sub}
-            </div>
-          </div>
-          <div style={{ textAlign: "right" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 20, fontWeight: 900 }}>{fmtScore(m._score)}</div>
-            <RevisedTag status={m.score_status} />
-          </div>
-        </div>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
-          {compKeys.map((k) => (
-            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 10, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
-              {COMPONENT_SHORT[k]} {fmtScore(m.components?.[k])}
-            </span>
-          ))}
-          {flags.map((f) => (
-            <Pill key={f} color={T.yellow}>{FLAG_LABEL[f] || f}</Pill>
-          ))}
-        </div>
-      </Link>
-    </>
   );
 }
 
