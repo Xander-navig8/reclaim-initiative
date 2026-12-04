@@ -7269,7 +7269,7 @@
      "source": "Ch 15 and Ch 16, Revenue IV",
      "label": "Reclaim projection [estimate]",
      "projectionsAudit": "pending",
-     "note": "The IRS's own latest published estimate for tax year 2021 is a $688 billion gross gap (IRS Pub. 5316), slightly below the chapter's $696 billion."
+     "note": "The chapter's $696 billion matches the IRS's latest published estimate: a $696 billion projected gross tax gap for tax year 2022 (IRS, Oct 2024). The earlier tax-year-2021 figure of $688 billion was later revised."
     }
    ],
    "republican": {
@@ -7312,11 +7312,11 @@
    },
    "sharedRecord": [
     {
-     "text": "IRS Publication 5316 puts the tax-year-2021 gross tax gap at $688 billion and discusses how rescissions affected the Inflation Reduction Act's IRS funding.",
+     "text": "The IRS's latest published estimate (Oct 2024) puts the projected gross tax gap for tax year 2022 at $696 billion; the earlier tax-year-2021 figure of $688 billion was later revised.",
      "sources": [
       {
-       "label": "IRS Publication 5316 (Nov 2023): tax-gap projections (TY2021 gross gap $688B) and IRA funding after rescissions",
-       "url": "https://www.irs.gov/pub/irs-access/p5316_accessible.pdf",
+       "label": "IRS, The Tax Gap (Oct 2024): projected gross tax gap of $696B for tax year 2022",
+       "url": "https://www.irs.gov/statistics/irs-the-tax-gap",
        "type": "executive-action"
       }
      ]
