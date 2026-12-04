@@ -49,8 +49,8 @@ export const HELPS = [
   },
   {
     group: "Parents",
-    body: "Safe food without banned chemicals (Ch 39). School meals made from scratch, not reheated industrial product (Ch 35). Digital privacy protections for children (Ch 10). Education spending directed to classrooms — not admin — 65 cents of every dollar never reaches a student (Ch 35). Childcare economic policy that doesn't punish families for having kids (Ch 30). Family Sovereignty doctrine protecting parental authority (Ch 29).",
-    chapters: [10, 29, 30, 35, 39],
+    body: "Safe food without banned chemicals (Ch 39). School meals made from scratch, not reheated industrial product (Ch 35). Digital privacy protections for children (Ch 10). Education spending directed to classrooms — not admin — 65 cents of every dollar never reaches a student (Ch 35). Childcare economic policy that doesn't punish families for having kids (Ch 30), and a per-child Survival Deduction that raises a household's non-taxable income for every child (Ch 16). Family Sovereignty doctrine protecting parental authority (Ch 29).",
+    chapters: [10, 16, 29, 30, 35, 39],
   },
   {
     group: "Students & Young Workers",

@@ -374,3 +374,39 @@ Objective, Policy Design (Stage 2, transition heading, 6 timeline bullets → 4,
 Novelty, How to Sell, Cross-Partisan Appeal. Cards: `platform.js`, `GovernmentTrust.jsx`, the Ch 6
 nav crossPartisan copies in `favorability.js`; Ch 3's summary line "via 65% national supermajority"
 also updated. Favorability table unchanged. S272/S273/N169 not built; S47 superseded by S270.
+
+---
+
+## Task 3 — per-child Survival Deduction (Ch 16, 29, 30, 55)
+
+No paste-ready text exists; everything here is DRAFT and uses only the figures in Appendix A3.
+- New `src/data/survival-deduction.js`: `PER_CHILD_DEDUCTION = 15000` (editable parameter,
+  `[design choice — Xander's starting figure]`), `BASE_ADULT_DEDUCTION = null` `[TO FILL]`,
+  `PER_CHILD_FORM = "flat"` (recommended; `[TO FILL — Xander's call]`), `LOW_INCOME_OPTION = null`
+  (options presented, none chosen), helper functions and the stacking rule.
+- Ch 16 Survival Deduction: base-per-adult + per-child structure, $15,000 default with the USDA /
+  Census SPM benchmark left as `[TO FILL]` (sources not in the prompt or repo), coverage and
+  indexing stated, flat-formula recommendation with the owner's choice `[TO FILL]`; the "$28–57K"
+  range kept and flagged `[TO FILL — recompute … once the base adult amount is set, and show the
+  math]` (no base amount exists, so the math cannot be shown). New DRAFT paragraphs: "Low-income
+  families" (the $1,800 / $5,550 bracket math; three options, not chosen) and "Stacking rule with
+  Chapters 29 and 30" with the two-child worked example limited to the per-child part (2 × $15,000
+  = $30,000) and `[TO FILL]` for the rest. Net Revenue Position ($5.56T / $6.32T) flagged `[TO FILL
+  — update with the number of dependent children …; if the surplus claim no longer holds, say so]`
+  — not recomputed (no data in the prompt).
+- Ch 29: DRAFT "Per-Child Survival Deduction (Ch 16)" item framed as fairness, fertility effects
+  uncertain; Metrics fertility line flagged `[TO FILL — … check Hungary's trend …]`. Ch 30: one
+  sentence pointing to the stacking rule. Ch 55 Parents line (body + card) and the Parents
+  `chapters` list / "Key Chapters" gained Ch 16.
+- Tests: `tests/tasks3-4-drafting.test.mjs` (formula, bracket values, stacking, "range pending").
+
+## Task 4 — Ch 38: lump-sum plus certified-advisor section (DRAFT)
+
+- Ch 38: new section "Capital Where It Builds, Income Where It Protects (Lump-Sum and Advisor
+  Option)" inserted after Policy Design, every paragraph `[DRAFT FOR XANDER'S REVIEW]`, written
+  against the current Ch 38 text (Sovereign Disability Income, Recovery Protocol, three-panel
+  verification). Rows that depend on the unapproved disability/survivor insurance design are marked
+  `[Conditional — …]`; no S3/S111/S114/S117/S118 mechanism, name or number was added to the site.
+  Guards 1–5 and the cost note ($0.1–2B/yr `[ROUGH ESTIMATE]` vs $11–75B/yr wholesale) are from S122
+  / Idea 78 only.
+- Ch 37: one "Cross-References" line to Ch 38; nothing else in Ch 37 changed.
