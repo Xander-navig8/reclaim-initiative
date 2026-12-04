@@ -2,7 +2,7 @@ import React from "react";
 import ImpactTopicPage from "../components/ImpactTopicPage.jsx";
 
 const CHAPTERS = [
-  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable and assumable mortgages. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments go to interest-only and the end of the term — no foreclosure spirals. FHA, VA and USDA assumptions that actually work (45-day decisions, fee at cost). A paid portability rider on new federally backed loans. No prepayment penalties or balloon traps; total interest shown before signing. A Danish-style buy-back is tested in a small, separately priced pilot." },
   { ch: 25, title: "Anti-Monopoly & Homeownership Protection", desc: "Cross-ownership caps on the BlackRock/Vanguard/State Street triopoly. Institutional housing acquisition caps. 30-day first-time buyer priority window." },
   { ch: 23, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine — providers price to cash, insurance and loans reimburse the buyer. Phased elimination of corporate interest deductibility above $25M revenue." },
   { ch: 29, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification that counts the family's real cash support — the Primary Caregiver Tax Credit and income-splitting savings — so one earner can qualify without loosening underwriting." },

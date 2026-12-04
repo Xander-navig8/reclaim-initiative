@@ -169,7 +169,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "24",
         title: "Housing, Credit & Loan Market Stabilization",
-        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you, and assumable loans the next buyer can take over. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure.",
+        body: "Missed payments go to interest-only and the end of the term — no foreclosure spirals. A paid portability rider on new federally backed loans, and FHA, VA and USDA loans the next buyer can actually take over. No prepayment penalties or balloon traps; total interest shown before signing. A Danish-style buy-back is tested in a small, separately priced pilot.",
         tag: "70% • Tier 1",
       },
       {

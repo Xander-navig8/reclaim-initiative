@@ -908,8 +908,9 @@ export function GroupedDivergingBars({ rows, ariaLabel, format, labelWidth = "mi
 }
 
 // ---------------------------------------------------------------------------
-// SegmentBar — a single stacked bar with labelled segments and a text count
-// list (never colour alone). segments: [{ key, label, value, color, hatched? }]
+// SegmentBar — a single stacked bar with a text count list beneath it (the
+// numbers live in the list, never inside a coloured segment, so no small
+// text sits on red or on a hatch). segments: [{ key, label, value, color, hatched? }]
 // ---------------------------------------------------------------------------
 export function SegmentBar({ segments, total, ariaLabel }) {
   const sum = total || segments.reduce((s, x) => s + x.value, 0) || 1;
@@ -924,19 +925,8 @@ export function SegmentBar({ segments, total, ariaLabel }) {
               width: `${(s.value / sum) * 100}%`,
               background: s.hatched ? hatch(s.color, T.bg) : s.color,
               borderRight: `1px solid ${T.bg}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: FONT_MONO,
-              fontSize: 12,
-              fontWeight: 800,
-              color: s.textColor || T.bg,
-              overflow: "hidden",
-              whiteSpace: "nowrap",
             }}
-          >
-            {s.value / sum > 0.07 ? s.value : ""}
-          </div>
+          />
         ))}
       </div>
       <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "flex", flexWrap: "wrap", gap: "6px 18px", fontFamily: FONT_MONO, fontSize: 12, color: T.textDim }}>

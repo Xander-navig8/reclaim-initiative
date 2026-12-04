@@ -756,10 +756,10 @@ function WinCountBar() {
   const o = WIN_COUNTS.outcomes;
   const segs = [
     { key: "win", label: "Reclaim better than baseline", value: o.total.win, color: T.gold },
-    { key: "tie", label: "ties (shared, credited to no one)", value: o.total.tie, color: T.textDim, textColor: T.bg },
-    { key: "worse", label: "Reclaim worse than baseline", value: o.total.worse, color: T.red, textColor: T.text },
-    { key: "no_baseline", label: "no baseline position", value: o.total.no_baseline, color: T.muted, hatched: true, textColor: T.text },
-    { key: "untested", label: "untested (model pending)", value: o.total.untested, color: T.borderStrong, hatched: true, textColor: T.text },
+    { key: "tie", label: "ties (shared, credited to no one)", value: o.total.tie, color: T.textDim },
+    { key: "worse", label: "Reclaim worse than baseline", value: o.total.worse, color: T.red },
+    { key: "no_baseline", label: "no baseline position", value: o.total.no_baseline, color: T.muted, hatched: true },
+    { key: "untested", label: "untested (model pending)", value: o.total.untested, color: T.textDim, hatched: true },
   ];
   return (
     <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "20px clamp(14px, 3vw, 28px)" }}>

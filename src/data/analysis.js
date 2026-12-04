@@ -641,6 +641,7 @@ export const TREND_ATLAS = [
     "Wages, Earnings & Spending Power",
     "Real wages, take-home, and discretionary income — the four levers that decide whether your standard of living rises or falls.",
     ["wage", "earn", "purchasing", "disc"],
+    { wage: "Real wages +12–20% over 10 yrs vs CBO +7.2% [estimate]" },
   ),
   atlasGroup(
     "savings",
@@ -653,13 +654,14 @@ export const TREND_ATLAS = [
     "Housing, Small Business & Growth",
     "Whether ordinary households can afford a home, whether small businesses can grow, whether the economy actually expands, and whether healthcare consumes a sane share of GDP.",
     ["housing", "smallbiz", "gdp", "healthcare"],
+    { housing: "Housing: payment share of income ~30% vs 33% status quo by Yr 10 [estimate]" },
   ),
   atlasGroup(
     "fiscal",
     "Fiscal Health, Trust & Freedom",
     "Whether the federal balance sheet stabilises or unravels, whether voters trust the government to run, and whether the freedom index moves north or south.",
     ["debt", "deficit", "trust", "freedom"],
-    { deficit: PATH_TO_SURPLUS_TITLE },
+    { deficit: PATH_TO_SURPLUS_TITLE, trust: "17–29% trust in government (central 23%) vs status quo 18%" },
   ),
   atlasGroup(
     "col",

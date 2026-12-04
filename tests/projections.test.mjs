@@ -84,7 +84,8 @@ test("1. every view reads the same value per metric × platform × horizon as th
   }
   for (const g of A.TREND_ATLAS) {
     g.metrics.forEach((met, i) => {
-      if (g.id === "fiscal" && met.key === "deficit") return; // DRAFT path-to-surplus line
+      // Overridden headlines (brief texts): deficit (path to surplus), trust (gov-trust#30), wage (wages#6), housing (housing#11).
+      if ((g.id === "fiscal" && (met.key === "deficit" || met.key === "trust")) || (g.id === "wages" && met.key === "wage") || (g.id === "growth" && met.key === "housing")) return;
       const c = getCell(SCOREBOARD.find((x) => x.key === met.key), "cbo", "yr20");
       const want = c.value == null ? "[TO FILL" : A.formatMetric(met.key, c.value);
       assert.ok(g.yr20Headlines[i].includes(want), `${g.id}/${met.key}: "${g.yr20Headlines[i]}" should quote ${want}`);
