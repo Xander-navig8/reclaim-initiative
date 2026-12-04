@@ -16,6 +16,7 @@ const MENU_GROUPS = [
     label: "Start Here",
     items: [
       { to: "/", label: "Home", route: true },
+      { to: "/about", label: "About the Founder", route: true },
       { to: "/five-pillar-test", label: "The Five-Pillar Law Test", route: true },
       { to: "/reclamations", label: "The Twelve Reclamations", route: true },
       { to: "/platform", label: "Complete Platform", route: true },

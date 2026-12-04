@@ -9,6 +9,7 @@ import PartBand from "../ui/PartBand.jsx";
 import CopyOptionTag from "../ui/CopyOptionTag.jsx";
 import { HOME_COPY } from "../copy/home.js"; // [COPY OPTION — Xander to confirm]
 import SearchBox, { PopularChips } from "./SearchBox.jsx";
+import { CONTACT_MAILTO } from "../data/founder.js";
 
 // Chapter count from the slug map (one entry per chapter) so Home does not
 // import the 500 KB chapter text module.
@@ -92,7 +93,7 @@ export default function Hero() {
               <Link to={HOME_COPY.candidatesLink.to} className="btn-link">
                 {HOME_COPY.candidatesLink.label}
               </Link>
-              <a href="mailto:press@thereclaiminitiative.org" className="btn-link">
+              <a href={CONTACT_MAILTO} className="btn-link">
                 Press &amp; Organizers →
               </a>
             </div>

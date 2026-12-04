@@ -6,6 +6,7 @@ import { SectionHeader } from "../components/Reclamations.jsx";
 import { RECLAMATIONS } from "../data/reclamations.js";
 import TriBand from "../components/TriBand.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
+import { CONTACT_MAILTO } from "../data/founder.js";
 
 const PILLARS = [
   { n: "01", name: "Freedom", accent: T.red, question: "Does this expand or contract individual liberty?" },
@@ -376,7 +377,7 @@ function AdoptionSection() {
 
               <div style={{ paddingTop: 20, alignSelf: "end" }}>
                 <a
-                  href="mailto:candidates@thereclaiminitiative.org"
+                  href={CONTACT_MAILTO}
                   style={{
                     display: "block",
                     textAlign: "center",
@@ -616,7 +617,7 @@ function EndorsementTracker() {
         <div style={{ marginTop: 40, textAlign: "center" }}>
           <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
             <a
-              href="mailto:candidates@thereclaiminitiative.org"
+              href={CONTACT_MAILTO}
               style={{
                 display: "inline-block",
                 padding: "16px 28px",

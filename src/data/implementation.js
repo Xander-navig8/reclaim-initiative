@@ -34,7 +34,7 @@ export const HELPS = [
   },
   {
     group: "Patients",
-    body: "Transparent healthcare pricing — 94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3× what Canadians pay for the same pill (Ch 34). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex's toll-booth model.",
+    body: "Transparent healthcare pricing — 94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3× what Canadians pay for the same pill (Ch 34). Preventive care expansion. Pharmacist test-and-treat and minor-ailment prescribing — strep, UTI, contraception, vaccines, and maintenance refills without a doctor visit or an ER bill. Insurance-as-reimbursement transition ending the insurance-industrial complex's toll-booth model.",
     chapters: [33, 34],
   },
   {
@@ -114,6 +114,13 @@ export const THREATS = [
     body: "Profiting from FDA pay-to-play where the regulator is funded by the companies it regulates, blocking international competition so Americans pay 3× Canadian prices, and spending more on marketing than research. FDA reform (Ch 34) ends industry funding of regulators, enables international drug reciprocity, and creates competition that hasn't existed in the American pharmaceutical market.",
     chapters: [33, 34],
     extraction: "3× Canadian pricing",
+  },
+  {
+    // Ported from the live site (Dec 2026); live chapters [32] = healthcare = Ch 33 after Task 0.
+    group: "Physician & Scope-of-Practice Lobbies",
+    body: "That treat pharmacies and nurse practitioners as a competitive threat rather than an access network. A federal pharmacist-prescribing floor and NP clinic expansion divert strep, UTI, contraception, and maintenance refills from $200 urgent-care and $2,000 ER visits. Idaho, the UK, and Canada already do this. The lobby is defending a monopoly, not a safety standard.",
+    chapters: [33],
+    extraction: "$200 UC / $2,000 ER diversion",
   },
   {
     group: "Private Prison Operators",

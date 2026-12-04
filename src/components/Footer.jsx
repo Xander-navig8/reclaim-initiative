@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T, SLOGAN } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
+import { CONTACT_MAILTO } from "../data/founder.js";
 
 export default function Footer() {
   return (
@@ -97,9 +98,10 @@ export default function Footer() {
           <FooterCol
             title="Engage"
             links={[
+              ["About the Founder", "/about"],
               ["For Candidates", "/candidates"],
               ["Congressional Scorecard", "/scorecard"],
-              ["Press Kit", "mailto:press@thereclaiminitiative.org"],
+              ["Press Kit", CONTACT_MAILTO],
               ["Contact", "/#contact"],
               ["Annual Audit", "#"],
             ]}

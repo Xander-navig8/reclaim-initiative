@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { T } from "../styles/theme.js";
 import { SectionHeader } from "./Reclamations.jsx";
+import { CONTACT, CONTACT_MAILTO } from "../data/founder.js";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
@@ -113,26 +114,10 @@ export default function Contact() {
           )}
 
           <aside className="card contact-aside">
-            <ContactLine
-              label="General"
-              value="hello@thereclaiminitiative.org"
-              href="mailto:hello@thereclaiminitiative.org"
-            />
-            <ContactLine
-              label="Press"
-              value="press@thereclaiminitiative.org"
-              href="mailto:press@thereclaiminitiative.org"
-            />
-            <ContactLine
-              label="Volunteer Operations"
-              value="volunteer@thereclaiminitiative.org"
-              href="mailto:volunteer@thereclaiminitiative.org"
-            />
-            <ContactLine
-              label="Candidate Inquiries"
-              value="candidates@thereclaiminitiative.org"
-              href="mailto:candidates@thereclaiminitiative.org"
-            />
+            {/* Live contact block (www.thereclaiminitiative.org, Dec 2026),
+                ported word for word. */}
+            <ContactLine label="Email" value={CONTACT.email} href={CONTACT_MAILTO} />
+            <ContactLine label="Phone" value={CONTACT.phoneDisplay} href={CONTACT.phoneHref} />
 
             <div
               style={{
@@ -144,9 +129,7 @@ export default function Contact() {
                 lineHeight: 1.6,
               }}
             >
-              All inquiries are logged and acknowledged within 24 hours.
-              Sensitive disclosures may be sent encrypted — request a key
-              from press@thereclaiminitiative.org.
+              {CONTACT.note}
             </div>
           </aside>
         </div>

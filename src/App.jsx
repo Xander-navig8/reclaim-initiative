@@ -9,6 +9,7 @@ import Reclamations from "./components/Reclamations.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ShareBanner from "./components/ShareBanner.jsx";
+import Founder from "./components/Founder.jsx";
 
 // Route-level code splitting (Dec 2026): every non-Home page is its own
 // chunk, so the chapter text (chapter-content.js) and the scorecard data only
@@ -33,6 +34,8 @@ const Economy = lazy(() => import("./pages/Economy.jsx"));
 const Employment = lazy(() => import("./pages/Employment.jsx"));
 const GovernmentTrust = lazy(() => import("./pages/GovernmentTrust.jsx"));
 const Taxation = lazy(() => import("./pages/Taxation.jsx"));
+// /about (ported from the live site, Dec 2026): the full Founder biography.
+const About = lazy(() => import("./pages/About.jsx"));
 // Issue search (Dec 2026): /search, /issues, /issues/:id. The dataset itself
 // is lazy-loaded by issuesStore; the pages are route chunks like the rest.
 const SearchPage = lazy(() => import("./pages/SearchPage.jsx"));
@@ -89,6 +92,7 @@ export default function App() {
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/five-pillar-test" element={<FivePillarTestPage />} />
         <Route path="/reclamations" element={<ReclamationsPage />} />
         <Route path="/platform" element={<PlatformPage />} />
@@ -130,6 +134,7 @@ function Home() {
       <Hero />
       <DoctrineCallout />
       <Reclamations />
+      <Founder />
       <Contact />
       <ShareBanner />
     </main>
