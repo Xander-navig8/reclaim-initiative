@@ -67,7 +67,7 @@ const LEGACY_TITLES = {
   15: "The Sovereignty Revenue Model",
   16: "Structural Wage Growth & Worker Economic Security",
   17: "Inflation Suppression & Fiscal Discipline",
-  18: "Currency Stability & Inflation Reversal",
+  18: "Currency Stability & the 1% Price Path",
   19: "Federal Reserve Reform & Monetary Accountability",
   20: "Tariff-Backed Domestic Reinvestment",
   21: "Corporate Stabilization Without Bailouts",
