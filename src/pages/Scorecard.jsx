@@ -790,6 +790,8 @@ function MemberPhoto({ bioguide, size }) {
     <img
       src={`${PHOTO_BASE}${bioguide}.jpg`}
       alt=""
+      loading="lazy"
+      decoding="async"
       width={size}
       height={size}
       style={{
@@ -1585,6 +1587,8 @@ function CandidatePhoto({ photo, size }) {
     <img
       src={photo}
       alt=""
+      loading="lazy"
+      decoding="async"
       width={size}
       height={size}
       style={{ borderRadius: "50%", objectFit: "cover", border: `2px solid ${T.border}`, flexShrink: 0 }}

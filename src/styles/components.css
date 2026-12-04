@@ -2021,3 +2021,24 @@ textarea.field {
   max-width: 300px;
   text-align: left;
 }
+
+/* Route chunk loading indicator (no text). */
+.route-fallback {
+  min-height: 60vh;
+  position: relative;
+}
+.route-fallback::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 40%;
+  background: var(--gold);
+  z-index: 70;
+  animation: route-progress 1.2s ease-in-out infinite;
+}
+@keyframes route-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
