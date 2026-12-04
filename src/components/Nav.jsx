@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
+import { NavSearch } from "./SearchBox.jsx";
 
 // ---------------------------------------------------------------------------
 // Nav model
@@ -18,6 +19,7 @@ const MENU_GROUPS = [
       { to: "/five-pillar-test", label: "The Five-Pillar Law Test", route: true },
       { to: "/reclamations", label: "The Twelve Reclamations", route: true },
       { to: "/platform", label: "Complete Platform", route: true },
+      { to: "/issues", label: "Issues A–Z", route: true },
     ],
   },
   {
@@ -163,6 +165,7 @@ export default function Nav() {
           </Link>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <NavSearch />
             <button
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
