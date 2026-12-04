@@ -47,7 +47,7 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus reached within 6–10 years under midpoint assumptions." },
+      yr1:  { v: "99–101%", s: "vs CBO 101% baseline. Per Ch 15, surplus timing is set by the scored model [TO FILL — pending scored fiscal model]." },
       yr5:  { v: "88–96%",  s: "vs CBO 107% baseline. Architecture pulls debt below 100% of GDP for the first time." },
       yr10: { v: "75–88%",  s: "vs CBO 115% baseline." },
       yr20: { v: "55–78%",  s: "vs CBO 155% baseline. Deficit closes to 0–2% of GDP. SWF paying about $21B/yr (estimate)." },

@@ -64,7 +64,7 @@ export const HELPS = [
   },
   {
     group: "Every Taxpayer",
-    body: "Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 15). National debt paydown strategy that's honest about tradeoffs (Ch 28).",
+    body: "Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). A path to surplus whose timing depends on the scored model (Ch 15) [TO FILL — pending scored fiscal model]. National debt paydown strategy that's honest about tradeoffs (Ch 28).",
     chapters: [11, 13, 15, 28],
   },
   {
@@ -314,7 +314,7 @@ export const DELIVERS = [
   {
     v: "$1.9T → Surplus",
     l: "Federal deficit closure",
-    s: "From a $1.9 trillion annual deficit to structural surplus within a single two-term presidency under midpoint assumptions (Ch 15). About 55% closure even under conservative projections [recomputed after the Task 8 tariff restatement in Ch 15; was 60–70%].",
+    s: "From a $1.85 trillion annual deficit (FY2026, CBO) toward a federal surplus, with deficit-closing capacity of $1.05–2.15 trillion a year at maturity [estimate] (Ch 15). When surplus arrives depends on the scored model [TO FILL — pending scored fiscal model]. The low end covers about 57% of the FY2026 deficit [recomputed: $1.05T ÷ $1.85T; projections audit P24].",
   },
 ];
 
