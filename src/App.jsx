@@ -27,6 +27,10 @@ import Economy from "./pages/Economy.jsx";
 import Employment from "./pages/Employment.jsx";
 import GovernmentTrust from "./pages/GovernmentTrust.jsx";
 import Taxation from "./pages/Taxation.jsx";
+// Issue search (Dec 2026): /search, /issues, /issues/:id. Data is lazy-loaded.
+import SearchPage from "./pages/SearchPage.jsx";
+import IssuesIndex from "./pages/IssuesIndex.jsx";
+import IssuePage from "./pages/IssuePage.jsx";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -74,6 +78,9 @@ export default function App() {
         <Route path="/government-trust" element={<GovernmentTrust />} />
         <Route path="/taxation" element={<Taxation />} />
         <Route path="/chapter/:ch" element={<Chapter />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/issues" element={<IssuesIndex />} />
+        <Route path="/issues/:id" element={<IssuePage />} />
       </Routes>
       <Footer />
     </>

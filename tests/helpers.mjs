@@ -16,6 +16,11 @@ export function sourceFiles() {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, ent.name);
       if (ent.isDirectory()) walk(p);
+      // src/data/issues.json is the issue-search dataset (party records + Reclaim
+      // summaries, delivered verbatim with the search brief). It is not chapter
+      // copy and is checked by its own suite (npm run test:search), so it is
+      // excluded from the chapter-text sweeps.
+      else if (ent.name === "issues.json" && path.relative(ROOT, p) === path.join("src", "data", "issues.json")) continue;
       else if (/\.(js|jsx|css|html|json|md)$/.test(ent.name)) out.push(path.relative(ROOT, p));
     }
   };
