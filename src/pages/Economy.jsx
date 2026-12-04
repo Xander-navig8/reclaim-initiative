@@ -37,7 +37,7 @@ function Eyebrow({ children }) {
 
 function SectionHeading({ children, maxWidth }) {
   return (
-    <h3
+    <h2
       style={{
         margin: "0 0 12px 0",
         fontSize: "clamp(24px, 3vw, 36px)",
@@ -49,7 +49,7 @@ function SectionHeading({ children, maxWidth }) {
       }}
     >
       {children}
-    </h3>
+    </h2>
   );
 }
 

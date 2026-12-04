@@ -768,8 +768,12 @@ export function DivergingBars({
   const pct = (v) => (Math.abs(v) / maxAbs) * 50;
   const posText = positiveText || positiveColor;
   const negText = negativeText || negativeColor;
+  const ref = useRef(null);
+  const W = useWidth(ref, 600);
+  // Below 480px the label and value sit above a full-width bar.
+  const stacked = W < 480;
   return (
-    <div role="img" aria-label={ariaLabel} style={{ width: "100%" }}>
+    <div ref={ref} role="img" aria-label={ariaLabel} style={{ width: "100%" }}>
       {items.map((it, i) => {
         const pending = !isNum(it.value);
         const pos = (it.value ?? 0) >= 0;
@@ -780,17 +784,18 @@ export function DivergingBars({
             key={i}
             style={{
               display: "grid",
-              gridTemplateColumns: `${labelWidth} 1fr ${valueWidth}`,
-              gap: 10,
+              gridTemplateColumns: stacked ? "1fr auto" : `${labelWidth} 1fr ${valueWidth}`,
+              gridTemplateAreas: stacked ? '"label value" "bar bar"' : '"label bar value"',
+              gap: stacked ? "4px 10px" : 10,
               alignItems: "center",
-              marginBottom: 10,
+              marginBottom: stacked ? 14 : 10,
               minHeight: 28,
             }}
           >
-            <div style={{ fontSize: 12, lineHeight: 1.3, color: T.textDim, textAlign: "right", fontWeight: it.strong ? 800 : 500 }}>
+            <div style={{ gridArea: "label", fontSize: 12, lineHeight: 1.3, color: T.textDim, textAlign: stacked ? "left" : "right", fontWeight: it.strong ? 800 : 500 }}>
               {it.label}
             </div>
-            <div style={{ position: "relative", height: 24, background: T.bg, borderRadius: 3, border: `1px solid ${T.border}` }}>
+            <div style={{ gridArea: "bar", position: "relative", height: 24, background: T.bg, borderRadius: 3, border: `1px solid ${T.border}` }}>
               <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: T.borderStrong }} />
               {!pending && (
                 <div
@@ -828,7 +833,7 @@ export function DivergingBars({
                 </div>
               )}
             </div>
-            <div style={{ fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.3, color: pending ? T.muted : pos ? posText : negText, fontWeight: 800 }}>
+            <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.3, color: pending ? T.muted : pos ? posText : negText, fontWeight: 800, textAlign: stacked ? "right" : "left" }}>
               {pending ? "Model pending" : fmt(it.value)}
               {it.range && (
                 <div style={{ color: T.muted, fontWeight: 600 }}>
@@ -853,22 +858,26 @@ export function GroupedDivergingBars({ rows, ariaLabel, format, labelWidth = "mi
   const fmt = format || ((v) => `${v >= 0 ? "+" : ""}${v}`);
   const maxAbs = Math.max(0.01, ...rows.flatMap((r) => r.bars.map((b) => Math.abs(b.value ?? 0))));
   const pct = (v) => (Math.abs(v) / maxAbs) * 50;
+  const ref = useRef(null);
+  const W = useWidth(ref, 600);
+  const stacked = W < 480;
   return (
-    <div role="img" aria-label={ariaLabel} style={{ width: "100%" }}>
+    <div ref={ref} role="img" aria-label={ariaLabel} style={{ width: "100%" }}>
       {rows.map((r, ri) => (
         <div
           key={ri}
           style={{
             display: "grid",
-            gridTemplateColumns: `${labelWidth} 1fr ${valueWidth}`,
-            gap: 10,
+            gridTemplateColumns: stacked ? "1fr auto" : `${labelWidth} 1fr ${valueWidth}`,
+            gridTemplateAreas: stacked ? '"label value" "bar bar"' : '"label bar value"',
+            gap: stacked ? "4px 10px" : 10,
             alignItems: "center",
             padding: "8px 0",
             borderBottom: ri < rows.length - 1 ? `1px solid ${T.border}` : "none",
           }}
         >
-          <div style={{ fontSize: 13, fontWeight: 700, color: T.text, textAlign: "right", lineHeight: 1.3 }}>{r.label}</div>
-          <div style={{ position: "relative", background: T.bg, borderRadius: 3, border: `1px solid ${T.border}`, padding: "3px 0" }}>
+          <div style={{ gridArea: "label", fontSize: 13, fontWeight: 700, color: T.text, textAlign: stacked ? "left" : "right", lineHeight: 1.3 }}>{r.label}</div>
+          <div style={{ gridArea: "bar", position: "relative", background: T.bg, borderRadius: 3, border: `1px solid ${T.border}`, padding: "3px 0" }}>
             <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: T.borderStrong }} />
             {r.bars.map((b, bi) => {
               const pos = (b.value ?? 0) >= 0;
@@ -893,7 +902,7 @@ export function GroupedDivergingBars({ rows, ariaLabel, format, labelWidth = "mi
               );
             })}
           </div>
-          <div style={{ fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.35 }}>
+          <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.35, textAlign: stacked ? "right" : "left" }}>
             {r.bars.map((b, bi) => (
               <div key={bi} style={{ color: T.textDim, fontWeight: 600 }}>
                 <span style={{ color: T.muted }}>{b.label} </span>

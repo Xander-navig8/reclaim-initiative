@@ -894,7 +894,7 @@ function ShowdownGrid({ block }) {
                       }}
                     >
                       {pending ? (isReclaim ? "Model pending" : "pending") : formatMetric(m.key, v)}
-                      {!pending && isReclaim && m.tags[ci] && /estimate/i.test(m.tags[ci]) && <span style={{ color: T.muted, fontWeight: 600 }}> est.</span>}
+                      {!pending && isReclaim && m.tags[ci] && /estimate/i.test(m.tags[ci]) && <span style={{ color: T.textDim, fontWeight: 600 }}> est.</span>}
                       {!pending && isWinner && (
                         <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, color: shared ? T.muted : WIN, letterSpacing: "0.06em", textTransform: "uppercase" }}>
                           {shared ? "● shared best" : "✓ best"}
@@ -1176,7 +1176,7 @@ export function FiscalSection() {
             >
               {metric.eyebrow}
             </div>
-            <h4
+            <h3
               style={{
                 margin: "0 0 12px 0",
                 color: T.text,
@@ -1186,7 +1186,7 @@ export function FiscalSection() {
               }}
             >
               {metric.headline}
-            </h4>
+            </h3>
             <p
               style={{
                 margin: "0 0 22px 0",
@@ -1225,7 +1225,7 @@ export function FiscalSection() {
               >
                 Path to Surplus
               </div>
-              <h4
+              <h3
                 style={{
                   margin: "6px 0 0 0",
                   color: T.text,
@@ -1235,7 +1235,7 @@ export function FiscalSection() {
                 }}
               >
                 <MarkerText text={SURPLUS_CAPTION} />
-              </h4>
+              </h3>
             </div>
 
             <SurplusBars />
@@ -1478,7 +1478,7 @@ function SRASection() {
             >
               Cumulative SRA Capital In Markets
             </div>
-            <h4
+            <h3
               style={{
                 margin: "0 0 20px 0",
                 color: T.text,
@@ -1487,7 +1487,7 @@ function SRASection() {
               }}
             >
               <MarkerText text={SRA.cumulativeTitle} />
-            </h4>
+            </h3>
             <ChartFigure
               source={SRA.sourceLine.replace(/^Source:\s*/, "")}
               estimate
@@ -1589,7 +1589,7 @@ function SRASection() {
               >
                 S&P 500 Market Impact
               </div>
-              <h4
+              <h3
                 style={{
                   margin: "6px 0 0 0",
                   color: T.text,
@@ -1599,7 +1599,7 @@ function SRASection() {
                 }}
               >
                 {SRA.spProjection.headline}
-              </h4>
+              </h3>
               <p
                 style={{
                   marginTop: 12,

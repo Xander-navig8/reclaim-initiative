@@ -131,9 +131,9 @@ function TypicalFamily({ horizon }) {
       <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 12 }}>
         — Typical Family · Middle Fifth · {hLong}
       </div>
-      <h3 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
+      <h2 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
         Counting every new tax: <MarkerText text={ROLLUP_HONEST} />
-      </h3>
+      </h2>
       <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
         Middle fifth, about $91K income, 2026 dollars, yearly change against the CBO baseline. Federal taxes count the FCT and the Legacy-and-Floor Charge after the Survival Deduction and the $13,500 wage exemption; retirement-account balances are owned savings and are not counted. Positive = the family is better off.
       </p>
