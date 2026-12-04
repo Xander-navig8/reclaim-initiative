@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import BookDownload from "../ui/BookDownload.jsx";
 import { Link, useLocation } from "react-router-dom";
 import { T, tierColor } from "../styles/theme.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
@@ -77,6 +78,10 @@ export default function Platform() {
           title="56 Chapters · 9 Parts · The Complete Platform"
           intro="Every chapter must trace back to the doctrine. If it can't, it doesn't belong here. Each chapter is a complete policy white paper with implementation timelines, metrics & accountability, novelty classification, favorability assessment, and cross-partisan appeal."
         />
+
+        <div className="platform-book">
+          <BookDownload variant="outline" />
+        </div>
 
         <PartTabs active={active} onChange={setActive} />
 

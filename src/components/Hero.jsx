@@ -10,6 +10,7 @@ import CopyOptionTag from "../ui/CopyOptionTag.jsx";
 import { HOME_COPY } from "../copy/home.js"; // [COPY OPTION — Xander to confirm]
 import SearchBox, { PopularChips } from "./SearchBox.jsx";
 import { CONTACT_MAILTO } from "../data/founder.js";
+import BookDownload from "../ui/BookDownload.jsx";
 
 // Chapter count from the slug map (one entry per chapter) so Home does not
 // import the 500 KB chapter text module.
@@ -90,6 +91,7 @@ export default function Hero() {
             </div>
 
             <div className="hero-links fadeUp-3">
+              <BookDownload />
               <Link to={HOME_COPY.candidatesLink.to} className="btn-link">
                 {HOME_COPY.candidatesLink.label}
               </Link>

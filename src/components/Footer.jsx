@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { T, SLOGAN } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
 import { CONTACT_MAILTO } from "../data/founder.js";
+import { BOOK_PDF_HREF, BOOK_PDF_LABEL } from "../ui/BookDownload.jsx";
 
 export default function Footer() {
   return (
@@ -79,6 +80,7 @@ export default function Footer() {
               ["The Five-Pillar Law Test", "/five-pillar-test"],
               ["The Twelve Reclamations", "/reclamations"],
               ["Complete Platform · All 56 Chapters", "/platform"],
+              [BOOK_PDF_LABEL, BOOK_PDF_HREF],
               ["IX. Implementation & Reality", "/implementation"],
             ]}
           />
@@ -190,8 +192,10 @@ function FooterCol({ title, links }) {
           // Anchors that aren't routable (e.g. mailto:, raw #fragments, or
           // /#donate) keep using a plain <a>; internal routes use <Link> so
           // navigation stays SPA-fast and the scroll manager fires properly.
+          // Static files under public/ (e.g. the platform book PDF) are plain anchors.
+          const isFile = /\.[a-z0-9]{2,4}$/i.test(href);
           const isRoute =
-            href.startsWith("/") && !href.startsWith("/#");
+            href.startsWith("/") && !href.startsWith("/#") && !isFile;
           // Bare "#" targets are placeholders (no page exists yet): keep the
           // target, mark the link disabled so it does not read as live.
           const isDead = href === "#";
@@ -205,6 +209,7 @@ function FooterCol({ title, links }) {
                 <a
                   href={href}
                   className="footer-link"
+                  download={isFile ? href.split("/").pop() : undefined}
                   aria-disabled={isDead ? "true" : undefined}
                   tabIndex={isDead ? -1 : undefined}
                   onClick={isDead ? (e) => e.preventDefault() : undefined}

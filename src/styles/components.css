@@ -2184,3 +2184,11 @@ textarea.field {
     padding: 30px 24px;
   }
 }
+
+/* ── Platform book download (Dec 2026) ───────────────────────────────────── */
+.platform-book {
+  margin: 28px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
