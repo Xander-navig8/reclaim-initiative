@@ -43,24 +43,27 @@ export const HOUSEHOLD_MODEL = {
   middleFifthTaxRange: { yr10: [15.6, 18.5], yr20: [12.2, 15.0] },
 };
 
-// Integrated audit, middle case (DELTA_integrated E31/E32): components at
-// Year 10 are rounded to hundreds as the audit prints them (taxes −$1,700,
-// after-tax wages +$4,000, health premium +$700, out-of-pocket +$200; the
-// unrounded net is +$3,260); Year 20 components are not given.
+// Integrated audit, middle case, re-run with the Survival Deduction option A
+// ($60K per household + $12K per dependent, Dec 4 2026): typical family
+// +$4,144 at Year 10 and +$8,137 at Year 20 (supersedes the integrated
+// +$3,260 / +$7,317 of DELTA_integrated E31/E32). The option-A run gives nets
+// only, so the component breakdown is not shown; the integrated ranges are
+// kept where the new net sits inside them.
+export const INTEGRATED_PRE_SD = { yr10: 3260, yr20: 7317 };
 export const TYPICAL_FAMILY = {
   label: "Typical family",
   description: "Middle fifth, about $91K income, 2026 dollars",
   income: 91000,
-  source: "integrated",
+  source: "integrated + Survival Deduction option A",
   horizons: {
     yr1: null,
     yr5: null,
     yr10: {
-      taxes: -1700,
-      wages: 4000,
-      health: 700,
-      oop: 200,
-      net: 3260,
+      taxes: null,
+      wages: null,
+      health: null,
+      oop: null,
+      net: 4144,
       range: [756, 7429],
       sraSavings: 2389,
       homebuyer: null,
@@ -70,7 +73,7 @@ export const TYPICAL_FAMILY = {
       wages: null,
       health: null,
       oop: null,
-      net: 7317,
+      net: 8137,
       range: [5158, 12175],
       sraSavings: 5544,
       sraBalance: 78000,
@@ -92,27 +95,29 @@ export const QUINTILE_SHORT = ["Lowest", "Second", "Middle", "Fourth", "Top"];
 // and caregiver credit), % of income: today (TPC, 2026 current law) and
 // Reclaim. Second to top fifths = integrated audit middle case (E48–E57);
 // lowest fifth = household model (the audit gives no figure for it).
+// Middle fifth Year 10 = 15.3% with the Survival Deduction option A (Dec 4
+// 2026), superseding the integrated 16.4%; the other cells are unchanged.
 export const QUINTILE_TAX = {
   today: [4.62, 9.82, 14.5, 17.7, 25.26],
-  yr10: [2.4, 10.1, 16.4, 20.1, 27.5],
+  yr10: [2.4, 10.1, 15.3, 20.1, 27.5],
   yr20: [-0.3, 6.5, 12.9, 16.8, 25.8],
 };
 export const QUINTILE_TAX_SOURCE = ["household model", "integrated", "integrated", "integrated", "integrated"];
 // Cautious–as-designed ranges by fifth (integrated audit; lowest fifth none).
 export const QUINTILE_TAX_RANGE = {
-  yr10: [null, [9.3, 10.9], [15.6, 17.2], [19.2, 20.9], [26.7, 28.3]],
+  yr10: [null, [9.3, 10.9], null, [19.2, 20.9], [26.7, 28.3]],
   yr20: [null, [5.8, 7.4], [12.2, 13.8], [16.0, 17.6], [25.0, 26.6]],
 };
 // Middle-fifth range (cautious–as-designed) at each horizon.
-export const MIDDLE_FIFTH_TAX_RANGE = { yr10: [15.6, 17.2], yr20: [12.2, 13.8] };
+export const MIDDLE_FIFTH_TAX_RANGE = { yr10: null, yr20: [12.2, 13.8] };
 
 // Net yearly change per household vs the CBO baseline, 2026 $. Second to top
 // fifths = integrated audit middle case (middle fifth = the typical family;
 // other fifths = household-model fifth net plus the integrated middle-fifth
 // gain scaled by wages); lowest fifth = household model (tax + wages only).
 export const QUINTILE_NET = {
-  yr10: [1021, 2472, 3260, 3960, 3376],
-  yr20: [1804, 4677, 7317, 10805, 15105],
+  yr10: [1021, 2472, 4144, 3960, 3376],
+  yr20: [1804, 4677, 8137, 10805, 15105],
 };
 export const QUINTILE_NET_RANGE = {
   yr10: [null, [1146, 4683], [756, 7429], [-444, 11295], [-6780, 20294]],
@@ -129,10 +134,10 @@ export const QUINTILE_SRA = {
 export const MIDDLE_FIFTH_INDEX = 2;
 
 export const ROLLUP_HEADLINE =
-  "Counting every new tax, the typical family comes out about $3,300 a year ahead at Year 10 and about $7,300 a year ahead by Year 20 (2026 dollars, middle case) [estimate].";
+  "Counting every new tax, the typical family comes out about $4,100 a year ahead at Year 10 and about $8,100 a year ahead by Year 20 (2026 dollars, middle case with the $60K + $12K Survival Deduction) [estimate].";
 
 export const ROLLUP_HONEST =
-  "The middle and upper fifths still pay more federal tax at Year 10 (16.4% vs 14.5% for the middle fifth); the typical family is ahead by about $3,300 a year at Year 10 and $7,300 at Year 20 in the middle case, and the Year-10 range runs from +$800 to +$7,400 [estimate].";
+  "The middle and upper fifths still pay more federal tax at Year 10 (15.3% vs 14.5% for the middle fifth); the typical family is ahead by about $4,100 a year at Year 10 and $8,100 at Year 20 in the middle case with the $60K + $12K Survival Deduction, and the Year-10 range runs from +$800 to +$7,400 [estimate].";
 
 const r1 = (v) => Math.round(v * 10) / 10;
 export const quintileTaxDelta = (h) => QUINTILE_TAX[h].map((v, i) => r1(v - QUINTILE_TAX.today[i]));

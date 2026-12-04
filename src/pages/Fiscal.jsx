@@ -17,7 +17,7 @@ const FISCAL_CHAPTERS = [
   { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Lower mortgage rates and working assumptions cut payments; shelter inflation eases only as fast as new supply arrives." },
   { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
   { ch: 27, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
-  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: below CBO every year — about 104% of GDP at Year 15 (range 85–119%) vs CBO 132%, integrated middle case [estimate]." },
+  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: below CBO every year — about 113% of GDP at Year 15 (interpolated) vs CBO 132%, integrated middle case with the Survival Deduction option A [estimate]." },
 ];
 
 export default function Fiscal() {
@@ -73,11 +73,11 @@ export default function Fiscal() {
             }}
           >
             Eleven chapters build the fiscal architecture — from the {FY2026_DEFICIT_T}
-            deficit [CBO] toward a smaller one (integrated fiscal model: about 2.5% of GDP in Year 10 and 3.1% in Year 20, range 0.2–5.7%, middle case [estimate]),
+            deficit [CBO] toward a smaller one (integrated fiscal model with the Survival Deduction option A: about 3.2% of GDP in Year 10 and 4.2% in Year 20, middle case [estimate]),
             from 23.4% of GDP in federal spending to a 20% ceiling with an 18%
             target by Year 20, from 100.6% debt-to-GDP toward a declining path
-            that is lower than CBO's (about 104% of GDP in Year 10 and 105% in Year 20,
-            range 76–129%, vs CBO 120% and 145% [estimate]), and from 3.7% inflation (CPI-U,
+            that is lower than CBO's (about 109% of GDP in Year 10 and 117% in Year 20,
+            vs CBO 120% and 145% [estimate]), and from 3.7% inflation (CPI-U,
             Sept 2026) to a 1%-a-year price path (PCE) phased in by about Year 4. National Debt and Inflation
             charted against the CBO baseline over twenty years, with each party's official-platform direction alongside. [DRAFT]
           </p>

@@ -12,8 +12,8 @@ const byCh = Object.fromEntries(CHAPTERS.map((c) => [c.ch, c]));
 const text = (n) => JSON.stringify(byCh[n]);
 
 test("Task 3: per-child formula — editable parameter, bracket values, stacking rule", () => {
-  assert.equal(PER_CHILD_DEDUCTION, 15000);
-  assert.equal(perChildTotal(2), 30000);
+  assert.equal(PER_CHILD_DEDUCTION, 12000);
+  assert.equal(perChildTotal(2), 24000);
   assert.equal(perChildTotal(0), 0);
   assert.equal(deductionValue(15000, 0.12), 1800);
   assert.equal(deductionValue(15000, 0.37), 5550);
@@ -23,19 +23,20 @@ test("Task 3: per-child formula — editable parameter, bracket values, stacking
   assert.equal(childcareCountedTowardDeduction(13000, 6000), 7000);
   assert.equal(childcareCountedTowardDeduction(5000, 6000), 0);
   // the chapter text quotes the same default
-  assert.match(text(16), /default of \$15,000 per child per year \[design choice/);
-  assert.match(text(16), /\$1,800 at a 12% bracket and about \$5,550 at 37%/);
-  assert.match(text(16), /2 × \$15,000 = \$30,000/);
+  assert.match(text(16), /plus \$12,000 for each child or other dependent/);
+  assert.match(text(16), /\$1,440 at a 12% bracket and about \$4,440 at 37%/);
+  assert.match(text(16), /2 × \$12,000 = \$24,000/);
   assert.match(text(29), /Per-Child Survival Deduction \(Ch 16\)/);
   assert.match(text(30), /stack with the per-child Survival Deduction \(Ch 16\)/);
   assert.match(text(55), /per-child Survival Deduction that raises a household's non-taxable income for every child \(Ch 16\)/);
   assert.ok(HELPS.find((g) => g.group === "Parents").chapters.includes(16));
 });
 
-test("Task 3: household range cannot be recomputed until the base adult amount is set (reported, not guessed)", () => {
-  assert.equal(BASE_ADULT_DEDUCTION, null);
-  assert.equal(householdDeduction(2, 2), null);
-  assert.match(text(16), /\$28–57K per household depending on geography and family size \[PENDING: recompute this range from the base-plus-per-child formula/); // decision 10
+test("Task 3: Survival Deduction household amounts set (Xander, Dec 4 2026)", () => {
+  assert.equal(BASE_ADULT_DEDUCTION, 60000);
+  assert.equal(householdDeduction(1, 2), 84000);
+  assert.equal(householdDeduction(2, 2), 84000);
+  assert.doesNotMatch(text(16), /28–57K|adjusted by region/);
 });
 
 test("Task 4 (superseded by decision 20): the Ch 38 lump-sum + advisor section is held, not published; Ch 38 runs Policy Design straight into Timeline; Ch 37 cross-links; no S3 mechanism added", () => {

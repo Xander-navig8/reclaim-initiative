@@ -40,8 +40,8 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "The FCT, Survival Deduction and per-child deduction start in Year 2 and the Legacy-and-Floor Charge in Year 5; Year 1 is not modeled yet [model pending]." },
       yr5:  { v: "Model pending", s: "Year 5 is when the Legacy-and-Floor Charge starts; the household model covers Years 10 and 20 [model pending]." },
-      yr10: { v: "+$3,300/yr (+$800 to +$7,400)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case: federal taxes up $1,700 (FCT and Legacy-and-Floor Charge, after the Survival Deduction, the caregiver credit and the wage exemption), after-tax wages +$4,000, health premium +$700, out-of-pocket health costs +$200. A parent at home with children under five adds the Ch 29 caregiver credit ($16,500). Separately, about $2,400 a year goes into the family's own SRA: owned savings, not counted as income [estimate]." },
-      yr20: { v: "+$7,300/yr (+$5,200 to +$12,200)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case. By Year 20 about 94% of payroll has switched, so the middle-fifth tax rate falls to about 13% (vs 14.5% today); most of the gain is higher after-tax pay and lower premiums. Separately, about $5,500 a year goes into the family's own SRA; the middle fifth's balance is about $78,000, or about $9,000 after subtracting the Social Security benefits given up [estimate]." },
+      yr10: { v: "+$4,100/yr (+$800 to +$7,400)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case with the $60K + $12K Survival Deduction (option A); before the deduction change the same run gave +$3,300. Counts federal taxes (FCT and Legacy-and-Floor Charge, after the Survival Deduction, the caregiver credit and the wage exemption), after-tax wages, the health premium and out-of-pocket health costs. A parent at home with children under five adds the Ch 29 caregiver credit ($16,500). Separately, about $2,400 a year goes into the family's own SRA: owned savings, not counted as income [estimate]." },
+      yr20: { v: "+$8,100/yr (+$5,200 to +$12,200)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case with the $60K + $12K Survival Deduction (pre-deduction +$7,300). By Year 20 about 94% of payroll has switched, so the middle-fifth tax rate falls to about 13% (vs 14.5% today); most of the gain is higher after-tax pay and lower premiums. Separately, about $5,500 a year goes into the family's own SRA; the middle fifth's balance is about $78,000, or about $9,000 after subtracting the Social Security benefits given up [estimate]." },
     },
   },
   {
@@ -54,8 +54,8 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "101–102%", s: "vs CBO 102% baseline. Per Ch 15, surplus timing is set by the scored model [PENDING: scored fiscal model]." },
       yr5:  { v: "107% (104–110%)",  s: "vs CBO 109.6% baseline. Integrated audit, middle case [estimate]." },
-      yr10: { v: "104% (94–112%)",  s: "vs CBO 120.2% baseline (Feb 2026). Integrated audit, middle case [estimate]." },
-      yr20: { v: "105% (76–129%)",  s: "vs CBO 144.5% baseline. Deficit 3.1% (0.2–5.7%) of GDP. SWF paying about $21B/yr (estimate)." },
+      yr10: { v: "109%",  s: "vs CBO 120.2% baseline (Feb 2026). Integrated audit, middle case with the $60K + $12K Survival Deduction (pre-deduction 104%, range 94–112%) [estimate]." },
+      yr20: { v: "117%",  s: "vs CBO 144.5% baseline. Deficit 4.2% of GDP (pre-deduction 105% and 3.1%, ranges 76–129% and 0.2–5.7%). Integrated audit, middle case with the Survival Deduction option A. SWF paying about $21B/yr (estimate)." },
     },
   },
   {
@@ -77,7 +77,7 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "Year 1 is not modeled; the integrated audit covers Years 10 and 20. Graduated 30% taper exit ramp begins. Survival Deduction in effect [model pending]." },
       yr5:  { v: "Model pending", s: "Year 5 is not modeled; the integrated audit covers Years 10 and 20. Childcare equalizer + WES raise credits + zero tax on survival compounding [model pending]." },
-      yr10: { v: "11.3% (10.4–12.4%)",  s: "Supplemental Poverty Measure vs 13.1% today (Census, 2025). Official measure 9.1% (8.4–9.5%) vs 10.2%. Mostly the caregiver credit, more housing, the disability floor and job training; cash lump sums and coaching show little effect in studies [estimate]." },
+      yr10: { v: "11.4%",  s: "Supplemental Poverty Measure vs 13.1% today (Census, 2025), with the $60K + $12K Survival Deduction (pre-deduction 11.3%, range 10.4–12.4%). Official measure 9.1% (8.4–9.5%) vs 10.2%. Mostly the caregiver credit, more housing, the disability floor and job training; cash lump sums and coaching show little effect in studies [estimate]." },
       yr20: { v: "11.1% (10.0–12.4%)",  s: "Supplemental Poverty Measure vs 13.1% today. Official measure 8.9% (7.8–9.4%) vs 10.2%. Lower, not halved [estimate]." },
     },
   },
@@ -312,8 +312,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$87,400",  adv: "+$22,310/yr",  sqDisc: "$11,312", rclDisc: "$33,005", sra: fmtSRATotal(2,"yr1"),  discRcl: "$50K",  discSq: "$31K",  effRateRcl: "-6.4%",  effRateSq: "2.5%" },
       yr5:  { earn: "$97,600",  adv: "+$44,857/yr",  sqDisc: "$5,765",  rclDisc: "$46,632", sra: fmtSRATotal(2,"yr5"),  discRcl: "$72K",  discSq: "$32K",  effRateRcl: "-4.2%",  effRateSq: "3.1%" },
-      yr10: { earn: "$112,000", adv: "+$3,260/yr",  sqDisc: "-$2,509", rclDisc: "$61,785", sra: fmtSRATotal(2,"yr10"), discRcl: "$101K", discSq: "$34K",  effRateRcl: "16.4%",   effRateSq: "14.5%" },
-      yr20: { earn: "$147,700", adv: "+$7,320/yr", sqDisc: "-$24,908",rclDisc: "$92,487", sra: fmtSRATotal(2,"yr20"), discRcl: "$150K", discSq: "$43K",  effRateRcl: "12.9%",   effRateSq: "14.5%" },
+      yr10: { earn: "$112,000", adv: "+$4,140/yr",  sqDisc: "-$2,509", rclDisc: "$61,785", sra: fmtSRATotal(2,"yr10"), discRcl: "$101K", discSq: "$34K",  effRateRcl: "15.3%",   effRateSq: "14.5%" },
+      yr20: { earn: "$147,700", adv: "+$8,140/yr", sqDisc: "-$24,908",rclDisc: "$92,487", sra: fmtSRATotal(2,"yr20"), discRcl: "$150K", discSq: "$43K",  effRateRcl: "12.9%",   effRateSq: "14.5%" },
     },
   },
   {

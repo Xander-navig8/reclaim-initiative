@@ -121,7 +121,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "16",
         title: "The Sovereignty Revenue Model",
-        body: "The Survival Deduction: businesses write off operating expenses before calculating profit — individuals should write off the cost of staying alive the same way. $28–57K personal deduction for housing, food, healthcare, childcare, transport, and utilities. Paired with a tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
+        body: "The Survival Deduction: businesses write off operating expenses before calculating profit — individuals should write off the cost of staying alive the same way. No income tax on the first $60K of household income, plus $12K per child, sized to cover housing, food, healthcare, childcare, transport, and utilities. Paired with a tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
         tag: "65% • Tier 2",
       },
       {

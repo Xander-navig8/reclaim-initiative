@@ -176,9 +176,9 @@ export const SCOREBOARD = [
       "rcl.yr5": "all-in rate not modeled before Year 10",
     },
     band: { rcl: { yr10: MIDDLE_FIFTH_TAX_RANGE.yr10, yr20: MIDDLE_FIFTH_TAX_RANGE.yr20 } },
-    tags: { rcl: "integrated audit, middle case, all federal taxes (income tax, payroll and Legacy-and-Floor Charge, FCT; after the Survival Deduction, wage exemption and caregiver credit) [estimate]", cbo: "assumption: TPC 2026 current-law rate held flat" },
+    tags: { rcl: "integrated audit, middle case, all federal taxes (income tax, payroll and Legacy-and-Floor Charge, FCT; after the $60K + $12K Survival Deduction, wage exemption and caregiver credit) [estimate]", cbo: "assumption: TPC 2026 current-law rate held flat" },
     notes: [
-      "Total federal tax rate for the middle income fifth (income tax, payroll and Legacy-and-Floor Charge, FCT, after the Survival Deduction, the wage exemption and the Ch 29 caregiver credit): 14.5% today (TPC 2026); Reclaim 16.4% (15.6–17.2%) at Year 10 and 12.9% (12.2–13.8%) at Year 20 (integrated audit, middle case, cautious–as-designed range) [estimate]. It rises at Year 10 because only about 40% of payroll has switched to SRAs while the Legacy-and-Floor Charge funds current retirees; by Year 20 about 94% has switched. Replaces the earlier income-tax-only rate (0.9% at Year 10).",
+      "Total federal tax rate for the middle income fifth (income tax, payroll and Legacy-and-Floor Charge, FCT, after the $60K + $12K Survival Deduction, the wage exemption and the Ch 29 caregiver credit): 14.5% today (TPC 2026); Reclaim 15.3% at Year 10 (Survival Deduction option A; the pre-deduction integrated run gave 16.4%, 15.6–17.2%) and 12.9% (12.2–13.8%) at Year 20 (integrated audit, middle case) [estimate]. It rises at Year 10 because only about 40% of payroll has switched to SRAs while the Legacy-and-Floor Charge funds current retirees; by Year 20 about 94% has switched. Replaces the earlier income-tax-only rate (0.9% at Year 10).",
     ],
   },
   // ── Savings, Poverty & Dependency ──
@@ -210,7 +210,7 @@ export const SCOREBOARD = [
     },
     band: { rcl: { yr10: [8.4, 9.5], yr20: [7.8, 9.4] } },
     tags: { rcl: "integrated audit, middle case, official measure [estimate]; Yr 1 / Yr 5 interpolated" },
-    notes: ["Today 10.2% = official measure, 2025 (Census P60-290); SPM 13.1% [primary].", "Reclaim: integrated audit, middle case, official measure (cautious–as-designed range: Yr 10 8.4–9.5%, Yr 20 7.8–9.4%). On the Supplemental Poverty Measure: 11.3% (10.4–12.4%) at Yr 10 and 11.1% (10.0–12.4%) at Yr 20, vs 13.1% [estimate]."],
+    notes: ["Today 10.2% = official measure, 2025 (Census P60-290); SPM 13.1% [primary].", "Reclaim: integrated audit, middle case, official measure (cautious–as-designed range: Yr 10 8.4–9.5%, Yr 20 7.8–9.4%). On the Supplemental Poverty Measure: 11.4% at Yr 10 with the Survival Deduction option A (pre-deduction 11.3%, range 10.4–12.4%) and 11.1% (10.0–12.4%) at Yr 20, vs 13.1% [estimate]."],
   },
   {
     key: "assistance", label: "Gov Assistance Recipients", unit: "M", invert: true, showdown: true,
@@ -311,13 +311,13 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(102.1, 109.6, 120.2, 131.7, 144.5), gop: h4(100, 105, 110, 145), dem: h4(103, 112, 122, 163),
       lib: h4(99, 95, 87, 73), soc: h4(106, 122, 138, 188),
-      rcl: h5(101.8, 107.2, 104.2, 103.9, 105.4),
+      rcl: h5(101.8, 107.2, 108.9, null, 116.7),
     },
     // Integrated fiscal model, middle case (E20), cautious–as-designed range.
     band: { rcl: { yr5: [104.0, 109.8], yr10: [93.9, 112.1], yr15: [84.8, 118.9], yr20: [75.7, 129.3] } },
     tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: integrated fiscal model, middle case, all years scored: 107.2% of GDP at Yr 5 (104.0–109.8), 104.2% at Yr 10 (93.9–112.1), 103.9% at Yr 15 (84.8–118.9), 105.4% at Yr 20 (75.7–129.3), vs CBO 144.5% at Yr 20 [estimate]. The earlier lever-model paths (76% with the cap enforced, 110% on identified savings) sat between the middle and as-designed cases.",
+      "Reclaim: integrated fiscal model, middle case, re-run with the Survival Deduction option A ($60K + $12K, about 1.6% of GDP a year): 107.2% of GDP at Yr 5 (104.0–109.8), 108.9% at Yr 10 and 116.7% at Yr 20, vs CBO 120.2% and 144.5%; Yr 15 interpolated. The pre-deduction integrated path was 104.2% / 105.4% (ranges 93.9–112.1 and 75.7–129.3, kept as the band) [estimate].",
     ],
   },
   {
@@ -326,12 +326,12 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(5.7, 5.9, 6.7, 7.0, 7.7), gop: h4(5.8, 6.5, 7.5, 9.0), dem: h4(6.5, 7.2, 8.8, 11.0),
       lib: h4(5.5, 4.8, 3.5, 2.5), soc: h4(7.5, 8.5, 10.0, 12.0),
-      rcl: h5(5.4, 1.3, 2.5, 2.8, 3.1),
+      rcl: h5(5.4, 1.3, 3.2, null, 4.2),
     },
     band: { rcl: { yr5: [0.2, 2.1], yr10: [0.7, 3.9], yr20: [0.2, 5.7] } },
     tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: integrated fiscal model, middle case: 1.3% of GDP at Yr 5 (0.2–2.1), 2.5% at Yr 10 (0.7–3.9), 3.1% at Yr 20 (0.2–5.7); the Yr 5 dip is the FCT arriving before the Legacy-and-Floor Charge. Positive = deficit [estimate].",
+      "Reclaim: integrated fiscal model, middle case with the Survival Deduction option A: 1.3% of GDP at Yr 5 (0.2–2.1), 3.2% at Yr 10 and 4.2% at Yr 20 (pre-deduction 2.5% and 3.1%, ranges 0.7–3.9 and 0.2–5.7 kept as the band); Yr 15 interpolated. The Yr 5 dip is the FCT arriving before the Legacy-and-Floor Charge. Positive = deficit [estimate].",
     ],
   },
   {

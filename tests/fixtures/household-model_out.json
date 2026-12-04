@@ -150,5 +150,22 @@
     13.8
    ]
   }
+ },
+ "survival_deduction_option_a": {
+  "_source": "survival_deduction_fixes.json (Dec 4 2026): middle case re-run; supersedes the integrated cells listed",
+  "typical_family_net": {
+   "yr10": 4144,
+   "yr20": 8137
+  },
+  "middle_fifth_tax_yr10": 15.3,
+  "debt": {
+   "yr10": 108.9,
+   "yr20": 116.7
+  },
+  "deficit": {
+   "yr10": 3.2,
+   "yr20": 4.2
+  },
+  "spm_poverty_yr10": 11.4
  }
 }

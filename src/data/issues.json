@@ -618,9 +618,9 @@
    ],
    "topicPage": "/housing",
    "reclaim": {
-    "summary": "Reclaim uses tax relief and competition rather than rent caps. Rent counts as a survival cost that comes off your taxable income (Ch 16's Survival Deduction), and housing sits in the 0% tier of Reclaim's proposed consumption tax (Ch 26). Ch 25 limits big institutional investors buying single-family homes, gives first-time buyers a 30-day first look at listings, and strengthens antitrust enforcement.",
+    "summary": "Reclaim uses tax relief and competition rather than rent caps. The Survival Deduction (Ch 16) is sized to cover rent and other basics, so that income isn't taxed, and housing sits in the 0% tier of Reclaim's proposed consumption tax (Ch 26). Ch 25 limits big institutional investors buying single-family homes, gives first-time buyers a 30-day first look at listings, and strengthens antitrust enforcement.",
     "keyPoints": [
-     "Rent counted in the Survival Deduction (Ch 16)",
+     "Survival Deduction sized to cover rent and other basics (Ch 16)",
      "Housing costs in the 0% consumption-tax tier (Ch 26)",
      "Caps on institutional purchases of single-family homes; anti-flipping rules (Ch 25)",
      "No rent-control or rent-cap plank"
@@ -634,11 +634,11 @@
      "projectionsAudit": "pending"
     },
     {
-     "text": "Survival Deduction of $28-57K per household",
+     "text": "Survival Deduction: No income tax on the first $60,000 of household income, plus $12,000 per child",
      "source": "Ch 16",
-     "label": "Reclaim projection [estimate]",
+     "label": "Reclaim design (Dec 2026)",
      "projectionsAudit": "pending",
-     "note": "Being rewritten in the v3 build to scale per child; the figure will be recalculated. Show as 'under revision' until the new number is published."
+     "note": "Static cost about $510 billion a year in 2026 (1.6% of GDP) [estimate]."
     }
    ],
    "republican": {
@@ -1281,7 +1281,7 @@
    "reclaim": {
     "summary": "Reclaim replaces the standard deduction with a Survival Deduction covering housing, food, health care, childcare, transportation and utilities, so no one pays income tax on the cost of staying alive. It adds a federal consumption tax with tiers (0% necessities, 9% standard, 18-25% on vice items, capped at 25% for luxuries), collected through state sales-tax systems, while keeping a lower-rate income tax. Big corporations would gradually lose the deduction for interest (Ch 23), and the IRS would close part of the tax gap.",
     "keyPoints": [
-     "Survival Deduction replaces the standard deduction (Ch 16; per-child version in v3)",
+     "Survival Deduction replaces the standard deduction: No income tax on the first $60,000 of household income, plus $12,000 per child (Ch 16)",
      "Tiered federal consumption tax, 0% to 25% (Ch 16, Ch 26)",
      "States collect; IRS gets totals only (Ch 26)",
      "Phase-out of interest deductibility for firms over $25M (Ch 23)",
@@ -1296,11 +1296,11 @@
      "projectionsAudit": "pending"
     },
     {
-     "text": "Survival Deduction of $28-57K per household",
+     "text": "Survival Deduction: No income tax on the first $60,000 of household income, plus $12,000 per child",
      "source": "Ch 16",
-     "label": "Reclaim projection [estimate]",
+     "label": "Reclaim design (Dec 2026)",
      "projectionsAudit": "pending",
-     "note": "Under recalculation in the v3 build (per-child design). Do not display the old range as final."
+     "note": "Static cost about $510 billion a year in 2026 (1.6% of GDP) [estimate]."
     }
    ],
    "republican": {
@@ -1378,7 +1378,7 @@
     ]
    },
    "sharedRecord": [],
-   "comparisonNotes": "Reclaim shifts part of the tax base to consumption, which neither 2024 platform proposes. Its Survival Deduction is aimed at the same households as the parties' family credits but is much larger, and its size is being recalculated. Holding all three to the same test: the Republican tax law has a CBO score (adds $3.4T), the Democratic platform's corporate-rate increase was never enacted, and Reclaim's revenue total ($5.56T) awaits rescoring.",
+   "comparisonNotes": "Reclaim shifts part of the tax base to consumption, which neither 2024 platform proposes. Its Survival Deduction is aimed at the same households as the parties' family credits but is much larger, at $60,000 per household plus $12,000 per child. Holding all three to the same test: the Republican tax law has a CBO score (adds $3.4T), the Democratic platform's corporate-rate increase was never enacted, and Reclaim's revenue total ($5.56T) awaits rescoring.",
    "status": "complete",
    "lastVerified": "2026-12-04"
   },
@@ -3036,7 +3036,7 @@
      "Small-business childcare co-ops (Ch 30)",
      "Home-based provider safe harbor (Ch 30)",
      "Refundable Primary Caregiver credit; income-splitting; no marriage penalty (Ch 29)",
-     "Per-child Survival Deduction (Ch 16, v3; figure TBD)"
+     "Survival Deduction: $12,000 per child on top of the household amount (Ch 16)"
     ]
    },
    "reclaimImpact": [

@@ -355,7 +355,7 @@ export const FISCAL_METRICS = {
     chapter: 15,
     yMin: 50,
     yMax: 200,
-    takeaway: `Debt held by the public: CBO ${formatMetric("debt", cellValue(metricByKey("debt"), "cbo", "yr20"))} of GDP at Year 20; Reclaim estimate ${formatMetric("debt", debtRcl20)} (range ${formatMetric("debt", debtBand20.low)} to ${formatMetric("debt", debtBand20.high)}), integrated middle case — lower than CBO, not falling`,
+    takeaway: `Debt held by the public: CBO ${formatMetric("debt", cellValue(metricByKey("debt"), "cbo", "yr20"))} of GDP at Year 20; Reclaim estimate ${formatMetric("debt", debtRcl20)} (range ${formatMetric("debt", debtBand20.low)} to ${formatMetric("debt", debtBand20.high)}), integrated middle case with the Survival Deduction option A — lower than CBO, but rising`,
     note: "Reclaim Yr-20 target: spending ≤ 20% of GDP (target 18%); the scored path reaches about 20.7% (18.9–22.5%). Interest savings ≈ $40–50B per $1T paid down at current marginal yields ($32–38B at CBO's average effective rate).",
   }),
   healthcare: buildFiscalMetric("healthcare_cost", {
@@ -452,11 +452,11 @@ export const FISCAL_METRICS = {
     label: "Total Tax Rate (all-in)",
     short: "all federal taxes, % of income, middle fifth",
     eyebrow: "Total Federal Tax Rate — Middle Fifth, All-In",
-    intro: `Americans spend about 6.5 billion hours a year complying with federal taxes (IRS, Pub. 5743). Businesses deduct every necessary expense before paying tax — individuals don't. The Reclaim Initiative fixes both sides: the Survival Deduction (per-person, scaled per child) ${MARK.toFill("amount pending score, Ch 16")} lets individuals write off the cost of staying alive the same way businesses write off operating costs. The Federal Consumption Tax adds a tiered sales tax (0% on necessities, 9% standard, 18–25% vice, 25% luxury) alongside a simpler income tax. For businesses, Ch 9 streamlining lowers compliance costs ${MARK.toFill("scored estimate")}, and small businesses under $25M retain full interest deductibility. Counting all federal taxes (income tax, payroll and the Legacy-and-Floor Charge, and the FCT), the middle income fifth pays 14.5% today (TPC, 2026) and an estimated 16.4% (15.6–17.2%) at Year 10 and 12.9% (12.2–13.8%) at Year 20 under Reclaim, with the wage exemption and the Ch 29 caregiver credit; the Year 10 rise is the Legacy-and-Floor Charge while most workers still pay Social Security tax [estimate]. This replaces the former 22% figure, which was a marginal bracket.`,
+    intro: `Americans spend about 6.5 billion hours a year complying with federal taxes (IRS, Pub. 5743). Businesses deduct every necessary expense before paying tax — individuals don't. The Reclaim Initiative fixes both sides: the Survival Deduction (no income tax on the first $60K of household income, plus $12K per child) lets individuals write off the cost of staying alive the same way businesses write off operating costs. The Federal Consumption Tax adds a tiered sales tax (0% on necessities, 9% standard, 18–25% vice, 25% luxury) alongside a simpler income tax. For businesses, Ch 9 streamlining lowers compliance costs ${MARK.toFill("scored estimate")}, and small businesses under $25M retain full interest deductibility. Counting all federal taxes (income tax, payroll and the Legacy-and-Floor Charge, and the FCT), the middle income fifth pays 14.5% today (TPC, 2026) and an estimated 15.3% at Year 10 (with the $60K + $12K Survival Deduction; 16.4%, range 15.6–17.2%, before it) and 12.9% (12.2–13.8%) at Year 20 under Reclaim, with the wage exemption and the Ch 29 caregiver credit; the Year 10 rise is the Legacy-and-Floor Charge while most workers still pay Social Security tax [estimate]. This replaces the former 22% figure, which was a marginal bracket.`,
     chapter: 16,
     yMin: 0,
     yMax: 30,
-    takeaway: "Total federal tax rate, middle fifth, all taxes counted: 14.5% today; Reclaim estimate 16.4% at Year 10 (15.6–17.2%, worse) and 12.9% at Year 20 (12.2–13.8%, better), integrated middle case",
+    takeaway: "Total federal tax rate, middle fifth, all taxes counted: 14.5% today; Reclaim estimate 15.3% at Year 10 (worse) and 12.9% at Year 20 (12.2–13.8%, better), integrated middle case with the $60K + $12K Survival Deduction",
     note: "Reclaim trajectory driven by the Survival Deduction (Ch 16), the Federal Consumption Tax (Ch 26), and the two-part Legacy-and-Floor Charge (Ch 32; about 3.5% of GDP from Year 5, falling to about 2% around 2070, split worker/employer like today's payroll tax, first $13,500 of wages exempt). The household rollup counts all three; the auditor's quintile model sizes the charge at about 0.9× today's Social Security tax [estimate]. The $85K P&L table on this page still omits the charge [TO FILL — household amount pending scored model].",
   }),
 };
@@ -681,18 +681,18 @@ export const TREND_ATLAS = [
 // ---------------------------------------------------------------------------
 const TF10 = TYPICAL_FAMILY.horizons.yr10;
 const TF20 = TYPICAL_FAMILY.horizons.yr20;
-export const TYPICAL_FAMILY_LINE = `Typical family (middle fifth, about $${Math.round(TYPICAL_FAMILY.income / 1000)}K): ${fmtUsd(TF10.net)} a year at Year 10 (range ${fmtUsd(TF10.range[0])} to ${fmtUsd(TF10.range[1])}) and ${fmtUsd(TF20.net)} a year at Year 20 (range ${fmtUsd(TF20.range[0])} to ${fmtUsd(TF20.range[1])}), 2026 dollars vs the CBO baseline, integrated audit middle case [estimate].`;
+export const TYPICAL_FAMILY_LINE = `Typical family (middle fifth, about $${Math.round(TYPICAL_FAMILY.income / 1000)}K): ${fmtUsd(TF10.net)} a year at Year 10 (range ${fmtUsd(TF10.range[0])} to ${fmtUsd(TF10.range[1])}) and ${fmtUsd(TF20.net)} a year at Year 20 (range ${fmtUsd(TF20.range[0])} to ${fmtUsd(TF20.range[1])}), 2026 dollars vs the CBO baseline, integrated audit middle case with the $60K + $12K Survival Deduction (option A) [estimate].`;
 export const ANALYSIS_HEADLINE_STATS = [
   WIN_COUNTS.headline,
   {
     v: `${fmtUsd(Math.round(TF20.net / 100) * 100)}/yr`,
     l: "Net yearly change vs the CBO baseline at Year 20 — typical family (middle fifth, about $91K income) [estimate]",
-    s: `${TYPICAL_FAMILY_LINE} Counts federal taxes (FCT and the Legacy-and-Floor Charge after the Survival Deduction, the wage exemption and the caregiver credit), after-tax wages, the health premium and out-of-pocket health costs; SRA deposits (about $${TF10.sraSavings.toLocaleString()} a year at Year 10) are owned savings and not counted. ${ROLLUP_SOURCE}.`,
+    s: `${TYPICAL_FAMILY_LINE} Counts federal taxes (FCT and the Legacy-and-Floor Charge after the $60K + $12K Survival Deduction, the wage exemption and the caregiver credit), after-tax wages, the health premium and out-of-pocket health costs (the option-A run reports the net only); SRA deposits (about $${TF10.sraSavings.toLocaleString()} a year at Year 10) are owned savings and not counted. ${ROLLUP_SOURCE}.`,
   },
   {
     v: formatMetric("col", cellValue(metricByKey("col"), "rcl", "yr20")),
     l: "Cost-of-living burden at Year 20 — essential costs over after-tax income, CBO path = 100 (range 90–96) [estimate]",
-    s: `Integrated audit, middle case: 98 at Year 10 (range 95–101) and 94 at Year 20 (90–96). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.8–9.4%) vs 10.2% today — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
+    s: `Integrated audit, middle case: 98 at Year 10 (range 95–101) and 94 at Year 20 (90–96). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.8–9.4%) vs 10.2% today, SPM 11.4% at Year 10 vs 13.1% — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
   },
   {
     v: "$1.42T/yr",
