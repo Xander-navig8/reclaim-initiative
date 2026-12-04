@@ -50,8 +50,9 @@ export const card = {
 };
 
 // Every form control in the accountability pages shares one height so rows
-// of mixed inputs, selects and buttons sit on the same baseline.
-export const CONTROL_HEIGHT = 42;
+// of mixed inputs, selects and buttons sit on the same baseline. 44px matches
+// the site-wide touch-target minimum in base.css.
+export const CONTROL_HEIGHT = 44;
 
 export const selectStyle = {
   background: T.surface,

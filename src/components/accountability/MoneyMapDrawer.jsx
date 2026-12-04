@@ -20,7 +20,7 @@ function Row({ k, v, title }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, padding: "6px 0", borderTop: `1px solid ${T.border}` }} title={title}>
       <span style={{ color: T.muted }}>{k}</span>
-      <span style={{ color: T.text, textAlign: "right", fontFamily: T.fontMono, fontSize: 13 }}>{v}</span>
+      <span style={{ color: T.text, textAlign: "right", fontFamily: T.fontSans, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>{v}</span>
     </div>
   );
 }

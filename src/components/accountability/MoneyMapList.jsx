@@ -35,7 +35,7 @@ export default function MoneyMapList({ nodes, links, onSelectNode, onSelectLink,
                     <span style={{ width: 10, height: 10, borderRadius: "50%", background: color, flexShrink: 0 }} />
                     <button type="button" onClick={() => onSelectNode(n)} style={{ flex: 1, background: "none", border: "none", textAlign: "left", color: selectedId === n.id ? T.gold : T.text, fontSize: 13, fontWeight: 700, padding: 0, cursor: "pointer", minWidth: 0 }}>
                       <div style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n.name}</div>
-                      <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontMono, fontWeight: 500 }}>
+                      <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans, fontWeight: 500 }}>
                         {n.column === 2 ? `${n.party}-${n.state} · score ${fmtScore(n.score_default)}` : `${n.sector || n.type} · out ${fmtUsd(n.usd_out)}`}
                       </div>
                     </button>

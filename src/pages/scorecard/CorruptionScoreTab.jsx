@@ -63,7 +63,7 @@ export default function CorruptionScoreTab() {
   return (
     <>
       <section id="corruption-score" style={{ padding: "48px 24px 80px", background: T.bg2, borderTop: `1px solid ${T.border}`, borderBottom: `1px solid ${T.border}` }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1600, margin: "0 auto" }}>
           <SampleDataBanner />
           <SectionHeader
             eyebrow={SCORE_NAME}

@@ -443,7 +443,7 @@ export default function MoneyMap() {
                           <button type="button" onClick={() => pickSearch(r)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", color: T.text, padding: "8px 10px", fontSize: 13, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                             <span style={{ width: 8, height: 8, borderRadius: "50%", background: LEAN_COLOR[r.node.column === 2 ? (r.node.party === "R" ? "red" : r.node.party === "D" ? "blue" : "yellow") : "grey"], flexShrink: 0 }} />
                             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.node.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
+                            <span style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
                           </button>
                         ) : (
                           <Link to={`/scorecard/member/${r.member.bioguide}`} style={{ display: "flex", gap: 8, padding: "8px 10px", fontSize: 13, color: T.textDim }}>

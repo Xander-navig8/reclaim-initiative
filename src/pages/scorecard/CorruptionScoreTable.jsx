@@ -20,18 +20,23 @@ const US_STATES = [
 ];
 
 // Fixed column widths shared by the header and every row (table-layout: fixed).
+// Budget at 1440 px (content width 1392 with 24 px gutters): the five default
+// parts fit without horizontal scrolling; with V/L/W on the table scrolls with
+// rank + member pinned.
 const COL = {
   rank: 52,
   member: null, // takes the remaining width
-  memberMin: 260,
+  memberMin: 204,
   party: 68,
   state: 68,
   chamber: 104,
   score: 132,
-  comp: 120, // ≤ 5 parts on; narrower when extra parts are on (then the table scrolls)
+  comp: 104, // ≤ 5 parts on; narrower when extra parts are on (then the table scrolls)
+  compWide: 136, // "Committee" needs room for the label + info icon on one line
   compNarrow: 96,
-  evidence: 124,
+  evidence: 136,
 };
+const compWidth = (k, narrow) => (narrow ? COL.compNarrow : k === "C" ? COL.compWide : COL.comp);
 
 const SCORE_TIP = "The published total (score_default) when the default parts are on; otherwise the published total plus the extra parts you switched on, or the sum of the parts if a default part is off.";
 const EVIDENCE_TIP = "Counts of graded items behind the score: A = primary record, B = credible reporting citing records, C = allegation (never shown as fact; not scored).";
@@ -114,9 +119,10 @@ export default function CorruptionScoreTable({ members, methodology, committees 
     if (h) setStickyTop(Math.round(h));
   }, []);
 
-  const compW = compKeys.length > 5 ? COL.compNarrow : COL.comp;
+  const narrow = compKeys.length > 5;
   const minWidth =
-    COL.rank + COL.memberMin + COL.party + COL.state + COL.chamber + COL.score + compKeys.length * compW + COL.evidence;
+    COL.rank + COL.memberMin + COL.party + COL.state + COL.chamber + COL.score +
+    compKeys.reduce((sum, k) => sum + compWidth(k, narrow), 0) + COL.evidence;
   const visible = filtered.slice(0, shown);
 
   return (
@@ -176,7 +182,7 @@ export default function CorruptionScoreTable({ members, methodology, committees 
               <col style={{ width: COL.chamber }} />
               <col style={{ width: COL.score }} />
               {compKeys.map((k) => (
-                <col key={k} style={{ width: compW }} />
+                <col key={k} style={{ width: compWidth(k, narrow) }} />
               ))}
               <col style={{ width: COL.evidence }} />
             </colgroup>
@@ -219,7 +225,7 @@ export default function CorruptionScoreTable({ members, methodology, committees 
           border-bottom: 1px solid ${T.border};
           padding: 10px 8px; vertical-align: bottom;
           font-family: ${T.fontSans}; font-size: 13px; font-weight: 700;
-          letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.25;
+          letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.25;
         }
         .cst-wrap.cst-scroll .cst-table thead th { position: static; }
         .cst-table thead th:first-child { border-top-left-radius: 8px; }
@@ -229,8 +235,8 @@ export default function CorruptionScoreTable({ members, methodology, committees 
         .cst-table tbody tr:hover, .cst-table tbody tr:focus-within { background-color: ${T.surface2}; }
         .cst-table tbody td {
           padding: 10px 8px; border-bottom: 1px solid ${T.border};
-          vertical-align: middle; color: ${T.text}; font-size: 15px;
-          background-color: inherit; height: 60px; box-sizing: border-box;
+          vertical-align: middle; color: ${T.text}; font-size: 15px; line-height: 1.4;
+          background-color: inherit; height: 64px; box-sizing: border-box;
         }
         .cst-table tbody tr:last-child td { border-bottom: none; }
         .cst-table .cst-num { text-align: right; font-family: ${T.fontMono}; font-variant-numeric: tabular-nums; }
@@ -249,7 +255,7 @@ export default function CorruptionScoreTable({ members, methodology, committees 
         .cst-sort:focus-visible, .cst-name:focus-visible, .cst-card:focus-visible, .cst-reset:focus-visible {
           outline: 2px solid ${T.gold}; outline-offset: 2px;
         }
-        .cst-name { color: ${T.text}; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 2px; }
+        .cst-name { color: ${T.text}; text-decoration: none; font-weight: 700; font-size: 15px; line-height: 1.3; border-radius: 2px; }
         .cst-name:hover { color: ${T.gold}; }
         .cst-filters { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(140px, 1fr)) auto; gap: 10px; align-items: end; }
         .cst-filters input:focus-visible, .cst-filters select:focus-visible { outline: 2px solid ${T.gold}; outline-offset: 1px; border-color: ${T.gold}; }
