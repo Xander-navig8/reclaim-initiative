@@ -15,8 +15,8 @@ export default function Healthcare() {
     <ImpactTopicPage
       breadcrumb="Healthcare"
       eyebrow="Healthcare · Cost Control · Preventive Care"
-      title="How Reclaim Takes On Healthcare Prices Without Single-Payer"
-      subtitle="Six chapters go after the structural cost drivers — high hospital and drug prices, insurance admin, opaque pricing, FDA capture, and chronic disease from the food supply. The average family premium is $28,303 today (KFF 2026); with the decided design it lands about 3–4% below the status-quo path by Year 10 [estimate]."
+      title="How Reclaim Cuts Health Spending Without Single-Payer"
+      subtitle="Six chapters go after the structural cost drivers — high hospital and drug prices, insurance admin, opaque pricing, FDA capture, and chronic disease from the food supply. The average family premium (employer + worker) is about $63.7K at Year 20 instead of $69.2K on the current path (range $61.7K–$65.6K) [estimate]."
       metricKey="healthcareShare"
       levers={{
         eyebrow: "The four Dec 2026 additions · Yr 10 share of national health spending",
@@ -33,10 +33,10 @@ export default function Healthcare() {
         ],
       }}
       stats={[
-        { value: "20.3% vs 21.1%", label: "Health spending, % of GDP at Year 10 — Reclaim lever model vs the CMS path (range 19.6–20.8%)", estimate: true, source: "CMS NHE Projections 2025–34; Reclaim healthcare lever model (Dec 2026)" },
+        { value: "19.7% vs 21.1%", label: "Health spending, % of GDP at Year 10 — Reclaim integrated middle case vs the CMS path (range 19.2–20.1%; about 6.6% below)", estimate: true, source: "CMS NHE Projections 2025–34; Reclaim integrated audit (Dec 2026)" },
         { value: "$42.7K vs $44.2K", label: "Average family premium at Year 10 — Reclaim vs status quo (KFF 2026 grown at CMS employer-plan spending per enrollee)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim healthcare lever model" },
-        { value: "$66.7K vs $69.2K", label: "Average family premium at Year 20 — Reclaim vs status quo (range $64.4K–$68.5K)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim healthcare lever model" },
-        { value: "13–15% of GDP", label: "Chapter target, not a projection: needs a 27–34% cut from the 2034 CMS share", tone: "muted", source: "Ch 33; CMS NHE Projections 2025–34" },
+        { value: "$63.7K vs $69.2K", label: "Average family premium at Year 20 — Reclaim integrated middle case vs status quo (range $61.7K–$65.6K)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim integrated audit (Dec 2026)" },
+        { value: "13–15% of GDP", label: "Healthcare share target in Ch 33, not a projection: needs a 27–34% cut from the 2034 CMS share", tone: "muted", source: "Ch 33 healthcare target; CMS NHE Projections 2025–34" },
       ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Healthcare Architecture"

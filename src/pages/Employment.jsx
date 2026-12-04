@@ -19,7 +19,8 @@ export default function Employment() {
       subtitle="AI will reshape many jobs. The question isn't whether automation happens — it's whether displaced workers have somewhere to land. Today about two in three long-tenured displaced workers are back at work by the next survey, and only about half of those in full-time jobs earn as much as before (BLS, January 2026). The 33% Labor Reinvestment Rule, wage insurance, portable benefits and the Benefits Transition Bridge are built to change both numbers."
       metricKey="employment"
       stats={[
-        { value: "3.6–4.0% vs 4.0%", label: "Unemployment at Year 20 — Reclaim estimate vs CBO's long-term rate (2046)", estimate: true, source: "CBO Feb 2026 long-term projections; Reclaim AI & jobs deep dive (Dec 2026)" },
+        { value: "3.6% vs 4.0%", label: "Unemployment at Year 20 — Reclaim integrated middle case (range 3.4–3.8%) vs CBO's long-term rate (2046)", estimate: true, source: "CBO Feb 2026 long-term projections; Reclaim integrated audit (Dec 2026)" },
+        { value: "82.2% vs 76.7%", label: "Good-job rate ($40K line, CPS) at Year 20 — Reclaim (range 79.8–84.3%) vs CBO; 69.4% today", estimate: true, source: "Reclaim integrated audit (Dec 2026); CPS" },
         { value: "66.1% · 49%", label: "Today: share of long-tenured displaced workers reemployed, and share of full-time reemployed earning as much as before", source: "BLS Displaced Worker Survey, January 2026" },
       ]}
       chapters={CHAPTERS}

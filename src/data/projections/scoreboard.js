@@ -42,7 +42,7 @@ import {
   REFERENCE_HOUSEHOLD_ID,
   burdenIndex,
 } from "./households.js";
-import { QUINTILE_TAX, MIDDLE_FIFTH_INDEX } from "../household-rollup.js";
+import { QUINTILE_TAX, MIDDLE_FIFTH_INDEX, MIDDLE_FIFTH_TAX_RANGE } from "../household-rollup.js";
 
 // Decision 2 (4 Dec 2026): party trend lines are direction grades, not the
 // deck's numbers. Flip to true only with a source line naming who projected
@@ -113,36 +113,44 @@ export const SCOREBOARD = [
       // CBO = annualised ECI-÷-CPI-U growth between the wages_cum horizons
       // (0.8% in 2027, about 0.7%/yr after), never typed twice.
       cbo: WAGE_CBO_ANNUAL, gop: h4(0.8, 1.5, 2.0, 2.0), dem: h4(1.2, 2.0, 2.2, 2.2),
-      lib: h4(0.2, 1.5, 2.5, 2.8), soc: h4(2.0, 2.8, 2.0, 1.0), rcl: h4(0.9, 1.6, 1.5, 1.2),
+      lib: h4(0.2, 1.5, 2.5, 2.8), soc: h4(2.0, 2.8, 2.0, 1.0), rcl: h4(0.6, 1.2, 1.8, 2.6),
     },
-    tags: { rcl: "estimate: wage model re-run (t165u–t167u), annual real growth implied by the cumulative path", cbo: "derived from the cumulative CBO series" },
+    band: { rcl: { yr10: [1.4, 2.5], yr20: [2.4, 3.5] } },
+    tags: { rcl: "integrated audit, middle case [estimate]; Yr 1 / Yr 5 interpolated, not modeled", cbo: "derived from the cumulative CBO series" },
     notes: [
-      "Baseline = CBO ECI wages and salaries ÷ CPI-U, about +0.7%/yr; Today 0.5% is the deck's figure. Reclaim = about 0.9 / 1.6 / 1.5 / 1.2% a year at Yr 1 / 5 / 10 / 20 [estimate]; the deck's former annual figure had no model.",
+      "Baseline = CBO ECI wages and salaries ÷ CPI-U, about +0.7%/yr; Today 0.5% is the deck's figure. Reclaim = integrated audit, middle case: 1.8%/yr at Yr 10 (range 1.4–2.5) and 2.6%/yr at Yr 20 (2.4–3.5); Yr 1 / Yr 5 interpolated from today [estimate].",
     ],
   },
   {
     key: "earn", label: "Avg Earnings", unit: "$K", showdown: true,
-    today: 62, source: "deck",
+    today: 62, source: "integrated",
     values: {
       cbo: h4(63, 65, 68, 72), gop: h4(64, 68, 73, 78), dem: h4(64, 67, 72, 76),
-      lib: h4(64, 70, 76, 82), soc: h4(63, 57, 56, 58), rcl: h4(64.5, 78, 102, 138),
+      lib: h4(64, 70, 76, 82), soc: h4(63, 57, 56, 58), rcl: h4(63, 68, 74, 80),
     },
+    band: { rcl: { yr10: [71.3, 79.6], yr20: [78.4, 87.6] } },
+    tags: { rcl: "integrated audit, middle case, 2026 $ [estimate]; Yr 1 / Yr 5 interpolated" },
+    notes: ["Reclaim = integrated audit, middle case: $73.9K (71.3–79.6) at Yr 10 and $80.3K (78.4–87.6) at Yr 20, 2026 dollars; Today 62 and the baseline column are the deck's figures [estimate]."],
   },
   {
     key: "purchasing", label: "Purchasing Power", unit: "%", showdown: true,
-    today: 0, source: "deck",
+    today: 0, source: "integrated",
     values: {
       cbo: h4(0, -4, -8, -15), gop: h4(0, 5, 8, 12), dem: h4(0, 6, 11, 16),
-      lib: h4(0, 11, 18, 26), soc: h4(0, -8, -14, -22), rcl: h4(0, 22, 36, 40),
+      lib: h4(0, 11, 18, 26), soc: h4(0, -8, -14, -22), rcl: h4(0, 10, 19, 30),
     },
+    band: { rcl: { yr10: [15.0, 28.4], yr20: [26.5, 41.3] } },
+    tags: { rcl: "integrated audit, middle case (cumulative real wages) [estimate]" },
+    notes: ["Reclaim = cumulative real wages, integrated audit middle case: +19.2% (15.0–28.4) at Yr 10, +29.5% (26.5–41.3) at Yr 20 [estimate]. The deck's baseline column (−8 / −15) contradicts CBO's own real-wage path (+7.2% / +14.6%) and is kept only until the row is put on one definition."],
   },
   {
     key: "disc", label: "Discretionary Income", unit: "%", showdown: true,
     today: 27, source: "deck",
     values: {
       cbo: h4(27, 26, 26, 24), gop: h4(28, 30, 32, 33), dem: h4(27, 28, 29, 28),
-      lib: h4(29, 33, 36, 38), soc: h4(25, 22, 19, 15), rcl: h4(32, 39, 44, 48),
+      lib: h4(29, 33, 36, 38), soc: h4(25, 22, 19, 15), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "no model of discretionary-income share; the tested measure is household net change (typical family +$3,260 Yr 10, +$7,317 Yr 20, middle case)", "rcl.yr5": "no model of discretionary-income share; the tested measure is household net change (typical family +$3,260 Yr 10, +$7,317 Yr 20, middle case)", "rcl.yr10": "no model of discretionary-income share; the tested measure is household net change (typical family +$3,260 Yr 10, +$7,317 Yr 20, middle case)", "rcl.yr20": "no model of discretionary-income share; the tested measure is household net change (typical family +$3,260 Yr 10, +$7,317 Yr 20, middle case)" },
   },
   {
     // Household rollup (Dec 2026): effective federal tax rate for the middle
@@ -154,7 +162,7 @@ export const SCOREBOARD = [
     // same at Year 20 (14.8%). The baseline is TPC's 2026 current-law rate
     // held flat, labelled as an assumption; the rollup gives no status-quo
     // path. Years 1 and 5 are not modeled.
-    key: "taxrate", label: "Effective Federal Tax Rate (middle fifth)", unit: "%", invert: true, showdown: true,
+    key: "taxrate", label: "Total federal tax rate, middle fifth (all-in)", unit: "%", invert: true, showdown: true,
     today: QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX], source: "tpc",
     baselineLabel: "Today's rate (TPC 2026)",
     values: {
@@ -164,12 +172,13 @@ export const SCOREBOARD = [
     },
     pending: {
       ...noTable(PARTIES),
-      "rcl.yr1": "household model covers Years 10 and 20",
-      "rcl.yr5": "household model covers Years 10 and 20",
+      "rcl.yr1": "all-in rate not modeled before Year 10",
+      "rcl.yr5": "all-in rate not modeled before Year 10",
     },
-    tags: { rcl: "estimate: household rollup, all federal taxes, revenue-neutral wage exemption", cbo: "assumption: TPC 2026 current-law rate held flat" },
+    band: { rcl: { yr10: MIDDLE_FIFTH_TAX_RANGE.yr10, yr20: MIDDLE_FIFTH_TAX_RANGE.yr20 } },
+    tags: { rcl: "integrated audit, middle case, all federal taxes (income tax, payroll and Legacy-and-Floor Charge, FCT; after the Survival Deduction, wage exemption and caregiver credit) [estimate]", cbo: "assumption: TPC 2026 current-law rate held flat" },
     notes: [
-      "All federal taxes counted (TPC method): the middle fifth pays about 14.5% today and an estimated 18.3% in Year 10 and 14.8% in Year 20 under Reclaim with the revenue-neutral Legacy-and-Floor wage exemption — more at Year 10, about the same at Year 20 [estimate]. Baseline = today's rate held flat (assumption; the rollup gives no status-quo path).",
+      "Total federal tax rate for the middle income fifth (income tax, payroll and Legacy-and-Floor Charge, FCT, after the Survival Deduction, the wage exemption and the Ch 29 caregiver credit): 14.5% today (TPC 2026); Reclaim 16.4% (15.6–17.2%) at Year 10 and 12.9% (12.2–13.8%) at Year 20 (integrated audit, middle case, cautious–as-designed range) [estimate]. It rises at Year 10 because only about 40% of payroll has switched to SRAs while the Legacy-and-Floor Charge funds current retirees; by Year 20 about 94% has switched. Replaces the earlier income-tax-only rate (0.9% at Year 10).",
     ],
   },
   // ── Savings, Poverty & Dependency ──
@@ -178,34 +187,39 @@ export const SCOREBOARD = [
     today: 200, source: "deck",
     values: {
       cbo: h4(200, 300, 200, -200), gop: h4(250, 2000, 3500, 5000), dem: h4(150, 1250, 2000, 2500),
-      lib: h4(750, 3500, 5500, 8500), soc: h4(-250, -1000, -2000, -3500), rcl: h4(9300, 7000, 15000, 20500),
+      lib: h4(750, 3500, 5500, 8500), soc: h4(-250, -1000, -2000, -3500), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "not defined or modeled; measurable substitute: own SRA deposits $2,389/yr (Yr 10) and $5,544/yr (Yr 20), middle fifth", "rcl.yr5": "not defined or modeled; measurable substitute: own SRA deposits $2,389/yr (Yr 10) and $5,544/yr (Yr 20), middle fifth", "rcl.yr10": "not defined or modeled; measurable substitute: own SRA deposits $2,389/yr (Yr 10) and $5,544/yr (Yr 20), middle fifth", "rcl.yr20": "not defined or modeled; measurable substitute: own SRA deposits $2,389/yr (Yr 10) and $5,544/yr (Yr 20), middle fifth" },
   },
   {
     key: "savings_rate", label: "HH Savings Rate", unit: "%", showdown: true,
     today: 4, source: "bea",
     values: {
       cbo: h4(3.8, 3.5, 3.2, 3.0), gop: h4(4.5, 5.5, 6.5, 7.0), dem: h4(4.4, 5.2, 6.0, 6.5),
-      lib: h4(5.2, 7.5, 9.5, 10.0), soc: h4(3.2, 3.0, 2.8, 2.5), rcl: h4(6.5, 9.5, 13.0, 16.5),
+      lib: h4(5.2, 7.5, 9.5, 10.0), soc: h4(3.2, 3.0, 2.8, 2.5), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "no model; SRA prefunding raises national saving about 1–3% of GDP, roughly +1–3 points, not +9", "rcl.yr5": "no model; SRA prefunding raises national saving about 1–3% of GDP, roughly +1–3 points, not +9", "rcl.yr10": "no model; SRA prefunding raises national saving about 1–3% of GDP, roughly +1–3 points, not +9", "rcl.yr20": "no model; SRA prefunding raises national saving about 1–3% of GDP, roughly +1–3 points, not +9" },
     notes: ["Today 4% (BEA Oct 2026: 4.1%) [primary]."],
   },
   {
     key: "poverty", label: "Poverty Rate", unit: "%", invert: true, showdown: true,
-    today: 10.6, source: "census",
+    today: 10.2, source: "census",
     values: {
       cbo: h4(11, 10, 10, 10), gop: h4(11, 10, 9.5, 9.2), dem: h4(10, 9.5, 8.8, 8.0),
-      lib: h4(11, 10, 10, 9.8), soc: h4(10, 9.8, 9.0, 8.5), rcl: h4(9.5, 7.8, 6.0, 4.8),
+      lib: h4(11, 10, 10, 9.8), soc: h4(10, 9.8, 9.0, 8.5), rcl: h4(10.1, 9.6, 9.1, 8.9),
     },
-    notes: ["Today 10.6% = official measure, 2024 (Census); SPM 12.9% [primary]."],
+    band: { rcl: { yr10: [8.4, 9.5], yr20: [7.8, 9.4] } },
+    tags: { rcl: "integrated audit, middle case, official measure [estimate]; Yr 1 / Yr 5 interpolated" },
+    notes: ["Today 10.2% = official measure, 2025 (Census P60-290); SPM 13.1% [primary].", "Reclaim: integrated audit, middle case, official measure (cautious–as-designed range: Yr 10 8.4–9.5%, Yr 20 7.8–9.4%). On the Supplemental Poverty Measure: 11.3% (10.4–12.4%) at Yr 10 and 11.1% (10.0–12.4%) at Yr 20, vs 13.1% [estimate]."],
   },
   {
     key: "assistance", label: "Gov Assistance Recipients", unit: "M", invert: true, showdown: true,
     today: 86, source: "deck",
     values: {
       cbo: h4(85, 84, 83, 82), gop: h4(84, 80, 76, 72), dem: h4(85, 82, 78, 74),
-      lib: h4(82, 76, 70, 64), soc: h4(88, 90, 91, 92), rcl: h4(80, 70, 58, 46),
+      lib: h4(82, 76, 70, 64), soc: h4(88, 90, 91, 92), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "no model of recipient counts; evidence supports a decline, not a magnitude", "rcl.yr5": "no model of recipient counts; evidence supports a decline, not a magnitude", "rcl.yr10": "no model of recipient counts; evidence supports a decline, not a magnitude", "rcl.yr20": "no model of recipient counts; evidence supports a decline, not a magnitude" },
   },
   // ── Housing, Small Business & Growth ──
   {
@@ -238,13 +252,13 @@ export const SCOREBOARD = [
     today: 2.4, source: "cbo",
     values: {
       cbo: h4(1.9, 1.8, 1.8, 1.6), gop: h4(2.2, 2.8, 2.4, 2.1), dem: h4(1.8, 2.2, 2.1, 1.9),
-      lib: h4(1.0, 3.0, 3.2, 3.2), soc: h4(0.2, 1.2, 1.0, 0.2), rcl: h4(1.9, 2.0, 1.9, 1.7),
+      lib: h4(1.0, 3.0, 3.2, 3.2), soc: h4(0.2, 1.2, 1.0, 0.2), rcl: h4(1.9, 2.0, 2.0, 2.2),
     },
-    band: { rcl: { yr10: [1.8, 2.0], yr20: [1.6, 1.8] } },
-    tags: { rcl: "estimate: Impact deep dive lever model (range 1.6–1.8% at Yr 20)" },
+    band: { rcl: { yr10: [1.9, 2.2], yr20: [2.0, 2.5] } },
+    tags: { rcl: "integrated audit, middle case [estimate]; Yr 1 = CBO, Yr 5 interpolated" },
     notes: [
       "Baseline = real GDP growth, calendar year [CBO Feb 2026]; Yr 20 = 1.6% (2046) from CBO's long-term economic projections (rates_2026-02.csv).",
-      "Reclaim column = central estimate from the Impact deep dive lever model (SRA saving, regulation, lower borrowing, tariffs, AI rules, labor supply); range at Yr 10 is 1.8–2.0%, at Yr 20 1.6–1.8% [estimate; unscored]. The former 3.0–4.5% had no model.",
+      "Reclaim column = integrated audit, middle case: 2.04% a year at Yr 10 (1.89–2.22) and 2.21% at Yr 20 (1.95–2.50); GDP level +2.4% (+0.8 to +4.2%) above CBO at Yr 10 and +4.1% (+1.5 to +7.0%) at Yr 20 [estimate]. The former 3.0–4.5% had no model.",
     ],
   },
   {
@@ -252,22 +266,16 @@ export const SCOREBOARD = [
     today: 18.7, source: "cms", baselineLabel: "CMS NHE projections",
     values: {
       cbo: h4(18.8, 19.8, null, null), gop: h4(18.4, 17.8, 17.3, 17.0), dem: h4(18.8, 18.4, 17.8, 17.3),
-      lib: h4(18.0, 17.0, 16.2, 15.5), soc: h4(19.2, 19.5, 19.8, 20.0), rcl: h4(18.8, 19.4, 20.3, null),
+      lib: h4(18.0, 17.0, 16.2, 15.5), soc: h4(19.2, 19.5, 19.8, 20.0), rcl: h4(18.9, 19.3, 19.7, null),
     },
     pending: {
       "cbo.yr10": "beyond CMS 2034 horizon (20.6% in 2034)",
       "cbo.yr20": "beyond CMS 2034 horizon (20.6% in 2034)",
-      "rcl.yr20": "beyond CMS horizon; lever model about 4.1% below baseline (1.4% to 7.6%)",
+      "rcl.yr20": "CMS path ends 2033; 7.0% (4.6–9.4%) below the extended path",
     },
-    // Lever model (healthcare/model_out.json, with_fixes): % of national
-    // health spending below the CMS path, central [low, high]; `path` is the
-    // CMS share (2036 extrapolated from 20.6% in 2034). The chart band and
-    // the Reclaim column are checked against each other in the tests.
-    model: {
-      belowPath: { yr1: [0.4, null, null], yr5: [1.9, 0.6, 3.7], yr10: [3.8, 1.3, 7.2], yr20: [4.1, 1.4, 7.6] },
-      path: { yr1: 18.83, yr5: 19.79, yr10: 21.1, yr20: null },
-      label: "Reclaim healthcare lever model (Dec 2026) [estimate]",
-    },
+    // Integrated audit, middle case (E17): 19.7% of GDP at Yr 10 (19.2–20.1)
+    // vs 21.1% on the CMS path extended past 2034; Yr 1 = CMS, Yr 5 interpolated.
+    band: { rcl: { yr10: [19.2, 20.1] } },
     // The CMS share past its 2034 horizon, drawn as a dotted baseline
     // continuation so the Yr 10 comparison (20.3 vs 21.1) is visible.
     alt: [
@@ -275,11 +283,11 @@ export const SCOREBOARD = [
     ],
     tags: {
       "cbo.yr5": "estimate: interpolated 2027–2033",
-      rcl: "estimate: lever model on the decided design (state opt-in global budgets); 13–15% stays a target",
+      rcl: "integrated audit, middle case; levers only, no cap [estimate]",
     },
     notes: [
       "Baseline is CMS NHE 2025–34, not CBO: 18.7% (2026p), 18.8% (2027p), 19.8% (2031p), 20.6% (2034p).",
-      "Reclaim = lever model on the decided design, including the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay with a public-money price ceiling, and Medicare savings-sharing for states that adopt global budgets: about 1.9% below the CMS path at Yr 5 and 3.8% at Yr 10 (range 1.3% to 7.2%) [estimate]. A healthcare share of 13–15% of GDP needs a 27–34% cut from the 2034 share.",
+      "Reclaim = integrated audit, middle case, levers only, no cap: 19.7% of GDP at Yr 10 (19.2–20.1%) vs 21.1% on the extended CMS path, about 6.6% below it (4.4–9.0%); about 7.0% below (4.6–9.4%) at Yr 20, where CMS gives no level [estimate]. A healthcare share of 13–15% of GDP needs a 27–34% cut from the 2034 share.",
     ],
   },
   {
@@ -287,13 +295,13 @@ export const SCOREBOARD = [
     today: 4.6, source: "cbo",
     values: {
       cbo: h4(4.5, 4.3, 4.2, 4.0), gop: h4(4.3, 4.0, 3.8, 3.6), dem: h4(4.4, 4.2, 4.0, 3.8),
-      lib: h4(4.6, 3.8, 3.5, 3.2), soc: h4(4.8, 5.2, 5.5, 5.8), rcl: h4(4.5, 4.2, 4.0, 3.8),
+      lib: h4(4.6, 3.8, 3.5, 3.2), soc: h4(4.8, 5.2, 5.5, 5.8), rcl: h4(4.5, 4.2, 3.8, 3.6),
     },
-    band: { rcl: { yr20: [3.6, 4.0] } },
-    tags: { rcl: "estimate: Impact deep dive (range 3.6–4.0% at Yr 20)" },
+    band: { rcl: { yr10: [3.6, 4.0], yr20: [3.4, 3.8] } },
+    tags: { rcl: "integrated audit, middle case [estimate]; Yr 1 = CBO, Yr 5 interpolated" },
     notes: [
       "Baseline [CBO Feb 2026]: 4.6% (2026), 4.5% (2027), 4.3% (2031), 4.2% (2036), 4.0% (2046, long-term file). Employment chart = 100 − this value.",
-      "Reclaim column = estimate: CBO path less 0.1–0.4 pt from better job matching (portable benefits, benefit-cliff tapers, job placement). Unemployment held far below CBO's sustainable rate would push inflation off the 1% price path (Ch 19) [estimate; unscored].",
+      "Reclaim column = integrated audit, middle case: 3.78% (3.57–3.97) at Yr 10 and 3.60% (3.40–3.79) at Yr 20, with a 3.4% floor; better job matching (portable benefits, benefit-cliff tapers, job placement, First Rung) [estimate].",
     ],
   },
   // ── Fiscal Health, Trust & Freedom ──
@@ -303,21 +311,13 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(102.1, 109.6, 120.2, 131.7, 144.5), gop: h4(100, 105, 110, 145), dem: h4(103, 112, 122, 163),
       lib: h4(99, 95, 87, 73), soc: h4(106, 122, 138, 188),
-      rcl: h5(101.5, 103.5, 92.5, 84.6, 75.6),
+      rcl: h5(101.8, 107.2, 104.2, 103.9, 105.4),
     },
-    // Full model range (fiscal#21, #22, #24) and the second Reclaim path.
-    band: { rcl: { yr5: [99.6, 111.6], yr10: [83, 119], yr20: [56, 152] } },
-    alt: [
-      {
-        key: "rcl_identified",
-        label: "Reclaim — identified savings alone",
-        values: { yr10: 102.8, yr20: 110 },
-        tag: "estimate: lever model, no spending cap enforced",
-      },
-    ],
-    tags: { rcl: "estimate: auditor lever model, spending cap enforced (needs about 2% of GDP in cuts not yet identified)" },
+    // Integrated fiscal model, middle case (E20), cautious–as-designed range.
+    band: { rcl: { yr5: [104.0, 109.8], yr10: [93.9, 112.1], yr15: [84.8, 118.9], yr20: [75.7, 129.3] } },
+    tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: auditor lever model, central case with the spending cap enforced (20% by Yr 10, 18% by Yr 20), Legacy-and-Floor Charge and SRA flows included, 1% price path. On identified savings alone: ~103% (Yr 10), ~110% (Yr 20); full range 56–152% at Yr 20 [estimate].",
+      "Reclaim: integrated fiscal model, middle case, all years scored: 107.2% of GDP at Yr 5 (104.0–109.8), 104.2% at Yr 10 (93.9–112.1), 103.9% at Yr 15 (84.8–118.9), 105.4% at Yr 20 (75.7–129.3), vs CBO 144.5% at Yr 20 [estimate]. The earlier lever-model paths (76% with the cap enforced, 110% on identified savings) sat between the middle and as-designed cases.",
     ],
   },
   {
@@ -326,19 +326,12 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(5.7, 5.9, 6.7, 7.0, 7.7), gop: h4(5.8, 6.5, 7.5, 9.0), dem: h4(6.5, 7.2, 8.8, 11.0),
       lib: h4(5.5, 4.8, 3.5, 2.5), soc: h4(7.5, 8.5, 10.0, 12.0),
-      rcl: h5(5.2, 0.3, 0.2, 0.9, 0.0),
+      rcl: h5(5.4, 1.3, 2.5, 2.8, 3.1),
     },
-    alt: [
-      {
-        key: "rcl_identified",
-        label: "Reclaim — identified savings alone",
-        values: { yr10: 2.5, yr20: 4.3 },
-        tag: "estimate: lever model, no spending cap enforced",
-      },
-    ],
-    tags: { rcl: "estimate: auditor lever model, spending cap enforced (needs about 2% of GDP in cuts not yet identified)" },
+    band: { rcl: { yr5: [0.2, 2.1], yr10: [0.7, 3.9], yr20: [0.2, 5.7] } },
+    tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: auditor lever model with the cap enforced (see Debt-to-GDP); on identified savings alone 2.5% (Yr 10) and 4.3% (Yr 20). Positive = deficit [estimate].",
+      "Reclaim: integrated fiscal model, middle case: 1.3% of GDP at Yr 5 (0.2–2.1), 2.5% at Yr 10 (0.7–3.9), 3.1% at Yr 20 (0.2–5.7); the Yr 5 dip is the FCT arriving before the Legacy-and-Floor Charge. Positive = deficit [estimate].",
     ],
   },
   {
@@ -351,18 +344,20 @@ export const SCOREBOARD = [
     // Today is pending. The table arithmetic (burdenIndex) is kept in
     // households.js for the recompute.
     key: "col", label: "Cost of Living (burden)", unit: "idx", invert: true, showdown: true,
-    today: 100, source: "households",
-    baselineLabel: "Status Quo",
+    today: 100, source: "integrated",
+    baselineLabel: "CBO path = 100",
     values: {
-      cbo: nullRow(), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
-      rcl: nullRow(),
+      cbo: h4(100, 100, 100, 100), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
+      rcl: h4(null, null, 98.1, 93.6),
     },
     pending: {
       ...noTable(PARTIES),
-      ...Object.fromEntries(["cbo", "rcl"].flatMap((p) => SHOWDOWN_HORIZONS.map((h) => [`${p}.${h}`, "no cost-of-living model yet; CBO publishes no such index"]))),
+      "rcl.yr1": "not modeled before Year 10", "rcl.yr5": "not modeled before Year 10",
     },
+    band: { rcl: { yr10: [94.7, 100.9], yr20: [89.6, 95.7] } },
+    tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Index = essential costs as a share of income, Today = 100. No cost-of-living model yet; CBO publishes no such index [model pending]. The former series came from the unscored Feb 2026 $85K table.",
+      "Index = essential costs (BLS CEX, middle fifth) over after-tax income, CBO path = 100. Reclaim = integrated audit, middle case: 98.1 at Yr 10 (94.7–100.9; the range crosses 100) and 93.6 at Yr 20 (89.6–95.7) [estimate]. The former series came from the unscored Feb 2026 $85K table.",
     ],
   },
   {
@@ -375,15 +370,15 @@ export const SCOREBOARD = [
     today: 17, source: "pew", baselineLabel: "Status Quo",
     values: {
       cbo: h5(17, 18, 18, 18, 18), gop: h5(17, 18, 18, 18, 18), dem: h5(17, 18, 18, 18, 18),
-      lib: h5(17, 18, 18, 18, 18), soc: h5(17, 18, 18, 18, 18), rcl: h5(19, 20, 22, 23, 23),
+      lib: h5(17, 18, 18, 18, 18), soc: h5(17, 18, 18, 18, 18), rcl: h4(18, 24, 31, 29),
     },
-    band: { rcl: { yr10: [17, 29], yr20: [17, 29] } },
+    band: { rcl: { yr10: [22, 43], yr20: [23, 39] } },
     tags: {
-      rcl: "estimate: central scenario (analyst judgment bounded by cited studies), range 17–29%",
+      rcl: "integrated audit, middle case [estimate]; above the cautious 22% the gain rests on an assumed strong-economy effect; Yr 1 / Yr 5 interpolated",
       gop: "not modeled", dem: "not modeled", lib: "not modeled", soc: "not modeled",
     },
     notes: [
-      "Today 17% (Pew, Sept 2025) [primary]. Status quo: flat 17–18% (Pew has stayed in a 15–24% range since 2007).",
+      "Today 17% (Pew, Sept 2025) [primary]. Status quo: flat 17–18% (Pew has stayed in a 15–24% range since 2007). Reclaim = integrated audit, middle case: 31% at Yr 10 (22–43%) and 29% at Yr 20 (23–39%); the cautious case is the gov-trust scenario's 22% [estimate].",
       "Trust measured as % of adults who trust the federal government in Washington to do what is right 'most of the time' or 'just about always' — the Pew/National Election Studies question (17% in Sept 2025; Gallup's different questions read 38% for domestic problems and 32% for Congress). Reclaim path is a scenario (analyst judgment bounded by cited studies), not a measured effect; platforms other than Reclaim are not modeled.",
     ],
   },
@@ -392,8 +387,9 @@ export const SCOREBOARD = [
     today: 50, source: "deck",
     values: {
       cbo: h4(50, 50, 48, 45), gop: h4(53, 56, 59, 61), dem: h4(49, 49, 50, 52),
-      lib: h4(61, 66, 70, 75), soc: h4(45, 43, 41, 38), rcl: h4(64, 72, 80, 87),
+      lib: h4(61, 66, 70, 75), soc: h4(45, 43, 41, 38), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "not a measurable outcome; no defined index", "rcl.yr5": "not a measurable outcome; no defined index", "rcl.yr10": "not a measurable outcome; no defined index", "rcl.yr20": "not a measurable outcome; no defined index" },
   },
   {
     // Removed from the showdown (household rollup §5, 4 Dec 2026): a return
@@ -402,9 +398,9 @@ export const SCOREBOARD = [
     today: null, source: "deck",
     values: {
       cbo: h4(7.0, 7.0, 7.0, 7.0), gop: h4(7.2, 7.5, 7.8, 8.0), dem: h4(7.0, 7.2, 7.5, 7.5),
-      lib: h4(7.5, 8.0, 8.5, 9.0), soc: h4(6.0, 5.5, 5.0, 4.5), rcl: h4(7.0, 7.0, 7.0, 7.0),
+      lib: h4(7.5, 8.0, 8.5, 9.0), soc: h4(6.0, 5.5, 5.0, 4.5), rcl: nullRow(),
     },
-    tags: { rcl: "no return uplift assumed" },
+    pending: { "rcl.yr1": "stock returns are not a policy outcome; row dropped by decision", "rcl.yr5": "stock returns are not a policy outcome; row dropped by decision", "rcl.yr10": "stock returns are not a policy outcome; row dropped by decision", "rcl.yr20": "stock returns are not a policy outcome; row dropped by decision" },
     notes: [
       "CBO does not project equity returns — the baseline column is the deck's status-quo assumption, not a CBO figure. S&P 500 1928–2025: 10.0% nominal, 6.8% real a year (Damodaran, NYU Stern).",
       "Reclaim assumes no uplift: SRA inflows can lift prices while they last but lower expected returns afterward. SRA balances are projected at 4% real (2% stress, 6% optimistic) [estimate].",
@@ -415,8 +411,9 @@ export const SCOREBOARD = [
     today: null, source: "deck",
     values: {
       cbo: h4(300, 310, 300, 300), gop: h4(310, 360, 420, 500), dem: h4(305, 340, 380, 450),
-      lib: h4(320, 400, 500, 650), soc: h4(280, 260, 220, 180), rcl: h4(350, 480, 650, 750),
+      lib: h4(320, 400, 500, 650), soc: h4(280, 260, 220, 180), rcl: nullRow(),
     },
+    pending: { "rcl.yr1": "undefined NPV; see workers saving in a plan (56% today; 73.7% Yr 10, 97.1% Yr 20, projected) and the SRA balance table", "rcl.yr5": "undefined NPV; see workers saving in a plan (56% today; 73.7% Yr 10, 97.1% Yr 20, projected) and the SRA balance table", "rcl.yr10": "undefined NPV; see workers saving in a plan (56% today; 73.7% Yr 10, 97.1% Yr 20, projected) and the SRA balance table", "rcl.yr20": "undefined NPV; see workers saving in a plan (56% today; 73.7% Yr 10, 97.1% Yr 20, projected) and the SRA balance table" },
   },
   {
     key: "spending", label: "Fed Spending % of GDP", unit: "%", invert: true, showdown: true,
@@ -424,17 +421,12 @@ export const SCOREBOARD = [
     values: {
       cbo: h5(23.3, 23.6, 24.4, 25.1, 26.0), gop: h4(23.5, 22.5, 21.5, 20.5), dem: h4(24.5, 24.0, 23.5, 23.0),
       lib: h4(22.0, 20.0, 18.0, 16.0), soc: h4(26.0, 28.0, 30.0, 32.0),
-      rcl: h5(23.0, 21.7, 20.0, 19.0, 18.0),
+      rcl: h5(23.2, 22.2, 21.5, 21.0, 20.7),
     },
-    tags: {
-      "rcl.yr5": "estimate: straight line 23.35 → 20",
-      "rcl.yr10": "ceiling",
-      "rcl.yr15": "estimate: straight line",
-      "rcl.yr20": "target; ceiling 20%",
-    },
+    band: { rcl: { yr10: [20.6, 22.3], yr20: [18.9, 22.5] } },
+    tags: { rcl: "integrated audit, middle case [estimate]" },
     notes: [
-      "Reclaim: at most 20% of GDP by Year 10 (ceiling); 20% ceiling with an 18% target by Year 20 (v3 staged cap). Yr 5 and Yr 15 are straight-line interpolations [estimate].",
-      "Bottom-up estimate for Year 20: 15.9–23.7% of GDP, moderate 19.5% [estimate].",
+      "Reclaim: scored outlays including interest, integrated audit middle case: 21.5% of GDP at Yr 10 (20.6–22.3) and 20.7% at Yr 20 (18.9–22.5) [estimate]. The v3 staged cap (at most 20% by Year 10, 18% target by Year 20) remains the policy target; the scored path does not reach it.",
     ],
   },
 
@@ -446,17 +438,13 @@ export const SCOREBOARD = [
     values: {
       cbo: { yr1: healthcareCostSQ(1), yr5: healthcareCostSQ(5), yr10: healthcareCostSQ(10), yr15: healthcareCostSQ(15), yr20: healthcareCostSQ(20) },
       gop: f4(32, 42, 55, 71), dem: f4(36, 44, 52, 60), lib: f4(30, 33, 36, 40), soc: f4(40, 35, 30, 25),
-      rcl: f4(34.8, 42.7, 53.3, 66.7),
+      rcl: f4(34.8, 42.7, 53.3, 63.7),
     },
-    model: {
-      belowPath: { yr20: [3.6, 1.0, 6.9] },
-      path: { yr20: healthcareCostSQ(20) },
-      label: "Reclaim healthcare lever model, premiums [estimate]",
-    },
+    band: { rcl: { yr20: [61.7, 65.6] } },
     tags: { cbo: "estimate: 4.57%/yr CMS employer-plan spending per enrollee", rcl: "estimate: lever model, 87.5% pass-through to premiums (CBO)" },
     notes: [
       "Today $28.3K = average total family premium, employer + worker (KFF 2026: $28,303; worker share $7,471) [primary]. Status quo grows at CMS projected employer-plan spending per enrollee, 4.57%/yr 2026–34, held after 2034 → $69.2K at Year 20 [estimate].",
-      "Reclaim = lever model: premiums about 3.4% below the status quo at Year 10 and 3.6% at Year 20 (range 1.0% to 6.9%) [estimate]. The worker share falls in proportion; out-of-pocket costs fall about as much as allowed prices do.",
+      "Reclaim Yr 20 = integrated audit, middle case: $63.7K vs $69.2K on the current path (range $61.7K–$65.6K); Yr 5–15 = the Dec 2026 lever model (about 3.4% below the status quo at Year 10) [estimate]. The worker share falls in proportion; out-of-pocket costs fall about as much as allowed prices do.",
     ],
   },
   {
@@ -464,15 +452,15 @@ export const SCOREBOARD = [
     today: 0, source: "cbo", baselineLabel: "Status Quo (CBO)",
     values: {
       cbo: WAGES_CUM_CBO, gop: f4(8, 18, 28, 38), dem: f4(10, 22, 34, 46),
-      lib: f4(8, 22, 38, 55), soc: f4(12, 24, 30, 32), rcl: f4(8, 16, 22, 28),
+      lib: f4(8, 22, 38, 55), soc: f4(12, 24, 30, 32), rcl: f4(10, 19, 24, 30),
     },
     // wages#11: central ≈ +8 / +16 / +22 / +28 with band +5.5–10 / +12–20 /
     // +16–29 / +20–38 [estimate]; CBO +3.7 / +7.2 / +10.9 / +14.6.
-    band: { rcl: { yr5: [5.5, 10], yr10: [12, 20], yr15: [16, 29], yr20: [20, 38] } },
-    tags: { "cbo.yr15": MARK.estimate, "cbo.yr20": MARK.estimate, rcl: "estimate: wage model re-run (recurring Employer Raise Credit), range +12% to +20% at Yr 10 and +20% to +38% at Yr 20" },
+    band: { rcl: { yr10: [15.0, 28.4], yr20: [26.5, 41.3] } },
+    tags: { "cbo.yr15": MARK.estimate, "cbo.yr20": MARK.estimate, rcl: "integrated audit, middle case [estimate]; Yr 5 and Yr 15 interpolated" },
     notes: [
       "Baseline = CBO ECI wages and salaries ÷ CPI-U, about +0.7%/yr (2027–36) [CBO]; Yr 15 and Yr 20 hold the 2036 rates [estimate].",
-      "Reclaim = about +16% over 10 years (range +12% to +20%) and +28% over 20 years (+20% to +38%) vs CBO +7.2% and +14.6% [estimate]. The former 20-year figure in the deck had no model.",
+      "Reclaim = integrated audit, middle case: about +19% over 10 years (range +15% to +28%) and +30% over 20 years (+26.5% to +41%) vs CBO +7.2% and +14.6% [estimate]. The former 20-year figure in the deck had no model.",
     ],
   },
   {
@@ -493,18 +481,17 @@ export const SCOREBOARD = [
     today: 4.7, source: "jchs", baselineLabel: "Status Quo (JCHS)",
     values: {
       cbo: f4(4.7, 4.7, null, null), gop: f4(null, null, null, null), dem: f4(null, null, null, null),
-      lib: f4(null, null, null, null), soc: f4(null, null, null, null), rcl: f4(4.7, 4.7, null, null),
+      lib: f4(null, null, null, null), soc: f4(null, null, null, null), rcl: f4(4.8, 4.7, 4.7, 4.7),
     },
     pending: {
       "cbo.yr15": "CBO projects 10 years only", "cbo.yr20": "CBO projects 10 years only",
-      "rcl.yr15": "scored housing model", "rcl.yr20": "scored housing model",
       ...Object.fromEntries(["gop", "dem", "lib", "soc"].flatMap((p) => ["yr5", "yr10", "yr15", "yr20"].map((h) => [`${p}.${h}`, "no scored projection"]))),
     },
-    band: { rcl: { yr10: [4.6, 5.0] } },
-    tags: { cbo: "estimate: CBO FHFA HPI ÷ CBO personal income per household", rcl: "estimate: evidence range 4.6–5.0x at Yr 10" },
+    band: { rcl: { yr10: [4.6, 4.9], yr15: [4.6, 4.9], yr20: [4.6, 4.9] } },
+    tags: { cbo: "estimate: CBO FHFA HPI ÷ CBO personal income per household", rcl: "integrated audit, middle case [estimate]: 4.73 (4.63–4.91) at Yr 10 and Yr 20" },
     notes: [
       "Today 4.7x (2025, JCHS) [primary]; 3.2x average in the 1990s. Status quo: CBO Feb 2026 FHFA house-price index +41.4% and personal income per household +40.6% over 2026–36 keep the ratio at about 4.7x [estimate].",
-      "Reclaim Yr 10: central 4.7x, range 4.6–5.0x; the levers mainly lower payments (P&I on a median home about 30% of income vs 33% status quo) [estimate]. Party paths were hand-typed deck values with no model and are withheld under the same standard.",
+      "Reclaim: integrated audit, middle case, 4.73x (4.63–4.91) at Yr 10 and Yr 20 — lower rates and higher incomes push prices up; the housing gains are in payments (mortgage payment share 28.9% vs 33.0% at Yr 10) and ownership (67.2% vs 64.0%) [estimate]. Party paths were hand-typed deck values with no model and are withheld under the same standard.",
     ],
   },
 ];

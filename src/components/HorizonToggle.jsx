@@ -28,13 +28,13 @@ export const HORIZONS = [
     key: "yr10",
     short: "Yr 10",
     long: "Year 10",
-    desc: "Health spending about 4% below the CMS path [estimate].",
+    desc: "Health spending about 6.6% below the CMS path (19.7% vs 21.1% of GDP) [estimate].",
   },
   {
     key: "yr20",
     short: "Yr 20",
     long: "Year 20",
-    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Typical family about $4,900 a year ahead vs the baseline [estimate].",
+    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Typical family about $7,300 a year ahead vs the baseline, middle case [estimate].",
   },
 ];
 

@@ -500,7 +500,7 @@ function RetirementAnalysis() {
             {[
               { label: "Floor", value: "$500K", sub: "5% of mandatory contributions" },
               { label: "Maximum Rate", value: "60%", sub: "At $3M+ — account keeps growing" },
-              { label: "Supplements to Bottom 40%", value: "~$22K/yr", sub: "Solidarity + SWF + Survival SRA" },
+              { label: "Supplements to Bottom 40%", value: "[TO FILL — amount]", sub: "Solidarity + SWF + Survival SRA; no chapter sets the amount, so the calculator counts $0" },
               { label: "Voluntary Bucket", value: "100%", sub: "Above SS cap — tax-free, no solidarity" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
@@ -515,16 +515,13 @@ function RetirementAnalysis() {
             ))}
           </div>
           <p style={{ margin: "14px 0 0", fontSize: 12, color: T.muted, lineHeight: 1.6 }}>
-            For a $35K earner, combined redistribution supplements reach <strong style={{ color: T.textDim }}>~$22,000/yr</strong> at
-            maturity — solidarity pool + SWF disbursements + Survival SRA. These compound at market rates to build a
-            Tier 1 balance of <strong style={{ color: T.gold }}>~$694K</strong> by Year 20, roughly <strong style={{ color: T.gold }}>4.1×</strong> their
-            Social Security present value <em>from Tier 1 alone</em>. Adding modest Tier 3 employer match (2% of salary)
-            lifts the total to ~$734K (4.4×). An $85K family receives ~$8,000/yr in supplements plus Tier 2 voluntary (4%)
-            and Tier 3 match (5%), reaching <strong style={{ color: T.gold }}>~$1.15M</strong> (3.2×) — every bracket below
-            "rich" beats the $500K bracket's 3.1× multiple. Modeled participation rates decline with income because
-            high earners have heavier non-SRA allocations (brokerage, RE, PE). This is not a wealth cap — your
-            account never stops growing, Tier 2 and Tier 3 contributions are entirely yours, and the progressive
-            design ensures lower earners benefit proportionally more.
+            The calculator above follows the integrated audit (Dec 2026): contributions start when a worker's cohort switches (Year 6),
+            balances compound at a <strong style={{ color: T.gold }}>4% real return</strong> (2% stress, 6% optimistic) and are shown in 2026 dollars.
+            Redistribution supplements are counted at $0 because no chapter sets their amount <MarkerText text="[TO FILL — supplement amount]" />.
+            Tier 1 targets from the audit, Year 20, middle case: about $106K ($35K earner), $182K ($60K), $258K ($85K), $456K ($150K) and $561K ($500K),
+            before netting out the Social Security benefits given up; the middle fifth's balance is about $78K gross and $9K net [estimate].
+            This is not a wealth cap — your account never stops growing, Tier 2 and Tier 3 contributions are entirely yours, and the
+            solidarity threshold applies only to the mandatory bucket.
           </p>
         </div>
 
@@ -641,12 +638,9 @@ function RetirementAnalysis() {
           combined 401(k)+IRA limit, 100% retained), Tier 3 Employer Match (per-bracket default rate of
           salary, max 6%, 100% retained). Modeled participation rates decline with income to reflect
           typical investor behavior — high earners have heavier non-SRA allocations (brokerage, real
-          estate, private equity). Result: every bracket below "rich" ($500K) achieves a higher SS-PV
-          multiple (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb
-          monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). All buckets invested at
-          7% blended market returns. Tiers 2 and 3 are NOT subject to solidarity. Redistribution
+          estate, private equity). Contributions begin when the worker's cohort switches (Year 6, integrated audit). All buckets compound at a 4% real return (2% stress, 6% optimistic) and balances are in 2026 dollars; Tier 1 lands within about 10% of the audit's targets (middle fifth about $66K at Year 10, $258K at Year 20). Tiers 2 and 3 are NOT subject to solidarity. Redistribution
           supplements combine three streams — solidarity pool, SWF disbursements (Ch 16), and federal
-          Survival SRA (FCT/SWF funded) — ramping from yr 3 to maturity by yr 15. Existing 401(k)/IRA
+          Survival SRA (FCT/SWF funded) — counted at $0 until a chapter sets the amount. Existing 401(k)/IRA
           balances UNTOUCHED. Voluntary tax-free rollover only. No new legacy accounts after Year 5.
           Social Security present value uses SSA-projected monthly benefit × 240 months (20yr payout),
           discounted at 4%. Legacy 401(k)/IRA from Vanguard "How America Saves 2024" and Federal Reserve
@@ -907,7 +901,7 @@ function HouseholdTable() {
         Five household profiles from the February 2026 deck (unscored) — read them against the December 2026 rollup above, which counts the FCT and the Legacy-and-Floor Charge.
       </h3>
       <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
-        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The household rollup finds the typical family about even at Year 10 and about $4,900 a year ahead by Year 20 [estimate].
+        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The integrated audit finds the typical family about $3,300 a year ahead at Year 10 and $7,300 at Year 20 in the middle case, with the middle and upper fifths paying more federal tax at Year 10 [estimate].
       </p>
       <div style={{ margin: "16px 0 24px" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />

@@ -62,7 +62,7 @@ export const SECTION_COPY = {
   hero: {
     eyebrow: "Economy · Markets · Business Growth",
     headline: "What Happens When 130 Million Americans Become Capital Owners?",
-    body: "Payroll taxes that today fund government IOUs become owned retirement savings, phased in from Year 5 and reaching about $1.42 trillion a year at full transition. A simpler tax code. Regulatory streamlining that targets a 30–40% cut in compliance costs. Corporate accountability that puts employees and consumers ahead of stock buybacks. Our estimate: growth modestly above CBO's baseline, about 1.8–2.2% a year over the first decade against CBO's 1.8%, with the biggest gain from new national saving [estimate; unscored].",
+    body: "Payroll taxes that today fund government IOUs become owned retirement savings, phased in from Year 5 and reaching about $1.42 trillion a year at full transition. A simpler tax code. Regulatory streamlining that targets a 30–40% cut in compliance costs. Corporate accountability that puts employees and consumers ahead of stock buybacks. Our estimate: growth modestly above CBO's baseline, about 2.0% a year at Year 10 (range 1.9–2.2%) against CBO's 1.8%, with the biggest gain from new national saving [estimate; integrated audit, middle case].",
   },
   capitalInjection: {
     eyebrow: "Capital Injection · SRA Market Flow",
@@ -72,7 +72,7 @@ export const SECTION_COPY = {
   gdp: {
     eyebrow: "GDP Growth · CBO Baseline vs Reclaim Estimate",
     headline: "Structural Growth, Not Stimulus Checks",
-    body: `Our estimate puts Reclaim's growth modestly above CBO's baseline: about 1.8–2.2% a year on average over the first decade (CBO: ${CBO_GDP_2036.toFixed(1)}% in 2036) and about 1.6–1.8% at Year 20 (CBO: 1.6% in 2046) [estimate; unscored]. The biggest lever is new national saving from the SRA transition, about $${Math.round(SRA.cumulative[3].low)}–${Math.round(SRA.cumulative[3].high)}T in accounts by Year 20 [estimate: study cohort model], because the Legacy-and-Floor Charge pays for current retirees instead of borrowing. Next come regulatory streamlining and lower federal borrowing; strategic tariffs are a small drag. The former 3.0–4.5% figure would need productivity growth faster than any decade since 1948, with a labor force growing far more slowly than it did then. Each 1% of extra GDP cuts the deficit by about $60–80 billion a year by the mid-2030s (CBO rule of thumb).`,
+    body: `Our estimate puts Reclaim's growth modestly above CBO's baseline: about 2.0% a year at Year 10 (range 1.9–2.2%; CBO: ${CBO_GDP_2036.toFixed(1)}% in 2036) and about 2.2% at Year 20 (2.0–2.5%; CBO: 1.6% in 2046), a GDP level about 2.4% above CBO at Year 10 and 4.1% at Year 20 [estimate; integrated audit, middle case]. The biggest lever is new national saving from the SRA transition, about $${Math.round(SRA.cumulative[3].low)}–${Math.round(SRA.cumulative[3].high)}T in accounts by Year 20 [estimate: study cohort model], because the Legacy-and-Floor Charge pays for current retirees instead of borrowing. Next come regulatory streamlining and lower federal borrowing; strategic tariffs are a small drag. The former 3.0–4.5% figure would need productivity growth faster than any decade since 1948, with a labor force growing far more slowly than it did then. Each 1% of extra GDP cuts the deficit by about $60–80 billion a year by the mid-2030s (CBO rule of thumb).`,
   },
   smallBiz: {
     eyebrow: "Small & Medium Business · Growth Engine",

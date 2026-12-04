@@ -157,9 +157,11 @@ test("3. hero / headline / showdown intro / methodology / impact counts equal th
   assert.equal(outright.cbo, o.total.worse);
   assert.equal(shared, o.total.tie);
   if (!PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) assert.equal(outright[p], 0, `${p} withheld`);
-  // Honest cells: the middle-fifth tax rate is WORSE at Year 10 (18.3 vs 14.5).
+  // Honest cells: the middle-fifth all-in tax rate is WORSE at Year 10 (16.4 vs 14.5) and better at Year 20 (12.9).
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr10"), "worse");
-  assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr20"), "worse");
+  assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr20"), "win");
+  // Debt and spending are worse than the deck claimed but still better than CBO; the deficit path is honest about not reaching balance.
+  assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "debt"), "yr20"), "win");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "healthcare"), "yr20"), "untested");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "smallbiz"), "yr20"), "untested");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "housing"), "yr20"), "untested");
@@ -204,12 +206,12 @@ test("4. SurplusBars values equal Reclaim deficit % × CBO GDP (negative = defic
   }
   // Today = CBO FY2026: 5.8% × $31.9T = $1,850B; caption says $1.85T [CBO].
   assert.equal(bars[0].value, -1850);
-  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about balance by Year 20 if the spending cap is enforced [estimate]");
-  // Lever model, cap enforced (fiscal#5): 0.3 / 0.2 / 0.9 / 0.0 % → dollars (no −0).
+  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about 3.1% of GDP at Year 20 (range 0.2–5.7%), integrated middle case [estimate]");
+  // Integrated fiscal model, middle case (E21): 1.3 / 2.5 / 2.8 / 3.1 % → dollars (no −0).
   const want = ["yr5", "yr10", "yr15", "yr20"].map((h) => -Math.round((getCell(def, "rcl", h).value / 100) * CBO_GDP_T[h] * 1000) || 0).map((x) => x + 0);
   assert.deepEqual(bars.slice(1).map((b) => b.value), want);
-  assert.ok(Object.is(bars[4].value, 0), "Year 20 balance renders as 0, not −0");
-  assert.ok(bars.slice(1).every((b) => /^estimate: auditor lever model/.test(b.tag)));
+  assert.ok(bars.slice(1).every((b) => !Object.is(b.value, -0)), "no −0 bar");
+  assert.ok(bars.slice(1).every((b) => /^integrated audit, middle case/.test(b.tag)));
   // No typed dollar deficit remains in the page component.
   assert.doesNotMatch(read("src/pages/Analysis.jsx"), /value: -?\d{3,4},\s*neg:/);
 });
@@ -263,10 +265,10 @@ test("5. household advantage = discretionary gap; Yr-20 tax label = sum of bars;
     });
   }
   // Headline stat 2 is the Dec 2026 household rollup, not the deck's gap.
-  assert.equal(A.ANALYSIS_HEADLINE_STATS[1].v, "+$4,900/yr");
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("about even at Year 10 (+$64 a year, range −$2,695 to +$3,273)"));
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$4,910 a year at Year 20 (range +$599 to +$10,217)"));
-  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "Model pending");
+  assert.equal(A.ANALYSIS_HEADLINE_STATS[1].v, "+$7,300/yr");
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$3,260 a year at Year 10 (range +$756 to +$7,429)"));
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$7,317 a year at Year 20 (range +$5,158 to +$12,175)"));
+  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "94");
 });
 
 // ---------------------------------------------------------------------------
@@ -322,16 +324,13 @@ test("7. every [TO FILL] marker added by the brief is present in the data / page
   const expected = [
     "[TO FILL — CBO long-term CPI-U]",
     "[TO FILL — beyond CMS 2034 horizon (20.6% in 2034)]",
-    "[TO FILL — beyond CMS horizon; lever model about 4.1% below baseline (1.4% to 7.6%)]",
+    "[TO FILL — CMS path ends 2033; 7.0% (4.6–9.4%) below the extended path]",
     `[TO FILL — ${PARTY_WITHHELD_REASON}]`,
     "[TO FILL — CBO publishes no small-business projection]",
     "[TO FILL — model pending]",
-    "[TO FILL — household model covers Years 10 and 20]",
-    "[TO FILL — no cost-of-living model yet; CBO publishes no such index]",
+    "[TO FILL — all-in rate not modeled before Year 10]",
+    "[TO FILL — not modeled before Year 10]",
     "[TO FILL — undefined index; see Housing price-to-income and payment share]",
-    "[TO FILL — scored housing model]",
-    "[TO FILL — recompute at 4%/2%/6% real]",
-    "[TO FILL — publish age, tier and rollover assumptions; Tier 1 is $0 before Year 5]",
     "[TO FILL — recompute]",
     "[TO FILL — household amount pending scored model]",
     "[TO FILL — amount pending score, Ch 16]",
@@ -366,44 +365,47 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("unemployment", "cbo", h)), [4.6, 4.5, 4.3, 4.2, 4.0]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("inflation", "cbo", h)), [3.7, 2.5, 2.3, 2.3, null, null]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "cbo", h)), [18.7, 18.8, 19.8, null, null]);
-  assert.equal(v("poverty", "cbo", "today"), 10.6);
+  assert.equal(v("poverty", "cbo", "today"), 10.2);
   assert.equal(v("trust", "cbo", "today"), 17);
   assert.equal(v("savings_rate", "cbo", "today"), 4);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "cbo", h)), [0.8, 3.7, 7.2, 10.9, 14.6]);
   assert.equal(v("housing_pti", "cbo", "today"), 4.7);
   assert.equal(v("healthcare_cost", "cbo", "today"), 28.3);
+  assert.equal(v("healthcare_cost", "rcl", "yr20"), 63.7);
   assert.equal(healthcareCostSQ(20), 69.2);
   assert.equal(v("healthcare_cost", "cbo", "yr20"), 69.2);
   assert.equal(Math.round(28.303 * Math.pow(1.0457, 20) * 10) / 10, 69.2);
   // Section 4: Reclaim spending path and the fiscal illustration.
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.0, 21.7, 20.0, 19.0, 18.0]);
-  // fiscal#3 / #5: auditor lever model, cap enforced; second path on identified savings alone.
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.2, 0.3, 0.2, 0.9, 0.0]);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.5, 103.5, 92.5, 84.6, 75.6]);
-  assert.deepEqual(A.FISCAL_METRICS.debt.alt[0].values, [100.6, null, 102.8, null, 110]);
-  assert.deepEqual(A.FISCAL_METRICS.debt.band, [null, { low: 99.6, high: 111.6 }, { low: 83, high: 119 }, null, { low: 56, high: 152 }]);
-  // Wages per wages#11 / #12; trust per government-trust#20–#28; inflation per fiscal#8.
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "rcl", h)), [8, 16, 22, 28]);
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "wages_cum"), "rcl", h)), [{ low: 5.5, high: 10 }, { low: 12, high: 20 }, { low: 16, high: 29 }, { low: 20, high: 38 }]);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "rcl", h)), [0.9, 1.6, 1.5, 1.2]);
+  // DELTA_integrated (4 Dec 2026), middle case: spending, deficit, debt, wages, trust.
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.2, 22.2, 21.5, 21.0, 20.7]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.4, 1.3, 2.5, 2.8, 3.1]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.8, 107.2, 104.2, 103.9, 105.4]);
+  assert.deepEqual(A.FISCAL_METRICS.debt.alt, []);
+  assert.deepEqual(A.FISCAL_METRICS.debt.band, [null, { low: 104.0, high: 109.8 }, { low: 93.9, high: 112.1 }, { low: 84.8, high: 118.9 }, { low: 75.7, high: 129.3 }]);
+  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "rcl", h)), [10, 19, 24, 30]);
+  assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "wages_cum"), "rcl", h)), [{ low: 15.0, high: 28.4 }, { low: 26.5, high: 41.3 }]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "rcl", h)), [0.6, 1.2, 1.8, 2.6]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "cbo", h)), [0.8, 0.7, 0.7, 0.7]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("trust", "cbo", h)), [17, 17, 18, 18, 18, 18]);
-  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("trust", "rcl", h)), [17, 19, 20, 22, 23, 23]);
+  assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("trust", "rcl", h)), [17, 18, 24, 31, 30, 29]);
   assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("inflation", "rcl", h)), [1.3, 1.3, 1.3, 1.3]);
-  // Healthcare lever model: the typed Reclaim cells equal path × (1 − central %).
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("gdp", "rcl", h)), [1.9, 2.0, 2.0, 2.2]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("unemployment", "rcl", h)), [4.5, 4.2, 3.8, 3.6]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("poverty", "rcl", h)), [10.1, 9.6, 9.1, 8.9]);
   const hc = SCOREBOARD.find((m) => m.key === "healthcare");
-  for (const h of ["yr1", "yr5", "yr10"]) assert.equal(modelCentral(hc, h), v("healthcare", "rcl", h), `healthcare model central ${h}`);
-  assert.deepEqual(bandCell(hc, "rcl", "yr10"), { low: 19.6, high: 20.8 });
-  assert.equal(modelCentral(SCOREBOARD.find((m) => m.key === "healthcare_cost"), "yr20"), v("healthcare_cost", "rcl", "yr20"));
+  assert.deepEqual(bandCell(hc, "rcl", "yr10"), { low: 19.2, high: 20.1 });
+  assert.equal(modelCentral(hc, "yr10"), null, "healthcare no longer derives from a lever-model block");
   // Party columns are withheld (decision 2) in every view.
   if (!PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) assert.equal(v("gdp", p, "yr20"), null);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "rcl", h)), [18.8, 19.4, 20.3, null]);
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 42.7, 53.3, 66.7]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "rcl", h)), [18.9, 19.3, 19.7, null]);
+  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 42.7, 53.3, 63.7]);
   // Effective tax rate = middle fifth, all federal taxes (household rollup); cost burden pending.
   assert.equal(v("taxrate", "cbo", "today"), 14.5);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("taxrate", "rcl", h)), [null, null, 18.3, 14.8]);
-  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "rcl", h)), [null, null, null]);
-  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "cbo", h)), [null, null, null]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("taxrate", "rcl", h)), [null, null, 16.4, 12.9]);
+  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "rcl", h)), [null, 98.1, 93.6]);
+  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "cbo", h)), [100, 100, 100]);
+  // E27: the $85K table's effective-rate row is the all-in middle-fifth rate.
+  assert.deepEqual(HOUSEHOLD_BASE.find((b) => b.id === "h85").effRate.rcl, [14.5, null, null, 16.4, 12.9]);
   // Bucket arithmetic (Ch 15, v3 Task 8) and the DRAFT strings that quote it.
   assert.deepEqual(A.BUCKETS.bucket1, [324, 523]);
   // Decision 8 (Dec 2026): foreign-aid savings ($50–75B) fund veteran care and leave Bucket 2.
@@ -411,12 +413,13 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.deepEqual(A.BUCKETS.combined, [1004, 2078]);
   assert.equal(A.CAPACITY_RANGE_T, "$1.00–2.08T");
   assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("capacity goal at maturity $1.00–2.08T a year; evidence-based estimate about $0.6T a year (range $0.1–1.3T) [estimate], against a $1.85T FY2026 deficit that CBO projects at $3.1T by 2036"));
+  assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("deficit about 2.5% of GDP in Year 10 and 3.1% in Year 20"));
   assert.ok(A.PATH_TO_SURPLUS_INTRO.includes("its midpoint ($1.54T) is below the $1.85T FY2026 deficit"));
   assert.ok(A.PATH_TO_SURPLUS_TITLE.endsWith("[DRAFT FOR XANDER'S REVIEW]"));
   // Target boxes share one set of lines.
   assert.equal(A.FISCAL_TARGET_LINES.spending, "spending ≤ 20% of GDP (target 18%)");
   assert.equal(A.FISCAL_TARGET_LINES.inflation, "price_level = +1%/yr PCE path, about 1.3% CPI-U (vs CBO CPI-U 2.3%)");
-  assert.match(A.FISCAL_TARGET_LINES.debt, /76% with the cap enforced; about 110% on identified savings alone \(vs CBO 144\.5%\) \[estimate\]/);
+  assert.match(A.FISCAL_TARGET_LINES.debt, /debt_to_gdp = 105% \(range 76–129%; vs CBO 144\.5%\), integrated middle case \[estimate\]/);
   assert.match(A.FISCAL_TARGET_LINES.legacyBonds, /legacy_bond_stock = published yearly by the actuaries \(Ch 32\)/);
   assert.match(A.FISCAL_TARGET_LINES.interest, /\$32–38B at CBO's average effective rate/);
   const fiscal = read("src/pages/Fiscal.jsx");

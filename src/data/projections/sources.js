@@ -21,6 +21,8 @@ export const SOURCES = {
     "Tax Policy Center, effective federal tax rates by income quintile, 2026 current law; Reclaim path from the household rollup (impact/household/model.py, Dec 2026) [estimate].",
   rollup:
     "Reclaim household rollup, Dec 2026 (impact/household/model_out.json: SSA 2023 wage statistics, 2026 OASDI base $184,500, TPC FCT incidence) [estimate].",
+  integrated:
+    "Reclaim integrated audit, Dec 2026 (impact/integrated/results.json: bottom-up, 622 policies, 94 groups, 11,676 policy-metric channels); middle case, with the cautious–as-designed range [estimate].",
   levers:
     "Reclaim Impact deep-dive lever models, Dec 2026 (impact/<topic>/model_out.json: healthcare, housing, wages, government trust, economy, AI and jobs, fiscal) [estimate].",
   deck:

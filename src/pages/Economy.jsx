@@ -120,7 +120,7 @@ export default function Economy() {
   const gdpSeries = atlasLineSeries(gdpMetric);
   const smallbizMetric = atlasMetric("smallbiz");
   const fmtPct = (v) => `${v.toFixed(1)}%`;
-  const gdpTakeaway = `GDP growth: CBO ${fmtPct(gdpMetric.byPlatform[0][4])} at Year 20 (2046); Reclaim lever-model estimate ${fmtPct(gdpMetric.byPlatform[5][4])} (range 1.6–1.8%), ${fmtPct(gdpMetric.byPlatform[5][3])} at Year 10 (range 1.8–2.0%) [estimate]`;
+  const gdpTakeaway = `GDP growth: CBO ${fmtPct(gdpMetric.byPlatform[0][4])} at Year 20 (2046); Reclaim integrated middle case ${fmtPct(gdpMetric.byPlatform[5][4])} (range 2.0–2.5%), ${fmtPct(gdpMetric.byPlatform[5][3])} at Year 10 (range 1.9–2.2%) [estimate]`;
 
   return (
     <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
@@ -331,7 +331,7 @@ export default function Economy() {
               marginTop: 20,
             }}
           >
-            <StatCallout value="1.6–1.8%" label="Reclaim GDP growth · Yr 20 (estimate)" source="Impact deep dive lever model (Dec 2026)" />
+            <StatCallout value="2.2% (2.0–2.5%)" label="Reclaim GDP growth · Yr 20 (estimate, integrated middle case)" source="Reclaim integrated audit (Dec 2026)" />
             <StatCallout value="1.6%" label="CBO baseline · 2046" source="CBO long-term economic projections (Feb 2026)" />
             <StatCallout
               value="$60–80B"

@@ -18,10 +18,10 @@ export default function Taxation() {
       title="Businesses Write Off Expenses. Families Should Too."
       subtitle="Businesses deduct necessary expenses before paying tax — individuals don't. The Survival Deduction takes a family's basic costs out of income tax, groceries, medicine, childcare and utilities stay at 0%, and a tiered Federal Consumption Tax (9% standard) covers the rest. Complying with today's system takes about 6.5 billion hours a year (IRS). The middle fifth of households pays about 14.5% of income in all federal taxes today (TPC, 2026) — 22% is a bracket, not what families pay. Income tax falls for most households; whether total taxes fall depends on how the FCT and the Legacy-and-Floor Charge are offset, which is still being scored."
       metricKey="taxation"
-      chartTitle="Middle fifth, all federal taxes counted: 14.5% today → 18.3% at Year 10 (worse) → 14.8% at Year 20 (about the same) [estimate]"
+      chartTitle="Middle fifth, all federal taxes counted: 14.5% today → 16.4% at Year 10 (worse) → 12.9% at Year 20 (better), integrated middle case [estimate]"
       stats={[
-        { value: "14.5% → 18.3%", label: "Effective federal tax rate, middle fifth, today vs Year 10 under Reclaim with the revenue-neutral wage exemption — higher, not lower", estimate: true, source: "TPC 2026 current law; Reclaim household rollup (Dec 2026)" },
-        { value: "14.8%", label: "Middle fifth at Year 20 — about today's rate; the lowest two fifths pay 3.2% and 9.0% (vs 4.6% and 9.8% today)", estimate: true, source: "Reclaim household rollup (Dec 2026)" },
+        { value: "14.5% → 16.4%", label: "Total federal tax rate, middle fifth, today vs Year 10 under Reclaim (range 15.6–17.2%) — higher while the Legacy-and-Floor Charge runs and most workers still pay Social Security tax", estimate: true, source: "TPC 2026 current law; Reclaim integrated audit (Dec 2026)" },
+        { value: "12.9%", label: "Middle fifth at Year 20 (range 12.2–13.8%) — below today's 14.5%; the second fifth pays 6.5% (vs 9.8% today) and the top fifth 25.8% (vs 25.3%)", estimate: true, source: "Reclaim integrated audit (Dec 2026)" },
         { value: "$13,500", label: "Legacy-and-Floor Charge wage exemption per worker (2026 $, indexed); about 14.5% on wages above it, revenue-neutral", estimate: true, source: "impact/household/model.py (SSA 2023 wages; 2026 OASDI base $184,500)" },
       ]}
       chapters={CHAPTERS}
