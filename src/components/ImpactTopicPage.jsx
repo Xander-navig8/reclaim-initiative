@@ -4,6 +4,7 @@ import { T } from "../styles/theme.js";
 import PageBreadcrumb from "./PageBreadcrumb.jsx";
 import { FISCAL_METRICS } from "../data/analysis.js";
 import MetricChart from "./MetricChart.jsx";
+import { ChartFigure, DivergingBars } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
 import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
@@ -40,6 +41,7 @@ export default function ImpactTopicPage({
   metricKey,
   chartTitle,
   stats,
+  levers,
   chapters,
   chaptersEyebrow,
   chaptersHeadline,
@@ -160,6 +162,40 @@ export default function ImpactTopicPage({
             </p>
             <MetricChart metric={metric} height={300} />
           </div>
+          {levers && (
+            <div
+              style={{
+                marginTop: 20,
+                background: T.surface,
+                border: `1px solid ${T.border}`,
+                borderRadius: 8,
+                padding: "28px clamp(14px, 3vw, 28px) 32px",
+              }}
+            >
+              <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 6 }}>
+                {levers.eyebrow}
+              </div>
+              <h2 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800, lineHeight: 1.3 }}>{levers.title}</h2>
+              {levers.intro && <p style={{ margin: "0 0 22px 0", color: T.textDim, fontSize: 14, lineHeight: 1.6 }}><MarkerText text={levers.intro} /></p>}
+              <ChartFigure
+                source={levers.source}
+                estimate
+                table={{ columns: ["Lever", levers.valueLabel, "Range"], rows: levers.rows.map((r) => [r.label, r.value == null ? r.sub : `${r.value}%`, r.range ? `${r.range[0]}–${r.range[1]}%` : null]) }}
+                tableCaption={levers.title}
+              >
+                <DivergingBars
+                  items={levers.rows}
+                  format={(v) => `${v}%`}
+                  positiveColor={T.gold}
+                  positiveText={T.gold}
+                  estimate
+                  ariaLabel={levers.ariaLabel}
+                  labelWidth="minmax(120px, 260px)"
+                  valueWidth="minmax(80px, 120px)"
+                />
+              </ChartFigure>
+            </div>
+          )}
         </div>
       </section>
 

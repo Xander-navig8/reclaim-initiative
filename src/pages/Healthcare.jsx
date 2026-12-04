@@ -18,6 +18,20 @@ export default function Healthcare() {
       title="How Reclaim Takes On Healthcare Prices Without Single-Payer"
       subtitle="Six chapters go after the structural cost drivers — high hospital and drug prices, insurance admin, opaque pricing, FDA capture, and chronic disease from the food supply. The average family premium is $28,303 today (KFF 2026); with the decided design it lands about 3–4% below the status-quo path by Year 10 [estimate]."
       metricKey="healthcareShare"
+      levers={{
+        eyebrow: "The four Dec 2026 additions · Yr 10 share of national health spending",
+        title: "Four new Ch 33 policies, sized by the lever model [estimate]",
+        intro: "Each row is the lever's Year-10 saving as a share of national health spending, central value with the model's range. The brand-drug reference price is counted inside the drug-price lever; Medicare savings-sharing (50% of the documented federal savings [design choice: 50% share]) is what lets the state global-budget lever spread, so it is counted there.",
+        valueLabel: "Yr 10, % of national health spending",
+        source: "Reclaim healthcare lever model, Dec 2026 (healthcare/model_out.json, levers_yr10_pct) [estimate]",
+        ariaLabel: "Four Ch 33 additions, Year-10 share of national health spending: Medicare Advantage coding fix 0.3% (range 0.15–0.37), site-neutral payment and public-plan price ceiling 0.5% (0.2–0.9), brand-drug reference price counted in the drug-price lever, Medicare savings-sharing counted in state global budgets 0.84% (0.3–1.81) [estimate]",
+        rows: [
+          { label: "Medicare Advantage coding fix", value: 0.3, range: [0.15, 0.37] },
+          { label: "Site-neutral payment + public-money price ceiling", value: 0.5, range: [0.2, 0.9] },
+          { label: "Brand-drug reference price", value: null, pendingText: "in the drug lever", sub: "counted inside the drug-price lever" },
+          { label: "Medicare savings-sharing → state global budgets", value: 0.84, range: [0.3, 1.81], sub: "global-budget lever total" },
+        ],
+      }}
       stats={[
         { value: "20.3% vs 21.1%", label: "Health spending, % of GDP at Year 10 — Reclaim lever model vs the CMS path (range 19.6–20.8%)", estimate: true, source: "CMS NHE Projections 2025–34; Reclaim healthcare lever model (Dec 2026)" },
         { value: "$42.7K vs $44.2K", label: "Average family premium at Year 10 — Reclaim vs status quo (KFF 2026 grown at CMS employer-plan spending per enrollee)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim healthcare lever model" },

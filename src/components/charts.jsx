@@ -834,7 +834,7 @@ export function DivergingBars({
               )}
             </div>
             <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.3, color: pending ? T.muted : pos ? posText : negText, fontWeight: 800, textAlign: stacked ? "right" : "left" }}>
-              {pending ? "Model pending" : fmt(it.value)}
+              {pending ? it.pendingText || "Model pending" : fmt(it.value)}
               {it.range && (
                 <div style={{ color: T.muted, fontWeight: 600 }}>
                   {fmt(it.range[0])} to {fmt(it.range[1])}
