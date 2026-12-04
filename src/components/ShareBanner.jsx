@@ -35,7 +35,7 @@ export default function ShareBanner() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.gold,
               letterSpacing: "0.14em",
               textTransform: "uppercase",

@@ -9,7 +9,7 @@ export default function ReclamationsPage() {
   return (
     <main style={{ background: T.bg, color: T.text, paddingTop: 80 }}>
       <PageBreadcrumb label="The Twelve Reclamations" />
-      <Reclamations />
+      <Reclamations headingAs="h1" />
     </main>
   );
 }

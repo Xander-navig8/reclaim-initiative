@@ -207,7 +207,7 @@ function ContactLine({ label, value, href }) {
     <a href={href} style={{ display: "block", textDecoration: "none" }}>
       <div
         style={{
-          fontSize: 11,
+          fontSize: 12,
           fontFamily: T.fontMono,
           color: T.gold,
           textTransform: "uppercase",

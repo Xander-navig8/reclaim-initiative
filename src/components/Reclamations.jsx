@@ -24,7 +24,7 @@ function parseChapters(str) {
   return out;
 }
 
-export default function Reclamations() {
+export default function Reclamations({ headingAs = "h2" }) {
   return (
     <section
       id="reclamations"
@@ -36,6 +36,7 @@ export default function Reclamations() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
+          as={headingAs}
           eyebrow="The Twelve Reclamations"
           title="Twelve things were taken. Here's how the platform takes them back."
           intro="The Reclaim Framework organizes the initiative's platform around twelve action-oriented Reclamations. Each names something specific that was lost, who lost it, and how the platform restores it. Every chapter, every policy, and every campaign talking point maps to at least one Reclamation."
@@ -172,7 +173,7 @@ function ReclamationCard({ reclamation, accent }) {
           style={{
             fontFamily: T.fontMono,
             color: T.muted,
-            fontSize: 10,
+            fontSize: 12,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
           }}
@@ -240,7 +241,7 @@ function ReclamationCard({ reclamation, accent }) {
             <span
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.14em",
                 fontWeight: 700,
@@ -257,7 +258,7 @@ function ReclamationCard({ reclamation, accent }) {
               <span
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: T.muted,
                   fontWeight: 700,
                   letterSpacing: "0.04em",
@@ -283,7 +284,7 @@ function ChapterPill({ ch, accent }) {
         background: "transparent",
         border: `1px solid ${T.border}`,
         color: T.textDim,
-        fontSize: 11,
+        fontSize: 12,
         fontFamily: T.fontMono,
         fontWeight: 700,
         letterSpacing: "0.04em",
@@ -415,7 +416,7 @@ function ExecutiveSpine() {
   );
 }
 
-export function SectionHeader({ eyebrow, title, intro, align = "left" }) {
+export function SectionHeader({ eyebrow, title, intro, align = "left", as: Heading = "h2" }) {
   return (
     <div
       style={{
@@ -437,7 +438,7 @@ export function SectionHeader({ eyebrow, title, intro, align = "left" }) {
       >
         — {eyebrow}
       </div>
-      <h2
+      <Heading
         className="section-title"
         style={{
           margin: 0,
@@ -449,7 +450,7 @@ export function SectionHeader({ eyebrow, title, intro, align = "left" }) {
         }}
       >
         {title}
-      </h2>
+      </Heading>
       {intro && (
         <p
           style={{

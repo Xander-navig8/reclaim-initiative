@@ -293,7 +293,7 @@ export default function Hero() {
                 </div>
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
                     color: T.muted,
@@ -310,7 +310,7 @@ export default function Hero() {
           <div
             style={{
               marginTop: 22,
-              fontSize: 11,
+              fontSize: 12,
               lineHeight: 1.6,
               color: T.muted,
               textAlign: "center",

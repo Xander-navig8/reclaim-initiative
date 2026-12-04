@@ -84,7 +84,7 @@ export default function Scorecard() {
                 <span
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     background: active ? "rgba(0,0,0,0.2)" : T.bg2,
                     padding: "2px 8px",
@@ -305,7 +305,7 @@ function SummaryStats() {
             </div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
@@ -316,7 +316,7 @@ function SummaryStats() {
               {s.label}
             </div>
             {s.sub && (
-              <div style={{ fontSize: 11, color: T.muted, marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>
                 {s.sub}
               </div>
             )}
@@ -545,7 +545,7 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
         border: "none",
         color: active ? T.gold : T.muted,
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 800,
         letterSpacing: "0.16em",
         textTransform: "uppercase",
@@ -558,7 +558,7 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
       }}
     >
       {label}
-      {active && <span style={{ fontSize: 8 }}>{dir === "asc" ? "▲" : "▼"}</span>}
+      {active && <span style={{ fontSize: 12 }}>{dir === "asc" ? "▲" : "▼"}</span>}
     </button>
   );
 }
@@ -593,7 +593,7 @@ function MemberRow({ member: m, onClick }) {
             <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>
               {m.first} {m.last}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {m.state}{m.district ? `-${m.district}` : ""} · {m.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -651,7 +651,7 @@ function MemberRow({ member: m, onClick }) {
               <span
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: pillarGrade.color,
                   fontWeight: 700,
                 }}
@@ -681,7 +681,7 @@ function MemberRow({ member: m, onClick }) {
             <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>
               {m.first} {m.last}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {m.party} · {m.state}{m.district ? `-${m.district}` : ""} · {m.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -709,7 +709,7 @@ function MemberRow({ member: m, onClick }) {
               key={pk}
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 padding: "4px 8px",
                 borderRadius: 4,
                 border: `1px solid ${T.border}`,
@@ -919,7 +919,7 @@ function MemberDetail({ member: m, onClose }) {
             {grade.grade}
           </div>
           <div>
-            <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted, marginBottom: 4 }}>
+            <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted, marginBottom: 4 }}>
               Overall Reclaim Score
             </div>
             <div style={{ fontSize: 32, fontWeight: 900, fontFamily: T.fontMono, color: T.text }}>
@@ -930,7 +930,7 @@ function MemberDetail({ member: m, onClose }) {
 
         {/* Pillar Breakdown */}
         <div style={{ padding: "28px 32px 0" }}>
-          <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
             Five-Pillar Breakdown
           </div>
           <div style={{ display: "grid", gap: 1, background: T.border, borderRadius: 6, overflow: "hidden" }}>
@@ -968,7 +968,7 @@ function MemberDetail({ member: m, onClose }) {
                         background: pg.color,
                         color: T.bg,
                         fontWeight: 800,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontFamily: T.fontMono,
                       }}
                     >
@@ -983,7 +983,7 @@ function MemberDetail({ member: m, onClose }) {
 
         {/* Reclamation Alignment */}
         <div style={{ padding: "28px 32px 32px" }}>
-          <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
             Reclamation Alignment (% agreement)
           </div>
           <div
@@ -1006,7 +1006,7 @@ function MemberDetail({ member: m, onClose }) {
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.12em", marginBottom: 6 }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", marginBottom: 6 }}>
                     R-{key}
                   </div>
                   <div style={{ fontSize: 22, fontWeight: 900, fontFamily: T.fontMono, color }}>
@@ -1139,7 +1139,7 @@ function StateView({ onSelect }) {
               <div style={{ fontFamily: T.fontMono, fontSize: 13, fontWeight: 700, color: T.text, letterSpacing: "0.08em" }}>
                 {selectedState} DELEGATION
               </div>
-              <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>
+              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
                 {stateMap[selectedState].length} member{stateMap[selectedState].length !== 1 ? "s" : ""}
               </div>
             </div>
@@ -1169,7 +1169,7 @@ function StateView({ onSelect }) {
                     <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>
                       {m.first} {m.last}
                     </div>
-                    <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted }}>
+                    <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted }}>
                       {m.chamber === "senate" ? "Senator" : `District ${m.district}`} · <span style={{ color: pc }}>{m.party}</span>
                     </div>
                   </div>
@@ -1326,7 +1326,7 @@ function CandidateTable({ onSelect }) {
               <div key={step.icon} style={{ background: T.surface, padding: "24px 20px" }}>
                 <div style={{ fontSize: 24, fontWeight: 900, fontFamily: T.fontMono, color: T.gold, marginBottom: 8 }}>{step.icon}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginBottom: 4 }}>{step.label}</div>
-                <div style={{ fontSize: 11, color: T.muted, lineHeight: 1.4 }}>{step.desc}</div>
+                <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.4 }}>{step.desc}</div>
               </div>
             ))}
           </div>
@@ -1417,7 +1417,7 @@ function CandidateTable({ onSelect }) {
             <SortHeader label="Party" sortKey="party" current={sortKey} dir={sortDir} onClick={toggleSort} />
             <SortHeader label="Grade" sortKey="score" current={sortKey} dir={sortDir} onClick={toggleSort} />
             <SortHeader label="Score" sortKey="score" current={sortKey} dir={sortDir} onClick={toggleSort} />
-            <div style={{ fontFamily: T.fontMono, fontSize: 10, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted }}>
               Basis
             </div>
             {PILLAR_KEYS.map((pk) => (
@@ -1476,12 +1476,12 @@ function CandidateRow({ candidate: c, onClick }) {
             <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>
               {c.first} {c.last}
               {c.incumbent && (
-                <span style={{ fontFamily: T.fontMono, fontSize: 9, color: T.gold, marginLeft: 8, letterSpacing: "0.1em", fontWeight: 800, background: "rgba(244,196,48,0.1)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, marginLeft: 8, letterSpacing: "0.1em", fontWeight: 800, background: "rgba(244,196,48,0.1)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>
                   INCUMBENT
                 </span>
               )}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {c.state}{c.district ? `-${c.district}` : ""} · {c.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -1503,7 +1503,7 @@ function CandidateRow({ candidate: c, onClick }) {
           {c.score > 0 ? "+" : ""}{c.score.toFixed(1)}
         </div>
 
-        <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.08em" }}>
+        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
           {basisLabel}
         </div>
 
@@ -1513,7 +1513,7 @@ function CandidateRow({ candidate: c, onClick }) {
           return (
             <div key={pk} style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <PillarBar value={val} color={PILLAR_META[pk].color} />
-              <span style={{ fontFamily: T.fontMono, fontSize: 11, color: pillarGrade.color, fontWeight: 700 }}>
+              <span style={{ fontFamily: T.fontMono, fontSize: 12, color: pillarGrade.color, fontWeight: 700 }}>
                 {val > 0 ? "+" : ""}{val.toFixed(1)}
               </span>
             </div>
@@ -1531,7 +1531,7 @@ function CandidateRow({ candidate: c, onClick }) {
           <CandidatePhoto photo={c.photo} size={40} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{c.first} {c.last}</div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {c.party} · {c.state}{c.district ? `-${c.district}` : ""} · {basisLabel}
             </div>
           </div>
@@ -1541,7 +1541,7 @@ function CandidateRow({ candidate: c, onClick }) {
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {PILLAR_KEYS.map((pk) => (
-            <span key={pk} style={{ fontFamily: T.fontMono, fontSize: 10, padding: "4px 8px", borderRadius: 4, border: `1px solid ${T.border}`, color: PILLAR_META[pk].color, fontWeight: 700 }}>
+            <span key={pk} style={{ fontFamily: T.fontMono, fontSize: 12, padding: "4px 8px", borderRadius: 4, border: `1px solid ${T.border}`, color: PILLAR_META[pk].color, fontWeight: 700 }}>
               {PILLAR_META[pk].short} {c.pillars[pk] > 0 ? "+" : ""}{c.pillars[pk].toFixed(1)}
             </span>
           ))}
@@ -1641,7 +1641,7 @@ function CandidateDetail({ candidate: c, onClose }) {
             <div style={{ fontSize: 22, fontWeight: 900, color: T.text }}>
               {c.first} {c.last}
               {c.incumbent && (
-                <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.gold, marginLeft: 10, letterSpacing: "0.1em", fontWeight: 800 }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, marginLeft: 10, letterSpacing: "0.1em", fontWeight: 800 }}>
                   INCUMBENT
                 </span>
               )}
@@ -1650,7 +1650,7 @@ function CandidateDetail({ candidate: c, onClose }) {
               <span style={{ color: partyColor, fontWeight: 800 }}>{c.party}</span>
               · {c.state}{c.district ? `-${c.district}` : ""} · {c.chamber === "senate" ? "Senate" : "House"}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono, marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono, marginTop: 4 }}>
               Scored via: {SCORING_BASIS_LABELS[c.scoringBasis] || c.scoringBasis}
             </div>
           </div>
@@ -1688,7 +1688,7 @@ function CandidateDetail({ candidate: c, onClose }) {
 
         {/* Pillar breakdown */}
         <div style={{ padding: "24px 28px" }}>
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>
             Five-Pillar Breakdown
           </div>
           {PILLAR_KEYS.map((pk) => {
@@ -1724,7 +1724,7 @@ function CandidateDetail({ candidate: c, onClose }) {
         {/* Key positions */}
         {c.keyPositions && c.keyPositions.length > 0 && (
           <div style={{ padding: "0 28px 24px" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
               Key Positions
             </div>
             {c.keyPositions.map((kp, i) => (
@@ -1745,7 +1745,7 @@ function CandidateDetail({ candidate: c, onClose }) {
               >
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 13, color: T.text, fontWeight: 600, lineHeight: 1.4 }}>{kp.position}</div>
-                  <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.muted, marginTop: 4, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, marginTop: 4, letterSpacing: "0.1em", textTransform: "uppercase" }}>
                     {PILLAR_META[kp.pillar]?.label || kp.pillar}
                   </div>
                 </div>
@@ -1760,7 +1760,7 @@ function CandidateDetail({ candidate: c, onClose }) {
         {/* Reclamation alignment */}
         {c.reclamations && (
           <div style={{ padding: "0 28px 24px" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
               Reclamation Alignment
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6 }}>
@@ -1770,8 +1770,8 @@ function CandidateDetail({ candidate: c, onClose }) {
                 return (
                   <div key={key} style={{ background: T.surface, borderRadius: 4, padding: "10px 12px", border: `1px solid ${T.border}` }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                      <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, fontWeight: 700 }}>R-{key}</span>
-                      <span style={{ fontFamily: T.fontMono, fontSize: 11, color: pct >= 50 ? T.green : T.muted, fontWeight: 800 }}>{pct}%</span>
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>R-{key}</span>
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: pct >= 50 ? T.green : T.muted, fontWeight: 800 }}>{pct}%</span>
                     </div>
                     <div style={{ height: 4, borderRadius: 2, background: T.bg2 }}>
                       <div style={{ width: `${pct}%`, height: "100%", borderRadius: 2, background: pct >= 50 ? T.green : T.muted, transition: "width 0.3s" }} />
@@ -1885,7 +1885,7 @@ function Methodology() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   color: T.gold,
@@ -1917,7 +1917,7 @@ function Methodology() {
         <div style={{ marginTop: 48 }}>
           <div
             style={{
-              fontSize: 11,
+              fontSize: 12,
               fontFamily: T.fontMono,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
@@ -1954,13 +1954,13 @@ function Methodology() {
                     background: g.color,
                     color: T.bg,
                     fontWeight: 900,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                   }}
                 >
                   {g.grade}
                 </span>
-                <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.06em" }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.06em" }}>
                   ≥ {g.min}
                 </span>
               </div>

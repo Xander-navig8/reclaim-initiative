@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
@@ -61,6 +61,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -164,8 +165,10 @@ export default function Nav() {
 
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <button
+              ref={menuButtonRef}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="site-menu"
               onClick={() => setOpen((v) => !v)}
               style={{
                 display: "inline-flex",
@@ -210,6 +213,7 @@ export default function Nav() {
         onClose={() => setOpen(false)}
         location={location}
         onLinkClick={handleLinkClick}
+        returnFocusRef={menuButtonRef}
       />
     </>
   );
@@ -218,12 +222,54 @@ export default function Nav() {
 // ---------------------------------------------------------------------------
 // Overlay
 // ---------------------------------------------------------------------------
-function MenuOverlay({ open, onClose, location, onLinkClick }) {
+function MenuOverlay({ open, onClose, location, onLinkClick, returnFocusRef }) {
+  const ref = useRef(null);
+
+  // Focus management: on open move focus to the first link and trap Tab /
+  // Shift+Tab inside the dialog; on close return focus to the Menu button.
+  // While closed the overlay is `inert` so its links are not tabbable.
+  useEffect(() => {
+    const root = ref.current;
+    if (!open || !root) return undefined;
+    const focusables = () =>
+      Array.from(root.querySelectorAll('a[href], button:not([disabled])')).filter(
+        (el) => el.offsetParent !== null
+      );
+    const first = focusables()[0];
+    if (first) first.focus();
+    const onKey = (e) => {
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+      const firstEl = items[0];
+      const lastEl = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === firstEl || !root.contains(document.activeElement))) {
+        e.preventDefault();
+        lastEl.focus();
+      } else if (!e.shiftKey && (document.activeElement === lastEl || !root.contains(document.activeElement))) {
+        e.preventDefault();
+        firstEl.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      const btn = returnFocusRef && returnFocusRef.current;
+      if (btn && (document.activeElement === document.body || root.contains(document.activeElement))) {
+        btn.focus();
+      }
+    };
+  }, [open, returnFocusRef]);
+
   return (
     <div
+      id="site-menu"
+      ref={ref}
       role="dialog"
       aria-modal="true"
+      aria-label="Site menu"
       aria-hidden={!open}
+      inert={open ? undefined : ""}
       style={{
         position: "fixed",
         inset: 0,
@@ -251,9 +297,10 @@ function MenuOverlay({ open, onClose, location, onLinkClick }) {
         }}
       >
         <div
+          className="site-menu-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
             gap: 36,
           }}
         >
@@ -281,7 +328,7 @@ function MenuOverlay({ open, onClose, location, onLinkClick }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color: T.muted,
@@ -301,7 +348,7 @@ function MenuGroup({ group, location, onLinkClick }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           letterSpacing: "0.22em",
           textTransform: "uppercase",
           color: T.gold,
@@ -377,7 +424,7 @@ function BurgerIcon({ open }) {
         stroke={T.text}
         strokeWidth="2"
         strokeLinecap="round"
-        transform={open ? "rotate(45 9 7)" : "none"}
+        transform={open ? "rotate(45 9 7)" : undefined}
         style={{ transition: "transform 0.22s ease" }}
       />
       <line
@@ -399,7 +446,7 @@ function BurgerIcon({ open }) {
         stroke={T.text}
         strokeWidth="2"
         strokeLinecap="round"
-        transform={open ? "rotate(-45 9 7)" : "none"}
+        transform={open ? "rotate(-45 9 7)" : undefined}
         style={{ transition: "transform 0.22s ease" }}
       />
     </svg>

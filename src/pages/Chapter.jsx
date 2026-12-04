@@ -160,7 +160,7 @@ function Breadcrumb({ part }) {
     <nav
       style={{
         fontFamily: T.fontMono,
-        fontSize: 11,
+        fontSize: 12,
         letterSpacing: "0.16em",
         textTransform: "uppercase",
         color: T.muted,
@@ -243,7 +243,7 @@ function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored, isPendi
           <span
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               fontWeight: 800,
@@ -260,7 +260,7 @@ function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored, isPendi
           <span
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               fontWeight: 800,
@@ -278,7 +278,7 @@ function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored, isPendi
             title="Favorability has not been polled for this chapter. It is excluded from every average, ranking and tier count."
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               fontWeight: 800,
@@ -434,7 +434,7 @@ function DraftBadge() {
         border: `1px solid ${T.red}`,
         color: T.red,
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 800,
         letterSpacing: "0.12em",
         textTransform: "uppercase",
@@ -541,7 +541,7 @@ function ChapterLink({ to, eyebrow, ch, title, accent, align = "left" }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
           color: accent,

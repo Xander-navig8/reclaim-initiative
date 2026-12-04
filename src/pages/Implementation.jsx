@@ -28,7 +28,7 @@ function SectionHead({ eyebrow, title, intro, accent = T.gold }) {
     <div style={{ maxWidth: 880, margin: "0 auto 56px" }}>
       <div
         style={{
-          fontSize: 11,
+          fontSize: 12,
           fontFamily: T.fontMono,
           color: accent,
           textTransform: "uppercase",
@@ -96,7 +96,7 @@ function ChapterPill({ ch }) {
         background: "rgba(244,196,48,0.08)",
         border: `1px solid rgba(244,196,48,0.28)`,
         color: T.gold,
-        fontSize: 11,
+        fontSize: 12,
         fontFamily: T.fontMono,
         fontWeight: 700,
         letterSpacing: "0.04em",
@@ -252,7 +252,7 @@ function HeroStat({ v, l, color }) {
       </div>
       <div
         style={{
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           textTransform: "uppercase",
           letterSpacing: "0.14em",
@@ -320,7 +320,7 @@ function HelpsSection() {
                 </h3>
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -354,7 +354,7 @@ function HelpsSection() {
               >
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -439,7 +439,7 @@ function ThreatsSection() {
                 {t.extraction && (
                   <div
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       fontFamily: T.fontMono,
                       color: T.red,
                       textTransform: "uppercase",
@@ -477,7 +477,7 @@ function ThreatsSection() {
               >
                 <div
                   style={{
-                    fontSize: 10,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                     color: T.muted,
                     textTransform: "uppercase",
@@ -676,7 +676,7 @@ function SequencingSection() {
           <div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 color: accent,
                 textTransform: "uppercase",
@@ -748,7 +748,7 @@ function SequencingSection() {
                   <div style={{ minWidth: 0 }}>
                     <div
                       style={{
-                        fontSize: 11,
+                        fontSize: 12,
                         fontFamily: T.fontMono,
                         color: T.muted,
                         textTransform: "uppercase",
@@ -844,7 +844,7 @@ function ReclaimedSection() {
             >
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontFamily: T.fontMono,
                   color: T.muted,
                   textTransform: "uppercase",

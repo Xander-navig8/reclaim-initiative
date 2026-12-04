@@ -288,7 +288,7 @@ function ScorecardSection() {
 
 function ScoreBar({ accent }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 10, color: T.muted, fontWeight: 700 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>
       <span>−5</span>
       <span
         style={{
@@ -355,7 +355,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   What You Commit To
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -364,7 +364,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   What You Get
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -464,10 +464,10 @@ function BriefsSection() {
                     alignSelf: "start",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", color: accent }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: accent }}>
                     Reclamation {r.n}
                   </div>
-                  <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.08em" }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
                     {chapterNums.length} chapters
                   </div>
                 </div>
@@ -503,7 +503,7 @@ function BriefsSection() {
                       color: T.textDim,
                       borderRadius: 4,
                       fontWeight: 700,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontFamily: T.fontMono,
                       letterSpacing: "0.04em",
                       textTransform: "uppercase",
@@ -605,7 +605,7 @@ function EndorsementTracker() {
                   />
                 ))}
               </div>
-              <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
+              <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
                 {p.adopted} / 56 CHAPTERS
               </div>
             </div>

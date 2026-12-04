@@ -155,7 +155,7 @@ function Header() {
       >
         — The Standard For Every Law
       </div>
-      <h2
+      <h1
         className="section-title"
         style={{
           margin: 0,
@@ -174,7 +174,7 @@ function Header() {
         <span style={{ color: T.gold }}>transparency</span>, or{" "}
         <span style={{ color: T.green }}>smaller government</span> — without
         regressing the others.
-      </h2>
+      </h1>
       <p
         style={{
           margin: "24px auto 0",
@@ -213,7 +213,7 @@ function Standard() {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 800,
           letterSpacing: "0.2em",
           color: T.gold,
@@ -366,7 +366,7 @@ function PillarCard({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -408,7 +408,7 @@ function ChapterList({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
           color: pillar.accent,
@@ -462,7 +462,7 @@ function ChapterList({ pillar }) {
                 data-num
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: pillar.accent,
                   minWidth: 32,
@@ -495,7 +495,7 @@ function Score({ accent }) {
     <div
       style={{
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 700,
         letterSpacing: "0.1em",
         color: T.muted,
@@ -567,7 +567,7 @@ function Test() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 800,
               letterSpacing: "0.18em",
               color: it.color,
@@ -614,7 +614,7 @@ function Footer() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             letterSpacing: "0.2em",
             color: T.gold,

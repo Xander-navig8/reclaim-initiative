@@ -30,7 +30,7 @@ export default function ImpactTopicPage({
             style={{
               fontFamily: T.fontMono,
               color: T.gold,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -87,7 +87,7 @@ export default function ImpactTopicPage({
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -235,7 +235,7 @@ export default function ImpactTopicPage({
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",

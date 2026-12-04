@@ -323,7 +323,7 @@ function TrendAtlas() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               color: T.muted,
@@ -341,7 +341,7 @@ function TrendAtlas() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               fontStyle: "italic",
             }}
@@ -374,7 +374,7 @@ function TrendAtlas() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 color: T.gold,
                 letterSpacing: "0.18em",
@@ -405,7 +405,7 @@ function TrendAtlas() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: T.muted,
@@ -500,7 +500,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: 800,
               color: T.gold,
               letterSpacing: "0.18em",
@@ -513,7 +513,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
             style={{
               color: T.muted,
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: "0.06em",
             }}
           >
@@ -524,7 +524,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 9,
+              fontSize: 12,
               color: T.muted,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -545,7 +545,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               color: T.muted,
             }}
           >
@@ -590,7 +590,7 @@ function AtlasLegend() {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
           color: T.muted,
@@ -608,7 +608,7 @@ function AtlasLegend() {
               alignItems: "center",
               gap: 10,
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: p.key === "rcl" ? T.gold : T.textDim,
               fontWeight: p.key === "rcl" ? 800 : 600,
             }}
@@ -703,7 +703,7 @@ function PlatformShowdown() {
                   style={{
                     fontFamily: T.fontMono,
                     color: T.gold,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.2em",
                     textTransform: "uppercase",
@@ -813,7 +813,7 @@ function ReclaimDelta({ metric }) {
         fontFamily: T.fontMono,
       }}
     >
-      <div style={{ fontSize: 11, color: T.muted, letterSpacing: "0.08em" }}>
+      <div style={{ fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
         RECLAIM vs CBO
       </div>
       <div
@@ -876,7 +876,7 @@ function ShowdownTable({ block }) {
               style={{
                 padding: "14px 16px",
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 800,
                 color: i === 6 ? T.gold : T.muted,
                 letterSpacing: "0.12em",
@@ -917,7 +917,7 @@ function ShowdownTable({ block }) {
                       marginLeft: 8,
                       color: T.muted,
                       fontFamily: T.fontMono,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 600,
                     }}
                   >
@@ -990,7 +990,7 @@ function ShowdownHeadlines() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
                   color: T.gold,
@@ -1082,7 +1082,7 @@ function FiscalTeaser() {
           style={{
             fontFamily: T.fontMono,
             color: T.gold,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -1182,7 +1182,7 @@ export function FiscalSection() {
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -1278,7 +1278,7 @@ export function FiscalSection() {
                 style={{
                   fontFamily: T.fontMono,
                   color: T.gold,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
@@ -1403,7 +1403,7 @@ function FiscalMetricToggle({ active, onChange }) {
             <span
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 color: isActive ? T.bg : T.muted,
                 letterSpacing: "0.06em",
                 opacity: isActive ? 0.85 : 1,
@@ -1444,7 +1444,7 @@ function SurplusBars() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.06em",
               }}
@@ -1534,7 +1534,7 @@ function SRASection() {
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -1603,7 +1603,7 @@ function SRASection() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 10,
+                      fontSize: 12,
                       color: T.muted,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
@@ -1633,7 +1633,7 @@ function SRASection() {
                 style={{
                   fontFamily: T.fontMono,
                   color: T.gold,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
@@ -1692,7 +1692,7 @@ function SRASection() {
                   borderBottom: `1px solid ${T.border}`,
                   padding: "10px 12px",
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: T.muted,
                   letterSpacing: "0.12em",
@@ -1873,7 +1873,7 @@ function HouseholdView({ h }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               color: T.gold,
               letterSpacing: "0.18em",
@@ -1902,7 +1902,7 @@ function HouseholdView({ h }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -2095,7 +2095,7 @@ function HouseholdView({ h }) {
             style={{
               marginTop: 14,
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               lineHeight: 1.6,
             }}
@@ -2147,7 +2147,7 @@ function AdvantageBars({ values }) {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: i === values.length - 1 ? T.gold : T.textDim,
                 fontWeight: i === values.length - 1 ? 800 : 600,
               }}
@@ -2173,7 +2173,7 @@ function AdvantageBars({ values }) {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
@@ -2206,7 +2206,7 @@ function ChartCard({ title, subtitle, children }) {
           style={{
             fontFamily: T.fontMono,
             color: T.gold,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -2336,7 +2336,7 @@ function Methodology() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             color: T.gold,
             letterSpacing: "0.18em",
@@ -2420,7 +2420,7 @@ function SectionHead({ eyebrow, title, intro }) {
         style={{
           fontFamily: T.fontMono,
           color: T.gold,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 700,
           letterSpacing: "0.2em",
           textTransform: "uppercase",

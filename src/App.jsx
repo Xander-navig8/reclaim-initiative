@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Nav from "./components/Nav.jsx";
+import SkipLink from "./ui/SkipLink.jsx";
+import TitleManager from "./ui/TitleManager.jsx";
 import Hero from "./components/Hero.jsx";
 import DoctrineCallout from "./components/DoctrineCallout.jsx";
 import Reclamations from "./components/Reclamations.jsx";
@@ -50,8 +52,12 @@ function ScrollManager() {
 export default function App() {
   return (
     <>
+      <SkipLink />
       <ScrollManager />
+      <TitleManager />
       <Nav />
+      {/* Skip-link target; pages keep their own <main>. */}
+      <div id="main" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/five-pillar-test" element={<FivePillarTestPage />} />
@@ -75,6 +81,7 @@ export default function App() {
         <Route path="/taxation" element={<Taxation />} />
         <Route path="/chapter/:ch" element={<Chapter />} />
       </Routes>
+      </div>
       <Footer />
     </>
   );

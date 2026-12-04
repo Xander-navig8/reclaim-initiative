@@ -138,7 +138,7 @@ export default function Economy() {
             style={{
               fontFamily: T.fontMono,
               color: T.gold,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -413,7 +413,7 @@ export default function Economy() {
                       style={{
                         marginLeft: 8,
                         fontFamily: T.fontMono,
-                        fontSize: 11,
+                        fontSize: 12,
                         color: T.muted,
                         textDecoration: "none",
                       }}
@@ -560,7 +560,7 @@ export default function Economy() {
                   <span
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 11,
+                      fontSize: 12,
                       color: T.muted,
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
@@ -647,7 +647,7 @@ export default function Economy() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",

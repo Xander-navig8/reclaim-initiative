@@ -20,6 +20,7 @@ export default function Platform() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
+          as="h1"
           eyebrow="The Complete Platform"
           title="56 Chapters · 9 Parts · The Complete Platform"
           intro="Every chapter must trace back to the doctrine. If it can't, it doesn't belong here. Each chapter is a complete policy white paper with implementation timelines, metrics & accountability, novelty classification, favorability assessment, and cross-partisan appeal."
@@ -73,7 +74,7 @@ export default function Platform() {
                 <span
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     opacity: 0.7,
                   }}
                 >
@@ -236,7 +237,7 @@ function ChapterCard({ chapter }) {
           style={{
             fontFamily: T.fontMono,
             color: T.muted,
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.06em",
           }}
         >
@@ -269,7 +270,7 @@ function ChapterCard({ chapter }) {
         style={{
           marginTop: 14,
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
           color: T.muted,

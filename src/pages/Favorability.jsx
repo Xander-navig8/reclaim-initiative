@@ -347,7 +347,7 @@ function TierDistribution() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     color: t.color,
                     letterSpacing: "0.12em",
@@ -423,7 +423,7 @@ function TierDistribution() {
                     justifyContent: "center",
                     color: t.color,
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
@@ -490,7 +490,7 @@ function TierDistribution() {
                               fontFamily: T.fontMono,
                               fontWeight: 700,
                               color: T.muted,
-                              fontSize: 10,
+                              fontSize: 12,
                               marginRight: 6,
                             }}
                           >
@@ -502,7 +502,7 @@ function TierDistribution() {
                           style={{
                             fontFamily: T.fontMono,
                             fontWeight: 800,
-                            fontSize: 11,
+                            fontSize: 12,
                             color: t.color,
                             marginLeft: 8,
                             flexShrink: 0,
@@ -570,7 +570,7 @@ function PartAverages() {
                 style={{
                   padding: "14px 18px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -760,7 +760,7 @@ function StrategicSequencing() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     color: b.color,
                     letterSpacing: "0.16em",
@@ -861,7 +861,7 @@ function RankedTabs() {
                   ...partCell,
                   padding: "12px 16px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -945,7 +945,7 @@ function RankedTabs() {
                   ...partCell,
                   padding: "14px 16px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: TIER_COLORS[r.tier],
                   letterSpacing: "0.06em",
@@ -983,7 +983,7 @@ function ScoreCell({ value, color, bold }) {
         fontFamily: T.fontMono,
         color: pending ? T.muted : color,
         fontWeight: bold ? 900 : 700,
-        fontSize: pending ? 10 : undefined,
+        fontSize: pending ? 12 : undefined,
         letterSpacing: pending ? "0.06em" : undefined,
         textTransform: pending ? "uppercase" : undefined,
         textAlign: "right",
@@ -991,7 +991,7 @@ function ScoreCell({ value, color, bold }) {
       }}
       title={pending ? "Pending poll — not yet scored" : undefined}
     >
-      {pending ? "Pending poll" : `${value}%`}
+      {pending ? <span className="marker marker-muted">Pending poll</span> : `${value}%`}
     </div>
   );
 }
@@ -1245,7 +1245,7 @@ function StakeholderMap() {
                 <span
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     background: active ? "rgba(0,0,0,0.2)" : T.bg2,
                     padding: "2px 8px",
@@ -1283,7 +1283,7 @@ function StakeholderMap() {
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
             : [
@@ -1296,7 +1296,7 @@ function StakeholderMap() {
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
           }
@@ -1342,7 +1342,7 @@ function StakeholderMap() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 800,
                       color: T.crimson,
                       background: "rgba(230,57,70,0.08)",
@@ -1377,7 +1377,7 @@ function StakeholderMap() {
                     to={chapterPath(ch)}
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: 700,
                       color: T.gold,
                       letterSpacing: "0.1em",
@@ -1543,7 +1543,7 @@ function FullMatrix() {
                   ...partCell,
                   padding: "12px 14px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -1621,7 +1621,7 @@ function FilterSelect({ label, value, onChange, options }) {
         style={{
           display: "block",
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
@@ -1708,7 +1708,7 @@ function MatrixRow({ row, last }) {
             <span
               style={{
                 marginLeft: 8,
-                fontSize: 10,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 fontWeight: 700,
                 color: T.gold,
@@ -1725,7 +1725,7 @@ function MatrixRow({ row, last }) {
             padding: "14px 14px",
             fontFamily: T.fontMono,
             color: T.muted,
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -1741,7 +1741,7 @@ function MatrixRow({ row, last }) {
             ...partCell,
             padding: "14px 14px",
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             color: tierColor,
             letterSpacing: "0.06em",
@@ -1807,7 +1807,7 @@ function MatrixRow({ row, last }) {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: T.gold,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
@@ -1868,7 +1868,7 @@ function CPCell({ color, label, body }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 800,
           color,
           letterSpacing: "0.16em",
@@ -1898,7 +1898,7 @@ function Footer() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             color: T.gold,
             letterSpacing: "0.18em",

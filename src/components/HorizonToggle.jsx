@@ -64,7 +64,7 @@ export default function HorizonToggle({
       ? "flex-end"
       : "flex-start";
   const padding = size === "sm" ? "8px 14px" : "11px 18px";
-  const fontSize = size === "sm" ? 11 : 12;
+  const fontSize = 12;
   const active = getHorizon(value);
 
   return (
