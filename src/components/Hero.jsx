@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
-import { FAVORABILITY_SUMMARY } from "../data/favorability.js";
+import { FAVORABILITY_SUMMARY, FAVORABILITY_SELF_ESTIMATE_LABEL } from "../data/favorability.js";
 import { CHAPTER_SLUGS } from "../data/chapter-slugs.js";
 import { PLATFORM_PARTS } from "../data/platform.js";
 import { RECLAMATIONS } from "../data/reclamations.js";
@@ -118,6 +118,7 @@ export default function Hero() {
               <div className="glance-fav-caption">
                 Average favorability across the {fav.scoredChapters} scored chapters ({fav.pendingPollChapters} pending poll)
               </div>
+              <div className="glance-fav-caption fav-self-estimate" role="note">{FAVORABILITY_SELF_ESTIMATE_LABEL}</div>
             </div>
 
             <div className="glance-party">

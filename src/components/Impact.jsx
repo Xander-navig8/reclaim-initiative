@@ -8,15 +8,17 @@ import {
   RETIREMENT_COMPARISON,
 } from "../data/impact.js";
 import {
-  PLATFORMS,
   FISCAL_METRICS,
   HOUSEHOLD_METRIC_ORDER,
-  FISCAL_PLATFORMS,
 } from "../data/analysis.js";
-import { LineSeries, BarGroup, ChartLegend } from "./charts.jsx";
+import { ROLLUP_HONEST } from "../data/household-rollup.js";
+import { BarGroup, ChartFigure } from "./charts.jsx";
+import MetricChart from "./MetricChart.jsx";
+import TypicalFamilyChart from "./TypicalFamilyChart.jsx";
 import { SectionHeader } from "./Reclamations.jsx";
 import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "./HorizonToggle.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 
 export default function Impact() {
   const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
@@ -105,6 +107,8 @@ export default function Impact() {
           ))}
         </div>
 
+        <TypicalFamily horizon={horizon} />
+
         <HouseholdTable />
 
         <RetirementAnalysis />
@@ -114,6 +118,29 @@ export default function Impact() {
 
       <Ticker />
     </section>
+  );
+}
+
+// Dec 2026 household rollup: the typical family's yearly change vs the CBO
+// baseline at the selected horizon — taxes, wages, health and the net, with
+// the model's range as a whisker. Years 1 and 5 are not modeled.
+function TypicalFamily({ horizon }) {
+  const hLong = getHorizon(horizon).long;
+  return (
+    <div style={{ marginTop: 56 }}>
+      <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 12 }}>
+        — Typical Family · Middle Fifth · {hLong}
+      </div>
+      <h2 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
+        Counting every new tax: <MarkerText text={ROLLUP_HONEST} />
+      </h2>
+      <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+        Middle fifth, about $91K income, 2026 dollars, yearly change against the CBO baseline. Federal taxes count the FCT and the Legacy-and-Floor Charge after the Survival Deduction and the $13,500 wage exemption; retirement-account balances are owned savings and are not counted. Positive = the family is better off.
+      </p>
+      <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "24px clamp(14px, 3vw, 28px) 24px" }}>
+        <TypicalFamilyChart horizon={horizon} />
+      </div>
+    </div>
   );
 }
 
@@ -163,7 +190,7 @@ function RetirementAnalysis() {
           maxWidth: 880,
         }}
       >
-        Social Security returns 1–2%. The Sovereign Retirement Account targets 7%+. Same payroll deduction. Radically different outcome.
+        Social Security returns 1–2%. The Sovereign Retirement Account is planned at a 4% real return (2% stress, 6% optimistic; the calculator below compounds at 7% nominal) [estimate]. Same payroll deduction. Different outcome.
       </h3>
       <div style={{ margin: "16px 0" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />
@@ -296,17 +323,38 @@ function RetirementAnalysis() {
           <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 14 }}>
             {hLong} Balance Comparison
           </div>
-          <BarGroup
-            series={[
-              { label: "Unified SRA Total", value: sraTotal, color: T.gold, highlight: true },
-              { label: "Social Security (PV)", value: ss, color: "#6B7280" },
-              { label: "Legacy 401(k)/IRA", value: row.avg401k, color: T.blue },
-              { label: "Median Net Worth", value: row.medianNetWorth, color: row.color },
+          <ChartFigure
+            source="SRA cohort model, 4% real (2% stress; the calculator above compounds at 7% nominal); Social Security present value = SSA-projected benefit × 240 months at 4%; legacy balances Vanguard How America Saves 2024 and Fed SCF 2022"
+            estimate
+            legend={[
+              { label: "Unified SRA total", color: T.gold, bar: true, estimate: true, highlight: true },
+              { label: "Social Security (present value)", color: "#8B96AB", bar: true },
+              { label: "Legacy 401(k)/IRA", color: T.blue, bar: true },
+              { label: "Median net worth", color: row.color, bar: true },
             ]}
-            height={220}
-            formatValue={fmt}
-            ariaLabel={`${row.bracket} retirement balance comparison at ${hLong}`}
-          />
+            table={{
+              columns: ["Balance", hLong],
+              rows: [
+                ["Unified SRA total [estimate]", fmt(sraTotal)],
+                ["Social Security (present value)", fmt(ss)],
+                ["Legacy 401(k)/IRA", fmt(row.avg401k)],
+                ["Median net worth", fmt(row.medianNetWorth)],
+              ],
+            }}
+            tableCaption={`${row.bracket} retirement balances at ${hLong}`}
+          >
+            <BarGroup
+              series={[
+                { label: "Unified SRA Total", value: sraTotal, color: T.gold, highlight: true, estimate: true },
+                { label: "Social Security (PV)", value: ss, color: "#8B96AB" },
+                { label: "Legacy 401(k)/IRA", value: row.avg401k, color: T.blue },
+                { label: "Median Net Worth", value: row.medianNetWorth, color: row.color },
+              ]}
+              height={220}
+              formatValue={fmt}
+              ariaLabel={`${row.bracket} at ${hLong}: unified SRA total ${fmt(sraTotal)} [estimate] vs Social Security present value ${fmt(ss)}, legacy 401(k)/IRA ${fmt(row.avg401k)}, median net worth ${fmt(row.medianNetWorth)}`}
+            />
+          </ChartFigure>
         </div>
 
         {/* All brackets at current horizon */}
@@ -452,7 +500,7 @@ function RetirementAnalysis() {
             {[
               { label: "Floor", value: "$500K", sub: "5% of mandatory contributions" },
               { label: "Maximum Rate", value: "60%", sub: "At $3M+ — account keeps growing" },
-              { label: "Supplements to Bottom 40%", value: "~$22K/yr", sub: "Solidarity + SWF + Survival SRA" },
+              { label: "Supplements to Bottom 40%", value: "[TO FILL — amount]", sub: "Solidarity + SWF + Survival SRA; no chapter sets the amount, so the calculator counts $0" },
               { label: "Voluntary Bucket", value: "100%", sub: "Above SS cap — tax-free, no solidarity" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
@@ -467,16 +515,13 @@ function RetirementAnalysis() {
             ))}
           </div>
           <p style={{ margin: "14px 0 0", fontSize: 12, color: T.muted, lineHeight: 1.6 }}>
-            For a $35K earner, combined redistribution supplements reach <strong style={{ color: T.textDim }}>~$22,000/yr</strong> at
-            maturity — solidarity pool + SWF disbursements + Survival SRA. These compound at market rates to build a
-            Tier 1 balance of <strong style={{ color: T.gold }}>~$694K</strong> by Year 20, roughly <strong style={{ color: T.gold }}>4.1×</strong> their
-            Social Security present value <em>from Tier 1 alone</em>. Adding modest Tier 3 employer match (2% of salary)
-            lifts the total to ~$734K (4.4×). An $85K family receives ~$8,000/yr in supplements plus Tier 2 voluntary (4%)
-            and Tier 3 match (5%), reaching <strong style={{ color: T.gold }}>~$1.15M</strong> (3.2×) — every bracket below
-            "rich" beats the $500K bracket's 3.1× multiple. Modeled participation rates decline with income because
-            high earners have heavier non-SRA allocations (brokerage, RE, PE). This is not a wealth cap — your
-            account never stops growing, Tier 2 and Tier 3 contributions are entirely yours, and the progressive
-            design ensures lower earners benefit proportionally more.
+            The calculator above follows the integrated audit (Dec 2026): contributions start when a worker's cohort switches (Year 6),
+            balances compound at a <strong style={{ color: T.gold }}>4% real return</strong> (2% stress, 6% optimistic) and are shown in 2026 dollars.
+            Redistribution supplements are counted at $0 because no chapter sets their amount <MarkerText text="[TO FILL — supplement amount]" />.
+            Tier 1 targets from the audit, Year 20, middle case: about $106K ($35K earner), $182K ($60K), $258K ($85K), $456K ($150K) and $561K ($500K),
+            before netting out the Social Security benefits given up; the middle fifth's balance is about $78K gross and $9K net [estimate].
+            This is not a wealth cap — your account never stops growing, Tier 2 and Tier 3 contributions are entirely yours, and the
+            solidarity threshold applies only to the mandatory bucket.
           </p>
         </div>
 
@@ -593,12 +638,9 @@ function RetirementAnalysis() {
           combined 401(k)+IRA limit, 100% retained), Tier 3 Employer Match (per-bracket default rate of
           salary, max 6%, 100% retained). Modeled participation rates decline with income to reflect
           typical investor behavior — high earners have heavier non-SRA allocations (brokerage, real
-          estate, private equity). Result: every bracket below "rich" ($500K) achieves a higher SS-PV
-          multiple (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb
-          monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). All buckets invested at
-          7% blended market returns. Tiers 2 and 3 are NOT subject to solidarity. Redistribution
+          estate, private equity). Contributions begin when the worker's cohort switches (Year 6, integrated audit). All buckets compound at a 4% real return (2% stress, 6% optimistic) and balances are in 2026 dollars; Tier 1 lands within about 10% of the audit's targets (middle fifth about $66K at Year 10, $258K at Year 20). Tiers 2 and 3 are NOT subject to solidarity. Redistribution
           supplements combine three streams — solidarity pool, SWF disbursements (Ch 16), and federal
-          Survival SRA (FCT/SWF funded) — ramping from yr 3 to maturity by yr 15. Existing 401(k)/IRA
+          Survival SRA (FCT/SWF funded) — counted at $0 until a chapter sets the amount. Existing 401(k)/IRA
           balances UNTOUCHED. Voluntary tax-free rollover only. No new legacy accounts after Year 5.
           Social Security present value uses SSA-projected monthly benefit × 240 months (20yr payout),
           discounted at 4%. Legacy 401(k)/IRA from Vanguard "How America Saves 2024" and Federal Reserve
@@ -628,7 +670,7 @@ function HouseholdMetrics() {
           marginBottom: 16,
         }}
       >
-        — Cost of Living · Six Platforms · 20-Year Trajectory
+        — Cost of Living · Baseline vs Reclaim · 20-Year Trajectory
       </div>
       <h3
         style={{
@@ -643,6 +685,9 @@ function HouseholdMetrics() {
       >
         Healthcare, wages, and housing — the three cost-of-living pillars that determine whether your family gets ahead.
       </h3>
+      <p style={{ margin: "-8px 0 20px", fontSize: 13, lineHeight: 1.6, color: T.muted, maxWidth: 880 }}>
+        Baseline series are solid; Reclaim estimates are dashed with a shaded range where the model gives one. Metrics with no model yet show "Model pending" instead of a line. Parties appear as direction grades from their official platforms, not as trajectories.
+      </p>
 
       <div
         role="tablist"
@@ -721,7 +766,7 @@ function HouseholdMetrics() {
           background: T.surface,
           border: `1px solid ${T.border}`,
           borderRadius: 8,
-          padding: "28px 28px 36px",
+          padding: "28px clamp(14px, 3vw, 28px) 32px",
         }}
       >
         <div
@@ -737,58 +782,13 @@ function HouseholdMetrics() {
         >
           {metric.eyebrow}
         </div>
-        <h4 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800 }}>
+        <h4 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800, lineHeight: 1.3 }}>
           {metric.headline}
         </h4>
         <p style={{ margin: "0 0 22px 0", color: T.textDim, fontSize: 14, lineHeight: 1.6 }}>
           <LinkifyChapters text={metric.intro} accent={T.gold} />
         </p>
-        <LineSeries
-          key={metric.key}
-          xLabels={metric.series.map((d) => d.year)}
-          series={FISCAL_PLATFORMS.map((pKey) => {
-            const platform = PLATFORMS.find((p) => p.key === pKey);
-            const isReclaim = pKey === "rcl";
-            const isBaseline = pKey === "cbo";
-            return {
-              label: isBaseline ? metric.baselineLabel || platform.label : platform.label,
-              color: platform.color,
-              values: metric.series.map((d) => d[pKey]),
-              dashed: isBaseline,
-              highlight: isReclaim,
-            };
-          })}
-          height={280}
-          yMin={metric.yMin}
-          yMax={metric.yMax}
-          formatY={metric.formatY}
-          ariaLabel={`${metric.label} trajectory — all six platforms`}
-        />
-        <div style={{ marginTop: 20 }}>
-          <ChartLegend
-            series={Object.keys(metric.legend).map((pKey) => {
-              const platform = PLATFORMS.find((p) => p.key === pKey);
-              return {
-                label: metric.legend[pKey],
-                color: platform.color,
-                dashed: pKey === "cbo",
-                highlight: pKey === "rcl",
-              };
-            })}
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            fontSize: 12,
-            color: T.muted,
-            lineHeight: 1.6,
-            borderTop: `1px solid ${T.border}`,
-            paddingTop: 14,
-          }}
-        >
-          <LinkifyChapters text={metric.note} accent={T.gold} />
-        </div>
+        <MetricChart metric={metric} height={280} />
       </div>
     </div>
   );
@@ -898,8 +898,11 @@ function HouseholdTable() {
           color: T.text,
         }}
       >
-        Every household bracket sees massive improvement under Reclaim — from low-income single parents to high earners.
+        Five household profiles from the February 2026 deck (unscored) — read them against the December 2026 rollup above, which counts the FCT and the Legacy-and-Floor Charge.
       </h3>
+      <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The integrated audit, re-run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, finds the typical family about $4,200 a year ahead at Year 10 and $8,200 at Year 20 in the middle case, with the middle and upper fifths paying more federal tax at Year 10 [estimate].
+      </p>
       <div style={{ margin: "16px 0 24px" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />
       </div>

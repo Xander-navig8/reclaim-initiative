@@ -2,11 +2,36 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import PageBreadcrumb from "./PageBreadcrumb.jsx";
-import { PLATFORMS, FISCAL_METRICS, FISCAL_PLATFORMS } from "../data/analysis.js";
-import { LineSeries, ChartLegend } from "./charts.jsx";
+import { FISCAL_METRICS } from "../data/analysis.js";
+import MetricChart from "./MetricChart.jsx";
+import { ChartFigure, DivergingBars } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
 import MarkerText from "../ui/MarkerText.jsx";
 import { chapterPath } from "../data/chapter-slugs.js";
+
+// Stat tile: value, label, optional "[estimate]" and its own source line, so
+// the figure never stands without its label (chart rules 1–2).
+export function StatTile({ value, label, estimate = false, source, tone = "gold" }) {
+  return (
+    <div
+      style={{
+        background: T.surface,
+        border: `1px solid ${T.border}`,
+        borderLeft: `3px solid ${tone === "muted" ? T.borderStrong : T.gold}`,
+        borderRadius: 6,
+        padding: "16px 18px",
+        minWidth: 0,
+      }}
+    >
+      <div style={{ fontFamily: T.fontMono, fontSize: 22, fontWeight: 900, color: tone === "muted" ? T.text : T.gold, letterSpacing: "-0.02em", lineHeight: 1.15, overflowWrap: "anywhere" }}>
+        {value}
+        {estimate && <span style={{ fontSize: 12, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
+      </div>
+      <div style={{ fontSize: 13, color: T.textDim, marginTop: 6, lineHeight: 1.45 }}>{label}</div>
+      {source && <div style={{ fontSize: 12, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.45 }}>Source: {source}</div>}
+    </div>
+  );
+}
 
 export default function ImpactTopicPage({
   breadcrumb,
@@ -14,6 +39,9 @@ export default function ImpactTopicPage({
   title,
   subtitle,
   metricKey,
+  chartTitle,
+  stats,
+  levers,
   chapters,
   chaptersEyebrow,
   chaptersHeadline,
@@ -61,7 +89,7 @@ export default function ImpactTopicPage({
               color: T.textDim,
             }}
           >
-            {subtitle}
+            <MarkerText text={subtitle} />
           </p>
         </div>
       </section>
@@ -76,12 +104,26 @@ export default function ImpactTopicPage({
         }}
       >
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          {stats && stats.length > 0 && (
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: 12,
+                marginBottom: 20,
+              }}
+            >
+              {stats.map((s, i) => (
+                <StatTile key={i} {...s} />
+              ))}
+            </div>
+          )}
           <div
             style={{
               background: T.surface,
               border: `1px solid ${T.border}`,
               borderRadius: 8,
-              padding: "28px 28px 36px",
+              padding: "28px clamp(14px, 3vw, 28px) 32px",
             }}
           >
             <div
@@ -97,16 +139,17 @@ export default function ImpactTopicPage({
             >
               {metric.eyebrow}
             </div>
-            <h4
+            <h2
               style={{
                 margin: "0 0 12px 0",
                 color: T.text,
                 fontSize: 22,
                 fontWeight: 800,
+                lineHeight: 1.3,
               }}
             >
-              {metric.headline}
-            </h4>
+              {chartTitle || metric.headline}
+            </h2>
             <p
               style={{
                 margin: "0 0 22px 0",
@@ -117,55 +160,42 @@ export default function ImpactTopicPage({
             >
               <LinkifyChapters text={metric.intro} accent={T.gold} />
             </p>
-            <LineSeries
-              key={metric.key}
-              xLabels={metric.series.map((d) => d.year)}
-              series={FISCAL_PLATFORMS.map((pKey) => {
-                const platform = PLATFORMS.find((p) => p.key === pKey);
-                const isReclaim = pKey === "rcl";
-                const isBaseline = pKey === "cbo";
-                return {
-                  label: isBaseline
-                    ? metric.baselineLabel || platform.label
-                    : platform.label,
-                  color: platform.color,
-                  values: metric.series.map((d) => d[pKey]),
-                  dashed: isBaseline,
-                  highlight: isReclaim,
-                };
-              })}
-              height={300}
-              yMin={metric.yMin}
-              yMax={metric.yMax}
-              formatY={metric.formatY}
-              ariaLabel={`${metric.label} trajectory — all six platforms`}
-            />
-            <div style={{ marginTop: 20 }}>
-              <ChartLegend
-                series={Object.keys(metric.legend).map((pKey) => {
-                  const platform = PLATFORMS.find((p) => p.key === pKey);
-                  return {
-                    label: metric.legend[pKey],
-                    color: platform.color,
-                    dashed: pKey === "cbo",
-                    highlight: pKey === "rcl",
-                  };
-                })}
-              />
-            </div>
+            <MetricChart metric={metric} height={300} />
+          </div>
+          {levers && (
             <div
               style={{
-                marginTop: 18,
-                fontSize: 12,
-                color: T.muted,
-                lineHeight: 1.6,
-                borderTop: `1px solid ${T.border}`,
-                paddingTop: 14,
+                marginTop: 20,
+                background: T.surface,
+                border: `1px solid ${T.border}`,
+                borderRadius: 8,
+                padding: "28px clamp(14px, 3vw, 28px) 32px",
               }}
             >
-              <LinkifyChapters text={metric.note} accent={T.gold} />
+              <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 6 }}>
+                {levers.eyebrow}
+              </div>
+              <h2 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800, lineHeight: 1.3 }}>{levers.title}</h2>
+              {levers.intro && <p style={{ margin: "0 0 22px 0", color: T.textDim, fontSize: 14, lineHeight: 1.6 }}><MarkerText text={levers.intro} /></p>}
+              <ChartFigure
+                source={levers.source}
+                estimate
+                table={{ columns: ["Lever", levers.valueLabel, "Range"], rows: levers.rows.map((r) => [r.label, r.value == null ? r.sub : `${r.value}%`, r.range ? `${r.range[0]}–${r.range[1]}%` : null]) }}
+                tableCaption={levers.title}
+              >
+                <DivergingBars
+                  items={levers.rows}
+                  format={(v) => `${v}%`}
+                  positiveColor={T.gold}
+                  positiveText={T.gold}
+                  estimate
+                  ariaLabel={levers.ariaLabel}
+                  labelWidth="minmax(120px, 260px)"
+                  valueWidth="minmax(80px, 120px)"
+                />
+              </ChartFigure>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
@@ -202,7 +232,7 @@ export default function ImpactTopicPage({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(360px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(360px, 100%), 1fr))",
               gap: 12,
             }}
           >

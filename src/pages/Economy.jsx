@@ -2,34 +2,20 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
-import { LineSeries, BarGroup, ChartLegend } from "../components/charts.jsx";
-import { PLATFORMS, SHOWDOWN, SRA } from "../data/analysis.js";
+import { LineSeries, BarGroup, ChartFigure, ModelPending, seriesTable } from "../components/charts.jsx";
+import { atlasLineSeries, PartyChips } from "../components/MetricChart.jsx";
+import { SRA, TREND_ATLAS, TREND_HORIZONS } from "../data/analysis.js";
 import {
   ECONOMY_CHAPTERS,
   POLICY_STACK,
   SECTION_COPY,
 } from "../data/economy.js";
 import { chapterPath } from "../data/chapter-slugs.js";
+import MarkerText from "../ui/MarkerText.jsx";
 
-const HORIZONS = ["yr1", "yr5", "yr10", "yr20"];
-const X_LABELS = ["Yr 1", "Yr 5", "Yr 10", "Yr 20"];
-
-function metricByPlatform(metricKey) {
-  return PLATFORMS.map((p) => {
-    const isReclaim = p.key === "rcl";
-    const isBaseline = p.key === "cbo";
-    return {
-      label: p.label,
-      color: p.color,
-      highlight: isReclaim,
-      dashed: isBaseline,
-      values: HORIZONS.map((h) => {
-        const row = SHOWDOWN[h].metrics.find((m) => m.key === metricKey);
-        return row ? row.values[PLATFORMS.indexOf(p)] : 0;
-      }),
-    };
-  });
-}
+// Trend Atlas metrics (Today, Yr 1, Yr 5, Yr 10, Yr 20) from the one
+// scoreboard table: baseline solid, Reclaim dashed with its model band.
+const atlasMetric = (key) => TREND_ATLAS.flatMap((g) => g.metrics).find((m) => m.key === key);
 
 function Eyebrow({ children }) {
   return (
@@ -51,7 +37,7 @@ function Eyebrow({ children }) {
 
 function SectionHeading({ children, maxWidth }) {
   return (
-    <h3
+    <h2
       style={{
         margin: "0 0 12px 0",
         fontSize: "clamp(24px, 3vw, 36px)",
@@ -63,7 +49,7 @@ function SectionHeading({ children, maxWidth }) {
       }}
     >
       {children}
-    </h3>
+    </h2>
   );
 }
 
@@ -83,7 +69,8 @@ function SectionBody({ children }) {
   );
 }
 
-function StatCallout({ value, label }) {
+function StatCallout({ value, label, source }) {
+  const estimate = /estimate/i.test(label) || /estimate/i.test(String(value));
   return (
     <div
       style={{
@@ -92,40 +79,48 @@ function StatCallout({ value, label }) {
         borderLeft: `3px solid ${T.gold}`,
         borderRadius: 6,
         padding: "18px 22px",
-        minWidth: 200,
+        minWidth: 0,
+        flex: "1 1 200px",
       }}
     >
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 26,
+          fontSize: 24,
           fontWeight: 900,
           color: T.gold,
           letterSpacing: "-0.02em",
+          lineHeight: 1.15,
+          overflowWrap: "anywhere",
         }}
       >
         {value}
+        {estimate && <span style={{ fontSize: 12, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
       </div>
       <div
         style={{
           fontSize: 12,
-          color: T.muted,
+          color: T.textDim,
           marginTop: 4,
           textTransform: "uppercase",
           letterSpacing: "0.06em",
+          lineHeight: 1.4,
         }}
       >
         {label}
       </div>
+      {source && <div style={{ fontSize: 12, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.4 }}>Source: {source}</div>}
     </div>
   );
 }
 
 export default function Economy() {
   const c = SECTION_COPY;
-  const gdpSeries = metricByPlatform("gdp");
-  const smallbizSeries = metricByPlatform("smallbiz");
-  const sp500Series = metricByPlatform("sp500");
+  const gdpMetric = atlasMetric("gdp");
+  const gdpSeries = atlasLineSeries(gdpMetric);
+  const smallbizMetric = atlasMetric("smallbiz");
+  const fmtPct = (v) => `${v.toFixed(1)}%`;
+  const gdpTakeaway = `GDP growth: CBO ${fmtPct(gdpMetric.byPlatform[0][4])} at Year 20 (2046); Reclaim integrated middle case ${fmtPct(gdpMetric.byPlatform[5][4])} (range 2.0–2.5%), ${fmtPct(gdpMetric.byPlatform[5][3])} at Year 10 (range 1.9–2.2%) [estimate]`;
 
   return (
     <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
@@ -168,7 +163,7 @@ export default function Economy() {
               color: T.textDim,
             }}
           >
-            {c.hero.body}
+            <MarkerText text={c.hero.body} />
           </p>
         </div>
       </section>
@@ -178,7 +173,7 @@ export default function Economy() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <Eyebrow>{c.capitalInjection.eyebrow}</Eyebrow>
           <SectionHeading>{c.capitalInjection.headline}</SectionHeading>
-          <SectionBody>{c.capitalInjection.body}</SectionBody>
+          <SectionBody><MarkerText text={c.capitalInjection.body} /></SectionBody>
 
           <div
             className="econ-capital-grid"
@@ -207,34 +202,46 @@ export default function Economy() {
                   letterSpacing: "0.1em",
                 }}
               >
-                Cumulative SRA Capital Entering U.S. Markets ($T)
+                Cumulative SRA Capital Entering U.S. Markets ($T) · 4% real planning return
               </div>
-              <BarGroup
-                series={SRA.cumulative.map((d) => ({
-                  label: d.year,
-                  value: d.value,
-                  color: T.gold,
-                  highlight: d.year === "Yr 20",
-                }))}
-                height={200}
-                unit="$T"
-                formatValue={(v) => `$${v}T`}
-                ariaLabel="Cumulative SRA capital injection into U.S. equity markets"
-              />
+              <ChartFigure
+                source={SRA.sourceLine.replace(/^Source:\s*/, "")}
+                estimate
+                legend={[{ label: "Cumulative SRA capital, 4% real ($T nominal)", color: T.gold, bar: true, estimate: true, highlight: true }]}
+                table={{ columns: ["Horizon", "4% real ($T)", "10% nominal ($T)"], rows: SRA.cumulative.map((d) => [d.year, `$${d.low}T`, `$${d.high}T`]) }}
+                tableCaption="Cumulative SRA capital in markets"
+              >
+                <BarGroup
+                  series={SRA.cumulative.map((d) => ({
+                    label: d.year,
+                    value: d.value,
+                    color: T.gold,
+                    highlight: d.year === "Yr 20",
+                    estimate: true,
+                  }))}
+                  height={220}
+                  unit="$T"
+                  formatValue={(v) => `$${v}T`}
+                  ariaLabel={`Cumulative SRA capital in markets, 4% real planning return: $0 through Year 5, $${SRA.cumulative[2].value}T at Year 10, $${SRA.cumulative[3].value}T at Year 20 [estimate]`}
+                />
+              </ChartFigure>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               <StatCallout
                 value={SRA.annualInjection}
-                label="Annual structural equity demand"
+                label="Annual contributions redirected into owned accounts"
+                source="Ch 32 timeline"
               />
               <StatCallout
                 value={`$${SRA.cumulative[3].value}T`}
-                label="Cumulative market capital by Year 20"
+                label={`Cumulative market capital by Year 20 (4% real; up to $${SRA.cumulative[3].high}T at 10% nominal) [estimate]`}
+                source="SRA study cohort model, Trustees 2026 payroll"
               />
               <StatCallout
-                value={`${SRA.spProjection.yr20Reclaim}`}
-                label={`S&P 500 projected return (vs CBO ${SRA.spProjection.yr20Cbo})`}
+                value="4% real"
+                label="SRA planning return (2% stress, 6% optimistic) [estimate]"
+                source="adopted planning bands (S61)"
               />
               <div
                 style={{
@@ -248,15 +255,15 @@ export default function Economy() {
                 }}
               >
                 <strong style={{ color: T.text }}>The wealth effect:</strong>{" "}
-                130 million Americans become direct equity market participants
+                Every covered worker becomes a direct owner of capital
                 through the unified Sovereign Retirement Account — Tier 1
                 mandatory contributions on top of voluntary Tier 2 and employer
                 Tier 3 match. This creates broad-based demand that doesn't
                 depend on corporate buybacks or Fed intervention. Because SRA
                 withdrawals are age-gated, this capital is structurally locked
-                in — it can't panic-sell during downturns, creating a
-                permanent floor of equity demand that reduces volatility and
-                shortens crash recoveries.
+                in — contributions keep buying through downturns. The
+                lasting gain is new national saving that builds the capital
+                stock, not higher stock prices.
               </div>
             </div>
           </div>
@@ -273,7 +280,7 @@ export default function Economy() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <Eyebrow>{c.gdp.eyebrow}</Eyebrow>
           <SectionHeading>{c.gdp.headline}</SectionHeading>
-          <SectionBody>{c.gdp.body}</SectionBody>
+          <SectionBody><MarkerText text={c.gdp.body} /></SectionBody>
 
           <div
             style={{
@@ -293,17 +300,27 @@ export default function Economy() {
                 letterSpacing: "0.1em",
               }}
             >
-              GDP Growth (%) · Six-Platform Comparison
+              Real GDP Growth (%) · CBO Baseline vs Reclaim Lever Model
             </div>
-            <LineSeries
-              xLabels={X_LABELS}
-              series={gdpSeries}
-              height={220}
-              yUnit="%"
-              formatY={(v) => `${v}%`}
-              ariaLabel="GDP growth trajectory across six platforms"
-            />
-            <ChartLegend series={gdpSeries} />
+            <ChartFigure
+              source={gdpMetric.sourceLine.replace(/^Sources?:\s*/, "")}
+              estimate
+              legend={gdpSeries}
+              table={seriesTable(TREND_HORIZONS, gdpSeries, fmtPct)}
+              tableCaption="Real GDP growth by horizon (%)"
+              footnote={<MarkerText text={gdpMetric.notes.join(" ")} />}
+            >
+              <LineSeries
+                xLabels={TREND_HORIZONS}
+                series={gdpSeries}
+                height={240}
+                yMin={0}
+                yMax={3}
+                formatY={fmtPct}
+                ariaLabel={gdpTakeaway}
+              />
+              <PartyChips metricKey="gdp" />
+            </ChartFigure>
           </div>
 
           <div
@@ -314,11 +331,12 @@ export default function Economy() {
               marginTop: 20,
             }}
           >
-            <StatCallout value="3.8%" label="Reclaim GDP growth · Yr 20" />
-            <StatCallout value="1.5%" label="CBO baseline · Yr 20" />
+            <StatCallout value="2.2% (2.0–2.5%)" label="Reclaim GDP growth · Yr 20 (estimate, integrated middle case)" source="Reclaim integrated audit (Dec 2026)" />
+            <StatCallout value="1.6%" label="CBO baseline · 2046" source="CBO long-term economic projections (Feb 2026)" />
             <StatCallout
-              value="$150–200B"
-              label="Federal revenue per +1% GDP"
+              value="$60–80B"
+              label="Deficit cut per +1% GDP, mid-2030s (CBO rule of thumb)"
+              source="CBO, How Changes in Economic Conditions Might Affect the Federal Budget"
             />
           </div>
         </div>
@@ -329,7 +347,7 @@ export default function Economy() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <Eyebrow>{c.smallBiz.eyebrow}</Eyebrow>
           <SectionHeading>{c.smallBiz.headline}</SectionHeading>
-          <SectionBody>{c.smallBiz.body}</SectionBody>
+          <SectionBody><MarkerText text={c.smallBiz.body} /></SectionBody>
 
           <div
             style={{
@@ -349,17 +367,19 @@ export default function Economy() {
                 letterSpacing: "0.1em",
               }}
             >
-              Small Business Growth (%) · Six-Platform Comparison
+              Small Business Growth (%) · Model pending
             </div>
-            <LineSeries
-              xLabels={X_LABELS}
-              series={smallbizSeries}
-              height={220}
-              yUnit="%"
-              formatY={(v) => `${v}%`}
-              ariaLabel="Small business growth trajectory across six platforms"
-            />
-            <ChartLegend series={smallbizSeries} />
+            <ChartFigure
+              source={smallbizMetric.sourceLine.replace(/^Sources?:\s*/, "")}
+              footnote={<MarkerText text={smallbizMetric.notes.join(" ")} />}
+            >
+              <ModelPending
+                title="Model pending"
+                reason="CBO does not project small-business growth, so there is no official baseline, and the size of Reclaim's effect is not yet modeled. The former six-platform lines had no model behind them."
+                ariaLabel="Small business growth: model pending — no series is drawn"
+              />
+              <PartyChips metricKey="smallbiz" />
+            </ChartFigure>
           </div>
 
           <div
@@ -374,22 +394,22 @@ export default function Economy() {
             {[
               {
                 title: "Tax Simplification",
-                desc: "FCT replaces the 74,000-page income tax code. Small businesses file one return, not twelve. Compliance costs drop by 60–80%.",
+                desc: "The Fair Consumption Tax and Survival Deduction simplify filing for small businesses. The size of the compliance saving is not yet estimated [model pending].",
                 ch: 16,
               },
               {
-                title: "$2.1T Regulatory Burden Lifted",
-                desc: "Small firms pay 30% more per employee in compliance costs than large firms. Sunset + consolidation levels the playing field.",
+                title: "Compliance Costs Cut 30–40%",
+                desc: "Small firms pay about 29% more per employee in compliance costs than large firms, by a NAM-commissioned estimate. Ch 9 targets a 30–40% cut through sunsets, consolidation and outcome-based rules.",
                 ch: 9,
               },
               {
                 title: "Equal Emergency Credit",
-                desc: "In 2008, big banks got $700B in TARP while small businesses got nothing. Structured stabilization provides equal access to emergency credit.",
+                desc: "TARP was authorized at $700B and disbursed $443.5B, almost all of it to banks, AIG and automakers. Structured stabilization gives small businesses equal access to emergency credit.",
                 ch: 22,
               },
               {
                 title: "Wealthier Customer Base",
-                desc: "When households have 3–5× more discretionary income, they spend locally. $85K family goes from $31K to $150K in annual discretionary spending by Year 20.",
+                desc: "When households keep more of what they earn, they spend more locally. Household gains are on the Household Impact page (recompute pending under v3).",
                 ch: null,
               },
             ].map((d, i) => (
@@ -411,10 +431,15 @@ export default function Economy() {
                     <Link
                       to={chapterPath(d.ch)}
                       style={{
-                        marginLeft: 8,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        minHeight: 44,
+                        minWidth: 44,
+                        marginLeft: 4,
+                        padding: "0 8px",
                         fontFamily: T.fontMono,
                         fontSize: 12,
-                        color: T.muted,
+                        color: T.textDim,
                         textDecoration: "none",
                       }}
                     >
@@ -447,50 +472,22 @@ export default function Economy() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <Eyebrow>{c.sp500.eyebrow}</Eyebrow>
           <SectionHeading>{c.sp500.headline}</SectionHeading>
-          <SectionBody>{c.sp500.body}</SectionBody>
+          <SectionBody><MarkerText text={c.sp500.body} /></SectionBody>
 
+          {/* The six-platform S&P 500 return chart was removed on 4 Dec 2026
+              (household rollup §5): a return assumption is not an outcome and
+              no platform can promise one. The historical average and the
+              planning return stay as labelled tiles. */}
           <div
             style={{
-              background: T.surface,
-              border: `1px solid ${T.border}`,
-              borderRadius: 8,
-              padding: "24px 28px",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 13,
-                color: T.muted,
-                marginBottom: 16,
-                textTransform: "uppercase",
-                letterSpacing: "0.1em",
-              }}
-            >
-              S&P 500 Annual Return (%) · Six-Platform Comparison
-            </div>
-            <LineSeries
-              xLabels={X_LABELS}
-              series={sp500Series}
-              height={220}
-              yUnit="%"
-              formatY={(v) => `${v}%`}
-              ariaLabel="S&P 500 return trajectory across six platforms"
-            />
-            <ChartLegend series={sp500Series} />
-          </div>
-
-          <div
-            style={{
-              marginTop: 20,
               display: "flex",
               gap: 16,
               flexWrap: "wrap",
             }}
           >
-            <StatCallout value="10.5%" label="Reclaim S&P 500 Return · Yr 20" />
-            <StatCallout value="7.0%" label="CBO Baseline · Yr 20" />
-            <StatCallout value="130M" label="New direct market participants" />
+            <StatCallout value="6.8%" label="S&P 500 real return · 1928–2025 average" source="Damodaran, NYU Stern, historical returns 1928–2025" />
+            <StatCallout value="4%" label="SRA planning return (real) · estimate" source="adopted planning bands: 4% real, 2% stress, 6% optimistic" />
+            <StatCallout value="184M" label="Covered workers who become owners (2026)" source="SSA, workers in covered employment, 2026" />
           </div>
         </div>
       </section>
@@ -500,7 +497,7 @@ export default function Economy() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <Eyebrow>{c.stability.eyebrow}</Eyebrow>
           <SectionHeading>{c.stability.headline}</SectionHeading>
-          <SectionBody>{c.stability.body}</SectionBody>
+          <SectionBody><MarkerText text={c.stability.body} /></SectionBody>
 
           <div
             style={{
@@ -509,9 +506,9 @@ export default function Economy() {
               flexWrap: "wrap",
             }}
           >
-            <StatCallout value="$1.42T/yr" label="Locked-in annual equity demand" />
-            <StatCallout value="59.5" label="Earliest tax-free withdrawal age" />
-            <StatCallout value="$0.7T" label="SWF countercyclical buyer · Yr 20 (2026 $, estimate)" />
+            <StatCallout value="$1.42T/yr" label="Locked-in annual contributions · full transition (Yr 25+)" source="Ch 32 timeline" />
+            <StatCallout value="59.5" label="Earliest tax-free withdrawal age" source="Ch 32" />
+            <StatCallout value="$0.7T" label="SWF countercyclical buyer · Yr 20 (2026 $, estimate)" source="Ch 16 SWF seeding (royalties, spectrum, asset sales)" />
           </div>
         </div>
       </section>

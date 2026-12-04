@@ -20,6 +20,11 @@
 // This file is now hand-maintained; scripts/extract-favorability.mjs predates the
 // December 2026 renumbering and must not be re-run over it.
 
+// Every favorability number on the site (the matrix, its averages, tiers,
+// rankings and the chapter tables) is a Reclaim self-estimate from comparable
+// polling, not a poll of this platform. Shown next to each display (Dec 4 2026).
+export const FAVORABILITY_SELF_ESTIMATE_LABEL = "Reclaim self-estimate, not a poll.";
+
 export const FAVORABILITY_SUMMARY = {
   "totalChapters": 56,
   "scoredChapters": 54,
@@ -782,7 +787,7 @@ export const FAVORABILITY = [
     "partRoman": "II",
     "partTitle": "Reclaiming Power",
     "crossPartisan": {
-      "republicans": "77% Republican support. Fourth Amendment restoration. PATRIOT Act repeal. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology.",
+      "republicans": "77% Republican support. Fourth Amendment restoration. Warrants for searches of Americans’ data. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology.",
       "democrats": "78% Democratic support. Comprehensive privacy legislation progressives have demanded. Corporate accountability for data exploitation. Mandatory compensation for data labor. Surveillance state dismantled.",
       "independents": "80% support — the highest independent favorability in Part II. This is the issue that unites the politically homeless. Everyone wants their data protected, everyone wants compensation, and everyone wants the government to need a warrant."
     },
@@ -972,7 +977,7 @@ export const FAVORABILITY = [
     "partTitle": "The Economic Engine",
     "crossPartisan": {
       "republicans": "68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds.",
-      "democrats": "60% support. Tax-free necessities is the most progressive tax reform in American history. The Survival Deduction applies the same logic businesses use: write off operating expenses before calculating what you owe. Businesses deduct the cost of keeping their doors open — individuals should deduct the cost of staying alive. Worth $28–57K. Bottom quintiles see the largest effective rate reduction.",
+      "democrats": "60% support. Tax-free necessities is the most progressive tax reform in American history. The Survival Deduction applies the same logic businesses use: write off operating expenses before calculating what you owe. Businesses deduct the cost of keeping their doors open — individuals should deduct the cost of staying alive. No income tax on the first $60K per adult (capped at $90K for a couple), plus $12K per child. The income-tax cut is largest in the middle.",
       "independents": "70% support. Simpler, fairer, and generates surplus. The Survival Deduction mirrors business expense write-offs — if a company can deduct operating costs, a family can deduct the cost of staying alive. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
     },
     "opposition": {

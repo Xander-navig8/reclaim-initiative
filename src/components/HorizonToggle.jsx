@@ -5,7 +5,7 @@ import { T } from "../styles/theme.js";
 //   • Yr 1  — Survival Deduction + CDCTC hit immediately. Architecture begins.
 //   • Yr 5  — FCT online. Healthcare admin reforms cut costs. SRA building.
 //   • Yr 10 — Healthcare 18% → 13–15% of GDP.
-//   • Yr 20 — SWF at about $685B (2026 $, estimate). Income tax 8–12%. Cost of living cut by half.
+//   • Yr 20 — SWF at about $685B (2026 $, estimate). Income tax 8–12%. (The "cost of living cut by half" claim was retired 4 Dec 2026: no model.)
 //
 // The user's "4 / 10 / 20" framing maps to Year 5 (≈ first presidential term)
 // because no Year-4 numbers exist in the source. We offer all four canonical
@@ -28,13 +28,13 @@ export const HORIZONS = [
     key: "yr10",
     short: "Yr 10",
     long: "Year 10",
-    desc: "Healthcare 18% → 13–15% of GDP.",
+    desc: "Health spending about 6.6% below the CMS path (19.7% vs 21.1% of GDP) [estimate].",
   },
   {
     key: "yr20",
     short: "Yr 20",
     long: "Year 20",
-    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Cost of living cut by more than half.",
+    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Typical family about $8,200 a year ahead vs the baseline, middle case [estimate].",
   },
 ];
 

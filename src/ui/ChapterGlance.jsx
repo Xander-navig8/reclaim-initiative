@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { PLATFORM_PARTS } from "../data/platform.js";
-import { getChapterFav } from "../data/favorability.js";
+import { getChapterFav, FAVORABILITY_SELF_ESTIMATE_LABEL } from "../data/favorability.js";
 
 // At-a-glance strip for a chapter. Every value is read from existing data:
 //   (a) favorability — src/data/favorability.js (omitted when the chapter is
@@ -39,7 +39,7 @@ export default function ChapterGlance({ chapter, chNum, accentVar }) {
         <div className="glance-cell">
           <div className="glance-head">
             <span className="label">Favorability</span>
-            <span className="label glance-self">Self-scored</span>
+            <span className="label glance-self" title={FAVORABILITY_SELF_ESTIMATE_LABEL}>{FAVORABILITY_SELF_ESTIMATE_LABEL}</span>
           </div>
           <div className="glance-total">
             <span className="glance-pct serif data">{`${fav.total}%`}</span>

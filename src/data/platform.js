@@ -38,13 +38,13 @@ export const PLATFORM_PARTS = [
       {
         ch: "4",
         title: "Anti-Corruption & Radical Transparency",
-        body: "Real-time donation ledgers, total congressional trading bans, mandatory audits of every agency including the Fed and Pentagon, propaganda criminalized, civil asset forfeiture abolished.",
+        body: "Real-time donation ledgers, a public ledger that follows every government dollar, federal to city, to its final payee, total congressional trading bans, mandatory audits of every agency including the Fed and Pentagon, propaganda criminalized, civil asset forfeiture abolished.",
         tag: "85% • Tier 1",
       },
       {
         ch: "5",
         title: "The Population Branch — A Fourth Branch",
-        body: "Citizen authority to propose legislation and veto enacted bills with a 60% supermajority. Structured, constitutional, and party-neutral — the emergency brake politicians will never install themselves.",
+        body: "Citizen authority to propose legislation and to veto enacted bills by a simple majority of votes cast (60% for citizen-initiated laws). Structured, constitutional, and party-neutral — the emergency brake politicians will never install themselves.",
         tag: "55% • Tier 3",
       },
       {
@@ -56,7 +56,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "7",
         title: "Democratic Reform & Political Accountability",
-        body: "Constitutional amendment to overturn Citizens United — money is not speech, corporations are not people. 90-day campaign window: no fundraising or campaigning until 3 months before election day. 12-year term limits, 18-year SCOTUS terms, Super PACs abolished, corporate political spending prohibited, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
+        body: "Constitutional amendment to overturn Citizens United — money is not speech, corporations are not people. 90-day campaign window: no fundraising or campaigning until 3 months before election day. 12-year term limits, 18-year SCOTUS terms on a fixed nine-seat Court, no new term in federal office at 70 or older, Super PACs abolished, corporate political spending prohibited, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
         tag: "82% • Tier 1",
       },
       {
@@ -74,7 +74,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "10",
         title: "Digital Privacy, Data Sovereignty & Surveillance",
-        body: "Personal data treated as legal property. Mandatory compensation when data generates commercial value. PATRIOT Act 215 bulk collection repealed. FISA 702 reformed to require individualized warrants.",
+        body: "Personal data treated as legal property. Mandatory compensation when data generates commercial value. Warrants required for searches of Americans under Section 702, EO 12333 data and national security letters; no buying Americans’ data from brokers to get around a warrant.",
         tag: "76% • Tier 1",
       },
       {
@@ -121,7 +121,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "16",
         title: "The Sovereignty Revenue Model",
-        body: "The Survival Deduction: businesses write off operating expenses before calculating profit — individuals should write off the cost of staying alive the same way. $28–57K personal deduction for housing, food, healthcare, childcare, transport, and utilities. Paired with a tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
+        body: "The Survival Deduction: businesses write off operating expenses before calculating profit — individuals should write off the cost of staying alive the same way. No income tax on the first $60K per adult (capped at $90K for a couple), plus $12K per child, sized to cover housing, food, healthcare, childcare, transport, and utilities. Paired with a tiered Federal Consumption Tax, strategic tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund. More revenue with lower income tax rates.",
         tag: "65% • Tier 2",
       },
       {
@@ -169,7 +169,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "24",
         title: "Housing, Credit & Loan Market Stabilization",
-        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you, and assumable loans the next buyer can take over. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure.",
+        body: "Missed payments go to interest-only and the end of the term — no foreclosure spirals. A paid portability rider on new federally backed loans, and FHA, VA and USDA loans the next buyer can actually take over. No prepayment penalties or balloon traps; total interest shown before signing. A Danish-style buy-back is tested in a small, separately priced pilot.",
         tag: "70% • Tier 1",
       },
       {
@@ -181,7 +181,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "26",
         title: "Tax-Free Necessities & Federal Consumption Tax",
-        body: "Necessary expenses are write-offs — just like businesses. Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare. If a business can deduct the cost of keeping its doors open, a family can deduct the cost of keeping its members alive. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
+        body: "Necessary expenses are write-offs — just like businesses. Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare, and no FCT on buying, renting, building or repairing the home you live in. If a business can deduct the cost of keeping its doors open, a family can deduct the cost of keeping its members alive. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
         tag: "65% • Tier 2",
       },
       {
@@ -215,7 +215,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "30",
         title: "Childcare & Family Economic Policy",
-        body: "Section 45F expansion to $500K, small-business cooperative model, Home-Based Safe Harbor licensing, refundable CDCTC, $10K DCAP limit, childcare worker wage incentives, no new federal bureaucracy.",
+        body: "Section 45F (already $500K at 40% under 2025 law) uncapped above 500 workers, small-business cooperative model, Home-Based Safe Harbor licensing, refundable CDCTC, $10K DCAP limit, childcare worker wage incentives, no new federal bureaucracy.",
         tag: "68% • Tier 2",
       },
       {
@@ -285,7 +285,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "40",
         title: "Energy Independence & Pro-Nuclear Infrastructure",
-        body: "Nuclear as primary baseload — 400 GW by 2050. SMRs, ADVANCE Act framework, 18-month NRC licensing cap. Lift the 1977 reprocessing ban. Domestic enrichment. Germany's Energiewende as a warning, not a model.",
+        body: "Nuclear as primary baseload — 400 GW by 2050. SMRs, ADVANCE Act framework, 18-month NRC licensing cap. Clear the real barriers to fuel recycling: a licensing rule and a waste disposal path. Domestic enrichment. Germany's Energiewende as a warning, not a model.",
         tag: "61% • Tier 2",
       },
       {

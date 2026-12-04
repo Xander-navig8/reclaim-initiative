@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import {
   FAVORABILITY_SUMMARY,
+  FAVORABILITY_SELF_ESTIMATE_LABEL,
   PART_AVERAGES,
   TIER_DISTRIBUTION,
   TOP_10,
@@ -108,6 +109,7 @@ function Hero() {
           />
           Complete Platform Favorability Analysis · 56 Chapters (54 scored, 2 pending poll)
         </div>
+        <SelfEstimateLabel style={{ margin: "0 auto 18px" }} />
         <h1
           style={{
             margin: 0,
@@ -200,6 +202,7 @@ function HeadlineStats() {
   return (
     <section style={{ padding: "20px 24px 40px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+        <SelfEstimateLabel style={{ marginBottom: 12 }} />
         <div
           style={{
             display: "grid",
@@ -1973,9 +1976,38 @@ function Footer() {
 }
 
 /* ---------- SHARED ---------- */
+// Visible label for every favorability display: these are Reclaim's own
+// estimates from comparable polling, not a poll of this platform.
+function SelfEstimateLabel({ style }) {
+  return (
+    <div
+      role="note"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "6px 12px",
+        border: `1px solid ${T.gold}`,
+        borderRadius: 999,
+        color: T.gold,
+        background: "rgba(212,175,55,0.08)",
+        fontFamily: T.fontMono,
+        fontSize: 12,
+        fontWeight: 700,
+        letterSpacing: "0.06em",
+        textTransform: "uppercase",
+        ...style,
+      }}
+    >
+      {FAVORABILITY_SELF_ESTIMATE_LABEL}
+    </div>
+  );
+}
+
 function SectionHead({ eyebrow, title, intro }) {
   return (
     <div style={{ maxWidth: 880 }}>
+      <SelfEstimateLabel style={{ marginBottom: 14 }} />
       <div
         style={{
           fontFamily: T.fontMono,

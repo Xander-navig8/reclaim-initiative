@@ -59,6 +59,15 @@ const TIERS = [
     matchers: [/\brare\b/i],
   },
   {
+    key: "proposed",
+    name: "Proposed",
+    short: "Proposed before · never enacted",
+    blurb:
+      "Introduced in Congress, a state legislature, a think tank or a party platform, but never enacted anywhere.",
+    color: T.blue,
+    matchers: [/^proposed\b/i],
+  },
+  {
     key: "proven",
     name: "Proven",
     short: "Established · adapted from precedent",
@@ -108,7 +117,7 @@ function getNoveltyBlurb(text) {
 // words like "proven" or "novel" rhetorically; the tier label lives only in
 // the lead.
 function classifyTier(text) {
-  const lead = text.replace(/^Classification:\s*/i, "").slice(0, 200);
+  const lead = getClassificationLabel(text);
   for (const tier of TIERS) {
     if (tier.matchers.some((re) => re.test(lead))) return tier.key;
   }
@@ -326,7 +335,7 @@ function DistributionBar({ data }) {
         <h2 style={sectionTitleStyle}>How innovative is each chapter?</h2>
         <p style={sectionIntroStyle}>
           Every chapter with an explicit Novelty Classification in the source
-          platform is mapped to one of six tiers. The taller the bar, the more
+          platform is mapped to one of seven tiers. The taller the bar, the more
           chapters fall into that category. Click any tier to jump to its
           chapter list.
         </p>
@@ -703,7 +712,7 @@ function Methodology({ unclassified }) {
             the source platform document and reproduced here verbatim. The tier
             assignment is derived from the opening classification phrase
             ("Genuinely Novel", "Novel synthesis", "Rare", "Proven", etc.) and
-            mapped to one of six tiers. No editorial reweighting is applied —
+            mapped to one of seven tiers. No editorial reweighting is applied —
             if a chapter's source text says "Proven", it shows up under
             Proven, even if Reclaim is the only U.S. platform proposing it.
           </p>

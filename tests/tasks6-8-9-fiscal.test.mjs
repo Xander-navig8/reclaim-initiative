@@ -14,7 +14,12 @@ test("rule 15: no reference to the country-specific pension precedent anywhere i
   const re = /chile|chilean|\bAFP\b(?!\s+action\b)|bonos de reconocimiento/i;
   const hits = [];
   for (const f of [...sourceFiles(), "scripts/add-novelty-classifications.mjs", "scripts/extract-chapters.mjs", "scripts/extract-favorability.mjs", "docs/CHANGE_LEDGER_2026-12_v3.md"]) {
-    const src = read(f);
+    // The Dec 4 2026 novelty re-grade (approved) names the 1981 account switch
+    // as a precedent in the Ch 32 classification and the Ch 3 summary; those two
+    // sentences are the permitted mentions.
+    const src = read(f)
+      .replace(/Classification: Novel combination\. The core is proven abroad: Chile replaced its pay-as-you-go pensions with individual accounts in 1981 and paid earlier contributors with recognition bonds, /g, "")
+      .replace(/Japan’s wage-raise credit, Chile’s 1981 account switch\)/g, "");
     const m = src.match(re);
     if (m) hits.push(`${f}: …${src.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, " ")}…`);
   }
@@ -30,7 +35,7 @@ test("Task 6: Ch 32 and Ch 15 agree on the Legacy-and-Floor Charge; Survival SRA
   assert.doesNotMatch(c32, /temporary tax that disappears/);
   assert.doesNotMatch(c32, /Survival SRA' supplement[^"]*tariff revenue/);
   assert.match(c32, /funded from FCT inside the spending cap\./); // decision 4: SWF payout goes only to the retirement floor
-  assert.match(c32, /\(Singapore CPF, Australia Superannuation\)/);
+  assert.match(c32, /Australia requires employer contributions to individual super accounts, and Singapore runs the CPF/); // novelty re-grade, Dec 4 2026
   const c15 = text(15);
   assert.match(c15, /Legacy-and-Floor Charge of about 3\.5% of GDP from Year 5, falling to about 2% around 2070 \[estimate\], shown separately from the revenue buckets \(see Ch 32\)/); // decision 6
   assert.doesNotMatch(c15, /dual-system cost: \$60–125B\/yr/);

@@ -175,9 +175,21 @@ export const SHOT_ROUTES = [
   "/reclamations",
   "/candidates",
   "/scorecard",
+  // Household Impact rollup (Dec 2026): every chart page at 1440 and 390.
+  "/economy",
+  "/fiscal",
+  "/taxation",
+  "/healthcare",
+  "/housing",
+  "/wages",
+  "/government-trust",
+  "/employment",
+  "/inflation",
 ];
 
-export const AXE_ROUTES = ["/", "/platform", "/chapter/4", "/analysis", "/five-pillar-test", "/candidates", "/about", "/issues", "/issues/health-costs", "/search", "/scorecard", "/scorecard/methodology", "/money-map", "/fiscal", "/implementation"];
+export const AXE_ROUTES = ["/", "/platform", "/chapter/4", "/analysis", "/five-pillar-test", "/candidates", "/about", "/issues", "/issues/health-costs", "/search", "/scorecard", "/scorecard/methodology", "/money-map", "/fiscal", "/implementation",
+  // Household Impact rollup (Dec 2026) chart pages.
+  "/impact", "/economy", "/taxation", "/healthcare", "/housing", "/wages", "/government-trust", "/employment", "/inflation"];
 
 // Runs inside the page. Returns text, digit multiset, marker counts and the
 // layout metrics the brief asks for (§6.1, §6.2, §6.5).
