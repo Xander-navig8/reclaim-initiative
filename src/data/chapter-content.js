@@ -375,7 +375,7 @@ export const CHAPTERS = [
           "• Democrats: Values the evidence-based approach and willingness to learn from international precedent. The transparency framework mirrors progressive calls for data-driven policy.",
           "• Independents: This is the most independent-friendly chapter in the platform. 72% estimated support. The intellectual honesty is exactly what the politically homeless have been asking for — a party that admits what it doesn’t know and designs systems to learn.",
           "Part I Summary: First Principles at a Glance",
-          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining [TO FILL — Xander: correct count] chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
+          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining 53 chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
           "Ch Title Novelty Favor. Tier Key Novel Element 1 The Reclaim Doctrine Framework 72% Tier 1 Self-auditing doctrine; Twelve Reclamations messaging 2 Core Principles & Consistency Rare 68% Tier 2 Binding guardrails; benefit cliff prohibition 3 What Is New / Proven Framework 65% Tier 2 Novelty transparency; pilot-before-scale",
           "Combined Cross-Partisan Average Part I overall: 68% estimated favorability. Strongest with independents (74% average) and Republicans (71% average). Democratic appeal at 62% average, driven primarily by the benefit cliff elimination and evidence-based approach. The “liberty-first” framing is the primary drag on Democratic favorability, which is addressed by leading with accountability enforcement in messaging.",
           "What Part I Establishes for the Rest of the Platform",
@@ -1089,7 +1089,7 @@ export const CHAPTERS = [
           "The Quarter-Dollar Doctrine Of every dollar America produces, the federal government takes roughly twenty-five cents. State and local governments take another ten to fifteen cents.",
           "Before an American worker sees a paycheck, government has consumed up to forty cents of the value they created.",
           "The Reclaim Initiative’s position: that’s too much, and the results don’t justify the price.",
-          "[DRAFT FOR XANDER'S REVIEW] Spending Cap Federal spending is capped by law: at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once the old Social Security payments fall below 1% of GDP. Overruns are cut automatically, in the order of a published Shrink List. Emergency spending needs a two-thirds vote. [TO FILL — Xander to confirm (decision 1g). Override option: S123 exactly as written, Year 20 at most 18%.] Emergency overrides also require Population Branch approval. This is not austerity — it’s demanding that government deliver the same services for less waste.",
+          "[DRAFT FOR XANDER'S REVIEW] Spending Cap Federal spending is capped by law: at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once the old Social Security payments fall below 1% of GDP. Overruns are cut automatically, in the order of a published Shrink List. Emergency spending needs a two-thirds vote. [TO FILL — Xander to confirm (decision 1g). Override option: S123 exactly as written, Year 20 at most 18%.] Emergency overrides also require Population Branch approval. [TO FILL — Xander: two-thirds vote, Population Branch approval, or both? The Population Branch needs a constitutional amendment (Ch 5).] This is not austerity — it’s demanding that government deliver the same services for less waste.",
           "Mandatory Waste Audits Every federal agency subject to annual independent audit. Recoverable waste must be reallocated before any new spending is authorized. The GAO identifies hundreds of billions in overlap and inefficiency annually that Congress ignores.",
           "Consultant Dependency Reduction Federal agencies required to maintain in-house technical capacity to avoid the 16–20% cost premium associated with consultant reliance. When the government can’t do its own work, it pays a 20% premium to someone who can.",
           "Lifecycle Economics Infrastructure and procurement decisions judged on total lifecycle cost, not lowest initial bid. A road that costs $1M and lasts 50 years is cheaper than a road that costs $600K and needs replacement in 15.",
@@ -1864,7 +1864,7 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 80% support. Real fiscal discipline with a real mechanism — not a promise, a cap. Democrats: 60% support. Inflation hurts the poor most. This protects purchasing power without the Fed crushing jobs through rate hikes. Independents: 75% support. The dollar bought $1 in 2020, now $0.80. This stops that trajectory."
+          "Republicans: 80% support. Real fiscal discipline with a real mechanism — not a promise, a cap. Democrats: 60% support. Inflation hurts the poor most. This protects purchasing power without the Fed crushing jobs through rate hikes. Independents: 75% support. The dollar bought $1 in 2020, now $0.80 [TO FILL — Xander: S204/N139 give $0.76, the figure Ch 19 uses]. This stops that trajectory."
         ]
       }
     ]
@@ -4901,8 +4901,7 @@ export const CHAPTERS = [
           "• International AI accountability benchmark comparisons",
           "RECLAMATION ALIGNMENT Reclaim Power",
           "• Reclaim Truth",
-          "• Reclaim Your Voice",
-          "THE RECLAIM INITIATIVE CHAPTER 53 — NEW CHAPTER Veterans’ Mental Health & Suicide Prevention"
+          "• Reclaim Your Voice"
         ]
       },
       {
@@ -4921,7 +4920,7 @@ export const CHAPTERS = [
       {
         "heading": "Intro",
         "paragraphs": [
-          "Veterans’ Mental Health & Suicide Prevention [NEW CHAPTER]"
+          "Veterans’ Mental Health & Suicide Prevention"
         ]
       },
       {
