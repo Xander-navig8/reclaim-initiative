@@ -48,6 +48,7 @@ const MENU_GROUPS = [
     items: [
       { to: "/candidates", label: "For Candidates", route: true },
       { to: "/scorecard", label: "Congressional Scorecard", route: true },
+      { to: "/money-map", label: "Money Map", route: true },
       { to: "/#contact", label: "Contact" },
     ],
   },

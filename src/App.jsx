@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, Suspense, lazy } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
@@ -27,6 +27,20 @@ import Economy from "./pages/Economy.jsx";
 import Employment from "./pages/Employment.jsx";
 import GovernmentTrust from "./pages/GovernmentTrust.jsx";
 import Taxation from "./pages/Taxation.jsx";
+// Accountability pages (Corruption Score profile/methodology, Money Map, ZIP
+// lookup) are lazy so they do not grow the main bundle; their data is fetched
+// from /data/accountability at runtime.
+const MoneyMap = lazy(() => import("./pages/scorecard/MoneyMap.jsx"));
+const MemberProfile = lazy(() => import("./pages/scorecard/MemberProfile.jsx"));
+const ScoreMethodology = lazy(() => import("./pages/scorecard/Methodology.jsx"));
+const MyReps = lazy(() => import("./pages/scorecard/MyReps.jsx"));
+
+const lazyFallback = (
+  <main style={{ minHeight: "100vh", paddingTop: 140, textAlign: "center", color: "#8B96AB", fontFamily: "monospace", fontSize: 12, letterSpacing: "0.12em" }}>
+    LOADING…
+  </main>
+);
+const withSuspense = (el) => <Suspense fallback={lazyFallback}>{el}</Suspense>;
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -69,6 +83,10 @@ export default function App() {
         <Route path="/implementation" element={<Implementation />} />
         <Route path="/candidates" element={<Candidates />} />
         <Route path="/scorecard" element={<Scorecard />} />
+        <Route path="/scorecard/member/:bioguide" element={withSuspense(<MemberProfile />)} />
+        <Route path="/scorecard/methodology" element={withSuspense(<ScoreMethodology />)} />
+        <Route path="/scorecard/my-reps" element={withSuspense(<MyReps />)} />
+        <Route path="/money-map" element={withSuspense(<MoneyMap />)} />
         <Route path="/economy" element={<Economy />} />
         <Route path="/employment" element={<Employment />} />
         <Route path="/government-trust" element={<GovernmentTrust />} />
