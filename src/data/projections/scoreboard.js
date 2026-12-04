@@ -15,16 +15,41 @@
 //   }
 //
 // Baseline ("cbo") columns carry [CBO] / [primary] values from sources.js.
-// Party and Reclaim columns are hand-typed from "How Reclaim Delivers"
-// (Feb 2026) and stay labelled "Reclaim projection, unscored".
+// Reclaim columns are either the Impact deep-dive model estimates (Dec 2026,
+// labelled [estimate] with their range in `band`) or, where no model exists
+// yet, the Feb 2026 deck values labelled "Reclaim projection, unscored".
+//
+// Party columns (gop / dem / lib / soc): the numeric trajectories are the
+// deck's hand-typed values ("Reclaim_Visual_V14") and are NOT party or CBO
+// projections. Since 4 Dec 2026 (decision 2 of the household rollup) they are
+// withheld from every view: `getCell` returns a pending cell for them and the
+// pages show a direction grade from each party's official platform instead
+// (./party-direction.js). The numbers stay in this file so the alternative
+// (numeric party lines with a named source) is one switch away:
+// PARTY_NUMERIC_SHOWN.
+//
 // Yr 15 is only used by the fiscal charts; where a column has no Yr 15 it is
 // interpolated linearly between Yr 10 and Yr 20 and footnoted.
+//
+// Optional per-metric model fields (Dec 2026 Impact deep dives):
+//   band:  { rcl: { yr5: [low, high], ... } }  shaded low–high range [estimate]
+//   alt:   [{ key, label, values: {...}, tag }]  a second Reclaim path (fiscal)
+//   model: { belowPath, path }  lever-model % below a baseline path; the band
+//          and central values are computed from it (healthcare, premiums)
 import { MARK, SOURCES } from "./sources.js";
 import {
   householdById,
   REFERENCE_HOUSEHOLD_ID,
   burdenIndex,
 } from "./households.js";
+import { QUINTILE_TAX, MIDDLE_FIFTH_INDEX } from "../household-rollup.js";
+
+// Decision 2 (4 Dec 2026): party trend lines are direction grades, not the
+// deck's numbers. Flip to true only with a source line naming who projected
+// the party trajectories (open item for Xander).
+export const PARTY_NUMERIC_SHOWN = false;
+export const PARTY_WITHHELD_REASON =
+  "no scored projection for this party; direction grade from its official platform shown instead";
 
 export const PLATFORM_KEYS = ["cbo", "gop", "dem", "lib", "soc", "rcl"];
 export const SHOWDOWN_HORIZONS = ["yr1", "yr5", "yr10", "yr20"];
@@ -53,11 +78,13 @@ export const CMS_ESI_PER_ENROLLEE_GROWTH = 0.0457;
 export const healthcareCostSQ = (years) =>
   r1(KFF_2026_FAMILY_PREMIUM_K * Math.pow(1 + CMS_ESI_PER_ENROLLEE_GROWTH, years));
 
-// Reference household ($85K family of four) — the share-of-income cost index
-// and the effective-tax-rate series come from its P&L table.
-const REF = householdById(REFERENCE_HOUSEHOLD_ID);
-const REF_BURDEN = burdenIndex(REF);
-const refSeries = (arr) => h4(arr[1], arr[2], arr[3], arr[4]);
+// Reference household ($85K family of four). Until Dec 2026 the share-of-
+// income cost index and the effective-tax-rate series came from its P&L
+// table; both are now pending / replaced by the household rollup (see the
+// `taxrate` and `col` rows). The import stays so the recompute has one place
+// to plug back in.
+export const REF_HOUSEHOLD = householdById(REFERENCE_HOUSEHOLD_ID);
+export const refBurden = () => burdenIndex(REF_HOUSEHOLD);
 const NO_TABLE = "no household table for this platform under the share-of-income definition";
 const noTable = (keys) =>
   Object.fromEntries(
@@ -66,15 +93,32 @@ const noTable = (keys) =>
 const PARTIES = ["gop", "dem", "lib", "soc"];
 const nullRow = () => h4(null, null, null, null);
 
+// CBO cumulative real wages (ECI wages ÷ CPI-U), typed once; the annual
+// "Real Wage Growth" baseline is the annualised change between horizons.
+const WAGES_CUM_CBO = h5(0.8, 3.7, 7.2, 10.9, 14.6);
+const annualised = (from, to, years) => r1((Math.pow((100 + to) / (100 + from), 1 / years) - 1) * 100);
+const WAGE_CBO_ANNUAL = h4(
+  WAGES_CUM_CBO.yr1,
+  annualised(WAGES_CUM_CBO.yr1, WAGES_CUM_CBO.yr5, 4),
+  annualised(WAGES_CUM_CBO.yr5, WAGES_CUM_CBO.yr10, 5),
+  annualised(WAGES_CUM_CBO.yr10, WAGES_CUM_CBO.yr20, 10),
+);
+
 export const SCOREBOARD = [
   // ── Wages, Earnings & Spending Power ──
   {
     key: "wage", label: "Real Wage Growth", unit: "%", showdown: true,
-    today: 0.5, source: "deck",
+    today: 0.5, source: "cbo",
     values: {
-      cbo: h4(0.5, 0.8, 0.8, 0.5), gop: h4(0.8, 1.5, 2.0, 2.0), dem: h4(1.2, 2.0, 2.2, 2.2),
-      lib: h4(0.2, 1.5, 2.5, 2.8), soc: h4(2.0, 2.8, 2.0, 1.0), rcl: h4(1.0, 4.2, 4.5, 5.5),
+      // CBO = annualised ECI-÷-CPI-U growth between the wages_cum horizons
+      // (0.8% in 2027, about 0.7%/yr after), never typed twice.
+      cbo: WAGE_CBO_ANNUAL, gop: h4(0.8, 1.5, 2.0, 2.0), dem: h4(1.2, 2.0, 2.2, 2.2),
+      lib: h4(0.2, 1.5, 2.5, 2.8), soc: h4(2.0, 2.8, 2.0, 1.0), rcl: h4(0.9, 1.6, 1.5, 1.2),
     },
+    tags: { rcl: "estimate: wage model re-run (t165u–t167u), annual real growth implied by the cumulative path", cbo: "derived from the cumulative CBO series" },
+    notes: [
+      "Baseline = CBO ECI wages and salaries ÷ CPI-U, about +0.7%/yr; Today 0.5% is the deck's figure. Reclaim = about 0.9 / 1.6 / 1.5 / 1.2% a year at Yr 1 / 5 / 10 / 20 [estimate]; the deck's former annual figure had no model.",
+    ],
   },
   {
     key: "earn", label: "Avg Earnings", unit: "$K", showdown: true,
@@ -101,21 +145,31 @@ export const SCOREBOARD = [
     },
   },
   {
-    // Replaced per Xander (Dec 4): the former "22%" was a marginal bracket
-    // labelled as an effective rate (audit P18). Effective rates are now
-    // computed from the $85K household table; the party columns have no
-    // household tables and stay pending.
-    key: "taxrate", label: "Effective Tax Rate ($85K family)", unit: "%", invert: true, showdown: true,
-    today: REF.effRate.sq[0], source: "households",
-    baselineLabel: "Status Quo ($85K family table)",
+    // Household rollup (Dec 2026): effective federal tax rate for the middle
+    // fifth counting ALL federal taxes (TPC method), including the FCT and
+    // the Legacy-and-Floor Charge with the revenue-neutral wage exemption.
+    // Replaces the $85K-table income-tax-only rate (which omitted both) and,
+    // before that, the "22%" marginal bracket (audit P18). Honest result:
+    // the middle fifth pays MORE at Year 10 (18.3% vs 14.5%) and about the
+    // same at Year 20 (14.8%). The baseline is TPC's 2026 current-law rate
+    // held flat, labelled as an assumption; the rollup gives no status-quo
+    // path. Years 1 and 5 are not modeled.
+    key: "taxrate", label: "Effective Federal Tax Rate (middle fifth)", unit: "%", invert: true, showdown: true,
+    today: QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX], source: "tpc",
+    baselineLabel: "Today's rate (TPC 2026)",
     values: {
-      cbo: refSeries(REF.effRate.sq), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
-      rcl: refSeries(REF.effRate.rcl),
+      cbo: h4(QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX], QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX], QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX], QUINTILE_TAX.today[MIDDLE_FIFTH_INDEX]),
+      gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
+      rcl: h4(null, null, QUINTILE_TAX.yr10[MIDDLE_FIFTH_INDEX], QUINTILE_TAX.yr20[MIDDLE_FIFTH_INDEX]),
     },
-    pending: noTable(PARTIES),
-    tags: { rcl: "estimate; unscored", cbo: "computed from the household table" },
+    pending: {
+      ...noTable(PARTIES),
+      "rcl.yr1": "household model covers Years 10 and 20",
+      "rcl.yr5": "household model covers Years 10 and 20",
+    },
+    tags: { rcl: "estimate: household rollup, all federal taxes, revenue-neutral wage exemption", cbo: "assumption: TPC 2026 current-law rate held flat" },
     notes: [
-      "Effective federal income tax rate for the $85K family of four, computed from the Household P&L table on this page (SQ 2.6% today; the $60K single earner pays 8.3%). Replaces the former 22% figure, which was a marginal bracket.",
+      "All federal taxes counted (TPC method): the middle fifth pays about 14.5% today and an estimated 18.3% in Year 10 and 14.8% in Year 20 under Reclaim with the revenue-neutral Legacy-and-Floor wage exemption — more at Year 10, about the same at Year 20 [estimate]. Baseline = today's rate held flat (assumption; the rollup gives no status-quo path).",
     ],
   },
   // ── Savings, Poverty & Dependency ──
@@ -164,12 +218,20 @@ export const SCOREBOARD = [
     pending: Object.fromEntries(["cbo", "gop", "dem", "lib", "soc", "rcl"].flatMap((p) => ["yr5", "yr10", "yr20"].map((h) => [`${p}.${h}`, "undefined index; see Housing price-to-income and payment share"]))),
   },
   {
+    // Economy deep dive (economy#11): CBO publishes no small-business
+    // projection and the former +35–55% / −5 to −15% paths had no model, so
+    // every cell after Today is pending until a scored estimate exists.
     key: "smallbiz", label: "Small Business Growth", unit: "%", showdown: true,
     today: 0, source: "deck",
     values: {
-      cbo: h4(0, -5, -10, -15), gop: h4(0, 5, 7, 9), dem: h4(0, 4, 6, 8),
-      lib: h4(0, 12, 18, 24), soc: h4(0, -10, -16, -22), rcl: h4(0, 18, 28, 38),
+      cbo: h4(0, null, null, null), gop: h4(0, 5, 7, 9), dem: h4(0, 4, 6, 8),
+      lib: h4(0, 12, 18, 24), soc: h4(0, -10, -16, -22), rcl: h4(0, null, null, null),
     },
+    pending: {
+      "cbo.yr5": "CBO publishes no small-business projection", "cbo.yr10": "CBO publishes no small-business projection", "cbo.yr20": "CBO publishes no small-business projection",
+      "rcl.yr5": "model pending", "rcl.yr10": "model pending", "rcl.yr20": "model pending",
+    },
+    notes: ["CBO does not project small-business growth, so there is no official baseline; the size of Reclaim's effect (Ch 9 compliance costs, Ch 22 emergency credit, simpler taxes) is not yet modeled [model pending]."],
   },
   {
     key: "gdp", label: "GDP Growth", unit: "%", showdown: true,
@@ -178,6 +240,7 @@ export const SCOREBOARD = [
       cbo: h4(1.9, 1.8, 1.8, 1.6), gop: h4(2.2, 2.8, 2.4, 2.1), dem: h4(1.8, 2.2, 2.1, 1.9),
       lib: h4(1.0, 3.0, 3.2, 3.2), soc: h4(0.2, 1.2, 1.0, 0.2), rcl: h4(1.9, 2.0, 1.9, 1.7),
     },
+    band: { rcl: { yr10: [1.8, 2.0], yr20: [1.6, 1.8] } },
     tags: { rcl: "estimate: Impact deep dive lever model (range 1.6–1.8% at Yr 20)" },
     notes: [
       "Baseline = real GDP growth, calendar year [CBO Feb 2026]; Yr 20 = 1.6% (2046) from CBO's long-term economic projections (rates_2026-02.csv).",
@@ -196,6 +259,15 @@ export const SCOREBOARD = [
       "cbo.yr20": "beyond CMS 2034 horizon (20.6% in 2034)",
       "rcl.yr20": "beyond CMS horizon; lever model about 4.1% below baseline (1.4% to 7.6%)",
     },
+    // Lever model (healthcare/model_out.json, with_fixes): % of national
+    // health spending below the CMS path, central [low, high]; `path` is the
+    // CMS share (2036 extrapolated from 20.6% in 2034). The chart band and
+    // the Reclaim column are checked against each other in the tests.
+    model: {
+      belowPath: { yr1: [0.4, null, null], yr5: [1.9, 0.6, 3.7], yr10: [3.8, 1.3, 7.2], yr20: [4.1, 1.4, 7.6] },
+      path: { yr1: 18.83, yr5: 19.79, yr10: 21.1, yr20: null },
+      label: "Reclaim healthcare lever model (Dec 2026) [estimate]",
+    },
     tags: {
       "cbo.yr5": "estimate: interpolated 2027–2033",
       rcl: "estimate: lever model on the decided design (state opt-in global budgets); 13–15% stays a target",
@@ -212,6 +284,7 @@ export const SCOREBOARD = [
       cbo: h4(4.5, 4.3, 4.2, 4.0), gop: h4(4.3, 4.0, 3.8, 3.6), dem: h4(4.4, 4.2, 4.0, 3.8),
       lib: h4(4.6, 3.8, 3.5, 3.2), soc: h4(4.8, 5.2, 5.5, 5.8), rcl: h4(4.5, 4.2, 4.0, 3.8),
     },
+    band: { rcl: { yr20: [3.6, 4.0] } },
     tags: { rcl: "estimate: Impact deep dive (range 3.6–4.0% at Yr 20)" },
     notes: [
       "Baseline [CBO Feb 2026]: 4.6% (2026), 4.5% (2027), 4.3% (2031), 4.2% (2036), 4.0% (2046, long-term file). Employment chart = 100 − this value.",
@@ -227,7 +300,17 @@ export const SCOREBOARD = [
       lib: h4(99, 95, 87, 73), soc: h4(106, 122, 138, 188),
       rcl: h5(101.5, 103.5, 92.5, 84.6, 75.6),
     },
-    tags: { rcl: MARK.illustration },
+    // Full model range (fiscal#21, #22, #24) and the second Reclaim path.
+    band: { rcl: { yr5: [99.6, 111.6], yr10: [83, 119], yr20: [56, 152] } },
+    alt: [
+      {
+        key: "rcl_identified",
+        label: "Reclaim — identified savings alone",
+        values: { yr10: 102.8, yr20: 110 },
+        tag: "estimate: lever model, no spending cap enforced",
+      },
+    ],
+    tags: { rcl: "estimate: auditor lever model, spending cap enforced (needs about 2% of GDP in cuts not yet identified)" },
     notes: [
       "Reclaim: auditor lever model, central case with the spending cap enforced (20% by Yr 10, 18% by Yr 20), Legacy-and-Floor Charge and SRA flows included, 1% price path. On identified savings alone: ~103% (Yr 10), ~110% (Yr 20); full range 56–152% at Yr 20 [estimate].",
     ],
@@ -240,35 +323,64 @@ export const SCOREBOARD = [
       lib: h4(5.5, 4.8, 3.5, 2.5), soc: h4(7.5, 8.5, 10.0, 12.0),
       rcl: h5(5.2, 0.3, 0.2, 0.9, 0.0),
     },
-    tags: { rcl: MARK.illustration },
+    alt: [
+      {
+        key: "rcl_identified",
+        label: "Reclaim — identified savings alone",
+        values: { yr10: 2.5, yr20: 4.3 },
+        tag: "estimate: lever model, no spending cap enforced",
+      },
+    ],
+    tags: { rcl: "estimate: auditor lever model, spending cap enforced (needs about 2% of GDP in cuts not yet identified)" },
     notes: [
       "Reclaim: auditor lever model with the cap enforced (see Debt-to-GDP); on identified savings alone 2.5% (Yr 10) and 4.3% (Yr 20). Positive = deficit [estimate].",
     ],
   },
   {
     // Redefined per Xander (Dec 4): essential costs as a share of income,
-    // Today = 100, computed from the $85K household table (audit P34).
+    // Today = 100. The household rollup (household#5–#8, Dec 2026) found no
+    // cost-of-living model behind the $85K-table index (the topic models
+    // give health spending about 3.8% below the CMS path and the mortgage
+    // payment share about 3 points lower at Year 10, far from a 40–50% fall
+    // in living costs), and CBO publishes no such index, so every cell after
+    // Today is pending. The table arithmetic (burdenIndex) is kept in
+    // households.js for the recompute.
     key: "col", label: "Cost of Living (burden)", unit: "idx", invert: true, showdown: true,
     today: 100, source: "households",
-    baselineLabel: "Status Quo ($85K family table)",
+    baselineLabel: "Status Quo",
     values: {
-      cbo: refSeries(REF_BURDEN.sq), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
-      rcl: refSeries(REF_BURDEN.rcl),
+      cbo: nullRow(), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(),
+      rcl: nullRow(),
     },
-    pending: noTable(PARTIES),
-    tags: { rcl: "estimate; unscored", cbo: "computed from the household table" },
+    pending: {
+      ...noTable(PARTIES),
+      ...Object.fromEntries(["cbo", "rcl"].flatMap((p) => SHOWDOWN_HORIZONS.map((h) => [`${p}.${h}`, "no cost-of-living model yet; CBO publishes no such index"]))),
+    },
     notes: [
-      "Index = essential costs as a share of income, Today = 100, computed from the $85K household table on this page. Prices still rise along the 1%-a-year price-level path (Ch 19); the index measures burden, not prices.",
+      "Index = essential costs as a share of income, Today = 100. No cost-of-living model yet; CBO publishes no such index [model pending]. The former series came from the unscored Feb 2026 $85K table.",
     ],
   },
   {
+    // Gov Trust Tier B (decided 4 Dec 2026): status quo flat at 17–18%;
+    // Reclaim = central scenario 17 → 19 → 20 → 22 → 23 (Yr 15 about 23),
+    // range 17–29% at Yr 10 and Yr 20 (up to 39% at Yr 10 only if the
+    // platform's economic results also land). Other platforms are not
+    // modeled; their rows hold the status-quo path (government-trust#20–#28).
     key: "trust", label: "Trust in Government", unit: "%", showdown: true,
-    today: 17, source: "pew",
+    today: 17, source: "pew", baselineLabel: "Status Quo",
     values: {
-      cbo: h4(20, 20, 18, 15), gop: h4(21, 25, 27, 28), dem: h4(21, 24, 26, 27),
-      lib: h4(20, 22, 24, 26), soc: h4(20, 25, 27, 27), rcl: h4(25, 36, 45, 52),
+      cbo: h5(17, 18, 18, 18, 18), gop: h5(17, 18, 18, 18, 18), dem: h5(17, 18, 18, 18, 18),
+      lib: h5(17, 18, 18, 18, 18), soc: h5(17, 18, 18, 18, 18), rcl: h5(19, 20, 22, 23, 23),
     },
-    notes: ["Today 17% (Pew, Sept 2025) [primary]."],
+    band: { rcl: { yr10: [17, 29], yr20: [17, 29] } },
+    tags: {
+      rcl: "estimate: central scenario (analyst judgment bounded by cited studies), range 17–29%",
+      gop: "not modeled", dem: "not modeled", lib: "not modeled", soc: "not modeled",
+    },
+    notes: [
+      "Today 17% (Pew, Sept 2025) [primary]. Status quo: flat 17–18% (Pew has stayed in a 15–24% range since 2007).",
+      "Trust measured as % of adults who trust the federal government in Washington to do what is right 'most of the time' or 'just about always' — the Pew/National Election Studies question (17% in Sept 2025; Gallup's different questions read 38% for domestic problems and 32% for Congress). Reclaim path is a scenario (analyst judgment bounded by cited studies), not a measured effect; platforms other than Reclaim are not modeled.",
+    ],
   },
   {
     key: "freedom", label: "Freedom Index", unit: "", showdown: true,
@@ -279,7 +391,9 @@ export const SCOREBOARD = [
     },
   },
   {
-    key: "sp500", label: "S&P 500 Return", unit: "%", showdown: true,
+    // Removed from the showdown (household rollup §5, 4 Dec 2026): a return
+    // assumption is not an outcome, and no platform can promise one.
+    key: "sp500", label: "S&P 500 Return", unit: "%", showdown: false,
     today: null, source: "deck",
     values: {
       cbo: h4(7.0, 7.0, 7.0, 7.0), gop: h4(7.2, 7.5, 7.8, 8.0), dem: h4(7.0, 7.2, 7.5, 7.5),
@@ -329,6 +443,11 @@ export const SCOREBOARD = [
       gop: f4(32, 42, 55, 71), dem: f4(36, 44, 52, 60), lib: f4(30, 33, 36, 40), soc: f4(40, 35, 30, 25),
       rcl: f4(34.8, 42.7, 53.3, 66.7),
     },
+    model: {
+      belowPath: { yr20: [3.6, 1.0, 6.9] },
+      path: { yr20: healthcareCostSQ(20) },
+      label: "Reclaim healthcare lever model, premiums [estimate]",
+    },
     tags: { cbo: "estimate: 4.57%/yr CMS employer-plan spending per enrollee", rcl: "estimate: lever model, 87.5% pass-through to premiums (CBO)" },
     notes: [
       "Today $28.3K = average total family premium, employer + worker (KFF 2026: $28,303; worker share $7,471) [primary]. Status quo grows at CMS projected employer-plan spending per enrollee, 4.57%/yr 2026–34, held after 2034 → $69.2K at Year 20 [estimate].",
@@ -339,12 +458,16 @@ export const SCOREBOARD = [
     key: "wages_cum", label: "Real Wage Growth (cumulative)", unit: "%", showdown: false,
     today: 0, source: "cbo", baselineLabel: "Status Quo (CBO)",
     values: {
-      cbo: h5(0.8, 3.7, 7.2, 10.9, 14.6), gop: f4(8, 18, 28, 38), dem: f4(10, 22, 34, 46),
-      lib: f4(8, 22, 38, 55), soc: f4(12, 24, 30, 32), rcl: f4(20, 50, 85, 120),
+      cbo: WAGES_CUM_CBO, gop: f4(8, 18, 28, 38), dem: f4(10, 22, 34, 46),
+      lib: f4(8, 22, 38, 55), soc: f4(12, 24, 30, 32), rcl: f4(8, 16, 22, 28),
     },
-    tags: { "cbo.yr15": MARK.estimate, "cbo.yr20": MARK.estimate },
+    // wages#11: central ≈ +8 / +16 / +22 / +28 with band +5.5–10 / +12–20 /
+    // +16–29 / +20–38 [estimate]; CBO +3.7 / +7.2 / +10.9 / +14.6.
+    band: { rcl: { yr5: [5.5, 10], yr10: [12, 20], yr15: [16, 29], yr20: [20, 38] } },
+    tags: { "cbo.yr15": MARK.estimate, "cbo.yr20": MARK.estimate, rcl: "estimate: wage model re-run (recurring Employer Raise Credit), range +12% to +20% at Yr 10 and +20% to +38% at Yr 20" },
     notes: [
       "Baseline = CBO ECI wages and salaries ÷ CPI-U, about +0.7%/yr (2027–36) [CBO]; Yr 15 and Yr 20 hold the 2036 rates [estimate].",
+      "Reclaim = about +16% over 10 years (range +12% to +20%) and +28% over 20 years (+20% to +38%) vs CBO +7.2% and +14.6% [estimate]. The former 20-year figure in the deck had no model.",
     ],
   },
   {
@@ -372,6 +495,7 @@ export const SCOREBOARD = [
       "rcl.yr15": "scored housing model", "rcl.yr20": "scored housing model",
       ...Object.fromEntries(["gop", "dem", "lib", "soc"].flatMap((p) => ["yr5", "yr10", "yr15", "yr20"].map((h) => [`${p}.${h}`, "no scored projection"]))),
     },
+    band: { rcl: { yr10: [4.6, 5.0] } },
     tags: { cbo: "estimate: CBO FHFA HPI ÷ CBO personal income per household", rcl: "estimate: evidence range 4.6–5.0x at Yr 10" },
     notes: [
       "Today 4.7x (2025, JCHS) [primary]; 3.2x average in the 1990s. Status quo: CBO Feb 2026 FHFA house-price index +41.4% and personal income per household +40.6% over 2026–36 keep the ratio at about 4.7x [estimate].",
@@ -386,11 +510,17 @@ export const SHOWDOWN_METRICS = SCOREBOARD.filter((m) => m.showdown);
 // ---- cell access ----------------------------------------------------------
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 
+export const isParty = (platform) => PARTIES.includes(platform);
+
 // Returns { value, pending, tag, interpolated } for one platform × horizon.
+// Party columns are withheld (decision 2) unless PARTY_NUMERIC_SHOWN.
 export function getCell(metric, platform, horizon) {
   const tag = metric.tags?.[`${platform}.${horizon}`] ?? metric.tags?.[platform] ?? null;
   if (horizon === "today") {
     return { value: metric.today ?? null, pending: metric.today == null ? "no Today value" : null, tag: null, interpolated: false };
+  }
+  if (isParty(platform) && !PARTY_NUMERIC_SHOWN) {
+    return { value: null, pending: PARTY_WITHHELD_REASON, tag, interpolated: false, withheld: true };
   }
   const col = metric.values[platform] || {};
   const pending = metric.pending?.[`${platform}.${horizon}`] ?? null;
@@ -408,6 +538,42 @@ export function getCell(metric, platform, horizon) {
 }
 
 export const cellValue = (metric, platform, horizon) => getCell(metric, platform, horizon).value;
+
+// Lever-model derivation: central = path × (1 − central%), band = path ×
+// (1 − high%) … path × (1 − low%). Returns null where the path is pending.
+function modelPoint(metric, horizon) {
+  const m = metric.model;
+  if (!m) return null;
+  const path = m.path?.[horizon];
+  const row = m.belowPath?.[horizon];
+  if (!isNum(path) || !row) return null;
+  const [c, lo, hi] = row;
+  const at = (pct) => (isNum(pct) ? r1(path * (1 - pct / 100)) : null);
+  return { central: at(c), low: at(hi), high: at(lo), path };
+}
+
+// Shaded low–high range for a Reclaim (or other) series at a horizon, from
+// `band` or from the lever `model`; null when the metric gives no range.
+export function bandCell(metric, platform, horizon) {
+  const typed = metric.band?.[platform]?.[horizon];
+  if (typed) return { low: typed[0], high: typed[1] };
+  if (platform !== "rcl") return null;
+  const mp = modelPoint(metric, horizon);
+  return mp && isNum(mp.low) && isNum(mp.high) ? { low: mp.low, high: mp.high } : null;
+}
+export const modelCentral = (metric, horizon) => modelPoint(metric, horizon)?.central ?? null;
+export const hasBand = (metric) => !!(metric.band?.rcl || metric.model);
+
+// Second Reclaim path (fiscal charts): values only where the model gives
+// them; the chart connects the known points as a sparse dashed estimate.
+export function altSeries(metric, horizons) {
+  return (metric.alt || []).map((a) => ({
+    key: a.key,
+    label: a.label,
+    tag: a.tag,
+    values: horizons.map((h) => (h === "today" ? metric.today ?? null : isNum(a.values[h]) ? a.values[h] : null)),
+  }));
+}
 
 export function seriesFor(metric, platform, horizons) {
   return horizons.map((h) => cellValue(metric, platform, h));

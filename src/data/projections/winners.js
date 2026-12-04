@@ -3,11 +3,19 @@
 // The best value wins outright when it is unique; when two or more platforms
 // share the best value the contest is SHARED and credited to no one outright
 // (audit P01–P03: the old findWinnerIdx gave ties to the first column).
+//
+// Since 4 Dec 2026 (household rollup §5) the party columns are withheld from
+// every view (scoreboard.js PARTY_NUMERIC_SHOWN), so a contest is Reclaim
+// against the named baseline, and the S&P 500 row is off the showdown:
+// 21 metrics × 4 horizons = 84 cells. `cellOutcome` grades each cell for the
+// win-count bar: win / tie / worse / no baseline position / untested. Nothing
+// here is typed; every count is computed from the table.
 import {
   PLATFORM_KEYS,
   SHOWDOWN_HORIZONS,
   SHOWDOWN_METRICS,
   cellValue,
+  getCell,
 } from "./scoreboard.js";
 
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
@@ -24,7 +32,7 @@ export function findWinners(values, invert) {
 
 const zero = () => Object.fromEntries(PLATFORM_KEYS.map((p) => [p, 0]));
 
-// Tally over the 22 showdown metrics × 4 horizons.
+// Tally over the showdown metrics × 4 horizons.
 export function tallyWins(metrics = SHOWDOWN_METRICS, horizons = SHOWDOWN_HORIZONS) {
   const byHorizon = {};
   const outright = zero();
@@ -61,6 +69,47 @@ export function tallyWins(metrics = SHOWDOWN_METRICS, horizons = SHOWDOWN_HORIZO
   return { contests, sharedContests, outright, shared, byHorizon };
 }
 
+// ---------------------------------------------------------------------------
+// Per-cell outcome for the win-count bar (Reclaim vs the named baseline).
+// ---------------------------------------------------------------------------
+export const OUTCOMES = ["win", "tie", "worse", "no_baseline", "untested"];
+export const OUTCOME_LABEL = {
+  win: "Reclaim better than baseline",
+  tie: "Tie",
+  worse: "Reclaim worse than baseline",
+  no_baseline: "No baseline position",
+  untested: "Untested (model pending)",
+};
+export const OUTCOME_SHORT = { win: "better", tie: "tie", worse: "worse", no_baseline: "no baseline", untested: "untested" };
+
+export function cellOutcome(metric, horizon) {
+  const r = getCell(metric, "rcl", horizon).value;
+  const c = getCell(metric, "cbo", horizon).value;
+  if (!isNum(r)) return "untested";
+  if (!isNum(c)) return "no_baseline";
+  if (r === c) return "tie";
+  const better = metric.invert ? r < c : r > c;
+  return better ? "win" : "worse";
+}
+
+export function outcomeTally(metrics = SHOWDOWN_METRICS, horizons = SHOWDOWN_HORIZONS) {
+  const empty = () => Object.fromEntries(OUTCOMES.map((o) => [o, 0]));
+  const total = empty();
+  const byHorizon = {};
+  const cells = [];
+  for (const h of horizons) {
+    const t = empty();
+    for (const m of metrics) {
+      const o = cellOutcome(m, h);
+      t[o]++;
+      total[o]++;
+      cells.push({ metric: m.key, horizon: h, outcome: o });
+    }
+    byHorizon[h] = t;
+  }
+  return { cells: metrics.length * horizons.length, metrics: metrics.length, horizons: horizons.length, total, byHorizon, list: cells };
+}
+
 export const PLATFORM_SHORT = { cbo: "CBO", gop: "GOP", dem: "Dem", lib: "Lib", soc: "Soc", rcl: "Reclaim" };
 
 const othersOutright = (t) => PLATFORM_KEYS.filter((p) => p !== "rcl").reduce((s, p) => s + t.outright[p], 0);
@@ -85,30 +134,40 @@ function sharedClause(n) {
   return n === 0 ? "" : ` (${n} contest${n === 1 ? "" : "s"} shared, credited to no one)`;
 }
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// One honest sentence for the 84 cells: wins, ties, worse, no baseline, untested.
+export function outcomeSentence(o = outcomeTally()) {
+  const t = o.total;
+  return `Of ${o.cells} scoreboard cells (${o.metrics} metrics × ${o.horizons} horizons), Reclaim is better than the baseline in ${t.win}, tied in ${t.tie}, worse in ${t.worse}; ${t.no_baseline} ${t.no_baseline === 1 ? "has" : "have"} no baseline position and ${t.untested} ${t.untested === 1 ? "is" : "are"} untested (model pending). Party columns are direction grades, not scores.`;
+}
+
 // All the count sentences used on /analysis and /impact.
-export function winCountText(t = tallyWins()) {
+export function winCountText(t = tallyWins(), o = outcomeTally()) {
   const r = t.outright.rcl;
   const N = t.contests;
-  const hero = `Reclaim wins ${r} of ${N} scoreboard contests outright across all time horizons — ${ratioText(t)}${sharedClause(t.sharedContests)}.`;
+  const hero = `Reclaim wins ${r} of ${N} scored contests against the baseline across all time horizons — ${plural(t.outright.cbo, "baseline win")}${sharedClause(t.sharedContests)}; ${o.total.untested + o.total.no_baseline} of ${o.cells} cells are untested or have no baseline position.`;
   const headline = {
     v: `${r} of ${N}`,
-    l: "Scoreboard contests won outright by Reclaim",
-    s: `Across all four time horizons (${SHOWDOWN_METRICS.length} metrics × ${SHOWDOWN_HORIZONS.length} horizons). ${ratioText(t)} (${othersList(t.outright)})${sharedClause(t.sharedContests)}. Ties are shown as shared, not given to the first column.`,
+    l: "Scored contests won by Reclaim against the baseline",
+    s: `${outcomeSentence(o)} Ties are shown as shared, not given to the first column.`,
   };
   const perYear = (h, label) => {
     const b = t.byHorizon[h];
-    return `${label}: Reclaim ${b.outright.rcl} | ${othersList(b.outright, " | ")}${b.sharedContests ? ` | ${b.sharedContests} shared` : ""}`;
+    const ob = o.byHorizon[h];
+    return `${label}: Reclaim ${b.outright.rcl} | ${othersList(b.outright, " | ")}${b.sharedContests ? ` | ${b.sharedContests} shared` : ""} | ${ob.untested + ob.no_baseline} untested or no baseline`;
   };
-  const showdownIntro = `GREEN = WINNER for that metric at that time horizon; a tie highlights every platform that shares the best value and counts for no one. ${perYear("yr1", "Year 1")}. ${perYear("yr20", "Year 20")}. Cumulative ${r} of ${N} contests won outright by Reclaim${sharedClause(t.sharedContests)}.`;
-  const methodology = `Reclaim wins ${r} of ${N} scoreboard contests outright — ${ratioText(t)}${sharedClause(t.sharedContests)}.`;
+  const showdownIntro = `Winner cells are marked with a check and the word "best"; a tie highlights every platform that shares the best value and counts for no one. ${perYear("yr1", "Year 1")}. ${perYear("yr20", "Year 20")}. Cumulative ${r} of ${N} scored contests won by Reclaim${sharedClause(t.sharedContests)}.`;
+  const methodology = `Reclaim wins ${r} of ${N} scored contests against the baseline${sharedClause(t.sharedContests)}; ${o.total.worse} ${o.total.worse === 1 ? "goes" : "go"} to the baseline and ${o.total.untested + o.total.no_baseline} of ${o.cells} cells are untested or have no baseline position.`;
   const impactByHorizon = Object.fromEntries(
     SHOWDOWN_HORIZONS.map((h) => {
       const b = t.byHorizon[h];
-      return [h, { v: `${b.outright.rcl} of ${b.contests}`, vs: `vs ${othersList(b.outright)}${b.sharedContests ? ` · ${b.sharedContests} shared` : ""}` }];
+      const ob = o.byHorizon[h];
+      return [h, { v: `${b.outright.rcl} of ${b.contests}`, vs: `vs ${othersList(b.outright)}${b.sharedContests ? ` · ${b.sharedContests} shared` : ""} · ${ob.untested + ob.no_baseline} untested or no baseline` }];
     }),
   );
-  const impactYr20 = `Cumulative ${r} of ${N} contests won outright across all four horizons — ${ratioText(t)}${sharedClause(t.sharedContests)}.`;
-  return { hero, headline, showdownIntro, methodology, impactByHorizon, impactYr20, tally: t };
+  const impactYr20 = `Cumulative ${r} of ${N} scored contests won across all four horizons${sharedClause(t.sharedContests)}; ${o.total.untested + o.total.no_baseline} of ${o.cells} cells untested or without a baseline position.`;
+  return { hero, headline, showdownIntro, methodology, impactByHorizon, impactYr20, tally: t, outcomes: o, outcomeSentence: outcomeSentence(o) };
 }
 
 export const WIN_COUNTS = winCountText();

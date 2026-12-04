@@ -1,0 +1,72 @@
+{
+ "_source": "Values as printed in COMBINED_SITE_BRIEF.md \u00a74 (4 Dec 2026) from impact/household/model_out.json; replace this file with the model output itself when it is checked in.",
+ "typical_family": {
+  "quintile": "middle",
+  "income_2026": 91000,
+  "yr10": {
+   "taxes": -3458,
+   "wages": 3207,
+   "health": 315,
+   "net": 64,
+   "net_low": -2695,
+   "net_high": 3273,
+   "homebuyer_housing": 3310,
+   "homebuyer_net": 3375,
+   "homebuyer_low": -2029,
+   "homebuyer_high": 6877
+  },
+  "yr20": {
+   "taxes": -273,
+   "wages": 4763,
+   "health": 420,
+   "net": 4910,
+   "net_low": 599,
+   "net_high": 10217
+  }
+ },
+ "quintile_tax_rate": {
+  "today": [
+   4.62,
+   9.82,
+   14.5,
+   17.7,
+   25.26
+  ],
+  "yr10": [
+   5.9,
+   12.5,
+   18.3,
+   21.7,
+   28.6
+  ],
+  "yr20": [
+   3.2,
+   9.0,
+   14.8,
+   18.3,
+   26.9
+  ]
+ },
+ "quintile_net": {
+  "yr10": [
+   350,
+   526,
+   -251,
+   -1202,
+   -7056
+  ],
+  "yr20": [
+   1124,
+   3093,
+   4490,
+   7044,
+   7533
+  ]
+ },
+ "wage_exemption": {
+  "amount": 13500,
+  "rate_above_pct": 14.5,
+  "rate_flat_pct": 11.58,
+  "gdp_share_pct": 3.5
+ }
+}

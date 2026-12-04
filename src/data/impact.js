@@ -109,7 +109,7 @@ export const TICKER_FACTS = [
   "Sovereign Wealth Fund seeded from royalties, spectrum, asset sales and audited surplus (about $23B/yr). By Year 20: about $685B (2026 $), paying about $21B/yr (estimate).",
   "Underground power in all new development. Self-healing roads. PFAS destruction at scale.",
   "Right to repair: you bought it, you own it, you fix it.",
-  "Population Branch — 60% supermajority required. The emergency brake politicians won't install themselves.",
+  "Population Branch — citizen veto by simple majority of votes cast; 60% for citizen-initiated laws. The emergency brake politicians won't install themselves.",
 ];
 
 // Top 10 Chapters by Total Favorability — verbatim from

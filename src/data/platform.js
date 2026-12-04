@@ -44,7 +44,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "5",
         title: "The Population Branch — A Fourth Branch",
-        body: "Citizen authority to propose legislation and veto enacted bills with a 60% supermajority. Structured, constitutional, and party-neutral — the emergency brake politicians will never install themselves.",
+        body: "Citizen authority to propose legislation and to veto enacted bills by a simple majority of votes cast (60% for citizen-initiated laws). Structured, constitutional, and party-neutral — the emergency brake politicians will never install themselves.",
         tag: "55% • Tier 3",
       },
       {

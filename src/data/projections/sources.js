@@ -17,8 +17,14 @@ export const SOURCES = {
   bea: "BEA, personal saving rate, Oct 2026 (4.1%).",
   households:
     "Household P&L tables on this page (hand-typed from \"How Reclaim Delivers\", Feb 2026; unscored).",
+  tpc:
+    "Tax Policy Center, effective federal tax rates by income quintile, 2026 current law; Reclaim path from the household rollup (impact/household/model.py, Dec 2026) [estimate].",
+  rollup:
+    "Reclaim household rollup, Dec 2026 (impact/household/model_out.json: SSA 2023 wage statistics, 2026 OASDI base $184,500, TPC FCT incidence) [estimate].",
+  levers:
+    "Reclaim Impact deep-dive lever models, Dec 2026 (impact/<topic>/model_out.json: healthcare, housing, wages, government trust, economy, AI and jobs, fiscal) [estimate].",
   deck:
-    "Party and Reclaim columns: Reclaim projection, unscored — hand-typed from \"How Reclaim Delivers\" (Feb 2026) / Reclaim_Visual_V14.pdf. No scored model exists.",
+    "Reclaim columns without a Dec 2026 model: Reclaim projection, unscored — hand-typed from \"How Reclaim Delivers\" (Feb 2026) / Reclaim_Visual_V14.pdf. Party columns: direction grades from each party's official platform; the deck's numeric party trajectories are withheld (not party or CBO projections).",
 };
 
 // CBO nominal GDP ($T) at each page horizon [CBO]. Used to turn deficit-% paths
@@ -42,4 +48,4 @@ export const MARK = {
 };
 
 export const UNSCORED_SUBTITLE =
-  "Party and Reclaim series: Reclaim projection, unscored.";
+  "Reclaim series: labelled [estimate] where a Dec 2026 model exists, otherwise Reclaim projection, unscored. Party columns: direction grades, not scores.";

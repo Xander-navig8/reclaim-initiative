@@ -58,7 +58,7 @@ export function surplusBars() {
   const m = deficitMetric();
   return FISCAL_HORIZONS.map((h) => {
     const c = getCell(m, "rcl", h);
-    const dollars = c.value == null ? null : -deficitDollarsB(c.value, h);
+    const dollars = c.value == null ? null : -deficitDollarsB(c.value, h) || 0;
     return {
       horizon: h,
       label: h === "today" ? "FY2026" : `Year ${h.replace("yr", "")}`,
@@ -72,11 +72,13 @@ export function surplusBars() {
   });
 }
 
-export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → path pending scored model`;
+export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → about balance by Year 20 if the spending cap is enforced [estimate]`;
 
-// ---- v3 fiscal illustration (Xander, Dec 4: show it, labelled) -----------
+// ---- Reclaim fiscal path (Dec 2026 auditor lever model, labelled) --------
+// Kept under its v3 export name; the text is fiscal#1 from the Impact deep
+// dive and the label is now the estimate marker, not "illustration".
 export const FISCAL_ILLUSTRATION = {
-  label: MARK.illustration,
+  label: MARK.estimate,
   text:
     "On CBO's Feb 2026 baseline, with the identified savings, the FCT and Survival Deduction, the Legacy-and-Floor Charge (Ch 32) and the 1% price path, debt is about 103% of GDP in Year 10 and 110% in Year 20 on identified savings alone (ranges 87–119% and 66–152%). If the 20% spending ceiling is enforced it is about 93% and 82%, and about 76% in Year 20 if the 18% target is enforced. CBO: 120% and 145%. Enforcing the cap needs about 2% of GDP in cuts not yet named in the Shrink List [estimate].",
 };
@@ -85,25 +87,26 @@ export const FISCAL_ILLUSTRATION = {
 const rclYr20 = (key) => getCell(metricByKey(key), "rcl", "yr20").value;
 const cboYr20 = (key) => getCell(metricByKey(key), "cbo", "yr20").value;
 const cboYr10 = (key) => getCell(metricByKey(key), "cbo", "yr10").value;
+const altYr20 = (key) => (metricByKey(key).alt || [])[0]?.values?.yr20 ?? null;
 
 export const FISCAL_TARGET_LINES = {
   spending: "spending ≤ 20% of GDP (target 18%)",
-  deficit: `deficit_to_gdp = ${MARK.toFill("scored model")} · illustration ${fmt1(rclYr20("deficit"))}% ${MARK.estimate}`,
-  debt: `debt_to_gdp = ${MARK.toFill("scored model")} · illustration ${Math.round(rclYr20("debt"))}% (vs CBO ${fmt1(cboYr20("debt"))}%) ${MARK.estimate}`,
+  deficit: `deficit_to_gdp = ${fmt1(rclYr20("deficit"))}% with the cap enforced; about ${fmt1(altYr20("deficit"))}% on identified savings alone ${MARK.estimate}`,
+  debt: `debt_to_gdp = ${Math.round(rclYr20("debt"))}% with the cap enforced; about ${Math.round(altYr20("debt"))}% on identified savings alone (vs CBO ${fmt1(cboYr20("debt"))}%) ${MARK.estimate}`,
   inflation: `price_level = +1%/yr PCE path, about ${fmt1(rclYr20("inflation"))}% CPI-U (vs CBO CPI-U ${fmt1(cboYr10("inflation"))}%)`,
   interest:
     "interest_savings ≈ $40–50B per $1T paid down at current marginal yields ($32–38B at CBO's average effective rate)",
   legacyBonds: "legacy_bond_stock = published yearly by the actuaries (Ch 32)",
-  result: "debt_trajectory.declining = pending scored model (illustration: true)",
+  result: "debt_trajectory.declining = true once the cap binds; false on identified savings alone (lever model, estimate)",
 };
 
 // ---- DRAFT strings that quote the fiscal path ----------------------------
-export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity at maturity ${CAPACITY_RANGE_T} a year ${MARK.estimate} against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path pending the scored v3 model.`;
+export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity goal at maturity ${CAPACITY_RANGE_T} a year; evidence-based estimate about $0.6T a year (range $0.1–1.3T) ${MARK.estimate}, against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path: auditor lever model, about balance by Year 20 only if the spending cap is enforced ${MARK.estimate}.`;
 export const PATH_TO_SURPLUS_TITLE = `${PATH_TO_SURPLUS_TEXT} ${MARK.draft}`;
 
-export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B; foreign-aid savings of $${BUCKETS.foreignAidReassigned[0]}–${BUCKETS.foreignAidReassigned[1]}B assigned to veteran care and left out of Bucket 2]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, so surplus depends on the spending cap and the scored model. ${MARK.draft}`;
+export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B; foreign-aid savings of $${BUCKETS.foreignAidReassigned[0]}–${BUCKETS.foreignAidReassigned[1]}B assigned to veteran care and left out of Bucket 2]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, and the evidence-based estimate is about $0.6T a year (range $0.1–1.3T) [estimate], so surplus depends on the spending cap being enforced. ${MARK.draft}`;
 
-export const FISCAL_CH15_CARD = `Three-bucket model — new revenue, waste recovery, structural growth — toward closing the ${FY2026_DEFICIT_T} deficit; path pending the scored v3 model. [DRAFT]`;
+export const FISCAL_CH15_CARD = `Three-bucket model — new revenue, waste recovery, structural growth — toward closing the ${FY2026_DEFICIT_T} deficit; goal $1.00–2.08T a year, evidence-based estimate about $0.6T a year (range $0.1–1.3T) [estimate]. [DRAFT]`;
 
 export const SWF_LINE =
   "SWF about $0.7T (2026 $) by Year 20, paying about $21B a year at 3% [estimate; seeded from royalties, spectrum and asset sales, never tariffs or borrowing].";
