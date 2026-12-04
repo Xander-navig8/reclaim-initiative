@@ -177,7 +177,7 @@ export default function Platform() {
               <div className="eyebrow">
                 Part {part.n} · {part.range}
               </div>
-              <h2 className="platform-aside-title serif">{part.label}</h2>
+              <h2 className="platform-aside-title display">{part.label}</h2>
               <p className="platform-aside-blurb">{part.blurb}</p>
               <div className="platform-aside-foot label">
                 <span>{part.chapters.length} chapters</span>
@@ -244,7 +244,7 @@ function PartTabs({ active, onChange }) {
           p.id,
           i + 1,
           <>
-            <span className="ptab-n serif">{p.n}</span>
+            <span className="ptab-n display">{p.n}</span>
             <span>{p.label}</span>
           </>
         )
@@ -258,10 +258,10 @@ function PartRow({ part, chapters }) {
   return (
     <section className="prow" id={part.id} aria-labelledby={`prow-${part.id}`}>
       <header className="prow-head">
-        <div className="prow-numeral serif" aria-hidden="true">
+        <div className="prow-numeral display" aria-hidden="true">
           {part.n}
         </div>
-        <h2 className="prow-title serif" id={`prow-${part.id}`}>
+        <h2 className="prow-title display" id={`prow-${part.id}`}>
           {part.label}
         </h2>
         <div className="prow-meta label">
@@ -331,7 +331,7 @@ function ChapterCard({ chapter }) {
         <div className="pcard-ch">Chapter {chapter.ch}</div>
         <TagText tag={chapter.tag} pending={pending} className="pcard-tag" />
       </div>
-      <h3 className="pcard-title serif">{chapter.title}</h3>
+      <h3 className="pcard-title display">{chapter.title}</h3>
       <p className="pcard-body">{chapter.body}</p>
       <div className="pcard-more label">
         Read full chapter <span aria-hidden="true">→</span>

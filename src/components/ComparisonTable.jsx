@@ -61,7 +61,7 @@ export default function ComparisonTable({ issue, footnotes, headingLevel = 2 }) 
       {issue.comparisonNotes && (
         <div style={{ marginTop: 28 }}>
           <Eyebrow style={{ marginBottom: 10 }}>What's different</Eyebrow>
-          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: T.textDim, maxWidth: 860 }}>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: T.textDim, maxWidth: 720 }}>
             <ChapterRefs text={issue.comparisonNotes} />
           </p>
         </div>
@@ -87,12 +87,12 @@ function ColumnHeader({ issue, col, as: Tag = "div" }) {
         {COLUMN_LABELS[col]}
       </Tag>
       {clarity && (
-        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
+        <div style={{ marginTop: 6, fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
           {clarity}
         </div>
       )}
       {col === "reclaim" && (
-        <div style={{ marginTop: 6, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
+        <div style={{ marginTop: 6, fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: T.textDim, fontWeight: 700 }}>
           Policy framework · not a party
         </div>
       )}
@@ -155,18 +155,18 @@ function ReclaimCell({ issue, row }) {
           {figs.map((f, i) => (
             <li key={i} style={{ ...liStyle, marginBottom: 12 }}>
               <div>{f.text}</div>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 6, fontSize: 12, color: T.muted }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 6, fontSize: 13, color: T.muted }}>
                 {f.projectionsAudit !== "verified" && <EstimateBadge compact />}
                 <span>
                   Source: <ChapterRefs text={f.source} />
                 </span>
               </div>
-              {f.note && <div style={{ marginTop: 6, fontSize: 12, color: T.muted, lineHeight: 1.5 }}>Note: {f.note}</div>}
+              {f.note && <div style={{ marginTop: 6, fontSize: 13, color: T.muted, lineHeight: 1.5 }}>Note: {f.note}</div>}
             </li>
           ))}
         </ul>
         {issue.reclaimImpactNote && (
-          <p style={{ ...pStyle, fontSize: 12, color: T.muted }}>
+          <p style={{ ...pStyle, fontSize: 13, color: T.muted }}>
             <ChapterRefs text={issue.reclaimImpactNote} />
           </p>
         )}
@@ -224,7 +224,7 @@ function PartyCell({ issue, col, row, footnotes }) {
         ) : (
           <p style={{ ...pStyle, color: T.muted }}>{EMPTY_QUANTIFIED}</p>
         )}
-        {p.quantifiedNote && <p style={{ ...pStyle, fontSize: 12, color: T.muted }}>{p.quantifiedNote}</p>}
+        {p.quantifiedNote && <p style={{ ...pStyle, fontSize: 13, color: T.muted }}>{p.quantifiedNote}</p>}
       </>
     );
   }
@@ -370,7 +370,7 @@ function ColumnSection({ issue, col, footnotes, headingLevel, sticky }) {
       <div style={{ ...columnSurface(col, "last"), borderRight: "none", padding: "4px 16px 16px" }}>
         {ROWS.map((row) => (
           <div key={row.key} style={{ paddingTop: 14 }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted, fontWeight: 700, marginBottom: 6 }}>
+            <div style={{ fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: T.muted, fontWeight: 700, marginBottom: 6 }}>
               {row.label}
             </div>
             <Cell issue={issue} col={col} row={row.key} footnotes={footnotes} />
@@ -394,7 +394,7 @@ function StackedView({ issue, footnotes, headingLevel }) {
 function SwipeView({ issue, footnotes, headingLevel }) {
   return (
     <>
-      <p style={{ margin: "0 0 10px", fontSize: 12, color: T.muted }}>Swipe sideways to move between the three columns.</p>
+      <p style={{ margin: "0 0 10px", fontSize: 13, color: T.muted }}>Swipe sideways to move between the three columns.</p>
       <div className="is-swipe" tabIndex={0} aria-label="Three columns, swipe to compare">
         {COLUMNS.map((col) => (
           <ColumnSection key={col} issue={issue} col={col} footnotes={footnotes} headingLevel={headingLevel} />

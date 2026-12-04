@@ -75,11 +75,11 @@ function ReclamationCard({ reclamation, accent, accentText }) {
         <div className="recl-range label">{reclamation.chapters}</div>
       </div>
       {/* Row 2: Title */}
-      <h3 className="recl-title serif">{reclamation.title}</h3>
+      <h3 className="recl-title display">{reclamation.title}</h3>
       {/* Row 3: Body */}
       <p className="recl-lost">{reclamation.lost}</p>
       {/* Row 4: Quote */}
-      <div className="recl-line serif">&ldquo;{reclamation.line}&rdquo;</div>
+      <div className="recl-line">&ldquo;{reclamation.line}&rdquo;</div>
       {/* Row 5: Chapter pills (always rendered for consistent subgrid span) */}
       <div className={`recl-pills${chapterNums.length > 0 ? " has-pills" : ""}`}>
         {chapterNums.length > 0 && (
@@ -149,13 +149,13 @@ function ExecutiveSpine() {
             style={{ "--sc": accentFor(i), "--sc-text": accentTextFor(i) }}
           >
             <div className="spine-n data">{s.n}.</div>
-            <h4 className="spine-title serif">{s.title}</h4>
+            <h4 className="spine-title display">{s.title}</h4>
             <p className="spine-body">{s.body}</p>
           </div>
         ))}
         {/* 8th cell — closing quote, spans whatever is left of the row */}
         <div className="spine-cell spine-quote">
-          <p className="spine-quote-text serif">
+          <p className="spine-quote-text">
             &ldquo;Maximum freedom, maximum transparency, and if you abuse
             either one, we bury you.&rdquo;
           </p>
@@ -176,7 +176,7 @@ export function SectionHeader({ eyebrow, title, intro, align = "left", as: Headi
       }}
     >
       <div className="eyebrow section-eyebrow">— {eyebrow}</div>
-      <Heading className="section-title serif">{title}</Heading>
+      <Heading className="section-title display">{title}</Heading>
       {intro && <p className="section-intro">{intro}</p>}
     </div>
   );

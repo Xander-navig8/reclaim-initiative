@@ -42,7 +42,7 @@ export default function ChapterGlance({ chapter, chNum, accentVar }) {
             <span className="label glance-self" title={FAVORABILITY_SELF_ESTIMATE_LABEL}>{FAVORABILITY_SELF_ESTIMATE_LABEL}</span>
           </div>
           <div className="glance-total">
-            <span className="glance-pct serif data">{`${fav.total}%`}</span>
+            <span className="glance-pct display data">{`${fav.total}%`}</span>
             <span className={`glance-tier tier-${fav.tier}`}>Tier {fav.tier}</span>
           </div>
           <div className="glance-bars" role="img" aria-label={`${fav.gop}% GOP, ${fav.dem}% DEM, ${fav.ind}% IND`}>
@@ -75,7 +75,7 @@ export default function ChapterGlance({ chapter, chNum, accentVar }) {
           <div className="glance-head">
             <span className="label">{pos.part.range}</span>
           </div>
-          <Link to={`/platform#${pos.part.id}`} className="glance-part serif">
+          <Link to={`/platform#${pos.part.id}`} className="glance-part display">
             Part {pos.part.n} <span className="glance-part-label">· {pos.part.label}</span>
           </Link>
           <div

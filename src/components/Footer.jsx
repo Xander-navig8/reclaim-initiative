@@ -65,7 +65,7 @@ export default function Footer() {
               style={{
                 margin: 0,
                 color: T.muted,
-                fontSize: 12,
+                fontSize: 13,
                 lineHeight: 1.6,
                 maxWidth: 360,
               }}
@@ -118,7 +118,7 @@ export default function Footer() {
             alignItems: "center",
             gap: 16,
             flexWrap: "wrap",
-            fontSize: 12,
+            fontSize: 13,
             color: T.muted,
           }}
         >
@@ -168,11 +168,11 @@ function FooterCol({ title, links }) {
     <div>
       <div
         style={{
-          fontSize: 12,
-          fontFamily: T.fontMono,
+          fontSize: 13,
+          fontFamily: T.fontSans,
           color: T.gold,
           textTransform: "uppercase",
-          letterSpacing: "0.16em",
+          letterSpacing: "0.08em",
           fontWeight: 700,
           marginBottom: 16,
         }}

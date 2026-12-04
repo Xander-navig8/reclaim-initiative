@@ -163,12 +163,12 @@ function ComparisonLine({ districts, states, partyMeans }) {
     <div style={{ ...card, padding: "12px 16px", display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", fontSize: 13 }}>
       <span style={{ ...mono, color: T.muted }}>{SCORE_NAME}</span>
       {reps.map((h) => (
-        <span key={h.bioguide} style={{ fontFamily: T.fontMono, color: T.text }}>
+        <span key={h.bioguide} style={{ fontFamily: T.fontSans, color: T.text }}>
           {h.name.split(" ").slice(-1)[0]} <strong>{fmtScore(h.score)}</strong>
           {partyMeans?.[h.party] && <span style={{ color: T.muted }}> vs {h.party} mean {fmtScore(partyMeans[h.party].mean)}</span>}
         </span>
       ))}
-      <span style={{ color: T.muted, fontSize: 12 }}>Same code for every member. Means are current-member means.</span>
+      <span style={{ color: T.muted, fontSize: 13 }}>Same code for every member. Means are current-member means.</span>
     </div>
   );
 }
@@ -204,7 +204,7 @@ function DistrictCards({ d, methodology, partyMeans }) {
               Last holder: <Link to={`/scorecard/member/${seat.previous[0].bioguide}`} style={{ color: T.gold }}>{seat.previous[0].name}</Link> ({seat.previous[0].party}), until {seat.previous[0].until} — {SCORE_NAME} {fmtScore(seat.previous[0].score)}.
             </div>
           )}
-          <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>No special-election date is shown; the roster file is dated 2026-11-18.</div>
+          <div style={{ fontSize: 13, color: T.muted, marginTop: 8 }}>No special-election date is shown; the roster file is dated 2026-11-18.</div>
         </div>
       ) : (
         (seat.holders || []).map((h) => (
@@ -220,7 +220,7 @@ function DistrictCards({ d, methodology, partyMeans }) {
       )}
       {!seat.vacant && seat.previous?.length > 0 && (
         <div>
-          <button type="button" onClick={() => setShowPrev((v) => !v)} style={{ background: "none", border: "none", color: T.gold, fontSize: 12, padding: 0, cursor: "pointer", textDecoration: "underline" }}>
+          <button type="button" onClick={() => setShowPrev((v) => !v)} style={{ background: "none", border: "none", color: T.gold, fontSize: 13, padding: 0, cursor: "pointer", textDecoration: "underline" }}>
             {showPrev ? "Hide" : "Who held this seat before?"}
           </button>
           {showPrev && (
@@ -267,7 +267,7 @@ function SenateCards({ s, methodology, partyMeans }) {
       </div>
       {seat.senate_previous?.length > 0 && (
         <div style={{ marginTop: 10 }}>
-          <button type="button" onClick={() => setShowPrev((v) => !v)} style={{ background: "none", border: "none", color: T.gold, fontSize: 12, padding: 0, cursor: "pointer", textDecoration: "underline" }}>
+          <button type="button" onClick={() => setShowPrev((v) => !v)} style={{ background: "none", border: "none", color: T.gold, fontSize: 13, padding: 0, cursor: "pointer", textDecoration: "underline" }}>
             {showPrev ? "Hide" : "Who held this seat before?"}
           </button>
           {showPrev && (

@@ -17,9 +17,10 @@ export default function PageBreadcrumb({ label }) {
         gap: 10,
         alignItems: "center",
         flexWrap: "wrap",
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.16em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
+        fontWeight: 600,
         textTransform: "uppercase",
         color: T.muted,
       }}

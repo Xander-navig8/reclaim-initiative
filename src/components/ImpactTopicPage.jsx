@@ -25,10 +25,10 @@ export function StatTile({ value, label, estimate = false, source, tone = "gold"
     >
       <div style={{ fontFamily: T.fontMono, fontSize: 22, fontWeight: 900, color: tone === "muted" ? T.text : T.gold, letterSpacing: "-0.02em", lineHeight: 1.15, overflowWrap: "anywhere" }}>
         {value}
-        {estimate && <span style={{ fontSize: 12, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
+        {estimate && <span style={{ fontSize: 13, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
       </div>
       <div style={{ fontSize: 13, color: T.textDim, marginTop: 6, lineHeight: 1.45 }}>{label}</div>
-      {source && <div style={{ fontSize: 12, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.45 }}>Source: {source}</div>}
+      {source && <div style={{ fontSize: 13, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.45 }}>Source: {source}</div>}
     </div>
   );
 }
@@ -57,11 +57,11 @@ export default function ImpactTopicPage({
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               color: T.gold,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -75,7 +75,7 @@ export default function ImpactTopicPage({
               fontWeight: 900,
               color: T.text,
               lineHeight: 1.1,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.01em",
             }}
           >
             {title}
@@ -128,11 +128,11 @@ export default function ImpactTopicPage({
           >
             <div
               style={{
-                fontFamily: T.fontMono,
+                fontFamily: T.fontSans,
                 color: T.gold,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: 700,
-                letterSpacing: "0.18em",
+                letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 marginBottom: 6,
               }}
@@ -172,7 +172,7 @@ export default function ImpactTopicPage({
                 padding: "28px clamp(14px, 3vw, 28px) 32px",
               }}
             >
-              <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 6 }}>
+              <div style={{ fontFamily: T.fontSans, color: T.gold, fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
                 {levers.eyebrow}
               </div>
               <h2 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800, lineHeight: 1.3 }}>{levers.title}</h2>
@@ -204,11 +204,11 @@ export default function ImpactTopicPage({
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <div
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               color: T.gold,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
-              letterSpacing: "0.2em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -265,10 +265,11 @@ export default function ImpactTopicPage({
               >
                 <div
                   style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     color: T.muted,
-                    letterSpacing: "0.12em",
+                    letterSpacing: "0.08em",
+                    fontWeight: 600,
                     textTransform: "uppercase",
                     paddingBottom: 6,
                     alignSelf: "start",

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { T } from "../styles/theme.js";
+import { T, textTone } from "../styles/theme.js";
 import {
   FAVORABILITY_SUMMARY,
   FAVORABILITY_SELF_ESTIMATE_LABEL,
@@ -89,8 +89,8 @@ function Hero() {
             padding: "8px 14px",
             border: `1px solid ${T.borderStrong}`,
             borderRadius: 999,
-            fontSize: 12,
-            letterSpacing: "0.16em",
+            fontSize: 13,
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: T.gold,
             fontWeight: 700,
@@ -115,8 +115,8 @@ function Hero() {
             margin: 0,
             fontSize: "clamp(36px, 5.5vw, 72px)",
             fontWeight: 900,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.0,
+            letterSpacing: "-0.01em",
+            lineHeight: 1.05,
             color: T.text,
           }}
         >
@@ -128,7 +128,7 @@ function Hero() {
         <p
           style={{
             margin: "24px auto 0",
-            maxWidth: 820,
+            maxWidth: 720,
             color: T.textDim,
             fontSize: 17,
             lineHeight: 1.55,
@@ -227,7 +227,7 @@ function HeadlineStats() {
                 style={{
                   fontSize: "clamp(28px, 3vw, 40px)",
                   fontWeight: 900,
-                  color: s.c,
+                  color: textTone(s.c),
                   letterSpacing: "-0.03em",
                   fontFamily: T.fontMono,
                   lineHeight: 1,
@@ -247,7 +247,7 @@ function HeadlineStats() {
               >
                 {s.l}
               </div>
-              <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.5 }}>
                 {s.s}
               </div>
             </div>
@@ -350,11 +350,11 @@ function TierDistribution() {
               >
                 <div
                   style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     fontWeight: 800,
-                    color: t.color,
-                    letterSpacing: "0.12em",
+                    color: textTone(t.color),
+                    letterSpacing: "0.08em",
                     textTransform: "uppercase",
                     marginBottom: 12,
                   }}
@@ -367,7 +367,7 @@ function TierDistribution() {
                       fontFamily: T.fontMono,
                       fontSize: 38,
                       fontWeight: 900,
-                      color: t.color,
+                      color: textTone(t.color),
                       letterSpacing: "-0.03em",
                       lineHeight: 1,
                     }}
@@ -376,7 +376,7 @@ function TierDistribution() {
                   </div>
                   <div
                     style={{
-                      fontFamily: T.fontMono,
+                      fontFamily: T.fontSans,
                       fontSize: 13,
                       color: T.muted,
                     }}
@@ -404,7 +404,7 @@ function TierDistribution() {
                 </div>
                 <div
                   style={{
-                    fontSize: 12,
+                    fontSize: 13,
                     color: T.textDim,
                     lineHeight: 1.55,
                     marginBottom: 12,
@@ -425,9 +425,9 @@ function TierDistribution() {
                     gap: 6,
                     width: "100%",
                     justifyContent: "center",
-                    color: t.color,
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    color: textTone(t.color),
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     fontWeight: 700,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
@@ -477,7 +477,7 @@ function TierDistribution() {
                           borderRadius: 4,
                           textDecoration: "none",
                           color: T.text,
-                          fontSize: 12,
+                          fontSize: 13,
                           lineHeight: 1.4,
                           transition: "background 0.12s",
                         }}
@@ -494,7 +494,7 @@ function TierDistribution() {
                               fontFamily: T.fontMono,
                               fontWeight: 700,
                               color: T.muted,
-                              fontSize: 12,
+                              fontSize: 13,
                               marginRight: 6,
                             }}
                           >
@@ -506,8 +506,8 @@ function TierDistribution() {
                           style={{
                             fontFamily: T.fontMono,
                             fontWeight: 800,
-                            fontSize: 12,
-                            color: t.color,
+                            fontSize: 13,
+                            color: textTone(t.color),
                             marginLeft: 8,
                             flexShrink: 0,
                           }}
@@ -573,18 +573,18 @@ function PartAverages() {
                 key={i}
                 style={{
                   padding: "14px 18px",
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   fontWeight: 800,
                   color:
                     h === "GOP"
-                      ? T.red
+                      ? T.redText
                       : h === "DEM"
-                      ? T.blue
+                      ? T.blueText
                       : h === "IND"
                       ? T.yellow
                       : T.muted,
-                  letterSpacing: "0.12em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   display: "flex",
                   alignItems: "center",
@@ -659,7 +659,7 @@ function PartAverages() {
         @media (max-width: 720px) {
           .part-row {
             grid-template-columns: 0.5fr 1.6fr 0.8fr 0.8fr 0.8fr 0.8fr !important;
-            font-size: 12px;
+            font-size: 13px;
           }
         }
       `}</style>
@@ -674,7 +674,7 @@ function PartCell({ value, color, bold }) {
         ...partCell,
         justifyContent: "flex-end",
         fontFamily: T.fontMono,
-        color,
+        color: textTone(color),
         fontWeight: bold ? 900 : 700,
       }}
     >
@@ -763,11 +763,11 @@ function StrategicSequencing() {
               >
                 <div
                   style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     fontWeight: 800,
-                    color: b.color,
-                    letterSpacing: "0.16em",
+                    color: textTone(b.color),
+                    letterSpacing: "0.08em",
                     textTransform: "uppercase",
                     marginBottom: 8,
                   }}
@@ -776,7 +776,7 @@ function StrategicSequencing() {
                 </div>
                 <div
                   style={{
-                    fontSize: 12,
+                    fontSize: 13,
                     color: T.muted,
                     lineHeight: 1.5,
                     marginBottom: 12,
@@ -864,18 +864,18 @@ function RankedTabs() {
                 style={{
                   ...partCell,
                   padding: "12px 16px",
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   fontWeight: 800,
                   color:
                     h === "GOP"
-                      ? T.red
+                      ? T.redText
                       : h === "DEM"
-                      ? T.blue
+                      ? T.blueText
                       : h === "IND"
                       ? T.yellow
                       : T.muted,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   textAlign: i > 2 && i < 7 ? "right" : "left",
                   justifyContent: i > 2 && i < 7 ? "flex-end" : "flex-start",
@@ -948,10 +948,10 @@ function RankedTabs() {
                 style={{
                   ...partCell,
                   padding: "14px 16px",
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   fontWeight: 800,
-                  color: TIER_COLORS[r.tier],
+                  color: textTone(TIER_COLORS[r.tier]),
                   letterSpacing: "0.06em",
                   textTransform: "uppercase",
                 }}
@@ -967,7 +967,7 @@ function RankedTabs() {
         @media (max-width: 880px) {
           .rank-row {
             grid-template-columns: 0.4fr 0.6fr 1.6fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr !important;
-            font-size: 12px;
+            font-size: 13px;
           }
         }
       `}</style>
@@ -985,9 +985,9 @@ function ScoreCell({ value, color, bold }) {
         ...partCell,
         padding: "14px 16px",
         fontFamily: T.fontMono,
-        color: pending ? T.muted : color,
+        color: pending ? T.muted : textTone(color),
         fontWeight: bold ? 900 : 700,
-        fontSize: pending ? 12 : undefined,
+        fontSize: pending ? 13 : undefined,
         letterSpacing: pending ? "0.06em" : undefined,
         textTransform: pending ? "uppercase" : undefined,
         textAlign: "right",
@@ -1010,8 +1010,8 @@ function Tab({ active, onClick, children }) {
         color: active ? T.bg : T.textDim,
         border: `1px solid ${active ? T.gold : T.borderStrong}`,
         borderRadius: 4,
-        fontFamily: T.fontMono,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         fontWeight: 800,
         letterSpacing: "0.06em",
         textTransform: "uppercase",
@@ -1083,7 +1083,7 @@ function PartisanGapsSection() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontSize: 13,
                     color: T.muted,
                     fontWeight: 700,
                   }}
@@ -1142,15 +1142,15 @@ function PartisanGapsSection() {
                     justifyContent: "flex-end",
                   }}
                 >
-                  <span style={{ color: T.red }}>R {g.gop}%</span>
-                  <span style={{ color: T.blue }}>D {g.dem}%</span>
+                  <span style={{ color: T.redText }}>R {g.gop}%</span>
+                  <span style={{ color: T.blueText }}>D {g.dem}%</span>
                 </div>
                 <div
                   style={{
                     fontFamily: T.fontMono,
                     fontSize: 14,
                     fontWeight: 900,
-                    color: leanColor,
+                    color: textTone(leanColor),
                     textAlign: "right",
                   }}
                 >
@@ -1249,7 +1249,7 @@ function StakeholderMap() {
                 <span
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: 800,
                     background: active ? "rgba(0,0,0,0.2)" : T.bg2,
                     padding: "2px 8px",
@@ -1287,7 +1287,7 @@ function StakeholderMap() {
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
             : [
@@ -1296,11 +1296,11 @@ function StakeholderMap() {
                 { v: "< 2%", l: "Share of Population", s: "A tiny fraction of Americans who profit from the system staying broken" },
               ].map((stat, i) => (
                 <div key={i} style={{ background: T.surface, padding: "24px 20px" }}>
-                  <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.crimson, letterSpacing: "-0.02em" }}>
+                  <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.crimsonHi, letterSpacing: "-0.02em" }}>
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
           }
@@ -1346,9 +1346,9 @@ function StakeholderMap() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: 800,
-                      color: T.crimson,
+                      color: T.crimsonHi,
                       background: "rgba(230,57,70,0.08)",
                       border: `1px solid rgba(230,57,70,0.2)`,
                       borderRadius: 999,
@@ -1381,7 +1381,7 @@ function StakeholderMap() {
                     to={chapterPath(ch)}
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 12,
+                      fontSize: 13,
                       fontWeight: 700,
                       color: T.gold,
                       letterSpacing: "0.1em",
@@ -1546,18 +1546,18 @@ function FullMatrix() {
                 style={{
                   ...partCell,
                   padding: "12px 14px",
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   fontWeight: 800,
                   color:
                     h === "GOP"
-                      ? T.red
+                      ? T.redText
                       : h === "DEM"
-                      ? T.blue
+                      ? T.blueText
                       : h === "IND"
                       ? T.yellow
                       : T.muted,
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   textAlign: i > 2 && i < 7 ? "right" : "left",
                   justifyContent: i > 2 && i < 7 ? "flex-end" : "flex-start",
@@ -1587,7 +1587,7 @@ function FullMatrix() {
         <div
           style={{
             marginTop: 14,
-            fontSize: 12,
+            fontSize: 13,
             color: T.muted,
             fontStyle: "italic",
           }}
@@ -1610,7 +1610,7 @@ function FullMatrix() {
         @media (max-width: 880px) {
           .matrix-row {
             grid-template-columns: 0.4fr 1.8fr 0.6fr 0.7fr 0.7fr 0.7fr 0.7fr 0.7fr !important;
-            font-size: 12px;
+            font-size: 13px;
           }
         }
       `}</style>
@@ -1624,10 +1624,10 @@ function FilterSelect({ label, value, onChange, options }) {
       <span
         style={{
           display: "block",
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           color: T.muted,
-          letterSpacing: "0.16em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 6,
           fontWeight: 700,
@@ -1712,8 +1712,8 @@ function MatrixRow({ row, last }) {
             <span
               style={{
                 marginLeft: 8,
-                fontSize: 12,
-                fontFamily: T.fontMono,
+                fontSize: 13,
+                fontFamily: T.fontSans,
                 fontWeight: 700,
                 color: T.gold,
                 letterSpacing: "0.08em",
@@ -1727,9 +1727,9 @@ function MatrixRow({ row, last }) {
           style={{
             ...partCell,
             padding: "14px 14px",
-            fontFamily: T.fontMono,
+            fontFamily: T.fontSans,
             color: T.muted,
-            fontSize: 12,
+            fontSize: 13,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -1744,10 +1744,10 @@ function MatrixRow({ row, last }) {
           style={{
             ...partCell,
             padding: "14px 14px",
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             fontWeight: 800,
-            color: tierColor,
+            color: textTone(tierColor),
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -1810,10 +1810,10 @@ function MatrixRow({ row, last }) {
             >
               <div
                 style={{
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   color: T.gold,
-                  letterSpacing: "0.16em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   fontWeight: 800,
                   marginBottom: 6,
@@ -1832,8 +1832,8 @@ function MatrixRow({ row, last }) {
             <Link
               to={chapterPath(row.ch)}
               style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
+                fontFamily: T.fontSans,
+                fontSize: 13,
                 color: T.gold,
                 fontWeight: 800,
                 letterSpacing: "0.08em",
@@ -1871,11 +1871,11 @@ function CPCell({ color, label, body }) {
     >
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           fontWeight: 800,
-          color,
-          letterSpacing: "0.16em",
+          color: textTone(color),
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 8,
         }}
@@ -1901,11 +1901,11 @@ function Footer() {
       <div style={{ maxWidth: 980, margin: "0 auto", textAlign: "center" }}>
         <div
           style={{
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             fontWeight: 700,
             color: T.gold,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             marginBottom: 14,
           }}
@@ -1918,7 +1918,7 @@ function Footer() {
             color: T.textDim,
             fontSize: 14,
             lineHeight: 1.7,
-            maxWidth: 760,
+            maxWidth: 720,
           }}
         >
           Estimates based on Gallup, Pew, Marist, KFF, BSG/FWD.us, Bisconti,
@@ -1991,8 +1991,8 @@ function SelfEstimateLabel({ style }) {
         borderRadius: 999,
         color: T.gold,
         background: "rgba(212,175,55,0.08)",
-        fontFamily: T.fontMono,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         fontWeight: 700,
         letterSpacing: "0.06em",
         textTransform: "uppercase",
@@ -2010,11 +2010,11 @@ function SectionHead({ eyebrow, title, intro }) {
       <SelfEstimateLabel style={{ marginBottom: 14 }} />
       <div
         style={{
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
           color: T.gold,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: 700,
-          letterSpacing: "0.2em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 14,
         }}
@@ -2026,7 +2026,7 @@ function SectionHead({ eyebrow, title, intro }) {
           margin: 0,
           fontSize: "clamp(28px, 4vw, 44px)",
           fontWeight: 900,
-          letterSpacing: "-0.025em",
+          letterSpacing: "-0.01em",
           lineHeight: 1.08,
           color: T.text,
         }}
@@ -2040,7 +2040,7 @@ function SectionHead({ eyebrow, title, intro }) {
             color: T.textDim,
             fontSize: 16,
             lineHeight: 1.6,
-            maxWidth: 760,
+            maxWidth: 720,
           }}
         >
           {intro}

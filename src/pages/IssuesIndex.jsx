@@ -30,10 +30,10 @@ export default function IssuesIndex() {
       <PageBreadcrumb label="Issues A–Z" />
       <div style={{ ...WRAP, paddingTop: 28, paddingBottom: 80 }}>
         <Eyebrow style={{ marginBottom: 12 }}>Issue search</Eyebrow>
-        <h1 className="section-title serif" style={{ margin: "0 0 14px" }}>
+        <h1 className="section-title display" style={{ margin: "0 0 14px" }}>
           Issues A–Z
         </h1>
-        <p style={{ margin: "0 0 22px", color: T.textDim, fontSize: 16, lineHeight: 1.6, maxWidth: 760 }}>
+        <p style={{ margin: "0 0 22px", color: T.textDim, fontSize: 16, lineHeight: 1.6, maxWidth: 720 }}>
           {counts
             ? <>{counts.total} issues, grouped by category. {counts.complete} have a sourced Reclaim position; {counts.partial} are marked <GapTag /> because Reclaim has no position yet or only an indirect one. Every issue shows the Republican and Democratic approach alongside Reclaim's, with sources.</>
             : "Every issue, grouped by category, with the Republican and Democratic approach alongside Reclaim's."}
@@ -67,7 +67,7 @@ export default function IssuesIndex() {
                     fontWeight: 700,
                   }}
                 >
-                  {g.category} <span style={{ color: T.muted, marginLeft: 6, fontFamily: T.fontMono, fontSize: 12 }}>{g.items.length}</span>
+                  {g.category} <span style={{ color: T.muted, marginLeft: 6, fontFamily: T.fontMono, fontSize: 13 }}>{g.items.length}</span>
                 </a>
               ))}
               <a href="#reclaim-gaps" className="is-focusable" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, padding: "6px 14px", borderRadius: 999, border: `1px dashed ${T.borderStrong}`, color: T.textDim, fontSize: 13, fontWeight: 700 }}>
@@ -77,9 +77,9 @@ export default function IssuesIndex() {
 
             {groups.map((g) => (
               <section key={g.category} id={`cat-${slug(g.category)}`} aria-labelledby={`cat-${slug(g.category)}-h`} style={{ marginTop: 40, scrollMarginTop: 110 }}>
-                <h2 id={`cat-${slug(g.category)}-h`} style={{ margin: "0 0 14px", fontSize: 24, fontWeight: 900, letterSpacing: "-0.02em", display: "flex", alignItems: "baseline", gap: 12 }}>
+                <h2 id={`cat-${slug(g.category)}-h`} style={{ margin: "0 0 14px", fontSize: 24, fontWeight: 900, letterSpacing: "-0.01em", display: "flex", alignItems: "baseline", gap: 12 }}>
                   {g.category}
-                  <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>{g.items.length}</span>
+                  <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted, fontWeight: 700 }}>{g.items.length}</span>
                 </h2>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0, borderTop: `1px solid ${T.border}` }}>
                   {g.items.map((it) => (
@@ -97,7 +97,7 @@ export default function IssuesIndex() {
                         </span>
                         <span style={{ display: "inline-flex", gap: 6, alignItems: "center", flexShrink: 1, flexWrap: "wrap", justifyContent: "flex-end", minWidth: 0 }}>
                           {it.status === "partial" && <GapTag />}
-                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
+                          <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>
                             Ch {it.chapters.map((c) => c.ch).join(", ")}
                           </span>
                           <span aria-hidden style={{ color: T.muted }}>→</span>
@@ -111,10 +111,10 @@ export default function IssuesIndex() {
 
             <section id="reclaim-gaps" aria-labelledby="reclaim-gaps-h" style={{ marginTop: 56, scrollMarginTop: 110, border: `1px dashed ${T.borderStrong}`, borderRadius: 10, padding: "clamp(18px, 3vw, 28px)" }}>
               <Eyebrow style={{ marginBottom: 10 }}>Candid gaps</Eyebrow>
-              <h2 id="reclaim-gaps-h" style={{ margin: "0 0 10px", fontSize: 26, fontWeight: 900, letterSpacing: "-0.02em" }}>
+              <h2 id="reclaim-gaps-h" style={{ margin: "0 0 10px", fontSize: 26, fontWeight: 900, letterSpacing: "-0.01em" }}>
                 Where Reclaim has no position yet
               </h2>
-              <p style={{ margin: "0 0 18px", color: T.textDim, fontSize: 15, lineHeight: 1.6, maxWidth: 760 }}>
+              <p style={{ margin: "0 0 18px", color: T.textDim, fontSize: 15, lineHeight: 1.6, maxWidth: 720 }}>
                 {store.data.reclaimGaps.length} issues where the platform has no position ({counts.reclaimNoPosition}) or only an indirect one ({counts.reclaimPartial}).
                 They stay in search and still show both parties' positions in full. Listed so the gap is visible, not hidden.
               </p>
@@ -132,7 +132,7 @@ export default function IssuesIndex() {
                       <ChapterRefs text={g.gap} />
                     </p>
                     {g.chapters && g.chapters.length > 0 && (
-                      <p style={{ margin: "8px 0 0", fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
+                      <p style={{ margin: "8px 0 0", fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>
                         Nearest chapters:{" "}
                         {g.chapters.map((ch, i) => {
                           const href = chapterHref(ch);
@@ -156,7 +156,7 @@ export default function IssuesIndex() {
 
             <footer style={{ marginTop: 48, borderTop: `1px solid ${T.border}`, paddingTop: 18, fontSize: 13, lineHeight: 1.65, color: T.muted }}>
               <p style={{ margin: 0 }}>{store.data.disclaimer}</p>
-              <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 12 }}>
+              <p style={{ margin: "8px 0 0", fontFamily: T.fontSans, fontSize: 13 }}>
                 Numbering: {store.data.numbering}. Data generated {formatDate(store.data.generated)}.
               </p>
             </footer>

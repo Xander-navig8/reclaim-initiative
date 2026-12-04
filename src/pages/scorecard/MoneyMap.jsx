@@ -398,10 +398,10 @@ export default function MoneyMap() {
         <header style={{ display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ flex: "1 1 480px" }}>
             <div style={{ ...mono, color: T.gold, fontWeight: 800, letterSpacing: "0.22em" }}>— Money Map</div>
-            <h1 className="section-title serif" style={{ margin: "10px 0 0" }}>
+            <h1 className="section-title display" style={{ margin: "10px 0 0" }}>
               Who funds whom, from FEC filings.
             </h1>
-            <p style={{ margin: "14px 0 0", fontSize: 15, lineHeight: 1.6, color: T.textDim, maxWidth: 760 }}>
+            <p style={{ margin: "14px 0 0", fontSize: 15, lineHeight: 1.6, color: T.textDim, maxWidth: 720 }}>
               Where money starts, the PACs and conduits it moves through, and the members it reaches. Every link opens its FEC record. Member circles are sized by their {SCORE_NAME}; donor and PAC circles by dollars. Spending <em>against</em> a candidate is drawn as a dotted red line and never counted.
             </p>
           </div>
@@ -443,12 +443,12 @@ export default function MoneyMap() {
                           <button type="button" onClick={() => pickSearch(r)} style={{ width: "100%", textAlign: "left", background: "none", border: "none", color: T.text, padding: "8px 10px", fontSize: 13, cursor: "pointer", display: "flex", gap: 8, alignItems: "center" }}>
                             <span style={{ width: 8, height: 8, borderRadius: "50%", background: LEAN_COLOR[r.node.column === 2 ? (r.node.party === "R" ? "red" : r.node.party === "D" ? "blue" : "yellow") : "grey"], flexShrink: 0 }} />
                             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{r.node.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
+                            <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{r.node.type}{r.node.fecId ? ` · ${r.node.fecId}` : ""}</span>
                           </button>
                         ) : (
                           <Link to={`/scorecard/member/${r.member.bioguide}`} style={{ display: "flex", gap: 8, padding: "8px 10px", fontSize: 13, color: T.textDim }}>
                             <span style={{ flex: 1 }}>{r.member.name}</span>
-                            <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>no mapped money links · profile →</span>
+                            <span style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted }}>no mapped money links · profile →</span>
                           </Link>
                         )}
                       </li>
@@ -567,7 +567,7 @@ function ChipBtn({ active, onClick, label }) {
         border: `1px solid ${active ? T.gold : T.borderStrong}`,
         background: active ? "rgba(244,196,48,0.12)" : "transparent",
         color: active ? T.gold : T.textDim,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: 700,
         cursor: "pointer",
       }}
@@ -597,14 +597,14 @@ function Legend({ meta }) {
         {items.map(([k, label]) => {
           const st = KIND_STYLE[k];
           return (
-            <div key={k} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 12, color: T.textDim }}>
+            <div key={k} style={{ display: "flex", gap: 10, alignItems: "center", fontSize: 13, color: T.textDim }}>
               <svg width="44" height="10" aria-hidden><line x1="2" y1="5" x2="42" y2="5" stroke={st.stroke} strokeWidth="2.5" strokeDasharray={st.dash || undefined} opacity={Math.min(1, st.opacity + 0.3)} /></svg>
               {label}
             </div>
           );
         })}
       </div>
-      <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12, fontSize: 12, color: T.textDim }}>
+      <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 12, fontSize: 13, color: T.textDim }}>
         <span><Dot c={T.red} /> R member / mostly-R donor</span>
         <span><Dot c={T.blue} /> D member / mostly-D donor</span>
         <span><Dot c="#A78BFA" /> mixed giving</span>
@@ -612,7 +612,7 @@ function Legend({ meta }) {
         <span><Dot c={T.muted} /> no mapped flows</span>
         <span>Thickness = log(dollars). Member size = {SCORE_NAME}; donor/PAC size = dollars (or derived score via the switch).</span>
       </div>
-      <ul style={{ margin: "12px 0 0", paddingLeft: 18, fontSize: 12, color: T.muted, lineHeight: 1.6 }}>
+      <ul style={{ margin: "12px 0 0", paddingLeft: 18, fontSize: 13, color: T.muted, lineHeight: 1.6 }}>
         <li>Data date: {meta?.data_as_of || "see methodology"}.</li>
         <li>FEC itemized flows for the committees studied; small-dollar money not included; totals are floors.</li>
         <li>2026 cycle partial.</li>

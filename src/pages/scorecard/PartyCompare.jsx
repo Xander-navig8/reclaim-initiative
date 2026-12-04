@@ -29,7 +29,7 @@ export default function PartyCompare({ data, scope = "current", scenarios, compa
     <div style={{ ...card, padding: compact ? 16 : 22 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "baseline" }}>
         <div style={{ ...mono, color: T.gold, fontWeight: 800 }}>Republicans vs. Democrats · {scopeLabel}</div>
-        <div style={{ fontSize: 12, color: T.muted }}>Independents and one Libertarian are shown as counts only.</div>
+        <div style={{ fontSize: 13, color: T.muted }}>Independents and one Libertarian are shown as counts only.</div>
       </div>
 
       <div style={{ display: "grid", gap: 18, marginTop: 16 }}>
@@ -40,7 +40,7 @@ export default function PartyCompare({ data, scope = "current", scenarios, compa
         })}
       </div>
 
-      <p style={{ margin: "16px 0 0", fontSize: 12, color: T.muted, lineHeight: 1.55 }}>
+      <p style={{ margin: "16px 0 0", fontSize: 13, color: T.muted, lineHeight: 1.55 }}>
         Same code for every member. Means include zeros. Ties at the top-N cut-off can move a count by one.
       </p>
     </div>
@@ -59,7 +59,7 @@ function ScenarioRow({ label, s, compact }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8 }}>
           {["top20", "top50", "top100"].map((k) => (
             <div key={k} style={{ background: T.bg, border: `1px solid ${T.border}`, borderRadius: 6, padding: "10px 10px" }}>
-              <div style={{ ...mono, color: T.muted, fontSize: 12 }}>{k.replace("top", "Top ")}</div>
+              <div style={{ ...mono, color: T.muted, fontSize: 13 }}>{k.replace("top", "Top ")}</div>
               <div style={{ fontFamily: T.fontMono, fontSize: 14, fontWeight: 800, marginTop: 4, display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ color: textTone(T.red) }}>R {s[k]?.R ?? 0}</span>
                 <span style={{ color: textTone(T.blue) }}>D {s[k]?.D ?? 0}</span>
@@ -67,7 +67,7 @@ function ScenarioRow({ label, s, compact }) {
               </div>
             </div>
           ))}
-          <div style={{ gridColumn: "1 / -1", fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
+          <div style={{ gridColumn: "1 / -1", fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
             n: R {R.n ?? "—"} · D {D.n ?? "—"}{I ? ` · I ${I.n} (mean ${fmt2(I.mean)})` : ""}
           </div>
         </div>
@@ -97,11 +97,11 @@ function BarGroups({ R, D }) {
         const y0 = gi * groupH + 6;
         return (
           <g key={g.label}>
-            <text x={0} y={y0 + barH + 2} fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em">{g.label.toUpperCase()}</text>
+            <text x={0} y={y0 + barH + 2} fill={T.muted} fontFamily={T.fontSans} fontSize={13} letterSpacing="0.06em">{g.label.toUpperCase()}</text>
             <rect x={padL} y={y0} width={scale(g.r)} height={barH} rx={2} fill={T.red} opacity={0.9} />
-            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={12} fontWeight={700}>R {fmt2(g.r)}</text>
+            <text x={padL + scale(g.r) + 6} y={y0 + barH - 3} fill={T.text} fontFamily={T.fontMono} fontSize={13} fontWeight={700}>R {fmt2(g.r)}</text>
             <rect x={padL} y={y0 + barH + gap} width={scale(g.d)} height={barH} rx={2} fill={T.blue} opacity={0.9} />
-            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={12} fontWeight={700}>D {fmt2(g.d)}</text>
+            <text x={padL + scale(g.d) + 6} y={y0 + barH * 2 + gap - 3} fill={T.text} fontFamily={T.fontMono} fontSize={13} fontWeight={700}>D {fmt2(g.d)}</text>
           </g>
         );
       })}

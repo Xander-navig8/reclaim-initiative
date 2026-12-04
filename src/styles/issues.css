@@ -95,11 +95,11 @@
   width: 33.333%;
 }
 .is-compare-table th[scope="row"] {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8b96ab;
+  color: var(--fg-muted);
   font-weight: 700;
   padding: 18px 0 6px;
 }

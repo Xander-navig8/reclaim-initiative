@@ -75,7 +75,7 @@ export function PartyChips({ metricKey, size = "sm" }) {
   if (PARTY_NUMERIC_SHOWN) return null;
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 10 }}>
-      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em", textTransform: "uppercase", marginRight: 4 }}>Parties</span>
+      <span style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginRight: 4 }}>Parties</span>
       {PARTY_PLATFORMS.map((p) => {
         const pl = platformOf(p);
         return <DirectionChip key={p} party={pl.label.replace(".", "")} partyColor={pl.color} grade={gradeFor(metricKey, p)} long={size === "lg"} />;

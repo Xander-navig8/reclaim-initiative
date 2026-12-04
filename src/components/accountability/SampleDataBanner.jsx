@@ -16,8 +16,8 @@ export default function SampleDataBanner() {
         background: "rgba(244,196,48,0.08)",
         border: `1px solid ${T.yellowDim}`,
         borderRadius: 6,
-        fontFamily: T.fontMono,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         letterSpacing: "0.08em",
         color: T.yellow,
       }}

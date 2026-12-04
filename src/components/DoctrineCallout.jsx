@@ -24,7 +24,7 @@ export default function DoctrineCallout() {
       <div className="doctrine-wrap">
         <div className="eyebrow doctrine-eyebrow">— The Binding Standard · Chapter 12</div>
 
-        <h2 className="doctrine-title serif">
+        <h2 className="doctrine-title display">
           Every law must advance at least one of five pillars &mdash; without
           regressing the others.
         </h2>

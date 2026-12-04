@@ -4,12 +4,12 @@
 const C = {
   ink900: "#0B1220", ink800: "#0F1830", ink700: "#131C2E", ink600: "#1A2540",
   paper: "#F6F1E7", paper2: "#EDE6D6", white: "#FFFFFF",
-  text: "#F5F1E8", textDim: "#C8CEDB", muted: "#8B96AB",
+  text: "#F5F1E8", textDim: "#DBE0EA", muted: "#AAB4C8",
   gold: "#F4C430", goldHi: "#FFD84D", goldInk: "#7A5C00",
-  red: "#E63946", redText: "#F25762", redInk: "#B3202C",
+  red: "#E63946", redText: "#F7646E", redInk: "#B3202C",
   blue: "#3B82F6", blueText: "#5A9BFB", blueInk: "#1F4FB5",
   tier1: "#F4C430", tier2: "#C79B22", tier3: "#8A6D1E", tier4: "#52451F", tierGreen: "#4FC18B",
-  pillarSlate: "#9FB0CC", paperDim: "#2A3448", paperMuted: "#5B6577",
+  pillarSlate: "#9FB0CC", paperDim: "#2A3448", paperMuted: "#4E596B",
   // Chart series / party chip colours (src/data/analysis.js PLATFORMS, theme.js).
   cbo: "#8B96AB", gop: "#E63946", dem: "#3B82F6", lib: "#A88BC9", soc: "#E07A5F", rcl: "#F4C430", goldDim: "#7A6526",
 };

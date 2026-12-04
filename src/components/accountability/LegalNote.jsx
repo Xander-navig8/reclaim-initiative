@@ -45,7 +45,7 @@ export default function LegalNote({ compact = false }) {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <div style={{ ...mono, color: T.muted, fontWeight: 800, marginBottom: 10 }}>Legal note</div>
-        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.65, color: T.textDim, maxWidth: 900 }}>
+        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.65, color: T.textDim, maxWidth: 720 }}>
           {LEGAL_NOTE}{" "}
           {external ? (
             <a href={href} style={linkStyle}>Report a correction</a>
@@ -56,7 +56,7 @@ export default function LegalNote({ compact = false }) {
           )}
           <span style={{ color: T.muted }}> (subject: "Scorecard correction")</span>.
         </p>
-        <div style={{ marginTop: 10, display: "flex", gap: 18, flexWrap: "wrap", fontSize: 12, color: T.muted, fontFamily: T.fontMono, letterSpacing: "0.06em" }}>
+        <div style={{ marginTop: 10, display: "flex", gap: 18, flexWrap: "wrap", fontSize: 13, color: T.muted, fontFamily: T.fontSans, letterSpacing: "0.06em" }}>
           <span>
             Corrections contact:{" "}
             {external ? (

@@ -34,10 +34,10 @@ export default function ShareBanner() {
         <div style={{ flex: 1, minWidth: 260 }}>
           <div
             style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
+              fontFamily: T.fontSans,
+              fontSize: 13,
               color: T.gold,
-              letterSpacing: "0.14em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               fontWeight: 700,
               marginBottom: 6,

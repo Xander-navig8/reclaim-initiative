@@ -69,10 +69,10 @@ export default function IssuePage() {
             <CategoryTag>{issue.category}</CategoryTag>
             {issue.status === "partial" && <GapTag />}
           </div>
-          <h1 className="section-title serif" style={{ margin: 0 }}>
+          <h1 className="section-title display" style={{ margin: 0 }}>
             {issue.title}
           </h1>
-          <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
+          <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>
             <span>Last verified: {verified}</span>
             {issue.topicPage && (
               <Link to={issue.topicPage} className="is-link" style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>
@@ -142,7 +142,7 @@ export default function IssuePage() {
                       <span>
                         Source: <ChapterRefs text={f.source} />
                       </span>
-                      {f.label && <span style={{ fontFamily: T.fontMono, fontSize: 12 }}>{f.label}</span>}
+                      {f.label && <span style={{ fontFamily: T.fontSans, fontSize: 13 }}>{f.label}</span>}
                     </div>
                     {f.note && (
                       <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.55, color: T.muted }}>
@@ -180,7 +180,7 @@ export default function IssuePage() {
                   <span style={{ fontSize: 14, lineHeight: 1.55, color: T.textDim, display: "flex", flexDirection: "column", gap: 4 }}>
                     <span style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                       <SourceChip type={s.type} />
-                      <span style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: T.muted }}>
+                      <span style={{ fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", color: T.muted }}>
                         {ownerLabel(s.owners)}
                       </span>
                     </span>
@@ -211,7 +211,7 @@ export default function IssuePage() {
         {/* 6. Disclaimer footer */}
         <footer style={{ marginTop: 40, borderTop: `1px solid ${T.border}`, paddingTop: 20, fontSize: 13, lineHeight: 1.65, color: T.muted }}>
           <p style={{ margin: 0 }}>{store.data.disclaimer}</p>
-          <p style={{ margin: "8px 0 0", fontFamily: T.fontMono, fontSize: 12 }}>
+          <p style={{ margin: "8px 0 0", fontFamily: T.fontSans, fontSize: 13 }}>
             Numbering: {store.data.numbering}. Data generated {formatDate(store.data.generated)}.
           </p>
         </footer>
@@ -221,7 +221,7 @@ export default function IssuePage() {
           <SearchBox size="large" />
           <div style={{ marginTop: 14, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
             <PopularChips compact />
-            <Btn to="/issues" style={{ fontSize: 12 }}>All issues A–Z</Btn>
+            <Btn to="/issues" style={{ fontSize: 13 }}>All issues A–Z</Btn>
           </div>
         </div>
       </article>
@@ -238,7 +238,7 @@ function ownerLabel(owners) {
 function Section({ id, title, children }) {
   return (
     <section id={id} aria-labelledby={`${id}-h`} style={{ marginBottom: 44 }}>
-      <h2 id={`${id}-h`} style={{ margin: "0 0 16px", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", color: T.text, lineHeight: 1.15 }}>
+      <h2 id={`${id}-h`} style={{ margin: "0 0 16px", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.01em", color: T.text, lineHeight: 1.15 }}>
         {title}
       </h2>
       {children}
@@ -259,7 +259,7 @@ function NotFound({ id, toFill, issue }) {
   return (
     <Shell label="Issues">
       <Eyebrow style={{ marginBottom: 12 }}>{toFill ? "Coming soon" : "Not found"}</Eyebrow>
-      <h1 className="section-title serif" style={{ margin: 0, fontSize: 36 }}>
+      <h1 className="section-title display" style={{ margin: 0, fontSize: 36 }}>
         {toFill ? issue.title : "We don't have a page for that yet."}
       </h1>
       <p style={{ color: T.textDim, margin: "14px 0 24px", fontSize: 16, lineHeight: 1.6 }}>
@@ -277,7 +277,7 @@ function NotFound({ id, toFill, issue }) {
       <SearchBox size="large" />
       <div style={{ marginTop: 16, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <PopularChips compact />
-        <Btn to="/issues" style={{ fontSize: 12 }}>All issues A–Z</Btn>
+        <Btn to="/issues" style={{ fontSize: 13 }}>All issues A–Z</Btn>
       </div>
     </Shell>
   );

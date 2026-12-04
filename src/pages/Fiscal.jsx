@@ -40,11 +40,11 @@ export default function Fiscal() {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               color: T.gold,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -58,7 +58,7 @@ export default function Fiscal() {
               fontWeight: 900,
               color: T.text,
               lineHeight: 1.1,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.01em",
             }}
           >
             How Reclaim Eliminates the Deficit, Pays Down the Debt, and Kills Inflation
@@ -177,11 +177,11 @@ export default function Fiscal() {
         <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <div
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               color: T.gold,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
-              letterSpacing: "0.2em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -238,10 +238,11 @@ export default function Fiscal() {
               >
                 <div
                   style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     color: T.muted,
-                    letterSpacing: "0.12em",
+                    letterSpacing: "0.08em",
+                    fontWeight: 600,
                     textTransform: "uppercase",
                     paddingBottom: 6,
                     alignSelf: "start",

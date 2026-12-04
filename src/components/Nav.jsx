@@ -207,9 +207,9 @@ export default function Nav() {
                 padding: "10px 14px 10px 12px",
                 borderRadius: 4,
                 cursor: "pointer",
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                letterSpacing: "0.14em",
+                fontFamily: T.fontSans,
+                fontSize: 13,
+                letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 fontWeight: 700,
                 transition: "all 0.2s",
@@ -354,9 +354,10 @@ function MenuOverlay({ open, onClose, location, onLinkClick, returnFocusRef }) {
         >
           <div
             style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
+              fontFamily: T.fontSans,
+              fontSize: 13,
+              letterSpacing: "0.08em",
+              fontWeight: 600,
               textTransform: "uppercase",
               color: T.muted,
             }}
@@ -374,9 +375,9 @@ function MenuGroup({ group, location, onLinkClick }) {
     <div>
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          letterSpacing: "0.22em",
+          fontFamily: T.fontSans,
+          fontSize: 13,
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: T.gold,
           fontWeight: 800,

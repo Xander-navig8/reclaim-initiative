@@ -34,8 +34,8 @@ export default function EstimateBadge({ compact = false, inlineNote = false }) {
           color: T.yellow,
           borderRadius: 999,
           padding: compact ? "3px 9px" : "5px 11px",
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
           fontWeight: 700,
@@ -61,7 +61,7 @@ export default function EstimateBadge({ compact = false, inlineNote = false }) {
             borderRadius: 6,
             color: T.text,
             fontFamily: T.fontSans,
-            fontSize: 12,
+            fontSize: 13,
             lineHeight: 1.5,
             letterSpacing: 0,
             textTransform: "none",
@@ -78,7 +78,7 @@ export default function EstimateBadge({ compact = false, inlineNote = false }) {
         </span>
       </button>
       {inlineNote && (
-        <span style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>{AUDIT_NOTE}</span>
+        <span style={{ fontSize: 13, color: T.muted, lineHeight: 1.5 }}>{AUDIT_NOTE}</span>
       )}
     </span>
   );

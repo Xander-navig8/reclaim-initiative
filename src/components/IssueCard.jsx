@@ -55,7 +55,7 @@ export default function IssueCard({ issue, matched }) {
 
       {primary && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", fontSize: 13, color: T.muted }}>
-          <span style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 800 }}>
+          <span style={{ fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 800 }}>
             Chapters
           </span>
           <ChapterChip ch={primary.ch} title={primary.title} />
@@ -77,13 +77,13 @@ export default function IssueCard({ issue, matched }) {
       )}
 
       {matched && matched.length > 0 && (
-        <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
+        <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>
           matched: {matched.join(" · ")}
         </div>
       )}
 
       <div>
-        <Btn to={`/issues/${issue.id}`} style={{ fontSize: 12 }}>
+        <Btn to={`/issues/${issue.id}`} style={{ fontSize: 13 }}>
           Compare with Republican &amp; Democratic →
         </Btn>
       </div>

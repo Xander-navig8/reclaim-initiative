@@ -16,7 +16,7 @@ export default function PartBand({ className = "" }) {
           style={{ flexGrow: p.chapters.length, flexBasis: `${(p.chapters.length / total) * 100}%` }}
           title={`Part ${p.n} · ${p.label}`}
         >
-          <span className="part-band-n serif"><span className="part-band-word">Part </span>{p.n}</span>
+          <span className="part-band-n display"><span className="part-band-word">Part </span>{p.n}</span>
           <span className="part-band-label"> · {p.label}</span>
         </Link>
       ))}

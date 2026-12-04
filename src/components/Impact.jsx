@@ -55,10 +55,10 @@ export default function Impact() {
           <div>
             <div
               style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
+                fontFamily: T.fontSans,
+                fontSize: 13,
                 color: T.muted,
-                letterSpacing: "0.16em",
+                letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 fontWeight: 700,
                 marginBottom: 6,
@@ -78,7 +78,7 @@ export default function Impact() {
             </div>
             <div
               style={{
-                fontSize: 12,
+                fontSize: 13,
                 color: T.muted,
                 fontStyle: "italic",
                 lineHeight: 1.5,
@@ -128,13 +128,13 @@ function TypicalFamily({ horizon }) {
   const hLong = getHorizon(horizon).long;
   return (
     <div style={{ marginTop: 56 }}>
-      <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 12 }}>
+      <div style={{ fontFamily: T.fontSans, color: T.gold, fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>
         — Typical Family · Middle Fifth · {hLong}
       </div>
-      <h2 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
+      <h2 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.01em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
         Counting every new tax: <MarkerText text={ROLLUP_HONEST} />
       </h2>
-      <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+      <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.6, color: T.textDim, maxWidth: 720 }}>
         Middle fifth, about $91K income, 2026 dollars, yearly change against the CBO baseline. Federal taxes count the FCT and the Legacy-and-Floor Charge after the Survival Deduction and the $13,500 wage exemption; retirement-account balances are owned savings and are not counted. Positive = the family is better off.
       </p>
       <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "24px clamp(14px, 3vw, 28px) 24px" }}>
@@ -168,11 +168,11 @@ function RetirementAnalysis() {
     <div style={{ marginTop: 64 }}>
       <div
         style={{
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
           color: T.gold,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: 700,
-          letterSpacing: "0.2em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 16,
         }}
@@ -195,7 +195,7 @@ function RetirementAnalysis() {
       <div style={{ margin: "16px 0" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />
       </div>
-      <p style={{ margin: "0 0 32px 0", fontSize: 14, color: T.textDim, lineHeight: 1.6, maxWidth: 880 }}>
+      <p style={{ margin: "0 0 32px 0", fontSize: 14, color: T.textDim, lineHeight: 1.6, maxWidth: 720 }}>
         The SRA is the single forward-going retirement vehicle — absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into one unified five-tier account. <strong>Tier 1 Mandatory</strong> applies the same 12.4% payroll tax on wages up to the Social Security wage base ($168,600, indexed) — no one pays more than today. <strong>Tier 2 Voluntary</strong> absorbs the 401(k) employee deferral plus IRA contribution into one $30K/yr combined cap, Roth or Traditional choice preserved. <strong>Tier 3 Employer Match</strong> absorbs the 401(k) match function — up to 6% of salary, with a 100% federal credit for WES-qualifying employers on workers under $40K. Tiers 2 and 3 are 100% retained with no redistribution. The Graduated Solidarity Threshold ($500K–$3M, 5%–60%) applies only to Tier 1. Existing 401(k) and IRA balances are <strong>untouched</strong> — voluntary tax-free rollover only. No new legacy accounts after Year 5.
       </p>
 
@@ -255,7 +255,7 @@ function RetirementAnalysis() {
             <div style={{ fontSize: 18, fontWeight: 800, color: T.text }}>
               {row.bracket} — {row.label}
             </div>
-            <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, marginTop: 4, letterSpacing: "0.08em" }}>
+            <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, marginTop: 4, letterSpacing: "0.08em", fontWeight: 600 }}>
               {hLong.toUpperCase()} COMPARISON
             </div>
           </div>
@@ -271,7 +271,7 @@ function RetirementAnalysis() {
             <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: T.gold }}>
               {multiplier}×
             </div>
-            <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", marginTop: 2 }}>
+            <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.06em", fontWeight: 600, marginTop: 2 }}>
               SRA vs SS
             </div>
           </div>
@@ -306,13 +306,13 @@ function RetirementAnalysis() {
                   padding: "24px 20px",
                 }}
               >
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 8 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 28, fontWeight: 900, fontFamily: T.fontMono, color: item.color, letterSpacing: "-0.02em" }}>
                   {fmt(item.value)}
                 </div>
-                <div style={{ fontSize: 12, color: T.muted, marginTop: 6, lineHeight: 1.4 }}>
+                <div style={{ fontSize: 13, color: T.muted, marginTop: 6, lineHeight: 1.4 }}>
                   {item.sub}
                 </div>
               </div>
@@ -320,7 +320,7 @@ function RetirementAnalysis() {
           </div>
 
           {/* Visual bar chart */}
-          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 14 }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 14 }}>
             {hLong} Balance Comparison
           </div>
           <ChartFigure
@@ -364,7 +364,7 @@ function RetirementAnalysis() {
             padding: "28px 28px 24px",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: 16 }}>
             All Brackets · {hLong} SRA Balance vs Social Security
           </div>
           <div
@@ -400,13 +400,13 @@ function RetirementAnalysis() {
                     {r.bracket}
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 4 }}>
-                    <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700 }}>
+                    <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.gold, fontWeight: 700 }}>
                       SRA {fmt(bSra)}
                     </span>
                     <span
                       style={{
                         fontFamily: T.fontMono,
-                        fontSize: 12,
+                        fontSize: 13,
                         color: T.gold,
                         fontWeight: 800,
                         background: "rgba(244,196,48,0.1)",
@@ -417,7 +417,7 @@ function RetirementAnalysis() {
                       {bMult}×
                     </span>
                   </div>
-                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>
                     SS {fmt(bSs)}
                   </div>
                   {/* Mini comparison bar */}
@@ -439,7 +439,7 @@ function RetirementAnalysis() {
             background: "rgba(244,196,48,0.04)",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             Graduated Solidarity Threshold · Ch 32
           </div>
           <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -454,7 +454,7 @@ function RetirementAnalysis() {
 
           {/* Graduated scale visual */}
           <div style={{ margin: "20px 0 16px", padding: "16px 20px", background: T.bg2, borderRadius: 6, border: `1px solid ${T.border}` }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 12 }}>
               Graduated Solidarity Scale · Mandatory Bucket Only · $500K–$3M
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -468,7 +468,7 @@ function RetirementAnalysis() {
                 { balance: "$3M+",    rate: "60%",   kept: "40%",  bar: 60 },
               ].map((tier) => (
                 <div key={tier.balance} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, color: T.text, flexShrink: 0, textAlign: "right" }}>
+                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 13, fontWeight: 700, color: T.text, flexShrink: 0, textAlign: "right" }}>
                     {tier.balance}
                   </div>
                   <div style={{ flex: 1, height: 12, background: T.border, borderRadius: 3, overflow: "hidden" }}>
@@ -476,10 +476,10 @@ function RetirementAnalysis() {
                       <div style={{ width: `${(tier.bar / 60) * 100}%`, height: "100%", background: T.gold, borderRadius: 3, transition: "width 0.3s" }} />
                     )}
                   </div>
-                  <div style={{ width: 44, fontFamily: T.fontMono, fontSize: 12, fontWeight: 800, color: T.gold, textAlign: "right", flexShrink: 0 }}>
+                  <div style={{ width: 44, fontFamily: T.fontMono, fontSize: 13, fontWeight: 800, color: T.gold, textAlign: "right", flexShrink: 0 }}>
                     {tier.rate}
                   </div>
-                  <div style={{ width: 70, fontFamily: T.fontMono, fontSize: 12, color: T.muted, textAlign: "right", flexShrink: 0 }}>
+                  <div style={{ width: 78, fontFamily: T.fontMono, fontSize: 13, color: T.muted, textAlign: "right", flexShrink: 0, whiteSpace: "nowrap" }}>
                     keep {tier.kept}
                   </div>
                 </div>
@@ -504,17 +504,17 @@ function RetirementAnalysis() {
               { label: "Voluntary Bucket", value: "100%", sub: "Above SS cap — tax-free, no solidarity" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 6 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 20, fontWeight: 900, fontFamily: T.fontMono, color: T.gold, letterSpacing: "-0.02em" }}>
                   {item.value}
                 </div>
-                <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>{item.sub}</div>
+                <div style={{ fontSize: 13, color: T.muted, marginTop: 4 }}>{item.sub}</div>
               </div>
             ))}
           </div>
-          <p style={{ margin: "14px 0 0", fontSize: 12, color: T.muted, lineHeight: 1.6 }}>
+          <p style={{ margin: "14px 0 0", fontSize: 13, color: T.muted, lineHeight: 1.6 }}>
             The calculator above follows the integrated audit (Dec 2026): contributions start when a worker's cohort switches (Year 6),
             balances compound at a <strong style={{ color: T.gold }}>4% real return</strong> (2% stress, 6% optimistic) and are shown in 2026 dollars.
             Redistribution supplements are counted at $0 because no chapter sets their amount <MarkerText text="[TO FILL — supplement amount]" />.
@@ -533,7 +533,7 @@ function RetirementAnalysis() {
             background: "rgba(244,196,48,0.04)",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             Unified Five-Tier Architecture · Ch 32
           </div>
           <p style={{ margin: "0 0 16px 0", fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -558,13 +558,13 @@ function RetirementAnalysis() {
               { tier: "Tier 5", title: "SRA-SE", body: "Self-employed variant. Replaces SEP-IRA, Solo 401(k), SIMPLE IRA. Quarterly contribution interface." },
             ].map((t) => (
               <div key={t.tier} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.gold, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 800, marginBottom: 6 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 800, marginBottom: 6 }}>
                   {t.tier}
                 </div>
                 <div style={{ fontSize: 14, fontWeight: 800, color: T.text, marginBottom: 6 }}>
                   {t.title}
                 </div>
-                <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>{t.body}</div>
+                <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.5 }}>{t.body}</div>
               </div>
             ))}
           </div>
@@ -577,7 +577,7 @@ function RetirementAnalysis() {
             padding: "24px 28px",
           }}
         >
-          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.blue, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.blue, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: 10 }}>
             The Existing-Balance Firewall · Your Money Stays Yours
           </div>
           <p style={{ margin: "0 0 14px 0", fontSize: 14, color: T.textDim, lineHeight: 1.7 }}>
@@ -604,17 +604,17 @@ function RetirementAnalysis() {
               { label: "Grandfathering", value: "FOREVER", sub: "Existing accounts keep current rules indefinitely" },
             ].map((item) => (
               <div key={item.label} style={{ background: T.bg2, padding: "16px 14px" }}>
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 6 }}>
                   {item.label}
                 </div>
                 <div style={{ fontSize: 18, fontWeight: 900, fontFamily: T.fontMono, color: T.blue, letterSpacing: "-0.01em" }}>
                   {item.value}
                 </div>
-                <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{item.sub}</div>
+                <div style={{ fontSize: 13, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{item.sub}</div>
               </div>
             ))}
           </div>
-          <p style={{ margin: "14px 0 0 0", fontSize: 12, color: T.muted, fontStyle: "italic", lineHeight: 1.6 }}>
+          <p style={{ margin: "14px 0 0 0", fontSize: 13, color: T.muted, fontStyle: "italic", lineHeight: 1.6 }}>
             HSA, FSA, and 529 plans are also untouched — they serve different purposes (healthcare,
             education) and the unified architecture deliberately does not absorb them.
           </p>
@@ -625,7 +625,7 @@ function RetirementAnalysis() {
           style={{
             borderTop: `1px solid ${T.border}`,
             padding: "16px 28px",
-            fontSize: 12,
+            fontSize: 13,
             color: T.muted,
             lineHeight: 1.6,
             fontStyle: "italic",
@@ -661,11 +661,11 @@ function HouseholdMetrics() {
     <div style={{ marginTop: 64 }}>
       <div
         style={{
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
           color: T.gold,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: 700,
-          letterSpacing: "0.2em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 16,
         }}
@@ -685,7 +685,7 @@ function HouseholdMetrics() {
       >
         Healthcare, wages, and housing — the three cost-of-living pillars that determine whether your family gets ahead.
       </h3>
-      <p style={{ margin: "-8px 0 20px", fontSize: 13, lineHeight: 1.6, color: T.muted, maxWidth: 880 }}>
+      <p style={{ margin: "-8px 0 20px", fontSize: 13, lineHeight: 1.6, color: T.muted, maxWidth: 720 }}>
         Baseline series are solid; Reclaim estimates are dashed with a shaded range where the model gives one. Metrics with no model yet show "Model pending" instead of a line. Parties appear as direction grades from their official platforms, not as trajectories.
       </p>
 
@@ -746,8 +746,8 @@ function HouseholdMetrics() {
               </span>
               <span
                 style={{
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   color: isActive ? T.bg : T.muted,
                   letterSpacing: "0.06em",
                   opacity: isActive ? 0.85 : 1,
@@ -771,11 +771,11 @@ function HouseholdMetrics() {
       >
         <div
           style={{
-            fontFamily: T.fontMono,
+            fontFamily: T.fontSans,
             color: T.gold,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
-            letterSpacing: "0.18em",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             marginBottom: 6,
           }}
@@ -815,10 +815,10 @@ function StatCard({ stat, horizon }) {
             position: "absolute",
             top: 14,
             right: 14,
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             color: T.gold,
-            letterSpacing: "0.14em",
+            letterSpacing: "0.08em",
             fontWeight: 800,
             textTransform: "uppercase",
             background: "rgba(244,196,48,0.08)",
@@ -858,7 +858,7 @@ function StatCard({ stat, horizon }) {
       </div>
       <div
         style={{
-          fontSize: 12,
+          fontSize: 13,
           color: T.muted,
           lineHeight: 1.5,
         }}
@@ -877,11 +877,11 @@ function HouseholdTable() {
     <div style={{ marginTop: 64 }}>
       <div
         style={{
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
           color: T.gold,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: 700,
-          letterSpacing: "0.2em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 16,
         }}
@@ -900,7 +900,7 @@ function HouseholdTable() {
       >
         Five household profiles from the February 2026 deck (unscored) — read them against the December 2026 rollup above, which counts the FCT and the Legacy-and-Floor Charge.
       </h3>
-      <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+      <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 720 }}>
         These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The integrated audit, re-run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, finds the typical family about $4,200 a year ahead at Year 10 and $8,200 at Year 20 in the middle case, with the middle and upper fifths paying more federal tax at Year 10 [estimate].
       </p>
       <div style={{ margin: "16px 0 24px" }}>
@@ -959,11 +959,11 @@ function HouseholdTable() {
               title={h.tooltip}
               style={{
                 padding: "16px 18px",
-                fontFamily: T.fontMono,
-                fontSize: 12,
+                fontFamily: T.fontSans,
+                fontSize: 13,
                 fontWeight: 700,
                 color: T.muted,
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 lineHeight: 1.4,
               }}
@@ -1005,7 +1005,7 @@ function HouseholdTable() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontSize: 13,
                     color: advIsNeg ? T.crimsonHi : T.gold,
                     marginTop: 4,
                     fontWeight: 700,
@@ -1043,13 +1043,13 @@ function HouseholdTable() {
               <div style={{ ...hhCell, fontFamily: T.fontMono, fontSize: 13 }}>
                 <div>
                   <div style={{ color: T.gold, fontWeight: 800 }}>{view.discRcl}</div>
-                  <div style={{ color: T.muted, fontSize: 12, marginTop: 2 }}>SQ {view.discSq}</div>
+                  <div style={{ color: T.muted, fontSize: 13, marginTop: 2 }}>SQ {view.discSq}</div>
                 </div>
               </div>
               <div style={{ ...hhCell, fontFamily: T.fontMono, fontSize: 13 }}>
                 <div>
                   <div style={{ color: effRclNeg ? T.green : T.gold, fontWeight: 800 }}>{view.effRateRcl}</div>
-                  <div style={{ color: T.muted, fontSize: 12, marginTop: 2 }}>SQ {view.effRateSq}</div>
+                  <div style={{ color: T.muted, fontSize: 13, marginTop: 2 }}>SQ {view.effRateSq}</div>
                 </div>
               </div>
               <div
@@ -1069,7 +1069,7 @@ function HouseholdTable() {
       <div
         style={{
           marginTop: 14,
-          fontSize: 12,
+          fontSize: 13,
           color: T.muted,
           fontStyle: "italic",
           lineHeight: 1.6,
@@ -1164,7 +1164,7 @@ function Ticker() {
           <span
             key={i}
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               fontSize: 13,
               color: T.muted,
               letterSpacing: "0.04em",

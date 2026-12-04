@@ -156,7 +156,7 @@ export default function Methodology() {
                     <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.6, color: T.textDim, display: "grid", gap: 8 }}>
                       {flags.map((f) => (
                         <li key={f.code}>
-                          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.yellow }}>{f.code}</span> — {f.text}
+                          <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.yellow }}>{f.code}</span> — {f.text}
                         </li>
                       ))}
                     </ul>
@@ -184,11 +184,11 @@ export default function Methodology() {
                 <div><span style={{ ...mono, color: T.muted }}>Data as of</span> {meta?.data_as_of}</div>
                 <div><span style={{ ...mono, color: T.muted }}>Method status</span> {meta?.method_status}</div>
                 <div style={{ marginTop: 8, ...mono, color: T.muted }}>Counts</div>
-                <div style={{ fontFamily: T.fontMono, fontSize: 12 }}>
+                <div style={{ fontFamily: T.fontMono, fontSize: 13 }}>
                   {meta?.counts && Object.entries(meta.counts).map(([k, v]) => `${k}: ${typeof v === "number" ? v.toLocaleString("en-US") : v}`).join(" · ")}
                 </div>
                 <div style={{ marginTop: 8, ...mono, color: T.muted }}>Source files and hashes (sha256 prefix)</div>
-                <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 12, marginTop: 4 }}>
+                <div style={{ overflowX: "auto" }}><table style={{ borderCollapse: "collapse", width: "100%", fontFamily: T.fontMono, fontSize: 13, marginTop: 4 }}>
                   <tbody>
                     {meta?.sources && Object.entries(meta.sources).map(([k, s]) => (
                       <tr key={k} style={{ borderTop: `1px solid ${T.border}` }}>
@@ -212,7 +212,7 @@ export default function Methodology() {
                     <div>
                       Source: <ExternalLink href={meta.zip_lookup.source?.url}>{meta.zip_lookup.source?.file}</ExternalLink> — Census Bureau 2020 ZCTA → {meta.zip_lookup.source?.congress} Congressional District relationship file, last modified {meta.zip_lookup.source?.census_last_modified}.
                     </div>
-                    <div style={{ fontFamily: T.fontMono, fontSize: 12, wordBreak: "break-all" }}>sha256 {meta.zip_lookup.source?.sha256}</div>
+                    <div style={{ fontFamily: T.fontMono, fontSize: 13, wordBreak: "break-all" }}>sha256 {meta.zip_lookup.source?.sha256}</div>
                     <div>Shares are by {meta.zip_lookup.source?.share_basis}; parts under 0.5% are dropped. ZCTAs are the Census approximation of ZIP codes (2020 vintage).</div>
                     <div>{meta.zip_lookup.zctas_mapped?.toLocaleString("en-US")} ZIPs mapped; 441 districts, 439 with a sitting member (2 vacant in the roster of {meta.zip_lookup.roster_file_downloaded}); 539 current members = 100 senators + 439 House members including 6 delegates; every state has 2 senators.</div>
                     <div style={{ color: T.muted }}>{meta.zip_lookup.note}</div>
@@ -246,7 +246,7 @@ function Block({ id, title, intro, children }) {
   return (
     <section id={id} style={{ marginTop: 40, scrollMarginTop: 100 }}>
       <h2 style={{ margin: 0, fontSize: 22, fontWeight: 900, color: T.text, letterSpacing: "-0.01em" }}>{title}</h2>
-      {intro && <p style={{ margin: "6px 0 0", fontSize: 13, color: T.muted, lineHeight: 1.6, maxWidth: 820 }}>{intro}</p>}
+      {intro && <p style={{ margin: "6px 0 0", fontSize: 13, color: T.muted, lineHeight: 1.6, maxWidth: 720 }}>{intro}</p>}
       <div style={{ marginTop: 16 }}>{children}</div>
     </section>
   );
@@ -299,12 +299,12 @@ function Changelog({ changes, partyCompare, meta }) {
                 <div key={bg} style={{ ...card, padding: "12px 16px", fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
                   <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                     <Link to={`/scorecard/member/${bg}`} style={{ color: T.gold, fontWeight: 800 }}>{c.name}</Link>
-                    {c.old_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>was {fmtScore(c.old_score)}</span>}
-                    {c.new_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.text }}>now {fmtScore(c.new_score)}</span>}
+                    {c.old_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>was {fmtScore(c.old_score)}</span>}
+                    {c.new_score != null && <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.text }}>now {fmtScore(c.new_score)}</span>}
                   </div>
                   {(c.rows || []).map((r, i) => (
                     <div key={i} style={{ marginTop: 6 }}>
-                      <GradeBadge grade={r.grade} small /> <span style={{ fontFamily: T.fontMono, fontSize: 12 }}>{fmtScore(r.points)} pts · {r.year}</span> — {r.text}{" "}
+                      <GradeBadge grade={r.grade} small /> <span style={{ fontFamily: T.fontMono, fontSize: 13 }}>{fmtScore(r.points)} pts · {r.year}</span> — {r.text}{" "}
                       {r.source_url && r.source_url.split(" ; ").map((u, j) => (
                         <span key={j}><ExternalLink href={u.trim()}>{j === 0 ? "View record" : "Second source"}</ExternalLink>{" "}</span>
                       ))}
@@ -328,7 +328,7 @@ function Changelog({ changes, partyCompare, meta }) {
               scope={scope}
               scenarios={["revised_default", "revised_plus_votes_on", "nov27_published", ...(SHOW_PROPOSED_METHOD ? ["proposed_under_review"] : [])]}
             />
-            <p style={{ fontSize: 12, color: T.muted, lineHeight: 1.6, marginTop: 8 }}>
+            <p style={{ fontSize: 13, color: T.muted, lineHeight: 1.6, marginTop: 8 }}>
               Expected after the revision: all 978 means D 8.63 / R 9.06 (Nov 27: D 10.03 / R 9.31); current members D 8.82 / R 9.86 (Nov 27: D 10.96 / R 10.14). Top 20: all 978 = 11 D / 9 R (was 13 D / 7 R); current = 9 D / 11 R (was 15 D / 5 R). Many scores tie at the top-50 and top-100 cut-offs, so those counts can move by one with tie order.
             </p>
           </div>
@@ -340,12 +340,12 @@ function Changelog({ changes, partyCompare, meta }) {
               <Notice color={T.yellow} style={{ marginBottom: 12 }}>Sample data: only the fixture's members are listed.</Notice>
             )}
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-              <select value={filter} onChange={(e) => { setFilter(e.target.value); setShown(50); }} style={{ background: T.surface, border: `1px solid ${T.border}`, color: T.text, padding: "8px 10px", borderRadius: 4, fontFamily: T.fontMono, fontSize: 12 }} aria-label="Filter by change code">
+              <select value={filter} onChange={(e) => { setFilter(e.target.value); setShown(50); }} style={{ background: T.surface, border: `1px solid ${T.border}`, color: T.text, padding: "8px 10px", borderRadius: 4, fontFamily: T.fontMono, fontSize: 13 }} aria-label="Filter by change code">
                 <option value="ALL">All change codes</option>
                 {codes.map(([code]) => <option key={code} value={code}>{CHANGE_CODE_LABEL[code] || code}</option>)}
               </select>
             </div>
-            <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12.5 }}>
+            <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
                 <tr style={{ ...mono, color: T.muted, textAlign: "left" }}>
                   <th style={{ padding: "6px 8px 6px 0", fontWeight: 700 }}>Member</th>
@@ -366,19 +366,19 @@ function Changelog({ changes, partyCompare, meta }) {
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.muted }}>{fmtScore(m.old)}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.text }}>{fmtScore(m.new)}</td>
                     <td style={{ padding: "6px 8px", textAlign: "right", fontFamily: T.fontMono, color: m.delta > 0 ? T.redText : T.blue }}>{m.delta > 0 ? "+" : ""}{fmtScore(m.delta)}</td>
-                    <td style={{ padding: "6px 0 6px 8px", color: T.muted, fontFamily: T.fontMono, fontSize: 12 }}>{(m.codes || []).join(", ")}</td>
+                    <td style={{ padding: "6px 0 6px 8px", color: T.muted, fontFamily: T.fontMono, fontSize: 13 }}>{(m.codes || []).join(", ")}</td>
                   </tr>
                 ))}
               </tbody>
             </table></div>
             {shown < list.length && (
-              <button type="button" onClick={() => setShown((n) => n + 50)} style={{ marginTop: 10, background: "none", border: `1px solid ${T.borderStrong}`, color: T.text, padding: "8px 14px", borderRadius: 4, cursor: "pointer", fontSize: 12, fontWeight: 700 }}>
+              <button type="button" onClick={() => setShown((n) => n + 50)} style={{ marginTop: 10, background: "none", border: `1px solid ${T.borderStrong}`, color: T.text, padding: "8px 14px", borderRadius: 4, cursor: "pointer", fontSize: 13, fontWeight: 700 }}>
                 Show {Math.min(50, list.length - shown)} more
               </button>
             )}
           </Collapsible>
         )}
-        <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>Generated {meta?.generated_at}.</div>
+        <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>Generated {meta?.generated_at}.</div>
       </div>
     </Block>
   );

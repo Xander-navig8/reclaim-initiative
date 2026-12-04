@@ -81,7 +81,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
 
       {/* Column headers */}
       {["Where money starts", "PACs, super PACs, parties, conduits", "Members of Congress"].map((label, i) => (
-        <text key={label} x={COL_X[i]} y={18} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.16em">
+        <text key={label} x={COL_X[i]} y={18} textAnchor="middle" fill={T.muted} fontFamily={T.fontSans} fontSize={13} letterSpacing="0.08em">
           {label.toUpperCase()}
         </text>
       ))}
@@ -115,12 +115,12 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
                 pointerEvents="none"
               />
               {l.kind === "ie_against" && isHot && (
-                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.red} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em" pointerEvents="none">
+                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.red} fontFamily={T.fontSans} fontSize={13} letterSpacing="0.06em" pointerEvents="none">
                   SPENDING AGAINST — NOT COUNTED
                 </text>
               )}
               {l.kind === "curated_lead" && isHot && (
-                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em" pointerEvents="none">
+                <text x={mx} y={(a.y + b.y) / 2 - 6} textAnchor="middle" fill={T.muted} fontFamily={T.fontSans} fontSize={13} letterSpacing="0.06em" pointerEvents="none">
                   UNVERIFIED LEAD — NOT A FINDING
                 </text>
               )}
@@ -162,12 +162,12 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
                 textAnchor={labelRight ? "start" : "end"}
                 fill={selected ? T.gold : T.text}
                 fontFamily={T.fontSans}
-                fontSize={12}
+                fontSize={13}
                 fontWeight={n.column === 2 ? 700 : 500}
               >
                 {truncate(label, maxChars)}
                 {sub && (
-                  <tspan fill={T.muted} fontFamily={T.fontMono} fontSize={12}>
+                  <tspan fill={T.muted} fontFamily={T.fontSans} fontSize={13}>
                     {"  "}{sub}
                   </tspan>
                 )}
@@ -178,7 +178,7 @@ export default function MoneyMapCanvas({ nodes, links, sizeBy, cycle, selectedId
       </g>
 
       {nodes.length === 0 && (
-        <text x={W / 2} y={height / 2} textAnchor="middle" fill={T.muted} fontFamily={T.fontMono} fontSize={12} letterSpacing="0.1em">
+        <text x={W / 2} y={height / 2} textAnchor="middle" fill={T.muted} fontFamily={T.fontSans} fontSize={13} letterSpacing="0.06em">
           NOTHING MATCHES THE CURRENT FILTERS
         </text>
       )}

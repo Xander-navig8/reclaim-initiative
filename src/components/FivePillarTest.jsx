@@ -146,18 +146,18 @@ function Header() {
     <div style={{ maxWidth: 980, margin: "0 auto 56px", textAlign: "center" }}>
       <div
         style={{
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
           color: T.gold,
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: 700,
-          letterSpacing: "0.22em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           marginBottom: 18,
         }}
       >
         — The Standard For Every Law
       </div>
-      <h1 className="section-title serif">
+      <h1 className="section-title display">
         Every law, rule, and executive order must advance at least one of
         five pillars —{" "}
         <span style={{ color: T.redText }}>freedom</span>,{" "}
@@ -170,7 +170,7 @@ function Header() {
       <p
         style={{
           margin: "24px auto 0",
-          maxWidth: 780,
+          maxWidth: 720,
           fontSize: 17,
           lineHeight: 1.6,
           color: T.textDim,
@@ -204,10 +204,10 @@ function Standard() {
     >
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           fontWeight: 800,
-          letterSpacing: "0.2em",
+          letterSpacing: "0.08em",
           color: T.gold,
           textTransform: "uppercase",
           flexShrink: 0,
@@ -332,11 +332,11 @@ function PillarCard({ pillar }) {
       >
         <div
           style={{
-            fontFamily: T.fontMono,
+            fontFamily: T.fontSans,
             color: pillar.accentText || pillar.accent,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
-            letterSpacing: "0.14em",
+            letterSpacing: "0.06em",
           }}
         >
           — Pillar {pillar.n}
@@ -357,10 +357,11 @@ function PillarCard({ pillar }) {
       </h3>
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           color: T.muted,
           letterSpacing: "0.08em",
+          fontWeight: 600,
           textTransform: "uppercase",
           paddingBottom: 16,
           lineHeight: 1.5,
@@ -399,9 +400,9 @@ function ChapterList({ pillar }) {
     >
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          letterSpacing: "0.16em",
+          fontFamily: T.fontSans,
+          fontSize: 13,
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           color: pillar.accentText || pillar.accent,
           fontWeight: 800,
@@ -454,7 +455,7 @@ function ChapterList({ pillar }) {
                 data-num
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 800,
                   color: pillar.accentText || pillar.accent,
                   minWidth: 32,
@@ -468,7 +469,7 @@ function ChapterList({ pillar }) {
                 aria-hidden
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: T.muted,
                 }}
               >
@@ -486,10 +487,10 @@ function Score({ accent, accentText }) {
   return (
     <div
       style={{
-        fontFamily: T.fontMono,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         fontWeight: 700,
-        letterSpacing: "0.1em",
+        letterSpacing: "0.08em",
         color: T.muted,
         textTransform: "uppercase",
         display: "flex",
@@ -558,10 +559,10 @@ function Test() {
         >
           <div
             style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
+              fontFamily: T.fontSans,
+              fontSize: 13,
               fontWeight: 800,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.08em",
               color: it.color,
               textTransform: "uppercase",
               paddingBottom: 10,
@@ -605,10 +606,10 @@ function Footer() {
       <div style={{ flex: "1 1 360px" }}>
         <div
           style={{
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             fontWeight: 800,
-            letterSpacing: "0.2em",
+            letterSpacing: "0.08em",
             color: T.gold,
             textTransform: "uppercase",
             marginBottom: 8,
