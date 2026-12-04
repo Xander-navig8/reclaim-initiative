@@ -76,7 +76,7 @@ export const HOUSEHOLD_BASE = [
     essentials: { rcl: [52, 46, 40, 37, 35], sq: [52, 54, 61, 71, 90] },
     discretionary: { rcl: [31, 50, 72, 102, 152], sq: [31, 31, 32, 34, 43] },
     effRate: {
-      rcl: [14.5, null, null, 15.3, 12.9],
+      rcl: [14.5, null, null, 15.2, 11.8],
       sq: [14.5, 14.5, 14.5, 14.5, 14.5],
     },
     // Yr 10 / Yr 20 cells were a column-copy error (RCL 2,097 → 2,131 while

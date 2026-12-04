@@ -17,7 +17,7 @@ const FISCAL_CHAPTERS = [
   { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Lower mortgage rates and working assumptions cut payments; shelter inflation eases only as fast as new supply arrives." },
   { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
   { ch: 27, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
-  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: below CBO every year — about 113% of GDP at Year 15 (interpolated) vs CBO 132%, integrated middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) [estimate]." },
+  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: below CBO every year — about 112% of GDP at Year 15 (92–129%) vs CBO 132%, final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design [estimate]." },
 ];
 
 export default function Fiscal() {
@@ -73,7 +73,7 @@ export default function Fiscal() {
             }}
           >
             Eleven chapters build the fiscal architecture — from the {FY2026_DEFICIT_T}
-            deficit [CBO] toward a smaller one (integrated fiscal model with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored): about 3.2% of GDP in Year 10 and 4.2% in Year 20, middle case [estimate]),
+            deficit [CBO] toward a smaller one (integrated fiscal model, final Dec 4 2026 run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design: about 3.2% of GDP in Year 10 and 4.3% in Year 20, middle case [estimate]),
             from 23.4% of GDP in federal spending to a 20% ceiling with an 18%
             target by Year 20, from 100.6% debt-to-GDP toward a declining path
             that is lower than CBO's (about 109% of GDP in Year 10 and 117% in Year 20,

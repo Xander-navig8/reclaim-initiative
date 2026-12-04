@@ -40,8 +40,8 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "The FCT, Survival Deduction and per-child deduction start in Year 2 and the Legacy-and-Floor Charge in Year 5; Year 1 is not modeled yet [model pending]." },
       yr5:  { v: "Model pending", s: "Year 5 is when the Legacy-and-Floor Charge starts; the household model covers Years 10 and 20 [model pending]." },
-      yr10: { v: "+$4,100/yr (+$800 to +$7,400)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored); before the deduction change the same run gave +$3,300. Counts federal taxes (FCT and Legacy-and-Floor Charge, after the Survival Deduction, the caregiver credit and the wage exemption), after-tax wages, the health premium and out-of-pocket health costs. A parent at home with children under five adds the Ch 29 caregiver credit ($16,500). Separately, about $2,400 a year goes into the family's own SRA: owned savings, not counted as income [estimate]." },
-      yr20: { v: "+$8,100/yr (+$5,200 to +$12,200)", s: "2026 dollars vs CBO, typical (middle-fifth) family, integrated audit middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (pre-deduction +$7,300). By Year 20 about 94% of payroll has switched, so the middle-fifth tax rate falls to about 13% (vs 14.5% today); most of the gain is higher after-tax pay and lower premiums. Separately, about $5,500 a year goes into the family's own SRA; the middle fifth's balance is about $78,000, or about $9,000 after subtracting the Social Security benefits given up [estimate]." },
+      yr10: { v: "+$4,200/yr (+$1,800 to +$7,400)", s: "2026 dollars vs CBO, typical (middle-fifth) family, final Dec 4 2026 run (results_final.json), middle case with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design (cautious $1,836, as-designed $7,394). Counts federal taxes (FCT and Legacy-and-Floor Charge, after the Survival Deduction, the caregiver credit and the wage exemption), after-tax wages, the health premium and out-of-pocket health costs. A parent at home with children under five adds the Ch 29 caregiver credit ($16,500). Separately, about $2,400 a year goes into the family's own SRA: owned savings, not counted as income [estimate]." },
+      yr20: { v: "+$8,200/yr (+$6,100 to +$12,600)", s: "2026 dollars vs CBO, typical (middle-fifth) family, final Dec 4 2026 run (results_final.json), middle case with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design (cautious $6,054, as-designed $12,571). By Year 20 about 94% of payroll has switched, so the middle-fifth tax rate falls to about 11.8% (vs 14.5% today); most of the gain is higher after-tax pay and lower premiums. Separately, about $5,500 a year goes into the family's own SRA; the middle fifth's balance is about $78,000, or about $9,000 after subtracting the Social Security benefits given up [estimate]." },
     },
   },
   {
@@ -52,10 +52,10 @@ export const IMPACT_STATS = [
   {
     l: "Debt-to-GDP — Reclaim trajectory",
     byHorizon: {
-      yr1:  { v: "101–102%", s: "vs CBO 102% baseline. Per Ch 15, surplus timing is set by the scored model [PENDING: scored fiscal model]." },
-      yr5:  { v: "107% (104–110%)",  s: "vs CBO 109.6% baseline. Integrated audit, middle case [estimate]." },
-      yr10: { v: "109%",  s: "vs CBO 120.2% baseline (Feb 2026). Integrated audit, middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (pre-deduction 104%, range 94–112%) [estimate]." },
-      yr20: { v: "117%",  s: "vs CBO 144.5% baseline. Deficit 4.2% of GDP (pre-deduction 105% and 3.1%, ranges 76–129% and 0.2–5.7%). Integrated audit, middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored). SWF paying about $21B/yr (estimate)." },
+      yr1:  { v: "101.7%", s: "vs CBO 102.1% baseline. Final Dec 4 2026 run (results_final.json), middle case [estimate]." },
+      yr5:  { v: "109% (106–112%)",  s: "vs CBO 109.6% baseline. Final Dec 4 2026 run, middle case, cautious–as-designed 105.8–112.0% [estimate]." },
+      yr10: { v: "109% (98–118%)",  s: "vs CBO 120.2% baseline (Feb 2026). Final Dec 4 2026 run (results_final.json), middle case 108.6% with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design; cautious 117.7%, as-designed 98.2% [estimate]." },
+      yr20: { v: "117% (87–144%)",  s: "vs CBO 144.5% baseline. Middle case 116.9% (cautious 143.9%, as-designed 86.6%); deficit 4.3% of GDP (1.2–7.1%). Final Dec 4 2026 run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design. SWF paying about $21B/yr (estimate)." },
     },
   },
   {
@@ -77,8 +77,8 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "Year 1 is not modeled; the integrated audit covers Years 10 and 20. Graduated 30% taper exit ramp begins. Survival Deduction in effect [model pending]." },
       yr5:  { v: "Model pending", s: "Year 5 is not modeled; the integrated audit covers Years 10 and 20. Childcare equalizer + WES raise credits + zero tax on survival compounding [model pending]." },
-      yr10: { v: "11.4%",  s: "Supplemental Poverty Measure vs 13.1% today (Census, 2025), with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (pre-deduction 11.3%, range 10.4–12.4%). Official measure 9.1% (8.4–9.5%) vs 10.2%. Mostly the caregiver credit, more housing, the disability floor and job training; cash lump sums and coaching show little effect in studies [estimate]." },
-      yr20: { v: "11.1% (10.0–12.4%)",  s: "Supplemental Poverty Measure vs 13.1% today. Official measure 8.9% (7.8–9.4%) vs 10.2%. Lower, not halved [estimate]." },
+      yr10: { v: "11.4% (10.4–12.5%)",  s: "Supplemental Poverty Measure vs 13.1% today (Census, 2025); final Dec 4 2026 run (results_final.json), middle case with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design. Official measure 9.1% (8.4–9.5%) vs 10.2%. Mostly the caregiver credit, more housing, the disability floor and job training; cash lump sums and coaching show little effect in studies [estimate]." },
+      yr20: { v: "11.2% (10.1–12.4%)",  s: "Supplemental Poverty Measure vs 13.1% today; final Dec 4 2026 run, middle case. Official measure 8.9% (7.9–9.4%) vs 10.2%. Lower, not halved [estimate]." },
     },
   },
   {
@@ -290,8 +290,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$36,200",  adv: "+$9,231/yr",  sqDisc: "$3,488",  rclDisc: "$12,412", sra: fmtSRATotal(0,"yr1"),  discRcl: "$20K",  discSq: "$8K",   effRateRcl: "-17.5%", effRateSq: "-2.8%" },
       yr5:  { earn: "$41,600",  adv: "+$21,326/yr", sqDisc: "$101",    rclDisc: "$19,457", sra: fmtSRATotal(0,"yr5"),  discRcl: "$34K",  discSq: "$7K",   effRateRcl: "-15.4%", effRateSq: "-2.6%" },
-      yr10: { earn: "$49,400",  adv: "+$2,470/yr", sqDisc: "-$4,809", rclDisc: "$34,647", sra: fmtSRATotal(0,"yr10"), discRcl: "$51K",  discSq: "$7K",   effRateRcl: "10.1%", effRateSq: "9.8%" },
-      yr20: { earn: "$69,600",  adv: "+$4,680/yr", sqDisc: "-$17,643",rclDisc: "$61,485", sra: fmtSRATotal(0,"yr20"), discRcl: "$80K",  discSq: "$8K",   effRateRcl: "6.5%",  effRateSq: "9.8%" },
+      yr10: { earn: "$49,400",  adv: "+$2,630/yr", sqDisc: "-$4,809", rclDisc: "$34,647", sra: fmtSRATotal(0,"yr10"), discRcl: "$51K",  discSq: "$7K",   effRateRcl: "9.6%", effRateSq: "9.8%" },
+      yr20: { earn: "$69,600",  adv: "+$4,800/yr", sqDisc: "-$17,643",rclDisc: "$61,485", sra: fmtSRATotal(0,"yr20"), discRcl: "$80K",  discSq: "$8K",   effRateRcl: "6.0%",  effRateSq: "9.8%" },
     },
   },
   {
@@ -301,8 +301,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$61,800",  adv: "+$5,800/yr",  sqDisc: "$14,769", rclDisc: "$20,133", sra: fmtSRATotal(1,"yr1"),  discRcl: "$26K",  discSq: "$16K",  effRateRcl: "2.9%",   effRateSq: "8.1%" },
       yr5:  { earn: "$69,600",  adv: "+$19,026/yr", sqDisc: "$12,282", rclDisc: "$28,463", sra: fmtSRATotal(1,"yr5"),  discRcl: "$44K",  discSq: "$17K",  effRateRcl: "3.5%",   effRateSq: "8.8%" },
-      yr10: { earn: "$80,600",  adv: "+$2,470/yr", sqDisc: "$8,029",  rclDisc: "$39,291", sra: fmtSRATotal(1,"yr10"), discRcl: "$70K",  discSq: "$18K",  effRateRcl: "10.1%",   effRateSq: "9.8%" },
-      yr20: { earn: "$108,400", adv: "+$4,680/yr", sqDisc: "-$3,520", rclDisc: "$62,112", sra: fmtSRATotal(1,"yr20"), discRcl: "$107K", discSq: "$22K",  effRateRcl: "6.5%",   effRateSq: "9.8%" },
+      yr10: { earn: "$80,600",  adv: "+$2,630/yr", sqDisc: "$8,029",  rclDisc: "$39,291", sra: fmtSRATotal(1,"yr10"), discRcl: "$70K",  discSq: "$18K",  effRateRcl: "9.6%",   effRateSq: "9.8%" },
+      yr20: { earn: "$108,400", adv: "+$4,800/yr", sqDisc: "-$3,520", rclDisc: "$62,112", sra: fmtSRATotal(1,"yr20"), discRcl: "$107K", discSq: "$22K",  effRateRcl: "6.0%",   effRateSq: "9.8%" },
     },
   },
   {
@@ -312,8 +312,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$87,400",  adv: "+$22,310/yr",  sqDisc: "$11,312", rclDisc: "$33,005", sra: fmtSRATotal(2,"yr1"),  discRcl: "$50K",  discSq: "$31K",  effRateRcl: "-6.4%",  effRateSq: "2.5%" },
       yr5:  { earn: "$97,600",  adv: "+$44,857/yr",  sqDisc: "$5,765",  rclDisc: "$46,632", sra: fmtSRATotal(2,"yr5"),  discRcl: "$72K",  discSq: "$32K",  effRateRcl: "-4.2%",  effRateSq: "3.1%" },
-      yr10: { earn: "$112,000", adv: "+$4,140/yr",  sqDisc: "-$2,509", rclDisc: "$61,785", sra: fmtSRATotal(2,"yr10"), discRcl: "$101K", discSq: "$34K",  effRateRcl: "15.3%",   effRateSq: "14.5%" },
-      yr20: { earn: "$147,700", adv: "+$8,140/yr", sqDisc: "-$24,908",rclDisc: "$92,487", sra: fmtSRATotal(2,"yr20"), discRcl: "$150K", discSq: "$43K",  effRateRcl: "12.9%",   effRateSq: "14.5%" },
+      yr10: { earn: "$112,000", adv: "+$4,220/yr",  sqDisc: "-$2,509", rclDisc: "$61,785", sra: fmtSRATotal(2,"yr10"), discRcl: "$101K", discSq: "$34K",  effRateRcl: "15.2%",   effRateSq: "14.5%" },
+      yr20: { earn: "$147,700", adv: "+$8,210/yr", sqDisc: "-$24,908",rclDisc: "$92,487", sra: fmtSRATotal(2,"yr20"), discRcl: "$150K", discSq: "$43K",  effRateRcl: "11.8%",   effRateSq: "14.5%" },
     },
   },
   {
@@ -323,8 +323,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$154,400", adv: "+$15,738/yr",  sqDisc: "$60,838", rclDisc: "$75,486",  sra: fmtSRATotal(3,"yr1"),  discRcl: "$86K",  discSq: "$72K",  effRateRcl: "9.9%",   effRateSq: "12.7%" },
       yr5:  { earn: "$173,000", adv: "+$43,696/yr",  sqDisc: "$58,474", rclDisc: "$95,099",  sra: fmtSRATotal(3,"yr5"),  discRcl: "$126K", discSq: "$77K",  effRateRcl: "5.7%",   effRateSq: "12.8%" },
-      yr10: { earn: "$199,600", adv: "+$3,960/yr",  sqDisc: "$54,376", rclDisc: "$119,606", sra: fmtSRATotal(3,"yr10"), discRcl: "$180K", discSq: "$82K",  effRateRcl: "20.1%",   effRateSq: "17.7%" },
-      yr20: { earn: "$265,700", adv: "+$10,800/yr", sqDisc: "$41,474", rclDisc: "$169,849", sra: fmtSRATotal(3,"yr20"), discRcl: "$261K", discSq: "$105K", effRateRcl: "16.8%",   effRateSq: "17.7%" },
+      yr10: { earn: "$199,600", adv: "+$5,740/yr",  sqDisc: "$54,376", rclDisc: "$119,606", sra: fmtSRATotal(3,"yr10"), discRcl: "$180K", discSq: "$82K",  effRateRcl: "18.4%",   effRateSq: "17.7%" },
+      yr20: { earn: "$265,700", adv: "+$12,460/yr", sqDisc: "$41,474", rclDisc: "$169,849", sra: fmtSRATotal(3,"yr20"), discRcl: "$261K", discSq: "$105K", effRateRcl: "15.1%",   effRateSq: "17.7%" },
     },
   },
   {
@@ -334,8 +334,8 @@ export const HOUSEHOLD_TRAJECTORY = [
     byHorizon: {
       yr1:  { earn: "$512,500", adv: "-$8,210/yr",   sqDisc: "$302,174", rclDisc: "$291,408", sra: fmtSRATotal(4,"yr1"),  discRcl: "$329K", discSq: "$318K", effRateRcl: "21.2%",  effRateSq: "20.7%" },
       yr5:  { earn: "$565,700", adv: "+$41,752/yr",  sqDisc: "$310,168", rclDisc: "$334,680", sra: fmtSRATotal(4,"yr5"),  discRcl: "$393K", discSq: "$346K", effRateRcl: "19.6%",  effRateSq: "19.5%" },
-      yr10: { earn: "$640,000", adv: "+$3,380/yr", sqDisc: "$318,809", rclDisc: "$386,063", sra: fmtSRATotal(4,"yr10"), discRcl: "$506K", discSq: "$385K", effRateRcl: "27.5%",  effRateSq: "25.3%" },
-      yr20: { earn: "$819,300", adv: "+$15,110/yr", sqDisc: "$333,104", rclDisc: "$472,226", sra: fmtSRATotal(4,"yr20"), discRcl: "$646K", discSq: "$465K", effRateRcl: "25.8%",  effRateSq: "25.3%" },
+      yr10: { earn: "$640,000", adv: "+$4,330/yr", sqDisc: "$318,809", rclDisc: "$386,063", sra: fmtSRATotal(4,"yr10"), discRcl: "$506K", discSq: "$385K", effRateRcl: "27.1%",  effRateSq: "25.3%" },
+      yr20: { earn: "$819,300", adv: "+$15,780/yr", sqDisc: "$333,104", rclDisc: "$472,226", sra: fmtSRATotal(4,"yr20"), discRcl: "$646K", discSq: "$465K", effRateRcl: "25.4%",  effRateSq: "25.3%" },
     },
   },
 ];

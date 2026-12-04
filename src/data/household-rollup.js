@@ -43,20 +43,19 @@ export const HOUSEHOLD_MODEL = {
   middleFifthTaxRange: { yr10: [15.6, 18.5], yr20: [12.2, 15.0] },
 };
 
-// Integrated audit, middle case, re-run with the Survival Deduction (scored
-// Dec 4 2026 as one shared $60K per home + $12K per dependent, 1.6% of GDP; the
-// $60K-per-adult / $90K couple-cap rule decided later that day, about 1.9% of
-// GDP, is not yet re-scored): typical family
-// +$4,144 at Year 10 and +$8,137 at Year 20 (supersedes the integrated
-// +$3,260 / +$7,317 of DELTA_integrated E31/E32). The option-A run gives nets
-// only, so the component breakdown is not shown; the integrated ranges are
-// kept where the new net sits inside them.
+// Final Dec 4 2026 run (impact/survival-deduction/results_final.json, site_cells):
+// integrated audit, middle case, with the Survival Deduction design D ($60K per
+// adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise
+// Credit final design. Typical family +$4,220 at Year 10 (cautious–as-designed
+// $1,836 to $7,394) and +$8,208 at Year 20 ($6,054 to $12,571); supersedes the
+// integrated +$3,260 / +$7,317 (INTEGRATED_PRE_SD) and the option-A / design-D
+// interim cells. The run gives nets only, so no component breakdown is shown.
 export const INTEGRATED_PRE_SD = { yr10: 3260, yr20: 7317 };
 export const TYPICAL_FAMILY = {
   label: "Typical family",
   description: "Middle fifth, about $91K income, 2026 dollars",
   income: 91000,
-  source: "integrated + Survival Deduction, Dec 4 score of the shared-$60K variant (per-adult / $90K-cap rule not yet re-scored)",
+  source: "integrated + Survival Deduction design D ($60K/adult, $90K couple cap, +$12K/dependent) + offsets + Raise Credit final design, Dec 4 2026",
   horizons: {
     yr1: null,
     yr5: null,
@@ -65,8 +64,8 @@ export const TYPICAL_FAMILY = {
       wages: null,
       health: null,
       oop: null,
-      net: 4144,
-      range: [756, 7429],
+      net: 4220,
+      range: [1836, 7394],
       sraSavings: 2389,
       homebuyer: null,
     },
@@ -75,8 +74,8 @@ export const TYPICAL_FAMILY = {
       wages: null,
       health: null,
       oop: null,
-      net: 8137,
-      range: [5158, 12175],
+      net: 8208,
+      range: [6054, 12571],
       sraSavings: 5544,
       sraBalance: 78000,
       sraBalanceNetOfSS: 9000,
@@ -95,35 +94,36 @@ export const QUINTILE_SHORT = ["Lowest", "Second", "Middle", "Fourth", "Top"];
 // Total federal tax rate (all federal taxes: income tax, payroll and the
 // Legacy-and-Floor Charge, FCT; after the Survival Deduction, wage exemption
 // and caregiver credit), % of income: today (TPC, 2026 current law) and
-// Reclaim. Second to top fifths = integrated audit middle case (E48–E57);
-// lowest fifth = household model (the audit gives no figure for it).
-// Middle fifth Year 10 = 15.3% with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (Dec 4
-// 2026), superseding the integrated 16.4%; the other cells are unchanged.
+// Reclaim. All fifths from results_final.json (Dec 4 2026, final run with
+// design D + offsets + Raise Credit): lowest fifth = household model plus the
+// same two adjustments (no integrated figure); other fifths are estimates by
+// the site method.
 export const QUINTILE_TAX = {
   today: [4.62, 9.82, 14.5, 17.7, 25.26],
-  yr10: [2.4, 10.1, 15.3, 20.1, 27.5],
-  yr20: [-0.3, 6.5, 12.9, 16.8, 25.8],
+  yr10: [2.4, 9.6, 15.2, 18.4, 27.1],
+  yr20: [-0.3, 6.0, 11.8, 15.1, 25.4],
 };
-export const QUINTILE_TAX_SOURCE = ["household model", "integrated", "integrated", "integrated", "integrated"];
-// Cautious–as-designed ranges by fifth (integrated audit; lowest fifth none).
+export const QUINTILE_TAX_SOURCE = ["household model + adjustments", "site method", "integrated", "site method", "site method"];
+// Cautious–as-designed range: results_final.json gives it for the middle
+// fifth only; the other fifths carry none.
 export const QUINTILE_TAX_RANGE = {
-  yr10: [null, [9.3, 10.9], null, [19.2, 20.9], [26.7, 28.3]],
-  yr20: [null, [5.8, 7.4], [12.2, 13.8], [16.0, 17.6], [25.0, 26.6]],
+  yr10: [null, null, [15.0, 15.5], null, null],
+  yr20: [null, null, [11.6, 12.1], null, null],
 };
 // Middle-fifth range (cautious–as-designed) at each horizon.
-export const MIDDLE_FIFTH_TAX_RANGE = { yr10: null, yr20: [12.2, 13.8] };
+export const MIDDLE_FIFTH_TAX_RANGE = { yr10: [15.0, 15.5], yr20: [11.6, 12.1] };
 
-// Net yearly change per household vs the CBO baseline, 2026 $. Second to top
-// fifths = integrated audit middle case (middle fifth = the typical family;
-// other fifths = household-model fifth net plus the integrated middle-fifth
-// gain scaled by wages); lowest fifth = household model (tax + wages only).
+// Net yearly change per household vs the CBO baseline, 2026 $, with the
+// cautious–as-designed range (results_final.json QUINTILE_NET): middle fifth =
+// the typical family; lowest fifth = household model plus the same two
+// adjustments; other fifths are estimates by the site method.
 export const QUINTILE_NET = {
-  yr10: [1021, 2472, 4144, 3960, 3376],
-  yr20: [1804, 4677, 8137, 10805, 15105],
+  yr10: [1015, 2632, 4220, 5740, 4334],
+  yr20: [1787, 4800, 8208, 12462, 15780],
 };
 export const QUINTILE_NET_RANGE = {
-  yr10: [null, [1146, 4683], [756, 7429], [-444, 11295], [-6780, 20294]],
-  yr20: [null, [3532, 7252], [5158, 12175], [7005, 19350], [6343, 34814]],
+  yr10: [[936, 1015], [2369, 2632], [1836, 7394], [4869, 5740], [2326, 4334]],
+  yr20: [[1708, 1788], [4538, 4803], [6054, 12571], [11592, 12472], [13774, 15803]],
 };
 
 // Own SRA deposits per household by fifth (2026 $ a year): owned savings,
@@ -136,10 +136,10 @@ export const QUINTILE_SRA = {
 export const MIDDLE_FIFTH_INDEX = 2;
 
 export const ROLLUP_HEADLINE =
-  "Counting every new tax, the typical family comes out about $4,100 a year ahead at Year 10 and about $8,100 a year ahead by Year 20 (2026 dollars, middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored)) [estimate].";
+  "Counting every new tax, the typical family comes out about $4,200 a year ahead at Year 10 and about $8,200 a year ahead by Year 20 (2026 dollars, middle case with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design) [estimate].";
 
 export const ROLLUP_HONEST =
-  "The middle and upper fifths still pay more federal tax at Year 10 (15.3% vs 14.5% for the middle fifth); the typical family is ahead by about $4,100 a year at Year 10 and $8,100 at Year 20 in the middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored), and the Year-10 range runs from +$800 to +$7,400 [estimate].";
+  "The middle and upper fifths still pay more federal tax at Year 10 (15.2% vs 14.5% for the middle fifth); the typical family is ahead by about $4,200 a year at Year 10 and $8,200 at Year 20 in the middle case with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, and the Year-10 range runs from +$1,800 to +$7,400 [estimate].";
 
 const r1 = (v) => Math.round(v * 10) / 10;
 export const quintileTaxDelta = (h) => QUINTILE_TAX[h].map((v, i) => r1(v - QUINTILE_TAX.today[i]));

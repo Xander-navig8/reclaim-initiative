@@ -73,7 +73,7 @@ export function surplusBars() {
   });
 }
 
-export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → about 4.2% of GDP at Year 20 (pre-deduction range 0.2–5.7%), integrated middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) [estimate]`;
+export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → about 4.3% of GDP at Year 20 (range 1.2–7.1%), final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design [estimate]`;
 
 // ---- Reclaim fiscal path (Dec 2026 auditor lever model, labelled) --------
 // Kept under its v3 export name; the text is fiscal#1 from the Impact deep
@@ -81,7 +81,7 @@ export const SURPLUS_CAPTION = `FY2026 deficit ${FY2026_DEFICIT_T} [CBO] → abo
 export const FISCAL_ILLUSTRATION = {
   label: MARK.estimate,
   text:
-    "On CBO's Feb 2026 baseline, the integrated fiscal model (FCT and Survival Deduction, the Legacy-and-Floor Charge, SRA flows, the 1% price path and every scored saving) puts debt held by the public at about 107% of GDP in Year 5, 109% in Year 10 and 117% in Year 20 in the middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) (pre-deduction 104% and 105%, ranges 104–110%, 94–112% and 76–129% kept as the band), against CBO's 110%, 120% and 145%. The deficit is about 1.3% of GDP in Year 5, 3.2% in Year 10 and 4.2% in Year 20 (pre-deduction 2.5% and 3.1%, range 0.2–5.7%). The v3 spending cap (20% by Year 10, 18% target by Year 20) is not reached: scored outlays are about 21.5% and 20.7% of GDP [estimate].",
+    "On CBO's Feb 2026 baseline, the integrated fiscal model (FCT and Survival Deduction, the Legacy-and-Floor Charge, SRA flows, the 1% price path and every scored saving) puts debt held by the public at about 109% of GDP in Year 5 (106–112%), 109% in Year 10 (98–118%), 112% in Year 15 and 117% in Year 20 (87–144%) in the middle case of the final Dec 4 2026 run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design (results_final.json), against CBO's 110%, 120%, 132% and 145%. The deficit is about 1.8% of GDP in Year 5 (0.7–2.7%), 3.2% in Year 10 (1.3–4.8%), 3.7% in Year 15 and 4.3% in Year 20 (1.2–7.1%). The v3 spending cap (20% by Year 10, 18% target by Year 20) is not reached: scored outlays are about 21.5% and 20.7% of GDP [estimate].",
 };
 
 // ---- Target-box lines (shared by both boxes) -----------------------------
@@ -102,7 +102,7 @@ export const FISCAL_TARGET_LINES = {
 };
 
 // ---- DRAFT strings that quote the fiscal path ----------------------------
-export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity goal at maturity ${CAPACITY_RANGE_T} a year; evidence-based estimate about $0.6T a year (range $0.1–1.3T) ${MARK.estimate}, against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path: integrated fiscal model with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored), deficit about 3.2% of GDP in Year 10 and 4.2% in Year 20 in the middle case (pre-deduction 2.5% and 3.1%, range 0.2–5.7%) ${MARK.estimate}.`;
+export const PATH_TO_SURPLUS_TEXT = `Path to surplus: capacity goal at maturity ${CAPACITY_RANGE_T} a year; evidence-based estimate about $0.6T a year (range $0.1–1.3T) ${MARK.estimate}, against a ${FY2026_DEFICIT_T} FY2026 deficit that CBO projects at ${CBO_2036_DEFICIT_T} by 2036. Year-by-year path: integrated fiscal model with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, deficit about 3.2% of GDP in Year 10 (1.3–4.8%) and 4.3% in Year 20 (1.2–7.1%) in the middle case (results_final.json) ${MARK.estimate}.`;
 export const PATH_TO_SURPLUS_TITLE = `${PATH_TO_SURPLUS_TEXT} ${MARK.draft}`;
 
 export const PATH_TO_SURPLUS_INTRO = `Per Ch 15, the deficit-closing capacity at maturity is ${CAPACITY_RANGE_T} a year [estimate; tariff line restated to $${BUCKETS.tariffRestated[0]}–${BUCKETS.tariffRestated[1]}B; foreign-aid savings of $${BUCKETS.foreignAidReassigned[0]}–${BUCKETS.foreignAidReassigned[1]}B assigned to veteran care and left out of Bucket 2]; its midpoint (${CAPACITY_MIDPOINT_T}) is below the ${FY2026_DEFICIT_T} FY2026 deficit, and the evidence-based estimate is about $0.6T a year (range $0.1–1.3T) [estimate], so the scored path does not reach surplus: the deficit is about 4.2% of GDP at Year 20 in the middle case with the Survival Deduction. ${MARK.draft}`;

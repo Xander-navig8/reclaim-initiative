@@ -901,7 +901,7 @@ function HouseholdTable() {
         Five household profiles from the February 2026 deck (unscored) — read them against the December 2026 rollup above, which counts the FCT and the Legacy-and-Floor Charge.
       </h3>
       <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
-        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The integrated audit, re-run with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored), finds the typical family about $4,100 a year ahead at Year 10 and $8,100 at Year 20 in the middle case, with the middle and upper fifths paying more federal tax at Year 10 [estimate].
+        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The integrated audit, re-run with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, finds the typical family about $4,200 a year ahead at Year 10 and $8,200 at Year 20 in the middle case, with the middle and upper fifths paying more federal tax at Year 10 [estimate].
       </p>
       <div style={{ margin: "16px 0 24px" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />

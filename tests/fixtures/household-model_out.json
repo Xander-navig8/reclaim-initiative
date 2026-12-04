@@ -151,21 +151,119 @@
    ]
   }
  },
- "survival_deduction_option_a": {
-  "_source": "survival_deduction_fixes.json (Dec 4 2026): middle case re-run; supersedes the integrated cells listed",
+ "survival_deduction": {
+  "_source": "results_final.json (Dec 4 2026): design D + offsets + Raise Credit final design, middle case; replaces survival_deduction_option_a",
   "typical_family_net": {
-   "yr10": 4144,
-   "yr20": 8137
+   "yr10": 4220,
+   "yr20": 8208
   },
-  "middle_fifth_tax_yr10": 15.3,
+  "typical_family_range": {
+   "yr10": [
+    1836,
+    7394
+   ],
+   "yr20": [
+    6054,
+    12571
+   ]
+  },
+  "middle_fifth_tax_yr10": 15.2,
   "debt": {
-   "yr10": 108.9,
-   "yr20": 116.7
+   "yr10": 108.6,
+   "yr20": 116.9
   },
   "deficit": {
    "yr10": 3.2,
-   "yr20": 4.2
+   "yr20": 4.3
   },
-  "spm_poverty_yr10": 11.4
+  "spm_poverty_yr10": 11.4,
+  "quintile_tax": {
+   "yr10": [
+    2.4,
+    9.6,
+    15.2,
+    18.4,
+    27.1
+   ],
+   "yr20": [
+    -0.3,
+    6.0,
+    11.8,
+    15.1,
+    25.4
+   ]
+  },
+  "middle_fifth_tax_range": {
+   "yr10": [
+    15.0,
+    15.5
+   ],
+   "yr20": [
+    11.6,
+    12.1
+   ]
+  },
+  "quintile_net": {
+   "yr10": [
+    1015,
+    2632,
+    4220,
+    5740,
+    4334
+   ],
+   "yr20": [
+    1787,
+    4800,
+    8208,
+    12462,
+    15780
+   ]
+  },
+  "quintile_net_range": {
+   "yr10": [
+    [
+     936,
+     1015
+    ],
+    [
+     2369,
+     2632
+    ],
+    [
+     1836,
+     7394
+    ],
+    [
+     4869,
+     5740
+    ],
+    [
+     2326,
+     4334
+    ]
+   ],
+   "yr20": [
+    [
+     1708,
+     1788
+    ],
+    [
+     4538,
+     4803
+    ],
+    [
+     6054,
+     12571
+    ],
+    [
+     11592,
+     12472
+    ],
+    [
+     13774,
+     15803
+    ]
+   ]
+  }
  }
 }

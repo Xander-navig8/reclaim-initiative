@@ -1723,7 +1723,7 @@ function HouseholdSection() {
         <SectionHead
           eyebrow="What Real Families Actually Save · Household P&amp;L Analysis"
           title="Every dollar traced to policy. Five income brackets. Twenty-year arc."
-          intro={<MarkerText text="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 integrated audit, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family ahead by about $4,100 a year at Year 10 and $8,100 at Year 20 (middle case with the $60K + $12K Survival Deduction; pre-deduction ranges +$800 to +$7,400 and +$5,200 to +$12,200); the middle and upper fifths pay more federal tax at Year 10 [estimate]. Essential costs and discretionary income show Model pending until a cost-of-living model exists; the tax-rate and bottom-line charts below use the rollup's income fifths." />}
+          intro={<MarkerText text="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 integrated audit, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family ahead by about $4,200 a year at Year 10 and $8,200 at Year 20 (final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design; cautious–as-designed +$1,800 to +$7,400 and +$6,100 to +$12,600); the middle and upper fifths pay more federal tax at Year 10 [estimate]. Essential costs and discretionary income show Model pending until a cost-of-living model exists; the tax-rate and bottom-line charts below use the rollup's income fifths." />}
         />
 
         <div
@@ -2082,9 +2082,9 @@ function QuintileNetSection() {
   const [lo20, hi20] = minMax(QUINTILE_NET.yr20);
   const title =
     horizon === "yr10"
-      ? `Year 10: the lowest two fifths gain (${fmtUsd(QUINTILE_NET.yr10[0])} and ${fmtUsd(QUINTILE_NET.yr10[1])} a year), the middle fifth is about even (${fmtUsd(QUINTILE_NET.yr10[2])}), the fourth and top fifths pay more (${fmtUsd(QUINTILE_NET.yr10[3])}, ${fmtUsd(QUINTILE_NET.yr10[4])}) — tax plus wages, excluding health and housing [estimate].`
+      ? `Year 10: every fifth ahead, from ${fmtUsd(lo10)} (lowest) to ${fmtUsd(hi10)} (fourth) a year; middle fifth ${fmtUsd(QUINTILE_NET.yr10[2])}, top fifth ${fmtUsd(QUINTILE_NET.yr10[4])} — final Dec 4 2026 run, middle case [estimate].`
       : horizon === "yr20"
-        ? `Year 20: every fifth ahead on tax plus wages, from ${fmtUsd(lo20)} (lowest) to ${fmtUsd(hi20)} (top) a year, excluding health and housing [estimate].`
+        ? `Year 20: every fifth ahead, from ${fmtUsd(lo20)} (lowest) to ${fmtUsd(hi20)} (top) a year — final Dec 4 2026 run, middle case [estimate].`
         : `${horizonInfo.long}: model pending — the household rollup covers Year 10 (${fmtUsd(lo10)} to ${fmtUsd(hi10)}) and Year 20 (${fmtUsd(lo20)} to ${fmtUsd(hi20)}).`;
   const takeaway = `Net yearly change by income fifth (tax plus wages, 2026 $): Year 10 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(QUINTILE_NET.yr10[i])}`).join(", ")}; Year 20 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(QUINTILE_NET.yr20[i])}`).join(", ")} [estimate]`;
   return (

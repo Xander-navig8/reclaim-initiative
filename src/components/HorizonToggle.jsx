@@ -34,7 +34,7 @@ export const HORIZONS = [
     key: "yr20",
     short: "Yr 20",
     long: "Year 20",
-    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Typical family about $8,100 a year ahead vs the baseline, middle case [estimate].",
+    desc: "SWF at about $685B (2026 $, estimate). Income tax 8–12%. Typical family about $8,200 a year ahead vs the baseline, middle case [estimate].",
   },
 ];
 

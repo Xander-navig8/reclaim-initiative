@@ -157,7 +157,7 @@ test("3. hero / headline / showdown intro / methodology / impact counts equal th
   assert.equal(outright.cbo, o.total.worse);
   assert.equal(shared, o.total.tie);
   if (!PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) assert.equal(outright[p], 0, `${p} withheld`);
-  // Honest cells: the middle-fifth all-in tax rate is WORSE at Year 10 (16.4 vs 14.5) and better at Year 20 (12.9).
+  // Honest cells: the middle-fifth all-in tax rate is WORSE at Year 10 (15.2 vs 14.5) and better at Year 20 (11.8).
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr10"), "worse");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr20"), "win");
   // Debt and spending are worse than the deck claimed but still better than CBO; the deficit path is honest about not reaching balance.
@@ -206,7 +206,7 @@ test("4. SurplusBars values equal Reclaim deficit % × CBO GDP (negative = defic
   }
   // Today = CBO FY2026: 5.8% × $31.9T = $1,850B; caption says $1.85T [CBO].
   assert.equal(bars[0].value, -1850);
-  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about 4.2% of GDP at Year 20 (pre-deduction range 0.2–5.7%), integrated middle case with the Survival Deduction (scored Dec 4 as one shared $60K per home, 1.6% of GDP; the $60K-per-adult / $90K couple-cap rule, about 1.9% of GDP, is not yet re-scored) [estimate]");
+  assert.equal(A.SURPLUS_CAPTION, "FY2026 deficit $1.85T [CBO] → about 4.3% of GDP at Year 20 (range 1.2–7.1%), final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design [estimate]");
   // Integrated fiscal model, middle case (E21): 1.3 / 2.5 / 2.8 / 3.1 % → dollars (no −0).
   const want = ["yr5", "yr10", "yr15", "yr20"].map((h) => -Math.round((getCell(def, "rcl", h).value / 100) * CBO_GDP_T[h] * 1000) || 0).map((x) => x + 0);
   assert.deepEqual(bars.slice(1).map((b) => b.value), want);
@@ -265,9 +265,9 @@ test("5. household advantage = discretionary gap; Yr-20 tax label = sum of bars;
     });
   }
   // Headline stat 2 is the Dec 2026 household rollup, not the deck's gap.
-  assert.equal(A.ANALYSIS_HEADLINE_STATS[1].v, "+$8,100/yr");
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$4,144 a year at Year 10 (range +$756 to +$7,429)"));
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$8,137 a year at Year 20 (range +$5,158 to +$12,175)"));
+  assert.equal(A.ANALYSIS_HEADLINE_STATS[1].v, "+$8,200/yr");
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$4,220 a year at Year 10 (range +$1,836 to +$7,394)"));
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$8,208 a year at Year 20 (range +$6,054 to +$12,571)"));
   assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "94");
 });
 
@@ -377,11 +377,11 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   // Section 4: Reclaim spending path and the fiscal illustration.
   // DELTA_integrated (4 Dec 2026), middle case: spending, deficit, debt, wages, trust.
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.2, 22.2, 21.5, 21.0, 20.7]);
-  // Survival Deduction (Dec 4 score of the shared-$60K variant) (Dec 4 2026) supersedes the integrated Yr 10 / Yr 20 cells; Yr 15 interpolated.
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.4, 1.3, 3.2, 3.7, 4.2]);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.8, 107.2, 108.9, 112.8, 116.7]);
+  // final Dec 4 2026 run (Dec 4 2026) supersedes the integrated Yr 10 / Yr 20 cells; Yr 15 interpolated.
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.4, 1.8, 3.2, 3.7, 4.3]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.7, 109.1, 108.6, 111.5, 116.9]);
   assert.deepEqual(A.FISCAL_METRICS.debt.alt, []);
-  assert.deepEqual(A.FISCAL_METRICS.debt.band, [null, { low: 104.0, high: 109.8 }, { low: 93.9, high: 112.1 }, { low: 84.8, high: 118.9 }, { low: 75.7, high: 129.3 }]);
+  assert.deepEqual(A.FISCAL_METRICS.debt.band, [null, { low: 105.8, high: 112.0 }, { low: 98.2, high: 117.7 }, { low: 92.0, high: 128.5 }, { low: 86.6, high: 143.9 }]);
   assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "rcl", h)), [10, 19, 24, 30]);
   assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "wages_cum"), "rcl", h)), [{ low: 15.0, high: 28.4 }, { low: 26.5, high: 41.3 }]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "rcl", h)), [0.6, 1.2, 1.8, 2.6]);
@@ -401,11 +401,11 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 42.7, 53.3, 63.7]);
   // Effective tax rate = middle fifth, all federal taxes (household rollup); cost burden pending.
   assert.equal(v("taxrate", "cbo", "today"), 14.5);
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("taxrate", "rcl", h)), [null, null, 15.3, 12.9]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("taxrate", "rcl", h)), [null, null, 15.2, 11.8]);
   assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "rcl", h)), [null, 98.1, 93.6]);
   assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "cbo", h)), [100, 100, 100]);
   // E27: the $85K table's effective-rate row is the all-in middle-fifth rate.
-  assert.deepEqual(HOUSEHOLD_BASE.find((b) => b.id === "h85").effRate.rcl, [14.5, null, null, 15.3, 12.9]);
+  assert.deepEqual(HOUSEHOLD_BASE.find((b) => b.id === "h85").effRate.rcl, [14.5, null, null, 15.2, 11.8]);
   // Bucket arithmetic (Ch 15, v3 Task 8) and the DRAFT strings that quote it.
   assert.deepEqual(A.BUCKETS.bucket1, [324, 523]);
   // Decision 8 (Dec 2026): foreign-aid savings ($50–75B) fund veteran care and leave Bucket 2.
@@ -413,13 +413,13 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.deepEqual(A.BUCKETS.combined, [1004, 2078]);
   assert.equal(A.CAPACITY_RANGE_T, "$1.00–2.08T");
   assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("capacity goal at maturity $1.00–2.08T a year; evidence-based estimate about $0.6T a year (range $0.1–1.3T) [estimate], against a $1.85T FY2026 deficit that CBO projects at $3.1T by 2036"));
-  assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("deficit about 3.2% of GDP in Year 10 and 4.2% in Year 20"));
+  assert.ok(A.PATH_TO_SURPLUS_TITLE.includes("deficit about 3.2% of GDP in Year 10 (1.3–4.8%) and 4.3% in Year 20 (1.2–7.1%)"));
   assert.ok(A.PATH_TO_SURPLUS_INTRO.includes("its midpoint ($1.54T) is below the $1.85T FY2026 deficit"));
   assert.ok(A.PATH_TO_SURPLUS_TITLE.endsWith("[DRAFT FOR XANDER'S REVIEW]"));
   // Target boxes share one set of lines.
   assert.equal(A.FISCAL_TARGET_LINES.spending, "spending ≤ 20% of GDP (target 18%)");
   assert.equal(A.FISCAL_TARGET_LINES.inflation, "price_level = +1%/yr PCE path, about 1.3% CPI-U (vs CBO CPI-U 2.3%)");
-  assert.match(A.FISCAL_TARGET_LINES.debt, /debt_to_gdp = 117% \(range 76–129%; vs CBO 144\.5%\), integrated middle case \[estimate\]/);
+  assert.match(A.FISCAL_TARGET_LINES.debt, /debt_to_gdp = 117% \(range 87–144%; vs CBO 144\.5%\), integrated middle case \[estimate\]/);
   assert.match(A.FISCAL_TARGET_LINES.legacyBonds, /legacy_bond_stock = published yearly by the actuaries \(Ch 32\)/);
   assert.match(A.FISCAL_TARGET_LINES.interest, /\$32–38B at CBO's average effective rate/);
   const fiscal = read("src/pages/Fiscal.jsx");
@@ -446,7 +446,7 @@ const PAGE_ALIASES = {
   32: ["legacy-and-floor", "recognition bond", "legacy_bond_stock", "actuaries"],
   19: ["price-level path"],
   33: ["insurance profit", "premium", "cms"],
-  31: ["wage-driven consumption"],
+  31: ["wage-driven consumption", "raise credit", "employer raise credit"],
   21: ["domestic-production appropriation"],
   37: ["job placement", "benefit-cliff"],
   29: ["caregiver credit", "caregiver tax credit"],

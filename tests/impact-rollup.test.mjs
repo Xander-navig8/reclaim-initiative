@@ -21,14 +21,15 @@ test("household-rollup.js equals the model fixtures (integrated middle case; hou
   const y10 = R.TYPICAL_FAMILY.horizons.yr10;
   const y20 = R.TYPICAL_FAMILY.horizons.yr20;
   assert.equal(R.TYPICAL_FAMILY.income, hm.typical_family.income_2026);
-  // Survival Deduction (Dec 4 score of the shared-$60K variant) (Dec 4 2026) supersedes the integrated typical-family nets; ranges kept from the integrated run.
-  const sd = fixture.survival_deduction_option_a;
+  // Final Dec 4 2026 run (results_final.json site_cells) supersedes the integrated typical-family nets and ranges.
+  const sd = fixture.survival_deduction;
   assert.equal(y10.net, sd.typical_family_net.yr10);
   assert.equal(y20.net, sd.typical_family_net.yr20);
+  assert.deepEqual(y10.range, sd.typical_family_range.yr10);
+  assert.deepEqual(y20.range, sd.typical_family_range.yr20);
   assert.deepEqual(R.INTEGRATED_PRE_SD, { yr10: ig.typical_family.yr10.net, yr20: ig.typical_family.yr20.net });
-  assert.deepEqual(y10.range, [ig.typical_family.yr10.net_low, ig.typical_family.yr10.net_high]);
-  assert.deepEqual([y20.range[0], y20.range[1], y20.sraBalance, y20.sraBalanceNetOfSS], [ig.typical_family.yr20.net_low, ig.typical_family.yr20.net_high, ig.typical_family.yr20.sra_balance, ig.typical_family.yr20.sra_balance_net_of_ss]);
-  // The option-A run gives nets only: no component breakdown is shown.
+  assert.deepEqual([y20.sraBalance, y20.sraBalanceNetOfSS], [ig.typical_family.yr20.sra_balance, ig.typical_family.yr20.sra_balance_net_of_ss]);
+  // The final run gives nets only: no component breakdown is shown.
   assert.equal(y10.taxes, null);
   assert.equal(R.TYPICAL_FAMILY.horizons.yr1, null);
   assert.equal(R.TYPICAL_FAMILY.horizons.yr5, null);
@@ -38,21 +39,14 @@ test("household-rollup.js equals the model fixtures (integrated middle case; hou
   assert.deepEqual(R.HOUSEHOLD_MODEL.quintileTax, { yr10: hm.quintile_tax_rate.yr10, yr20: hm.quintile_tax_rate.yr20 });
   assert.deepEqual(R.QUINTILE_TAX.today, hm.quintile_tax_rate.today);
   assert.deepEqual(R.HOUSEHOLD_MODEL.quintileNet, hm.quintile_net);
-  // Fifths: integrated where given (second to top), household model for the lowest.
-  for (const h of ["yr10", "yr20"]) {
-    for (let i = 1; i < 5; i++) {
-      if (i === 2) continue; // middle fifth: Survival Deduction (Dec 4 score of the shared-$60K variant) values, checked below
-      assert.equal(R.QUINTILE_TAX[h][i], ig.fifths_all_in_tax[h][i], `tax ${h} fifth ${i}`);
-      assert.equal(R.QUINTILE_NET[h][i], ig.fifths_net[h][i], `net ${h} fifth ${i}`);
-    }
-    assert.equal(R.QUINTILE_NET[h][2], sd.typical_family_net[h]);
-    assert.equal(R.QUINTILE_TAX[h][0], hm.quintile_tax_rate[h][0]);
-    assert.equal(R.QUINTILE_NET[h][0], hm.quintile_net[h][0]);
-  }
-  assert.deepEqual(R.MIDDLE_FIFTH_TAX_RANGE.yr20, ig.middle_fifth_tax_range.yr20);
-  assert.equal(R.MIDDLE_FIFTH_TAX_RANGE.yr10, null, "no range for the option-A Year-10 rate");
+  // Every fifth: results_final.json QUINTILE_TAX / QUINTILE_NET (middle fifth = the typical family).
+  assert.deepEqual({ yr10: R.QUINTILE_TAX.yr10, yr20: R.QUINTILE_TAX.yr20 }, sd.quintile_tax);
+  assert.deepEqual(R.QUINTILE_NET, sd.quintile_net);
+  assert.deepEqual(R.QUINTILE_NET_RANGE, sd.quintile_net_range);
+  for (const h of ["yr10", "yr20"]) assert.equal(R.QUINTILE_NET[h][2], sd.typical_family_net[h]);
+  assert.deepEqual(R.MIDDLE_FIFTH_TAX_RANGE, sd.middle_fifth_tax_range);
+  assert.deepEqual(R.QUINTILE_TAX_RANGE.yr10[2], sd.middle_fifth_tax_range.yr10);
   assert.equal(R.QUINTILE_TAX.yr10[2], sd.middle_fifth_tax_yr10);
-  assert.equal(R.QUINTILE_TAX.yr20[2], ig.fifths_all_in_tax.yr20[2]);
   assert.equal(R.WAGE_EXEMPTION.amount, fixture.wage_exemption.amount);
   assert.equal(R.WAGE_EXEMPTION.rateAbove, fixture.wage_exemption.rate_above_pct);
   assert.equal(R.WAGE_EXEMPTION.rateFlat, fixture.wage_exemption.rate_flat_pct);
