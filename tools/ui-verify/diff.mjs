@@ -56,24 +56,41 @@ function bagMinus(a, b) {
 
 // Remove allowed additions from an "extra" bag; returns what is left over.
 function coverExtras(extraBag, allowed, tokenize) {
-  const left = new Map(extraBag);
-  // Longest strings first so a bare "43" cannot starve "Chapters 39–43". Each
-  // allowance entry covers exactly one rendered copy; strings that legitimately
-  // render twice are listed twice in allow.mjs.
-  const ordered = [...allowed].sort((a, b) => tokenize(b).length - tokenize(a).length);
-  for (const s of ordered) {
-    const toks = tokenize(s);
-    if (!toks.length) continue;
-    const need = multiset(toks);
-    let ok = true;
-    for (const [k, v] of need) if ((left.get(k) || 0) < v) { ok = false; break; }
-    if (!ok) continue;
+  // Each allowance entry covers at most one rendered copy (strings that
+  // legitimately render twice are listed twice in allow.mjs). Allowed strings
+  // compete for shared tokens ("3 chapters" vs "Tier 3"), so a bounded
+  // depth-first search looks for the assignment with the fewest leftovers.
+  const needs = allowed
+    .map((s) => multiset(tokenize(s)))
+    .filter((m) => m.size)
+    .filter((m) => [...m].every(([k]) => extraBag.has(k)))
+    .sort((a, b) => [...b.values()].reduce((x, y) => x + y, 0) - [...a.values()].reduce((x, y) => x + y, 0));
+  const size = (bag) => [...bag.values()].reduce((x, y) => x + y, 0);
+  let best = new Map(extraBag);
+  let bestSize = size(best);
+  let nodes = 0;
+  const canCover = (bag, need) => [...need].every(([k, v]) => (bag.get(k) || 0) >= v);
+  const apply = (bag, need) => {
+    const next = new Map(bag);
     for (const [k, v] of need) {
-      const d = left.get(k) - v;
-      if (d <= 0) left.delete(k); else left.set(k, d);
+      const d = next.get(k) - v;
+      if (d <= 0) next.delete(k); else next.set(k, d);
     }
-  }
-  return left;
+    return next;
+  };
+  const dfs = (i, bag) => {
+    if (bestSize === 0 || nodes > 200000) return;
+    nodes++;
+    if (i === needs.length || bag.size === 0) {
+      const s = size(bag);
+      if (s < bestSize) { best = bag; bestSize = s; }
+      return;
+    }
+    if (canCover(bag, needs[i])) dfs(i + 1, apply(bag, needs[i]));
+    dfs(i + 1, bag);
+  };
+  dfs(0, new Map(extraBag));
+  return best;
 }
 
 const routes = Object.keys(base.pages);
