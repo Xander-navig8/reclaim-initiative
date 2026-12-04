@@ -18,6 +18,10 @@ export default function GovernmentTrust() {
       title="Pay Them Well. Lock Them Down. Let the People Fire Them."
       subtitle="Trust in government is at 17% (Pew, September 2025), one of the lowest readings in nearly seven decades of polling. The causes are structural: members of Congress trade stocks in the industries they oversee, run permanent fundraising campaigns, rarely face enforcement when they break disclosure rules, and can't be removed between elections. The Reclaim Initiative proposes financial controls on politicians stricter than any in current U.S. law — salary-only income, an automatic forensic audit when net worth rises faster than salary can explain, a 5-year post-service asset freeze, blind trusts — while giving citizens a constitutional fourth branch, a National Vote of No Confidence, and the power to overturn Citizens United. Trust is a result we will measure, not a number we promise: the goal is a sustained Pew reading above 30% (it has not topped 30% since 2007), and the modeled range is 17–29% by Year 10."
       metricKey="trust"
+      stats={[
+        { value: "22% vs 18%", label: "Trust in the federal government at Year 10 — Reclaim central scenario vs status quo (Pew question)", estimate: true, source: "Pew Research Center, Public Trust in Government 1958–2025; Reclaim government-trust scenario (Dec 2026)" },
+        { value: "17–29%", label: "Range at Year 10 and Year 20 (central 23% at Year 20); up to 39% at Year 10 only if the platform's economic results also land", estimate: true, source: "Reclaim government-trust scenario (Dec 2026), analyst judgment bounded by cited studies" },
+      ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Accountability Architecture"
       chaptersHeadline="Six chapters that lock politicians down, open government up, and give citizens the power to clean house."

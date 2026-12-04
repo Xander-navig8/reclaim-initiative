@@ -272,17 +272,24 @@ function fiscalLegend(m, key, baselineLabel) {
     .concat(entries.filter(([, , v]) => v == null));
   return Object.fromEntries(ranked.map(([p, t]) => [p, t]));
 }
+// Headline at the latest horizon where Reclaim has a value (Year 20 unless
+// the model stops earlier, e.g. healthcare % of GDP at Year 10).
 function fiscalHeadline(m, key, baselineLabel) {
   const fmt = fmtOf(key);
+  const horizons = ["yr20", "yr15", "yr10", "yr5", "yr1"];
+  const h = horizons.find((hh) => getCell(m, "rcl", hh).value != null) || "yr20";
   const parts = PLATFORM_KEYS.filter((p) => !isParty(p) || PARTY_NUMERIC_SHOWN).map((p) => {
-    const c = getCell(m, p, "yr20");
-    const band = p === "rcl" ? bandText(bandCell(m, "rcl", "yr20"), fmt) : "";
+    const c = getCell(m, p, h);
+    const band = p === "rcl" ? bandText(bandCell(m, "rcl", h), fmt) : "";
     const name = p === "cbo" ? baselineLabel || PLATFORM_LABEL[p] : PLATFORM_LABEL[p].replace(".", "");
-    return { p, v: c.value, text: `${name} ${c.value == null ? MARK.toFill(c.pending) : fmt(c.value)}${band}${c.tag && p === "rcl" ? " †" : ""}` };
+    // A baseline that stops short is quoted from its extrapolated alt path, labelled.
+    const altBase = p === "cbo" && c.value == null ? (m.alt || []).find((a) => a.platform === "cbo" && isNum(a.values[h])) : null;
+    const text = c.value != null ? fmt(c.value) : altBase ? `${fmt(altBase.values[h])} (extrapolated, estimate)` : MARK.toFill(c.pending);
+    return { p, v: c.value ?? altBase?.values[h] ?? null, text: `${name} ${text}${band}${c.tag && p === "rcl" ? " †" : ""}` };
   });
   const ranked = parts.filter((x) => x.v != null).sort((a, b) => (m.invert ? a.v - b.v : b.v - a.v)).concat(parts.filter((x) => x.v == null));
   const partyNote = PARTY_NUMERIC_SHOWN ? "" : " Other platforms: direction grades, not modeled.";
-  return `Year 20 — ${ranked.map((x) => x.text).join(" · ")}.${partyNote}`;
+  return `${HORIZON_LABEL[h].replace("Yr", "Year")} — ${ranked.map((x) => x.text).join(" · ")}.${partyNote}`;
 }
 function fiscalNote(m, key, extra) {
   const notes = [extra, ...(m.notes || [])].filter(Boolean);
@@ -361,6 +368,17 @@ export const FISCAL_METRICS = {
     yMax: 80,
     takeaway: `Average family premium: status quo about $${Math.round(sqHealthYr20)}K by Year 20; Reclaim estimate about $${Math.round(cellValue(metricByKey("healthcare_cost"), "rcl", "yr20"))}K, a few percent lower, not a structural cut`,
     note: "Reclaim mechanism: Ch 33 (healthcare cost control) + Ch 34 (FDA reform) + Ch 39 (food sovereignty / chronic-disease reduction).",
+  }),
+  healthcareShare: buildFiscalMetric("healthcare", {
+    label: "Healthcare % of GDP",
+    short: "national health spending, % of GDP",
+    eyebrow: "Healthcare — National Health Spending as % of GDP",
+    intro: `National health spending was 18.0% of GDP in 2024 and CMS projects 18.7% in 2026, 19.8% in 2031 and 20.6% in 2034 (about 21.1% by Year 10 if the path continues). The Reclaim lever model on the decided design — state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay with a public-money price ceiling, and Medicare savings-sharing — holds spending about 1.9% below the CMS path at Year 5 and 3.8% at Year 10 (range 1.3% to 7.2%): about 20.3% of GDP vs 21.1% [estimate]. The chapter's 13–15% healthcare share of GDP is a target that would need a 27–34% cut from the 2034 share. Other platforms are shown as direction grades from their official platforms.`,
+    chapter: 33,
+    yMin: 15,
+    yMax: 23,
+    takeaway: "Health spending: CMS path about 21.1% of GDP at Year 10; Reclaim estimate 20.3% (range 19.6–20.8%), a few percent below the path, not the 13–15% target",
+    note: "Reclaim mechanism: Ch 33 (healthcare cost control, the four Dec 2026 additions) + Ch 34 (FDA reform) + Ch 39 (food sovereignty / chronic-disease reduction). Year 20 is beyond the CMS horizon; the lever model gives about 4.1% below baseline (1.4% to 7.6%).",
   }),
   wages: buildFiscalMetric("wages_cum", {
     label: "Real Wage Growth",

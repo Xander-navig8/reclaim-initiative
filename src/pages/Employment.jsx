@@ -18,6 +18,10 @@ export default function Employment() {
       title="How Reclaim Protects Jobs in the Age of AI"
       subtitle="AI will reshape many jobs. The question isn't whether automation happens — it's whether displaced workers have somewhere to land. Today about two in three long-tenured displaced workers are back at work by the next survey, and only about half of those in full-time jobs earn as much as before (BLS, January 2026). The 33% Labor Reinvestment Rule, wage insurance, portable benefits and the Benefits Transition Bridge are built to change both numbers."
       metricKey="employment"
+      stats={[
+        { value: "3.6–4.0% vs 4.0%", label: "Unemployment at Year 20 — Reclaim estimate vs CBO's long-term rate (2046)", estimate: true, source: "CBO Feb 2026 long-term projections; Reclaim AI & jobs deep dive (Dec 2026)" },
+        { value: "66.1% · 49%", label: "Today: share of long-tenured displaced workers reemployed, and share of full-time reemployed earning as much as before", source: "BLS Displaced Worker Survey, January 2026" },
+      ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Workforce Transition Architecture"
       chaptersHeadline="Six chapters that give displaced workers somewhere to land."

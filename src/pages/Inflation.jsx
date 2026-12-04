@@ -18,6 +18,10 @@ export default function Inflation() {
       title="How Reclaim Holds Prices to 1% a Year — A Rule, Backed by Supply"
       subtitle="Ch 19 writes a 1%-a-year price path into the Fed's mandate — about 1.3% on CPI-U — phased in from today's 3.7% (CPI-U, Sept 2026). Energy, housing, healthcare and food reforms lower those costs directly and make the path cheaper to hold. Getting from 2% to 1% has a one-time cost in output, which is why the path phases in rather than snapping down."
       metricKey="inflation"
+      stats={[
+        { value: "1.3% vs 2.3%", label: "CPI-U inflation from about Year 4 — Reclaim's 1%-a-year PCE price path on CPI-U vs CBO (2031–36)", estimate: true, source: "CBO Feb 2026; Ch 19 price-level rule (CBO CPI-U–PCE wedge)" },
+        { value: "3.7%", label: "CPI-U, 12-month change, September 2026 — today's starting point", source: "BLS CPI-U, Sept 2026" },
+      ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Inflation Architecture"
       chaptersHeadline="Six chapters: one sets the price path, five lower the costs underneath it."

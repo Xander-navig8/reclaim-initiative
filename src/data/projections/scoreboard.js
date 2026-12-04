@@ -268,6 +268,11 @@ export const SCOREBOARD = [
       path: { yr1: 18.83, yr5: 19.79, yr10: 21.1, yr20: null },
       label: "Reclaim healthcare lever model (Dec 2026) [estimate]",
     },
+    // The CMS share past its 2034 horizon, drawn as a dotted baseline
+    // continuation so the Yr 10 comparison (20.3 vs 21.1) is visible.
+    alt: [
+      { key: "cms_extrapolated", platform: "cbo", label: "CMS path, extrapolated past 2034", values: { yr5: 19.8, yr10: 21.1 }, fromToday: false, tag: "estimate: 20.6% in 2034 extrapolated to 2036" },
+    ],
     tags: {
       "cbo.yr5": "estimate: interpolated 2027–2033",
       rcl: "estimate: lever model on the decided design (state opt-in global budgets); 13–15% stays a target",
@@ -571,7 +576,8 @@ export function altSeries(metric, horizons) {
     key: a.key,
     label: a.label,
     tag: a.tag,
-    values: horizons.map((h) => (h === "today" ? metric.today ?? null : isNum(a.values[h]) ? a.values[h] : null)),
+    platform: a.platform || "rcl",
+    values: horizons.map((h) => (h === "today" ? (a.fromToday === false ? null : metric.today ?? null) : isNum(a.values[h]) ? a.values[h] : null)),
   }));
 }
 
@@ -609,6 +615,8 @@ export function interpolatedPlatforms(metric) {
 export function pendingNotes(metric, horizons, labels) {
   const out = [];
   for (const p of PLATFORM_KEYS) {
+    // Withheld party columns are direction grades, not pending cells.
+    if (isParty(p) && !PARTY_NUMERIC_SHOWN) continue;
     const hs = horizons.filter((h) => getCell(metric, p, h).pending && h !== "today");
     if (!hs.length) continue;
     const reasons = [...new Set(hs.map((h) => getCell(metric, p, h).pending))];

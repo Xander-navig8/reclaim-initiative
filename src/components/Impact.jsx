@@ -8,15 +8,17 @@ import {
   RETIREMENT_COMPARISON,
 } from "../data/impact.js";
 import {
-  PLATFORMS,
   FISCAL_METRICS,
   HOUSEHOLD_METRIC_ORDER,
-  FISCAL_PLATFORMS,
 } from "../data/analysis.js";
-import { LineSeries, BarGroup, ChartLegend } from "./charts.jsx";
+import { ROLLUP_HONEST } from "../data/household-rollup.js";
+import { BarGroup, ChartFigure } from "./charts.jsx";
+import MetricChart from "./MetricChart.jsx";
+import TypicalFamilyChart from "./TypicalFamilyChart.jsx";
 import { SectionHeader } from "./Reclamations.jsx";
 import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "./HorizonToggle.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 
 export default function Impact() {
   const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
@@ -105,6 +107,8 @@ export default function Impact() {
           ))}
         </div>
 
+        <TypicalFamily horizon={horizon} />
+
         <HouseholdTable />
 
         <RetirementAnalysis />
@@ -114,6 +118,29 @@ export default function Impact() {
 
       <Ticker />
     </section>
+  );
+}
+
+// Dec 2026 household rollup: the typical family's yearly change vs the CBO
+// baseline at the selected horizon — taxes, wages, health and the net, with
+// the model's range as a whisker. Years 1 and 5 are not modeled.
+function TypicalFamily({ horizon }) {
+  const hLong = getHorizon(horizon).long;
+  return (
+    <div style={{ marginTop: 56 }}>
+      <div style={{ fontFamily: T.fontMono, color: T.gold, fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", marginBottom: 12 }}>
+        — Typical Family · Middle Fifth · {hLong}
+      </div>
+      <h3 style={{ margin: "0 0 10px 0", fontSize: "clamp(22px, 2.6vw, 30px)", fontWeight: 900, letterSpacing: "-0.02em", lineHeight: 1.15, color: T.text, maxWidth: 880 }}>
+        Counting every new tax: <MarkerText text={ROLLUP_HONEST} />
+      </h3>
+      <p style={{ margin: "0 0 20px", fontSize: 14, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+        Middle fifth, about $91K income, 2026 dollars, yearly change against the CBO baseline. Federal taxes count the FCT and the Legacy-and-Floor Charge after the Survival Deduction and the $13,500 wage exemption; retirement-account balances are owned savings and are not counted. Positive = the family is better off.
+      </p>
+      <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "24px clamp(14px, 3vw, 28px) 24px" }}>
+        <TypicalFamilyChart horizon={horizon} />
+      </div>
+    </div>
   );
 }
 
@@ -163,7 +190,7 @@ function RetirementAnalysis() {
           maxWidth: 880,
         }}
       >
-        Social Security returns 1–2%. The Sovereign Retirement Account targets 7%+. Same payroll deduction. Radically different outcome.
+        Social Security returns 1–2%. The Sovereign Retirement Account is planned at a 4% real return (2% stress, 6% optimistic; the calculator below compounds at 7% nominal) [estimate]. Same payroll deduction. Different outcome.
       </h3>
       <div style={{ margin: "16px 0" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />
@@ -296,17 +323,38 @@ function RetirementAnalysis() {
           <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 14 }}>
             {hLong} Balance Comparison
           </div>
-          <BarGroup
-            series={[
-              { label: "Unified SRA Total", value: sraTotal, color: T.gold, highlight: true },
-              { label: "Social Security (PV)", value: ss, color: "#6B7280" },
-              { label: "Legacy 401(k)/IRA", value: row.avg401k, color: T.blue },
-              { label: "Median Net Worth", value: row.medianNetWorth, color: row.color },
+          <ChartFigure
+            source="SRA cohort model, 4% real (2% stress; the calculator above compounds at 7% nominal); Social Security present value = SSA-projected benefit × 240 months at 4%; legacy balances Vanguard How America Saves 2024 and Fed SCF 2022"
+            estimate
+            legend={[
+              { label: "Unified SRA total", color: T.gold, bar: true, estimate: true, highlight: true },
+              { label: "Social Security (present value)", color: "#8B96AB", bar: true },
+              { label: "Legacy 401(k)/IRA", color: T.blue, bar: true },
+              { label: "Median net worth", color: row.color, bar: true },
             ]}
-            height={220}
-            formatValue={fmt}
-            ariaLabel={`${row.bracket} retirement balance comparison at ${hLong}`}
-          />
+            table={{
+              columns: ["Balance", hLong],
+              rows: [
+                ["Unified SRA total [estimate]", fmt(sraTotal)],
+                ["Social Security (present value)", fmt(ss)],
+                ["Legacy 401(k)/IRA", fmt(row.avg401k)],
+                ["Median net worth", fmt(row.medianNetWorth)],
+              ],
+            }}
+            tableCaption={`${row.bracket} retirement balances at ${hLong}`}
+          >
+            <BarGroup
+              series={[
+                { label: "Unified SRA Total", value: sraTotal, color: T.gold, highlight: true, estimate: true },
+                { label: "Social Security (PV)", value: ss, color: "#8B96AB" },
+                { label: "Legacy 401(k)/IRA", value: row.avg401k, color: T.blue },
+                { label: "Median Net Worth", value: row.medianNetWorth, color: row.color },
+              ]}
+              height={220}
+              formatValue={fmt}
+              ariaLabel={`${row.bracket} at ${hLong}: unified SRA total ${fmt(sraTotal)} [estimate] vs Social Security present value ${fmt(ss)}, legacy 401(k)/IRA ${fmt(row.avg401k)}, median net worth ${fmt(row.medianNetWorth)}`}
+            />
+          </ChartFigure>
         </div>
 
         {/* All brackets at current horizon */}
@@ -628,7 +676,7 @@ function HouseholdMetrics() {
           marginBottom: 16,
         }}
       >
-        — Cost of Living · Six Platforms · 20-Year Trajectory
+        — Cost of Living · Baseline vs Reclaim · 20-Year Trajectory
       </div>
       <h3
         style={{
@@ -643,6 +691,9 @@ function HouseholdMetrics() {
       >
         Healthcare, wages, and housing — the three cost-of-living pillars that determine whether your family gets ahead.
       </h3>
+      <p style={{ margin: "-8px 0 20px", fontSize: 13, lineHeight: 1.6, color: T.muted, maxWidth: 880 }}>
+        Baseline series are solid; Reclaim estimates are dashed with a shaded range where the model gives one. Metrics with no model yet show "Model pending" instead of a line. Parties appear as direction grades from their official platforms, not as trajectories.
+      </p>
 
       <div
         role="tablist"
@@ -721,7 +772,7 @@ function HouseholdMetrics() {
           background: T.surface,
           border: `1px solid ${T.border}`,
           borderRadius: 8,
-          padding: "28px 28px 36px",
+          padding: "28px clamp(14px, 3vw, 28px) 32px",
         }}
       >
         <div
@@ -737,58 +788,13 @@ function HouseholdMetrics() {
         >
           {metric.eyebrow}
         </div>
-        <h4 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800 }}>
+        <h4 style={{ margin: "0 0 12px 0", color: T.text, fontSize: 22, fontWeight: 800, lineHeight: 1.3 }}>
           {metric.headline}
         </h4>
         <p style={{ margin: "0 0 22px 0", color: T.textDim, fontSize: 14, lineHeight: 1.6 }}>
           <LinkifyChapters text={metric.intro} accent={T.gold} />
         </p>
-        <LineSeries
-          key={metric.key}
-          xLabels={metric.series.map((d) => d.year)}
-          series={FISCAL_PLATFORMS.map((pKey) => {
-            const platform = PLATFORMS.find((p) => p.key === pKey);
-            const isReclaim = pKey === "rcl";
-            const isBaseline = pKey === "cbo";
-            return {
-              label: isBaseline ? metric.baselineLabel || platform.label : platform.label,
-              color: platform.color,
-              values: metric.series.map((d) => d[pKey]),
-              dashed: isBaseline,
-              highlight: isReclaim,
-            };
-          })}
-          height={280}
-          yMin={metric.yMin}
-          yMax={metric.yMax}
-          formatY={metric.formatY}
-          ariaLabel={`${metric.label} trajectory — all six platforms`}
-        />
-        <div style={{ marginTop: 20 }}>
-          <ChartLegend
-            series={Object.keys(metric.legend).map((pKey) => {
-              const platform = PLATFORMS.find((p) => p.key === pKey);
-              return {
-                label: metric.legend[pKey],
-                color: platform.color,
-                dashed: pKey === "cbo",
-                highlight: pKey === "rcl",
-              };
-            })}
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            fontSize: 12,
-            color: T.muted,
-            lineHeight: 1.6,
-            borderTop: `1px solid ${T.border}`,
-            paddingTop: 14,
-          }}
-        >
-          <LinkifyChapters text={metric.note} accent={T.gold} />
-        </div>
+        <MetricChart metric={metric} height={280} />
       </div>
     </div>
   );
@@ -898,8 +904,11 @@ function HouseholdTable() {
           color: T.text,
         }}
       >
-        Every household bracket sees massive improvement under Reclaim — from low-income single parents to high earners.
+        Five household profiles from the February 2026 deck (unscored) — read them against the December 2026 rollup above, which counts the FCT and the Legacy-and-Floor Charge.
       </h3>
+      <p style={{ margin: "0 0 8px", fontSize: 13, lineHeight: 1.6, color: T.textDim, maxWidth: 880 }}>
+        These tables omit the FCT and the Legacy-and-Floor Charge and use unscored wage and cost paths; the "advantage" figures are the deck's, not the model's. The household rollup finds the typical family about even at Year 10 and about $4,900 a year ahead by Year 20 [estimate].
+      </p>
       <div style={{ margin: "16px 0 24px" }}>
         <HorizonToggle value={horizon} onChange={setHorizon} size="sm" />
       </div>

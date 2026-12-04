@@ -18,6 +18,10 @@ export default function Wages() {
       title="How Reclaim Aims to Beat CBO on Real Wages"
       subtitle="A recurring Employer Raise Credit, labor-market competition, and lower health costs aim to beat CBO's real-wage baseline (about +7.2% over 10 years). Evidence-based range: about +16% over 10 years (range +12% to +20%) [estimate]."
       metricKey="wages"
+      stats={[
+        { value: "+16% vs +7.2%", label: "Real wages over 10 years — Reclaim (range +12% to +20%) vs CBO", estimate: true, source: "CBO Feb 2026 (ECI wages ÷ CPI-U); Reclaim wage model re-run (t165u–t167u)" },
+        { value: "+28% vs +14.6%", label: "Real wages over 20 years — Reclaim (range +20% to +38%) vs CBO", estimate: true, source: "CBO Feb 2026; Reclaim wage model re-run (t165u–t167u)" },
+      ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Wage Architecture"
       chaptersHeadline="Six chapters that aim to lift real wages above CBO's baseline of about 0.7%/yr."

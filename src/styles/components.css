@@ -2217,3 +2217,55 @@ textarea.field {
     display: none;
   }
 }
+
+/* ── Dec 2026 chart redesign (household rollup brief §6) ─────────────────── */
+/* Per-metric scoreboard grid: Metric | Baseline | Reclaim | GOP | DEM | Lib | Soc.
+   The metric column is sticky on every width; party cells hold direction
+   chips, so they need a little more room than a number. */
+.showdown-grid .showdown-row {
+  grid-template-columns: minmax(180px, 1.5fr) minmax(104px, 0.9fr) minmax(120px, 1fr) repeat(4, minmax(118px, 1fr));
+}
+.showdown-grid .showdown-cell.data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+}
+@media (max-width: 768px) {
+  .showdown-grid .showdown-row {
+    grid-template-columns: 150px minmax(96px, 0.9fr) minmax(110px, 1fr) repeat(4, minmax(112px, 1fr));
+  }
+  /* Reclaim sits next to the baseline, so it is not pinned right here. */
+  .showdown-grid .showdown-cell.is-reclaim {
+    position: static;
+    box-shadow: none;
+  }
+}
+.chart-figure {
+  min-width: 0;
+}
+.chart-figure .chart-source {
+  color: var(--fg-muted);
+}
+.chart-numbers-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.chart-line:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.chart-table th,
+.chart-table td {
+  vertical-align: top;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-figure *,
+  .chart-line *,
+  .showdown::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

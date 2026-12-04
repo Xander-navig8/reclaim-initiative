@@ -73,13 +73,13 @@ export default function Fiscal() {
             }}
           >
             Eleven chapters build the fiscal architecture — from the {FY2026_DEFICIT_T}
-            deficit [CBO] toward surplus (path pending the scored v3 model),
+            deficit [CBO] toward balance (auditor lever model: about balance by Year 20 only if the spending cap is enforced [estimate]),
             from 23.4% of GDP in federal spending to a 20% ceiling with an 18%
             target by Year 20, from 100.6% debt-to-GDP toward a declining path
             (about 76–82% by Year 20 if the spending cap is enforced, about 110% on
             identified savings alone [estimate]), and from 3.7% inflation (CPI-U,
             Sept 2026) to a 1%-a-year price path (PCE) phased in by about Year 4. National Debt and Inflation
-            projected across six platforms over twenty years. [DRAFT]
+            charted against the CBO baseline over twenty years, with each party's official-platform direction alongside. [DRAFT]
           </p>
         </div>
       </section>

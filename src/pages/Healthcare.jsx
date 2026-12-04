@@ -17,7 +17,13 @@ export default function Healthcare() {
       eyebrow="Healthcare · Cost Control · Preventive Care"
       title="How Reclaim Takes On Healthcare Prices Without Single-Payer"
       subtitle="Six chapters go after the structural cost drivers — high hospital and drug prices, insurance admin, opaque pricing, FDA capture, and chronic disease from the food supply. The average family premium is $28,303 today (KFF 2026); with the decided design it lands about 3–4% below the status-quo path by Year 10 [estimate]."
-      metricKey="healthcare"
+      metricKey="healthcareShare"
+      stats={[
+        { value: "20.3% vs 21.1%", label: "Health spending, % of GDP at Year 10 — Reclaim lever model vs the CMS path (range 19.6–20.8%)", estimate: true, source: "CMS NHE Projections 2025–34; Reclaim healthcare lever model (Dec 2026)" },
+        { value: "$42.7K vs $44.2K", label: "Average family premium at Year 10 — Reclaim vs status quo (KFF 2026 grown at CMS employer-plan spending per enrollee)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim healthcare lever model" },
+        { value: "$66.7K vs $69.2K", label: "Average family premium at Year 20 — Reclaim vs status quo (range $64.4K–$68.5K)", estimate: true, source: "KFF 2026; CMS NHE Projections; Reclaim healthcare lever model" },
+        { value: "13–15% of GDP", label: "Chapter target, not a projection: needs a 27–34% cut from the 2034 CMS share", tone: "muted", source: "Ch 33; CMS NHE Projections 2025–34" },
+      ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Healthcare Architecture"
       chaptersHeadline="Six chapters that work on household healthcare costs without nationalizing the system."

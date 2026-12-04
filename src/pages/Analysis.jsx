@@ -10,14 +10,11 @@ import {
   SRA,
   HOUSEHOLDS,
   HORIZON_LABELS,
-  INCOME_BY_HORIZON,
-  INCOME_BADGE_DEFINITION,
   ANALYSIS_HEADLINE_STATS,
   TREND_ATLAS,
   TREND_HORIZONS,
   FISCAL_METRICS,
   FISCAL_METRIC_ORDER,
-  FISCAL_PLATFORMS,
   WIN_COUNTS,
   formatMetric,
   surplusBars,
@@ -29,18 +26,41 @@ import {
   MARK,
   UNSCORED_SUBTITLE,
   ALL_SOURCES,
+  TYPICAL_FAMILY_LINE,
+  PARTY_NUMERIC_SHOWN,
 } from "../data/analysis.js";
-import { findWinners } from "../data/projections/winners.js";
+import { SHOWDOWN_METRICS } from "../data/projections/scoreboard.js";
+import { findWinners, cellOutcome, OUTCOME_LABEL } from "../data/projections/winners.js";
+import { gradeFor, GRADE_SOURCE } from "../data/projections/party-direction.js";
 import {
-  BarGroup,
+  QUINTILE_TAX,
+  QUINTILE_NET,
+  QUINTILE_LABELS,
+  QUINTILE_SHORT,
+  ROLLUP_SOURCE,
+  ROLLUP_HONEST,
+  quintileTaxDelta,
+  fmtUsd,
+} from "../data/household-rollup.js";
+import {
   LineSeries,
-  ChartLegend,
+  ChartFigure,
+  ModelPending,
   DivergingBars,
-  IncomeBars,
+  GroupedDivergingBars,
+  SegmentBar,
+  DirectionChip,
+  seriesTable,
 } from "../components/charts.jsx";
+import MetricChart, { PartyChips, atlasLineSeries } from "../components/MetricChart.jsx";
+import TypicalFamilyChart from "../components/TypicalFamilyChart.jsx";
 import HorizonToggle, { DEFAULT_HORIZON, getHorizon } from "../components/HorizonToggle.jsx";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 import ShareBanner from "../components/ShareBanner.jsx";
+
+const METRIC_COUNT = SHOWDOWN_METRICS.length;
+const platformOf = (key) => PLATFORMS.find((p) => p.key === key);
 
 export default function Analysis() {
   return (
@@ -59,7 +79,7 @@ export default function Analysis() {
       <FiscalTeaser />
       <SRASection />
       <HouseholdSection />
-      <NetWorthFinal />
+      <QuintileNetSection />
       <Methodology />
       <ShareBanner />
     </main>
@@ -130,10 +150,11 @@ function Hero() {
             lineHeight: 1.55,
           }}
         >
-          With Full Economic Scoreboards, Household Savings Projections &amp;
-          Chapter References Across the Full Platform. 6-Way Comparison · 22
-          Metrics · 4 Time Horizons. CBO Baseline vs Republican vs Democrat vs
-          Libertarian vs Socialist/DSA vs Reclaim.
+          With Full Economic Scoreboards, Household Projections &amp; Chapter
+          References Across the Full Platform. Baseline vs Reclaim on {METRIC_COUNT}{" "}
+          Metrics · 4 Time Horizons, with each party's official-platform
+          direction alongside. CBO Baseline vs Reclaim; Republican, Democrat,
+          Libertarian and Socialist/DSA as direction grades.
         </p>
         <p
           style={{
@@ -157,7 +178,7 @@ function Hero() {
             fontFamily: T.fontMono,
           }}
         >
-          Baselines: CBO Feb 2026, CMS, KFF, Census, Pew, JCHS (sources under each chart). {UNSCORED_SUBTITLE}
+          Baselines: CBO Feb 2026, CMS, KFF, Census, Pew, JCHS, TPC (sources under each chart). {UNSCORED_SUBTITLE}
         </p>
         <div
           style={{
@@ -242,6 +263,7 @@ function HeadlineStats() {
                   lineHeight: 1,
                   paddingBottom: 16,
                   alignSelf: "start",
+                  overflowWrap: "anywhere",
                 }}
               >
                 {s.v}
@@ -256,10 +278,10 @@ function HeadlineStats() {
                   alignSelf: "start",
                 }}
               >
-                {s.l}
+                <MarkerText text={s.l} />
               </div>
               <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>
-                {s.s}
+                <MarkerText text={s.s} />
               </div>
             </div>
           ))}
@@ -269,7 +291,7 @@ function HeadlineStats() {
   );
 }
 
-/* ---------- TREND ATLAS (16 small-multiple line charts, mirrors PDF p.1–4) ---------- */
+/* ---------- TREND ATLAS (16 small-multiple line charts) ---------- */
 // Horizon key (yr1/yr5/yr10/yr20) → index into TREND_HORIZONS (Today=0).
 const HORIZON_TO_INDEX = { yr1: 1, yr5: 2, yr10: 3, yr20: 4 };
 
@@ -292,9 +314,9 @@ function TrendAtlas() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="How Reclaim Delivers · Platform Showdown"
+          eyebrow="How Reclaim Delivers · Trend Atlas"
           title="Wages, Earnings & Spending Power. Savings, Poverty & Dependency. Housing, Small Business & Growth. Fiscal Health, Trust & Freedom."
-          intro={`Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for all six platforms benchmarked against the CBO Feb 2026 baseline (CMS, KFF, Census, Pew and JCHS where CBO has no series). Toggle the horizon to compare snapshots at Year 1, Year 5, Year 10, and Year 20. In these projections the Reclaim trajectory is the only one that delivers rising real wages, a falling cost burden, a narrowing deficit and a declining debt-to-GDP curve simultaneously; the Reclaim debt and deficit lines are a labelled illustration until the v3 model is scored. ${UNSCORED_SUBTITLE}`}
+          intro={`Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for the named baseline (CBO Feb 2026; CMS, KFF, Census, Pew, JCHS and TPC where CBO has no series) and for Reclaim. Baseline series are solid; Reclaim estimates are dashed with a shaded range where a Dec 2026 model gives one; metrics with no model yet say "Model pending". Each party appears as a direction grade from its official platform, not as a trajectory. Toggle the horizon to compare snapshots. ${UNSCORED_SUBTITLE}`}
         />
 
         <div
@@ -310,8 +332,10 @@ function TrendAtlas() {
             <button
               key={g.id}
               onClick={() => setActiveId(g.id)}
+              aria-pressed={activeId === g.id}
               style={{
                 padding: "12px 18px",
+                minHeight: 44,
                 background: activeId === g.id ? T.gold : "transparent",
                 color: activeId === g.id ? T.bg : T.textDim,
                 border: `1px solid ${
@@ -368,7 +392,7 @@ function TrendAtlas() {
               fontStyle: "italic",
             }}
           >
-            Snapshot: {horizonInfo.long} · {horizonInfo.desc}
+            Snapshot: {horizonInfo.long} · <MarkerText text={horizonInfo.desc} />
           </div>
         </div>
 
@@ -447,9 +471,10 @@ function TrendAtlas() {
                     color: T.text,
                     fontWeight: 700,
                     lineHeight: 1.45,
+                    overflowWrap: "anywhere",
                   }}
                 >
-                  <span style={{ color: T.gold }}>›</span> {h}
+                  <span style={{ color: T.gold }}>›</span> <MarkerText text={h} />
                 </div>
               ))}
             </div>
@@ -488,17 +513,19 @@ function TrendAtlas() {
 }
 
 function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
-  const series = PLATFORMS.map((p, i) => ({
-    label: p.label,
-    color: p.color,
-    values: metric.byPlatform[i],
-    highlight: p.key === "rcl",
-    dashed: p.key !== "rcl",
-  }));
+  const series = atlasLineSeries(metric);
   const reclaim = metric.byPlatform[5];
   const cbo = metric.byPlatform[0];
   const reclaimAt = reclaim[horizonIdx];
   const cboAt = cbo[horizonIdx];
+  const rclTag = metric.tag ? (metric.tag.startsWith("[") ? metric.tag : `[${metric.tag}]`) : MARK.unscored;
+  const outcome = (() => {
+    if (reclaimAt == null) return "untested";
+    if (cboAt == null) return "no_baseline";
+    if (reclaimAt === cboAt) return "tie";
+    return (metric.invert ? reclaimAt < cboAt : reclaimAt > cboAt) ? "win" : "worse";
+  })();
+  const takeaway = `${metric.label}: ${metric.baselineLabel} ${metric.format(cboAt)} at ${horizonShort}; Reclaim ${metric.format(reclaimAt)}${metric.estimate ? " [estimate]" : ""} — ${OUTCOME_LABEL[outcome].toLowerCase()}`;
 
   return (
     <div
@@ -506,7 +533,8 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
         background: T.surface,
         border: `1px solid ${T.border}`,
         borderRadius: 8,
-        padding: "20px 22px 22px",
+        padding: "20px clamp(12px, 2vw, 22px) 22px",
+        minWidth: 0,
       }}
     >
       <div
@@ -515,7 +543,8 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           justifyContent: "space-between",
           alignItems: "baseline",
           gap: 12,
-          marginBottom: 14,
+          marginBottom: 10,
+          flexWrap: "wrap",
         }}
       >
         <div>
@@ -530,6 +559,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
             }}
           >
             {metric.label}
+            {metric.estimate && <span style={{ color: T.muted, fontWeight: 600, letterSpacing: "0.04em", textTransform: "none", marginLeft: 8 }}>[estimate]</span>}
           </div>
           <div
             style={{
@@ -552,17 +582,17 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
               textTransform: "uppercase",
             }}
           >
-            {horizonShort}
+            {horizonShort} · {outcome === "worse" ? "Reclaim worse" : outcome === "win" ? "Reclaim better" : outcome === "tie" ? "tie" : outcome === "untested" ? "untested" : "no baseline"}
           </div>
           <div
             style={{
               fontFamily: T.fontMono,
               fontSize: 14,
-              color: T.gold,
+              color: reclaimAt == null ? T.muted : T.gold,
               fontWeight: 900,
             }}
           >
-            {metric.format(reclaimAt)}
+            {reclaimAt == null ? "Model pending" : metric.format(reclaimAt)}
           </div>
           <div
             style={{
@@ -571,63 +601,79 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
               color: T.muted,
             }}
           >
-            CBO {metric.format(cboAt)}
+            {metric.baselineLabel} {cboAt == null ? "pending" : metric.format(cboAt)}
           </div>
         </div>
       </div>
 
-      <LineSeries
-        xLabels={TREND_HORIZONS}
-        series={series}
-        height={180}
-        yMin={metric.yMin}
-        yMax={metric.yMax}
-        formatY={metric.format}
-        highlightIdx={horizonIdx}
-        ariaLabel={`${metric.label} trajectory across six platforms (snapshot at ${horizonShort})`}
-      />
-      <MetricFootnote metric={metric} />
+      <ChartFigure
+        source={metric.sourceLine.replace(/^Sources?:\s*/, "")}
+        estimate={metric.estimate}
+        compact
+        legend={series.length ? series : null}
+        table={series.length ? seriesTable(TREND_HORIZONS, series, metric.format) : null}
+        tableCaption={`${metric.label} — values by horizon`}
+        footnote={<MetricFootnote metric={metric} rclTag={rclTag} />}
+      >
+        {metric.modelPending ? (
+          <ModelPending
+            title="Model pending"
+            reason={(metric.pending[5].find(Boolean) || "no scored model yet")}
+            height={220}
+            ariaLabel={`${metric.label}: model pending — no Reclaim series is drawn`}
+          />
+        ) : (
+          <LineSeries
+            xLabels={TREND_HORIZONS}
+            series={series}
+            height={220}
+            yMin={metric.yMin}
+            yMax={metric.yMax}
+            formatY={metric.format}
+            highlightIdx={horizonIdx}
+            ariaLabel={takeaway}
+          />
+        )}
+        <PartyChips metricKey={metric.key} />
+      </ChartFigure>
     </div>
   );
 }
 
 // Visible labels under every small-multiple: the Reclaim series tag (or the
-// "unscored" label), any [TO FILL] cells, and the metric's source notes.
-function MetricFootnote({ metric }) {
+// "unscored" label), any pending cells, and the metric's source notes.
+function MetricFootnote({ metric, rclTag }) {
   const pend = [];
   (metric.pending || []).forEach((row, pi) => {
+    if (metric.withheld[pi].some(Boolean)) return;
     const hs = row.map((r, hi) => (r && hi > 0 ? TREND_HORIZONS[hi] : null)).filter(Boolean);
     if (hs.length) pend.push(`${PLATFORMS[pi].label} ${hs.join("/")}: ${MARK.toFill(row.find(Boolean))}`);
   });
   return (
-    <div
-      style={{
-        marginTop: 10,
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        color: T.muted,
-        lineHeight: 1.5,
-      }}
-    >
-      Reclaim series: {metric.tag ? (metric.tag.startsWith("[") ? metric.tag : `[${metric.tag}]`) : MARK.unscored}.
-      {pend.length > 0 && <> Pending: {pend.join("; ")}.</>}
-      {metric.notes.length > 0 && <> {metric.notes.join(" ")}</>}
+    <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, lineHeight: 1.5 }}>
+      Reclaim series: <MarkerText text={rclTag} />.
+      {pend.length > 0 && <> Pending: <MarkerText text={pend.join("; ")} />.</>}
+      {metric.notes.length > 0 && <> <MarkerText text={metric.notes.join(" ")} /></>}
+      {!PARTY_NUMERIC_SHOWN && <> {GRADE_SOURCE}</>}
     </div>
   );
 }
 
 // Headlines are derived from the metric values at the selected horizon:
-// "<Metric> <Reclaim val> vs CBO <CBO val>" (the Yr 20 set is pre-generated
+// "<Metric> <Reclaim val> vs <baseline> <val>" (the Yr 20 set is pre-generated
 // in analysis.js from the same table).
 function autoHeadlines(group, horizonIdx) {
   return group.metrics.map((m) => {
     const r = m.byPlatform[5][horizonIdx];
     const c = m.byPlatform[0][horizonIdx];
-    return `${m.label} ${m.format(r)} vs CBO ${m.format(c)}`;
+    const rt = r == null ? "Model pending" : `${m.format(r)}${m.estimate ? " [estimate]" : ""}`;
+    return `${m.label} ${rt} vs ${m.baselineLabel} ${c == null ? "pending" : m.format(c)}`;
   });
 }
 
 function AtlasLegend() {
+  const cbo = platformOf("cbo");
+  const rcl = platformOf("rcl");
   return (
     <div
       style={{
@@ -646,59 +692,30 @@ function AtlasLegend() {
           marginBottom: 10,
         }}
       >
-        Platforms
+        How to read the charts
       </div>
-      <div style={{ display: "grid", gap: 6 }}>
-        {PLATFORMS.map((p) => (
-          <div
-            key={p.key}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              color: p.key === "rcl" ? T.gold : T.textDim,
-              fontWeight: p.key === "rcl" ? 800 : 600,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                width: 18,
-                height: 3,
-                borderRadius: 2,
-                background: p.color,
-                opacity: p.key === "rcl" ? 1 : 0.85,
-                backgroundImage:
-                  p.key === "rcl"
-                    ? "none"
-                    : `repeating-linear-gradient(90deg, ${p.color} 0 4px, transparent 4px 8px)`,
-              }}
-            />
-            {p.label}
-          </div>
-        ))}
+      <div style={{ display: "grid", gap: 8, fontFamily: T.fontMono, fontSize: 12, color: T.textDim }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><line x1="0" y1="6" x2="28" y2="6" stroke={cbo.color} strokeWidth="2" /><circle cx="14" cy="6" r="3.5" fill={cbo.color} stroke={T.bg} /></svg>
+          Baseline (CBO or named source) — solid, circle markers
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, color: T.gold, fontWeight: 800 }}>
+          <svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><line x1="0" y1="6" x2="28" y2="6" stroke={rcl.color} strokeWidth="3" strokeDasharray="7 5" /><polygon points="14,1 19,6 14,11 9,6" fill={rcl.color} stroke={T.bg} /></svg>
+          Reclaim estimate — dashed, diamond markers, shaded range
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <DirectionChip grade="better" party="GOP" partyColor={platformOf("gop").color} />
+          <span style={{ color: T.muted }}>Parties: direction grades from their official platforms (better / same / worse than baseline / no position); "not graded" until the grading page is attached</span>
+        </div>
       </div>
     </div>
   );
 }
 
-/* ---------- PLATFORM SHOWDOWN (six-platform bar groups) ---------- */
+/* ---------- PLATFORM SHOWDOWN (per-metric grid) ---------- */
 function PlatformShowdown() {
   const [year, setYear] = useState("yr20");
-  const [metric, setMetric] = useState("earn");
   const block = SHOWDOWN[year];
-  const m = block.metrics.find((mm) => mm.key === metric) || block.metrics[0];
-
-  // [TO FILL] cells (null) draw no bar; they are listed under the chart.
-  const series = PLATFORMS.map((p, i) => ({
-    label: p.label,
-    value: m.values[i],
-    color: p.color,
-    highlight: p.key === "rcl",
-  })).filter((s) => s.value != null);
-  const pendingBars = PLATFORMS.map((p, i) => (m.values[i] == null ? `${p.label}: ${m.pending[i]}` : null)).filter(Boolean);
 
   return (
     <section
@@ -711,8 +728,8 @@ function PlatformShowdown() {
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Full Scoreboard · 22 Metrics · 4 Time Horizons"
-          title="All six platforms, head-to-head. Year 1, Year 5, Year 10, Year 20."
+          eyebrow={`Full Scoreboard · ${METRIC_COUNT} Metrics · 4 Time Horizons`}
+          title="Baseline vs Reclaim, metric by metric. Year 1, Year 5, Year 10, Year 20."
           intro={`${WIN_COUNTS.showdownIntro} ${UNSCORED_SUBTITLE}`}
         />
 
@@ -724,98 +741,55 @@ function PlatformShowdown() {
             gap: 24,
           }}
         >
+          <WinCountBar />
           <YearTabs active={year} onChange={setYear} />
-          <MetricTabs
-            metrics={block.metrics}
-            active={metric}
-            onChange={setMetric}
-          />
-
-          <div
-            style={{
-              padding: "32px 28px 56px",
-              background: T.surface,
-              border: `1px solid ${T.border}`,
-              borderRadius: 8,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-                marginBottom: 24,
-                flexWrap: "wrap",
-                gap: 12,
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    fontFamily: T.fontMono,
-                    color: T.gold,
-                    fontSize: 12,
-                    fontWeight: 700,
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {block.label} · {m.label}
-                </div>
-                <div
-                  style={{
-                    fontSize: 22,
-                    fontWeight: 800,
-                    color: T.text,
-                    marginTop: 6,
-                  }}
-                >
-                  {m.label} ({m.unit})
-                </div>
-              </div>
-              <ReclaimDelta metric={m} />
-            </div>
-
-            <BarGroup
-              series={series}
-              height={260}
-              unit={m.unit}
-              ariaLabel={`${block.label} ${m.label} comparison`}
-              formatValue={(v) => formatMetric(m.key, v)}
-            />
-            <div
-              style={{
-                marginTop: 16,
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                color: T.muted,
-                lineHeight: 1.6,
-              }}
-            >
-              {pendingBars.length > 0 && <div>Pending — {pendingBars.join("; ")}.</div>}
-              {m.tags[5] && <div>Reclaim value: {m.tags[5].startsWith("[") ? m.tags[5] : `[${m.tags[5]}]`}.</div>}
-              {m.notes.length > 0 && <div>{m.notes.join(" ")}</div>}
-              <div>{m.source === "deck" ? ALL_SOURCES.deck : `${ALL_SOURCES[m.source]} ${ALL_SOURCES.deck}`}</div>
-            </div>
-          </div>
-
-          <ShowdownTable block={block} />
+          <ShowdownGrid block={block} />
         </div>
       </div>
     </section>
   );
 }
 
+// Win-count bar over all 84 cells: wins / ties / worse / no baseline /
+// untested, with the counts as text. Computed from winners.js, never typed.
+function WinCountBar() {
+  const o = WIN_COUNTS.outcomes;
+  const segs = [
+    { key: "win", label: "Reclaim better than baseline", value: o.total.win, color: T.gold },
+    { key: "tie", label: "ties (shared, credited to no one)", value: o.total.tie, color: T.textDim, textColor: T.bg },
+    { key: "worse", label: "Reclaim worse than baseline", value: o.total.worse, color: T.red, textColor: T.text },
+    { key: "no_baseline", label: "no baseline position", value: o.total.no_baseline, color: T.muted, hatched: true, textColor: T.text },
+    { key: "untested", label: "untested (model pending)", value: o.total.untested, color: T.borderStrong, hatched: true, textColor: T.text },
+  ];
+  return (
+    <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "20px clamp(14px, 3vw, 28px)" }}>
+      <ChartFigure
+        title={`Win count · ${o.cells} cells (${o.metrics} metrics × ${o.horizons} horizons)`}
+        subtitle={WIN_COUNTS.outcomeSentence}
+        source="computed from src/data/projections/scoreboard.js by winners.js (tie-aware); party columns are direction grades and do not score"
+        compact
+        table={{ columns: ["Outcome", "Cells"], rows: segs.map((s) => [s.label, String(s.value)]) }}
+        tableCaption="Win count by outcome"
+      >
+        <SegmentBar segments={segs} total={o.cells} ariaLabel={WIN_COUNTS.outcomeSentence} />
+      </ChartFigure>
+    </div>
+  );
+}
+
 function YearTabs({ active, onChange }) {
   const years = ["yr1", "yr5", "yr10", "yr20"];
   return (
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+    <div role="tablist" aria-label="Scoreboard horizon" style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {years.map((y) => (
         <button
           key={y}
+          role="tab"
+          aria-selected={active === y}
           onClick={() => onChange(y)}
           style={{
             padding: "10px 18px",
+            minHeight: 44,
             background: active === y ? T.gold : "transparent",
             color: active === y ? T.bg : T.textDim,
             border: `1px solid ${active === y ? T.gold : T.borderStrong}`,
@@ -836,103 +810,30 @@ function YearTabs({ active, onChange }) {
   );
 }
 
-function MetricTabs({ metrics, active, onChange }) {
-  const refs = React.useRef([]);
-  const onKeyDown = (e, idx) => {
-    let next = null;
-    if (e.key === "ArrowRight") next = (idx + 1) % metrics.length;
-    else if (e.key === "ArrowLeft") next = (idx - 1 + metrics.length) % metrics.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = metrics.length - 1;
-    if (next == null) return;
-    e.preventDefault();
-    onChange(metrics[next].key);
-    const el = refs.current[next];
-    if (el) el.focus();
-  };
-  return (
-    <div role="tablist" aria-label="Metric" className="seg-tabs">
-      {metrics.map((m, i) => {
-        const selected = active === m.key;
-        return (
-          <button
-            key={m.key}
-            ref={(el) => (refs.current[i] = el)}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            tabIndex={selected ? 0 : -1}
-            className={`seg-tab${selected ? " is-selected" : ""}`}
-            onClick={() => onChange(m.key)}
-            onKeyDown={(e) => onKeyDown(e, i)}
-          >
-            {m.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function ReclaimDelta({ metric }) {
-  const cbo = metric.values[0];
-  const rcl = metric.values[5];
-  if (cbo == null || rcl == null) {
-    return (
-      <div style={{ textAlign: "right", fontFamily: T.fontMono, fontSize: 12, color: T.muted, maxWidth: 260 }}>
-        RECLAIM vs CBO: {MARK.toFill(cbo == null ? metric.pending[0]?.replace(/^\[TO FILL — |\]$/g, "") : metric.pending[5]?.replace(/^\[TO FILL — |\]$/g, ""))}
-      </div>
-    );
-  }
-  if (cbo === 0 && rcl === 0) return null;
-  const delta = rcl - cbo;
-  const pct = cbo !== 0 ? ((delta / Math.abs(cbo)) * 100).toFixed(1) : delta > 0 ? "+∞" : "0";
-  const positive = metric.invert ? delta < 0 : delta > 0;
-  return (
-    <div
-      style={{
-        textAlign: "right",
-        fontFamily: T.fontMono,
-      }}
-    >
-      <div style={{ fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
-        RECLAIM vs CBO
-      </div>
-      <div
-        style={{
-          fontSize: 22,
-          fontWeight: 900,
-          color: positive ? T.gold : T.redText,
-        }}
-      >
-        {delta > 0 ? "+" : ""}
-        {pct}%
-      </div>
-    </div>
-  );
-}
-
-// Tie-aware: every platform sharing the best value is highlighted, and a
-// shared contest counts for no one (see projections/winners.js).
-function ShowdownTable({ block }) {
-  // Winner cells: green (the section intro says "GREEN = WINNER"); the Reclaim
-  // column is always gold, winner or not.
+// One row per metric, columns Baseline / Reclaim / GOP / DEM / Lib / Soc.
+// Cells show a sourced value or a direction chip; the winner is marked with a
+// check and the word "best", never colour alone. Sticky first column on
+// mobile; the scroll region stays focusable.
+function ShowdownGrid({ block }) {
   const WIN = T.tierGreen;
+  const columns = ["Metric", "Baseline", "Reclaim", ...PLATFORMS.filter((p) => !["cbo", "rcl"].includes(p.key)).map((p) => p.label)];
+  const order = ["cbo", "rcl", "gop", "dem", "lib", "soc"];
+  const idxOf = Object.fromEntries(PLATFORMS.map((p, i) => [p.key, i]));
   return (
     <div className="showdown">
-      <div className="showdown-scroll" tabIndex={0} role="region" aria-label="Six-platform comparison table">
-        <div className="showdown-table" role="table" aria-label={block.title || "Six-platform comparison"}>
+      <div className="showdown-scroll" tabIndex={0} role="region" aria-label={`Scoreboard grid, ${block.label}: baseline, Reclaim and party direction by metric`}>
+        <div className="showdown-table showdown-grid" role="table" aria-label={`${block.label} scoreboard grid`}>
           <div className="showdown-row showdown-head" role="row">
-            {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
+            {columns.map((h, i) => (
               <div
                 key={i}
                 role="columnheader"
-                className={`showdown-cell${i === 0 ? " is-metric" : ""}${i === 6 ? " is-reclaim" : ""}`}
+                className={`showdown-cell${i === 0 ? " is-metric" : ""}${i === 2 ? " is-reclaim" : ""}`}
                 style={{
                   fontFamily: T.fontMono,
                   fontSize: 12,
                   fontWeight: 800,
-                  color: i === 6 ? T.gold : T.muted,
+                  color: i === 2 ? T.gold : T.muted,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
                   textAlign: i === 0 ? "left" : "right",
@@ -945,49 +846,42 @@ function ShowdownTable({ block }) {
           {block.metrics.map((m, ri) => {
             const { winners } = findWinners(m.values, m.invert);
             const shared = winners.length > 1;
+            const metric = SHOWDOWN_METRICS.find((x) => x.key === m.key);
+            const outcome = cellOutcome(metric, Object.keys(SHOWDOWN).find((k) => SHOWDOWN[k] === block));
             return (
               <div key={ri} className="showdown-row" role="row">
                 <div
                   role="rowheader"
                   className="showdown-cell is-metric"
-                  style={{ fontSize: 13, color: T.text, fontWeight: 700 }}
+                  style={{ fontSize: 13, color: T.text, fontWeight: 700, lineHeight: 1.3 }}
                 >
                   {m.label}
                   {m.unit && (
-                    <span
-                      style={{
-                        marginLeft: 8,
-                        color: T.muted,
-                        fontFamily: T.fontMono,
-                        fontSize: 12,
-                        fontWeight: 600,
-                      }}
-                    >
-                      ({m.unit})
-                    </span>
+                    <span style={{ marginLeft: 6, color: T.muted, fontFamily: T.fontMono, fontSize: 12, fontWeight: 600 }}>({m.unit})</span>
                   )}
-                  {shared && (
-                    <span
-                      style={{
-                        marginLeft: 8,
-                        color: T.muted,
-                        fontFamily: T.fontMono,
-                        fontSize: 12,
-                        letterSpacing: "0.08em",
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      shared
-                    </span>
-                  )}
+                  <div style={{ marginTop: 3, fontFamily: T.fontMono, fontSize: 12, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: outcome === "worse" ? T.redText : outcome === "win" ? WIN : T.muted }}>
+                    {outcome === "win" ? "Reclaim better" : outcome === "worse" ? "Reclaim worse" : outcome === "tie" ? "shared" : outcome === "untested" ? "untested" : "no baseline"}
+                    {m.band && outcome !== "untested" ? ` · range ${formatMetric(m.key, m.band.low)}–${formatMetric(m.key, m.band.high)}` : ""}
+                  </div>
                 </div>
-                {m.values.map((v, ci) => {
+                {order.map((pKey) => {
+                  const ci = idxOf[pKey];
+                  const v = m.values[ci];
                   const isWinner = winners.includes(ci);
-                  const isReclaim = ci === 5;
+                  const isReclaim = pKey === "rcl";
+                  const withheld = m.withheld[ci];
                   const pending = v == null;
+                  if (withheld) {
+                    const pl = platformOf(pKey);
+                    return (
+                      <div key={pKey} role="cell" className="showdown-cell data" style={{ textAlign: "right" }}>
+                        <DirectionChip grade={gradeFor(m.key, pKey)} partyColor={pl.color} />
+                      </div>
+                    );
+                  }
                   return (
                     <div
-                      key={ci}
+                      key={pKey}
                       role="cell"
                       title={pending ? m.pending[ci] : m.tags[ci] || undefined}
                       className={`showdown-cell data${isReclaim ? " is-reclaim" : ""}${isWinner ? " is-winner" : ""}${shared && isWinner ? " is-shared" : ""}`}
@@ -996,10 +890,16 @@ function ShowdownTable({ block }) {
                         fontWeight: isReclaim || isWinner ? 900 : 600,
                         color: pending ? T.muted : isReclaim ? T.gold : isWinner ? WIN : T.textDim,
                         textAlign: "right",
+                        lineHeight: 1.3,
                       }}
                     >
-                      {pending ? "[TO FILL]" : formatMetric(m.key, v)}
-                      {!pending && m.tags[ci] && <span style={{ color: T.muted }}> †</span>}
+                      {pending ? (isReclaim ? "Model pending" : "pending") : formatMetric(m.key, v)}
+                      {!pending && isReclaim && m.tags[ci] && /estimate/i.test(m.tags[ci]) && <span style={{ color: T.muted, fontWeight: 600 }}> est.</span>}
+                      {!pending && isWinner && (
+                        <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, color: shared ? T.muted : WIN, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                          {shared ? "● shared best" : "✓ best"}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -1019,33 +919,25 @@ function ShowdownTable({ block }) {
         }}
       >
         <div>
-          GREEN = best value; "shared" rows highlight every platform at the best value and count for no one. † = labelled cell
-          (hover for the label). [TO FILL] = pending cell. {UNSCORED_SUBTITLE}
+          "✓ best" marks the best value; "shared best" marks a tie, credited to no one. "est." = a Dec 2026 model estimate (hover the cell for the label); "Model pending" = no scored Reclaim value; party cells are direction grades. {UNSCORED_SUBTITLE} {GRADE_SOURCE}
         </div>
         {block.metrics
-          .filter((m) => m.notes.length || m.tags.some(Boolean) || m.pending.some(Boolean))
+          .filter((m) => m.notes.length || m.tags.some(Boolean))
           .map((m) => {
-            // Group platforms that share the same label / pending reason.
-            const groupBy = (arr) => {
-              const g = new Map();
-              arr.forEach((txt, i) => {
-                if (!txt) return;
-                const norm = txt.startsWith("[") ? txt : `[${txt}]`;
-                g.set(norm, [...(g.get(norm) || []), PLATFORMS[i].label]);
-              });
-              return [...g.entries()].map(([txt, ps]) => `${ps.join(", ")} ${txt}`);
-            };
-            const tagList = groupBy(m.tags);
-            const pendList = groupBy(m.pending);
+            const tagList = [];
+            m.tags.forEach((txt, i) => {
+              if (!txt || m.withheld[i]) return;
+              tagList.push(`${PLATFORMS[i].label} [${txt.replace(/^\[|\]$/g, "")}]`);
+            });
             return (
               <div key={m.key} style={{ marginTop: 4 }}>
-                <span style={{ color: T.textDim }}>{m.label}:</span> {[...tagList, ...pendList].join("; ")}
+                <span style={{ color: T.textDim }}>{m.label}:</span> {tagList.join("; ")}
                 {m.notes.length ? ` ${m.notes.join(" ")}` : ""}
               </div>
             );
           })}
         <div style={{ marginTop: 6 }}>
-          Sources: {ALL_SOURCES.cbo} {ALL_SOURCES.cms} {ALL_SOURCES.kff} {ALL_SOURCES.census} {ALL_SOURCES.pew} {ALL_SOURCES.bea} {ALL_SOURCES.deck}
+          Sources: {ALL_SOURCES.cbo} {ALL_SOURCES.cms} {ALL_SOURCES.kff} {ALL_SOURCES.census} {ALL_SOURCES.pew} {ALL_SOURCES.bea} {ALL_SOURCES.tpc} {ALL_SOURCES.levers} {ALL_SOURCES.deck}
         </div>
       </div>
     </div>
@@ -1058,9 +950,9 @@ function ShowdownHeadlines() {
     <section style={{ padding: "80px 24px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
-          eyebrow="Year 20 — Full Platform Maturity · Reclaim projection, unscored"
-          title={SHOWDOWN_HEADLINES_TITLE}
-          intro={SHOWDOWN_HEADLINES_INTRO}
+          eyebrow="Year 20 — Full Platform Maturity · estimates labelled, the rest unscored"
+          title={<MarkerText text={SHOWDOWN_HEADLINES_TITLE} />}
+          intro={<MarkerText text={SHOWDOWN_HEADLINES_INTRO} />}
         />
         <div
           style={{
@@ -1110,10 +1002,12 @@ function ShowdownHeadlines() {
                       style={{
                         fontFamily: T.fontMono,
                         fontWeight: 900,
-                        color: T.gold,
-                        fontSize: 18,
+                        color: /pending/i.test(it.stat) ? T.muted : T.gold,
+                        fontSize: /pending/i.test(it.stat) ? 14 : 18,
                         letterSpacing: "-0.02em",
                         minWidth: 86,
+                        maxWidth: 120,
+                        overflowWrap: "anywhere",
                       }}
                     >
                       {it.stat}
@@ -1125,7 +1019,7 @@ function ShowdownHeadlines() {
                         lineHeight: 1.4,
                       }}
                     >
-                      {it.note}
+                      <MarkerText text={it.note} />
                     </div>
                   </div>
                 ))}
@@ -1192,7 +1086,7 @@ function FiscalTeaser() {
             fontWeight: 800,
           }}
         >
-          {PATH_TO_SURPLUS_TITLE}
+          <MarkerText text={PATH_TO_SURPLUS_TITLE} />
         </h3>
         <p
           style={{
@@ -1202,7 +1096,7 @@ function FiscalTeaser() {
             lineHeight: 1.6,
           }}
         >
-          National Debt and Inflation toggles with all six platform trajectories on a single axis, against the CBO Feb 2026 baseline. Reclaim debt and deficit lines are shown as a labelled illustration until the v3 model is scored.
+          National Debt and Inflation toggles against the CBO Feb 2026 baseline. Reclaim's debt and deficit lines are the auditor lever model's two paths — spending cap enforced, and identified savings alone — labelled [estimate] with their range.
         </p>
         <span
           style={{
@@ -1222,9 +1116,6 @@ function FiscalTeaser() {
 
 /* ---------- FISCAL: DEBT TRAJECTORY + SURPLUS ---------- */
 export function FiscalSection() {
-  // Default metric is National Debt — preserves the section's headline identity
-  // while opening the door to four additional toggle views (Healthcare, Wages,
-  // Inflation, Housing) all rendered in the same chart slot.
   const [metricKey, setMetricKey] = useState("debt");
   const metric = FISCAL_METRICS[metricKey];
 
@@ -1240,10 +1131,10 @@ export function FiscalSection() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Path to Surplus & National Debt Trajectory"
-          title={PATH_TO_SURPLUS_TITLE}
+          title={<MarkerText text={PATH_TO_SURPLUS_TITLE} />}
           intro={
             <LinkifyChapters
-              text={`${PATH_TO_SURPLUS_INTRO} Toggle the chart below to see the same six platforms on inflation.`}
+              text={`${PATH_TO_SURPLUS_INTRO} Toggle the chart below to see inflation on the same baseline.`}
               accent={T.gold}
             />
           }
@@ -1268,7 +1159,8 @@ export function FiscalSection() {
               background: T.surface,
               border: `1px solid ${T.border}`,
               borderRadius: 8,
-              padding: "28px 28px 36px",
+              padding: "28px clamp(14px, 3vw, 28px) 32px",
+              minWidth: 0,
             }}
           >
             <div
@@ -1290,6 +1182,7 @@ export function FiscalSection() {
                 color: T.text,
                 fontSize: 22,
                 fontWeight: 800,
+                lineHeight: 1.3,
               }}
             >
               {metric.headline}
@@ -1304,55 +1197,7 @@ export function FiscalSection() {
             >
               <LinkifyChapters text={metric.intro} accent={T.gold} />
             </p>
-            <LineSeries
-              key={metric.key}
-              xLabels={metric.series.map((d) => d.year)}
-              series={FISCAL_PLATFORMS.map((pKey) => {
-                const platform = PLATFORMS.find((p) => p.key === pKey);
-                const isReclaim = pKey === "rcl";
-                const isBaseline = pKey === "cbo";
-                return {
-                  label:
-                    isBaseline && pKey === "cbo"
-                      ? metric.baselineLabel || platform.label
-                      : platform.label,
-                  color: platform.color,
-                  values: metric.series.map((d) => d[pKey]),
-                  dashed: isBaseline,
-                  highlight: isReclaim,
-                };
-              })}
-              height={280}
-              yMin={metric.yMin}
-              yMax={metric.yMax}
-              formatY={metric.formatY}
-              ariaLabel={`${metric.label} trajectory — all six platforms`}
-            />
-            <div style={{ marginTop: 20 }}>
-              <ChartLegend
-                series={Object.keys(metric.legend).map((pKey) => {
-                  const platform = PLATFORMS.find((p) => p.key === pKey);
-                  return {
-                    label: metric.legend[pKey],
-                    color: platform.color,
-                    dashed: pKey === "cbo",
-                    highlight: pKey === "rcl",
-                  };
-                })}
-              />
-            </div>
-            <div
-              style={{
-                marginTop: 18,
-                fontSize: 12,
-                color: T.muted,
-                lineHeight: 1.6,
-                borderTop: `1px solid ${T.border}`,
-                paddingTop: 14,
-              }}
-            >
-              <LinkifyChapters text={metric.note} accent={T.gold} />
-            </div>
+            <MetricChart metric={metric} height={300} />
           </div>
 
           <div
@@ -1360,10 +1205,11 @@ export function FiscalSection() {
               background: T.surface,
               border: `1px solid ${T.border}`,
               borderRadius: 8,
-              padding: "28px 28px",
+              padding: "28px clamp(14px, 3vw, 28px)",
               display: "flex",
               flexDirection: "column",
               gap: 20,
+              minWidth: 0,
             }}
           >
             <div>
@@ -1383,11 +1229,12 @@ export function FiscalSection() {
                 style={{
                   margin: "6px 0 0 0",
                   color: T.text,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: 800,
+                  lineHeight: 1.3,
                 }}
               >
-                {SURPLUS_CAPTION}
+                <MarkerText text={SURPLUS_CAPTION} />
               </h4>
             </div>
 
@@ -1401,8 +1248,7 @@ export function FiscalSection() {
                 lineHeight: 1.6,
               }}
             >
-              Bars = Reclaim deficit % of GDP × CBO nominal GDP for that year (negative = deficit). Reclaim Year 5–20 values are the
-              illustration below; a pending cell would render as a grey bar. {FISCAL_ILLUSTRATION.label}{" "}
+              Bars = Reclaim deficit % of GDP × CBO nominal GDP for that year (negative = deficit), cap-enforced path; hatched = estimate. {FISCAL_ILLUSTRATION.label}{" "}
               <LinkifyChapters text={FISCAL_ILLUSTRATION.text} accent={T.gold} />
             </div>
 
@@ -1416,6 +1262,7 @@ export function FiscalSection() {
                 borderLeft: `3px solid ${T.gold}`,
                 padding: "14px 16px",
                 lineHeight: 1.65,
+                overflowWrap: "anywhere",
               }}
             >
               <span style={{ color: T.gold }}># Year 20 fiscal target</span>
@@ -1527,107 +1374,77 @@ function FiscalMetricToggle({ active, onChange }) {
 // series (projections/fiscal.js). No dollar value is typed here.
 export function SurplusBars() {
   const data = surplusBars().map((d) => ({ ...d, neg: d.value != null && d.value < 0 }));
-  const max = Math.max(1, ...data.map((d) => Math.abs(d.value ?? 0)));
+  const fmtB = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}$${Math.abs(v).toLocaleString()}B`;
+  const items = data.map((d) => ({
+    label: d.label,
+    value: d.value == null ? null : d.value,
+    estimate: d.horizon !== "today",
+    color: d.value == null ? undefined : d.value < 0 ? T.red : T.blue,
+  }));
+  const takeaway = `Reclaim deficit in dollars, cap-enforced path: ${data.map((d) => `${d.label} ${d.value == null ? "pending" : fmtB(d.value)}`).join(", ")} [estimate]`;
   return (
-    <div style={{ display: "grid", gap: 8 }}>
-      {data.map((d, i) => {
-        if (d.value == null) {
-          return (
-            <div
-              key={i}
-              style={{ display: "grid", gridTemplateColumns: "70px 1fr 90px", gap: 10, alignItems: "center" }}
-              title={d.pending}
-            >
-              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.06em" }}>{d.label}</div>
-              <div style={{ position: "relative", height: 20, background: T.bg, borderRadius: 3, border: `1px dashed ${T.borderStrong}` }}>
-                <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: T.borderStrong }} />
-                <div style={{ position: "absolute", left: "35%", width: "30%", height: "100%", background: T.borderStrong, opacity: 0.5, borderRadius: 3 }} />
-              </div>
-              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, textAlign: "right" }}>pending</div>
-            </div>
-          );
-        }
-        const pct = (Math.abs(d.value) / max) * 50;
-        return (
-          <div
-            key={i}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "70px 1fr 90px",
-              gap: 10,
-              alignItems: "center",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                color: T.muted,
-                letterSpacing: "0.06em",
-              }}
-            >
-              {d.label}
-            </div>
-            <div
-              style={{
-                position: "relative",
-                height: 20,
-                background: T.bg,
-                borderRadius: 3,
-                border: `1px solid ${T.border}`,
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  left: "50%",
-                  top: 0,
-                  bottom: 0,
-                  width: 1,
-                  background: T.borderStrong,
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  height: "100%",
-                  left: d.neg ? `${50 - pct}%` : "50%",
-                  width: `${pct}%`,
-                  background: d.neg ? T.crimson : T.sage,
-                  borderRadius: d.neg ? "3px 0 0 3px" : "0 3px 3px 0",
-                  boxShadow: !d.neg
-                    ? "0 0 8px rgba(137,166,115,0.6)"
-                    : "none",
-                }}
-              />
-            </div>
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                fontWeight: 800,
-                color: d.neg ? T.crimsonHi : T.sage,
-                textAlign: "right",
-              }}
-            >
-              {d.value > 0 ? "+" : "−"}${Math.abs(d.value).toLocaleString()}B{d.tag ? " †" : ""}
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <ChartFigure
+      source="CBO Feb 2026 nominal GDP × the Reclaim deficit path (auditor lever model, cap enforced) [estimate]; FY2026 = CBO"
+      estimate
+      compact
+      table={{ columns: ["Year", "Deficit (−) / surplus (+), $B", "% of GDP"], rows: data.map((d) => [d.label, d.value == null ? null : fmtB(d.value), d.pct == null ? null : `${d.pct}%`]) }}
+      tableCaption="Reclaim deficit path in dollars"
+    >
+      <DivergingBars
+        items={items}
+        format={fmtB}
+        positiveColor={T.blue}
+        negativeColor={T.red}
+        positiveText={T.blueText}
+        negativeText={T.redText}
+        ariaLabel={takeaway}
+        labelWidth="minmax(60px, 72px)"
+        valueWidth="minmax(80px, 96px)"
+      />
+    </ChartFigure>
   );
 }
 
 /* ---------- SRA CAPITAL INJECTION ---------- */
 function SRASection() {
+  const xLabels = ["Today", ...SRA.cumulativeChart.map((d) => d.year)];
+  const low = [0, ...SRA.cumulativeChart.map((d) => d.low)];
+  const high = [0, ...SRA.cumulativeChart.map((d) => d.high)];
+  const series = [
+    {
+      key: "sra",
+      label: "4% real planning return ($T)",
+      endLabel: "4% real",
+      color: T.gold,
+      values: low,
+      dash: "dash",
+      marker: "diamond",
+      width: 3,
+      highlight: true,
+      estimate: true,
+      band: { low, high },
+    },
+    {
+      key: "sra_hi",
+      label: "10% nominal (upper band, $T)",
+      endLabel: "10% nominal",
+      color: T.goldDim,
+      values: high,
+      dash: "dot",
+      marker: "ring",
+      width: 1.6,
+      estimate: true,
+    },
+  ];
+  const fmtT = (v) => `$${Math.round(v)}T`;
+  const takeaway = `Cumulative SRA capital in markets: $0 through Year 5, about $${SRA.cumulativeChart[2].low}–${SRA.cumulativeChart[2].high}T at Year 10 and $${Math.round(SRA.cumulativeChart[4].low)}–${Math.round(SRA.cumulativeChart[4].high)}T at Year 20 (4% real to 10% nominal band) [estimate]`;
   return (
     <section style={{ padding: "80px 24px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="S&amp;P 500 Market Impact & SRA Capital Injection"
           title="$1.42T/yr redirected at full transition (Year 25+); phased in by age cohort from Year 5."
-          intro={`${SRA.payrollNote}. ${SRA.returnsNote} Timing follows Ch 32's own Timeline: Years 5–24 payroll redirection by age cohort; the $1.42T/yr flow applies at Year 25+.`}
+          intro={<MarkerText text={`${SRA.payrollNote}. ${SRA.returnsNote} Timing follows Ch 32's own Timeline: Years 5–24 payroll redirection by age cohort; the $1.42T/yr flow applies at Year 25+.`} />}
         />
 
         <div
@@ -1644,7 +1461,8 @@ function SRASection() {
               background: T.surface,
               border: `1px solid ${T.border}`,
               borderRadius: 8,
-              padding: "28px 28px 36px",
+              padding: "28px clamp(14px, 3vw, 28px) 32px",
+              minWidth: 0,
             }}
           >
             <div
@@ -1668,41 +1486,30 @@ function SRASection() {
                 fontWeight: 800,
               }}
             >
-              {SRA.cumulativeTitle}
+              <MarkerText text={SRA.cumulativeTitle} />
             </h4>
-            <LineSeries
-              xLabels={["Today", ...SRA.cumulativeChart.map((d) => d.year)]}
-              series={[
-                {
-                  label: "4% real (baseline, $T)",
-                  color: T.gold,
-                  values: [0, ...SRA.cumulativeChart.map((d) => d.low)],
-                  highlight: true,
-                },
-                {
-                  label: "10% nominal (upper band, $T)",
-                  color: T.goldDim,
-                  values: [0, ...SRA.cumulativeChart.map((d) => d.high)],
-                  dashed: true,
-                },
-              ]}
-              height={260}
-              yMin={0}
-              yMax={45}
-              formatY={(v) => `$${Math.round(v)}T`}
-              ariaLabel="Cumulative SRA capital in markets (4% real to 10% nominal band)"
-            />
-            <ChartLegend
-              series={[
-                { label: "4% real baseline", color: T.gold, highlight: true },
-                { label: "10% nominal (upper band)", color: T.goldDim, dashed: true },
-              ]}
-            />
+            <ChartFigure
+              source={SRA.sourceLine.replace(/^Source:\s*/, "")}
+              estimate
+              legend={series}
+              table={seriesTable(xLabels, series.map((s) => ({ ...s, band: null })), fmtT)}
+              tableCaption="Cumulative SRA capital in markets ($T nominal)"
+            >
+              <LineSeries
+                xLabels={xLabels}
+                series={series}
+                height={260}
+                yMin={0}
+                yMax={45}
+                formatY={fmtT}
+                ariaLabel={takeaway}
+              />
+            </ChartFigure>
             <div
               style={{
                 marginTop: 20,
                 display: "grid",
-                gridTemplateColumns: "repeat(5, 1fr)",
+                gridTemplateColumns: "repeat(auto-fit, minmax(96px, 1fr))",
                 gap: 1,
                 background: T.border,
                 border: `1px solid ${T.border}`,
@@ -1753,7 +1560,7 @@ function SRASection() {
                 lineHeight: 1.6,
               }}
             >
-              {SRA.cumulativeNote} Cohort flows: $0 through Year 5; the diverted payroll flow reaches about 1.8% of GDP at Year 10 and 4.1% at Year 20 [estimate].
+              <MarkerText text={`${SRA.cumulativeNote} Cohort flows: $0 through Year 5; the diverted payroll flow reaches about 1.8% of GDP at Year 10 and 4.1% at Year 20 [estimate].`} />
             </div>
           </div>
 
@@ -1762,10 +1569,11 @@ function SRASection() {
               background: T.surface,
               border: `1px solid ${T.border}`,
               borderRadius: 8,
-              padding: "28px 28px",
+              padding: "28px clamp(14px, 3vw, 28px)",
               display: "flex",
               flexDirection: "column",
               gap: 20,
+              minWidth: 0,
             }}
           >
             <div>
@@ -1787,6 +1595,7 @@ function SRASection() {
                   color: T.text,
                   fontSize: 22,
                   fontWeight: 800,
+                  lineHeight: 1.3,
                 }}
               >
                 {SRA.spProjection.headline}
@@ -1814,7 +1623,7 @@ function SRASection() {
                 <LinkifyChapters text="Ch 40" accent={T.gold} />), and
                 consumption growth (
                 <LinkifyChapters text="Ch 26" accent={T.gold} />) reinforce
-                the curve.
+                the curve. Since 1928 the S&P 500 has returned about 10.0% a year before inflation and 6.8% after (NYU Stern, Damodaran data, 1928–2025); Reclaim assumes no uplift.
               </p>
             </div>
 
@@ -1864,43 +1673,10 @@ function SRASection() {
                   <div style={{ color: T.text, fontWeight: 700 }}>
                     {b.bracket}
                   </div>
-                  <div
-                    style={{
-                      textAlign: "right",
-                      fontFamily: T.fontMono,
-                      color: T.textDim,
-                    }}
-                  >
-                    ${b.yr1}K
-                  </div>
-                  <div
-                    style={{
-                      textAlign: "right",
-                      fontFamily: T.fontMono,
-                      color: T.textDim,
-                    }}
-                  >
-                    ${b.yr5}K
-                  </div>
-                  <div
-                    style={{
-                      textAlign: "right",
-                      fontFamily: T.fontMono,
-                      color: T.textDim,
-                    }}
-                  >
-                    ${b.yr10}K
-                  </div>
-                  <div
-                    style={{
-                      textAlign: "right",
-                      fontFamily: T.fontMono,
-                      color: T.gold,
-                      fontWeight: 800,
-                    }}
-                  >
-                    ${b.yr20}K
-                  </div>
+                  <div style={{ textAlign: "right", fontFamily: T.fontMono, color: T.textDim }}>${b.yr1}K</div>
+                  <div style={{ textAlign: "right", fontFamily: T.fontMono, color: T.textDim }}>${b.yr5}K</div>
+                  <div style={{ textAlign: "right", fontFamily: T.fontMono, color: T.textDim }}>${b.yr10}K</div>
+                  <div style={{ textAlign: "right", fontFamily: T.fontMono, color: T.gold, fontWeight: 800 }}>${b.yr20}K</div>
                 </div>
               ))}
             </div>
@@ -1914,7 +1690,7 @@ function SRASection() {
                 lineHeight: 1.6,
               }}
             >
-              {SRA.payrollNote}. {SRA.byHouseholdCaption}
+              <MarkerText text={`${SRA.payrollNote}. ${SRA.byHouseholdCaption}`} />
             </div>
           </div>
         </div>
@@ -1947,7 +1723,7 @@ function HouseholdSection() {
         <SectionHead
           eyebrow="What Real Families Actually Save · Household P&amp;L Analysis"
           title="Every dollar traced to policy. Five income brackets. Twenty-year arc."
-          intro="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 household rollup, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family about even at Year 10 and ahead by about $4,900 a year at Year 20 [estimate]."
+          intro={<MarkerText text="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 household rollup, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family about even at Year 10 and ahead by about $4,900 a year at Year 20 [estimate]. Essential costs and discretionary income show Model pending until a cost-of-living model exists; the tax-rate and bottom-line charts below use the rollup's income fifths." />}
         />
 
         <div
@@ -1963,8 +1739,10 @@ function HouseholdSection() {
             <button
               key={hh.id}
               onClick={() => setActiveId(hh.id)}
+              aria-pressed={activeId === hh.id}
               style={{
                 padding: "12px 18px",
+                minHeight: 44,
                 background: activeId === hh.id ? T.gold : "transparent",
                 color: activeId === hh.id ? T.bg : T.textDim,
                 border: `1px solid ${
@@ -1990,6 +1768,11 @@ function HouseholdSection() {
 }
 
 function HouseholdView({ h }) {
+  const earnSeries = [
+    { key: "sq", label: "Status Quo (deck, unscored)", endLabel: "Status quo", color: T.muted, values: h.earnings.sq, dash: "solid", marker: "circle", width: 2 },
+    { key: "rcl", label: "RECLAIM (deck, unscored)", endLabel: "Reclaim", color: T.gold, values: h.earnings.rcl, dash: "dash", marker: "diamond", width: 3, highlight: true },
+  ];
+  const fmtK = (v) => `$${Math.round(v)}K`;
   return (
     <div
       style={{
@@ -2037,7 +1820,7 @@ function HouseholdView({ h }) {
             {h.bracket}
           </div>
           <div style={{ color: T.textDim, fontSize: 14, lineHeight: 1.55 }}>
-            {h.summary}
+            Feb 2026 deck (unscored): {h.summary}
           </div>
         </div>
         <div style={{ textAlign: "right" }}>
@@ -2063,7 +1846,7 @@ function HouseholdView({ h }) {
               marginTop: 4,
             }}
           >
-            {h.multiple}
+            <MarkerText text={h.multiple} />
           </div>
           <div
             style={{
@@ -2073,8 +1856,8 @@ function HouseholdView({ h }) {
               marginTop: 6,
             }}
           >
-            <span style={{ color: T.gold }}>{h.netWorthYr20.rcl}</span>
-            <span style={{ color: T.muted }}> vs {h.netWorthYr20.sq} SQ</span>
+            <span style={{ color: T.gold }}><MarkerText text={h.netWorthYr20.rcl} /></span>
+            <span style={{ color: T.muted }}> vs <MarkerText text={h.netWorthYr20.sq} /> SQ</span>
           </div>
         </div>
       </div>
@@ -2087,126 +1870,49 @@ function HouseholdView({ h }) {
           gap: 20,
         }}
       >
-        <ChartCard title="Earnings ($K)" subtitle="Reclaim vs Status Quo">
-          <LineSeries
-            xLabels={HORIZON_LABELS}
-            series={[
-              {
-                label: "Status Quo",
-                color: T.muted,
-                values: h.earnings.sq,
-                dashed: true,
-              },
-              {
-                label: "RECLAIM",
-                color: T.gold,
-                values: h.earnings.rcl,
-                highlight: true,
-              },
-            ]}
-            height={220}
-            formatY={(v) => `$${Math.round(v)}K`}
-            ariaLabel={`${h.bracket} earnings`}
-          />
-          <ChartLegend
-            series={[
-              { label: "Status Quo", color: T.muted, dashed: true },
-              { label: "RECLAIM", color: T.gold, highlight: true },
-            ]}
-          />
+        <ChartCard title="Earnings ($K)" subtitle="Reclaim vs Status Quo — Feb 2026 deck, unscored">
+          <ChartFigure
+            source={`${ALL_SOURCES.deck}`}
+            legend={earnSeries}
+            compact
+            table={seriesTable(HORIZON_LABELS, earnSeries, fmtK)}
+            tableCaption={`${h.bracket} earnings by horizon ($K)`}
+          >
+            <LineSeries
+              xLabels={HORIZON_LABELS}
+              series={earnSeries}
+              height={220}
+              formatY={fmtK}
+              ariaLabel={`${h.bracket} earnings: status quo ${fmtK(h.earnings.sq[4])} vs Reclaim ${fmtK(h.earnings.rcl[4])} at Year 20 (Feb 2026 deck, unscored)`}
+            />
+          </ChartFigure>
         </ChartCard>
 
-        <ChartCard title="Essential Costs ($K)" subtitle="Lower is better">
-          <LineSeries
-            xLabels={HORIZON_LABELS}
-            series={[
-              {
-                label: "Status Quo COL",
-                color: T.crimson,
-                values: h.essentials.sq,
-                dashed: true,
-              },
-              {
-                label: "RECLAIM COL",
-                color: T.gold,
-                values: h.essentials.rcl,
-                highlight: true,
-              },
-            ]}
-            height={220}
-            formatY={(v) => `$${Math.round(v)}K`}
-            ariaLabel={`${h.bracket} essential costs`}
-          />
-          <ChartLegend
-            series={[
-              { label: "Status Quo COL", color: T.crimson, dashed: true },
-              { label: "RECLAIM COL", color: T.gold, highlight: true },
-            ]}
-          />
+        <ChartCard title="Essential Costs ($K)" subtitle="Model pending — no cost-of-living model yet">
+          <ChartFigure source="household rollup §4 (Dec 2026): no cost-of-living model; CBO publishes no such index" compact>
+            <ModelPending
+              title="Model pending"
+              reason="The Feb 2026 essentials path had no model behind it; the topic models give health spending about 3.8% below the CMS path and the mortgage payment share about 3 points lower at Year 10 [estimate], far from the former 40–50% fall."
+              ariaLabel={`${h.bracket} essential costs: model pending — no series is drawn`}
+            />
+          </ChartFigure>
+        </ChartCard>
+
+        <ChartCard title="Discretionary Income ($K)" subtitle="Model pending — depends on the essentials model">
+          <ChartFigure source="household rollup §4 (Dec 2026): discretionary income waits on the cost-of-living model; the typical-family bottom line below is the modeled figure" compact>
+            <ModelPending
+              title="Model pending"
+              reason="Discretionary income = income after taxes and essentials; until essentials are modeled, see the typical-family net change (taxes, wages, health) below."
+              ariaLabel={`${h.bracket} discretionary income: model pending — no series is drawn`}
+            />
+          </ChartFigure>
         </ChartCard>
 
         <ChartCard
-          title="Discretionary Income ($K)"
-          subtitle="What's actually yours after essentials"
+          title="Effective Federal Tax Rate (%)"
+          subtitle="All federal taxes by income fifth — today vs Reclaim at Year 10 and Year 20. The middle and upper fifths pay more at Year 10 [estimate]"
         >
-          <LineSeries
-            xLabels={HORIZON_LABELS}
-            series={[
-              {
-                label: "Status Quo",
-                color: T.muted,
-                values: h.discretionary.sq,
-                dashed: true,
-              },
-              {
-                label: "RECLAIM",
-                color: T.gold,
-                values: h.discretionary.rcl,
-                highlight: true,
-              },
-            ]}
-            height={220}
-            formatY={(v) => `$${Math.round(v)}K`}
-            ariaLabel={`${h.bracket} discretionary income`}
-          />
-          <ChartLegend
-            series={[
-              { label: "Status Quo", color: T.muted, dashed: true },
-              { label: "RECLAIM", color: T.gold, highlight: true },
-            ]}
-          />
-        </ChartCard>
-
-        <ChartCard
-          title="Effective Tax Rate (%)"
-          subtitle="Reclaim vs Status Quo"
-        >
-          <LineSeries
-            xLabels={HORIZON_LABELS}
-            series={[
-              {
-                label: "Status Quo",
-                color: T.muted,
-                values: h.effRate.sq,
-                dashed: true,
-              },
-              {
-                label: "RECLAIM",
-                color: T.gold,
-                values: h.effRate.rcl,
-                highlight: true,
-              },
-            ]}
-            height={220}
-            formatY={(v) => `${v.toFixed(1)}%`}
-            ariaLabel={`${h.bracket} effective tax rate`}
-          />
-          <ChartLegend
-            series={[
-              { label: "Status Quo", color: T.muted, dashed: true },
-              { label: "RECLAIM", color: T.gold, highlight: true },
-            ]}
-          />
+          <QuintileTaxChart />
         </ChartCard>
       </div>
 
@@ -2219,37 +1925,30 @@ function HouseholdView({ h }) {
         }}
       >
         <ChartCard
-          title="Annual Advantage vs Status Quo"
-          subtitle={`${h.advantageDefinition} — Yr 20: +$${Math.round(h.advantage[4])}K/year (computed from the tables above)`}
+          title="Typical Family — Yearly Change vs Baseline"
+          subtitle={<MarkerText text={TYPICAL_FAMILY_LINE} />}
         >
-          <AdvantageBars values={h.advantage} />
+          <div style={{ display: "grid", gap: 20 }}>
+            <TypicalFamilyChart horizon="yr10" title="Year 10" compact />
+            <TypicalFamilyChart horizon="yr20" title="Year 20" compact />
+          </div>
         </ChartCard>
 
         <ChartCard
           title="Year 20 Tax Snapshot"
-          subtitle={`${h.yr20Tax.net} — net = sum of the bars`}
+          subtitle="Change in the effective federal tax rate by income fifth, Year 20 vs today (percentage points) [estimate]"
         >
-          <DivergingBars
-            items={h.yr20Tax.breakdown.filter((r) => typeof r.value === "number")}
-            ariaLabel={`${h.bracket} Year 20 tax snapshot`}
-          />
+          <QuintileTaxDeltaChart />
           <div
             style={{
-              marginTop: 14,
+              marginTop: 10,
               fontFamily: T.fontMono,
               fontSize: 12,
               color: T.muted,
               lineHeight: 1.6,
             }}
           >
-            Red = paid · Green = saved through Survival Deduction & Credits
-            {h.yr20Tax.breakdown
-              .filter((r) => typeof r.value !== "number")
-              .map((r) => (
-                <div key={r.label} style={{ marginTop: 6, color: T.textDim }}>
-                  <LinkifyChapters text={r.label} accent={T.gold} /> — {r.pending} (no value; excluded from the sum)
-                </div>
-              ))}
+            Red = pays more · Blue = pays less. The $85K P&L table above still omits the Legacy-and-Floor Charge <MarkerText text={h.yr20Tax.breakdown.find((r) => typeof r.value !== "number")?.pending || ""} />.
           </div>
         </ChartCard>
       </div>
@@ -2265,75 +1964,65 @@ function HouseholdView({ h }) {
   );
 }
 
-function AdvantageBars({ values }) {
-  const labels = HORIZON_LABELS;
-  const max = Math.max(...values, 1);
+// Effective federal tax rate by income fifth (QUINTILE_TAX): today (TPC)
+// solid vs Reclaim Year 10 / Year 20 dashed [estimate]. X axis = the fifths.
+function QuintileTaxChart() {
+  const fmtP = (v) => `${v.toFixed(1)}%`;
+  const series = [
+    { key: "today", label: "Today (TPC 2026 current law)", endLabel: "Today", color: T.muted, values: QUINTILE_TAX.today, dash: "solid", marker: "circle", width: 2 },
+    { key: "yr10", label: "Reclaim Yr 10", endLabel: "Reclaim Yr 10", color: T.red, values: QUINTILE_TAX.yr10, dash: "dash", marker: "square", width: 2, estimate: true },
+    { key: "yr20", label: "Reclaim Yr 20", endLabel: "Reclaim Yr 20", color: T.gold, values: QUINTILE_TAX.yr20, dash: "dash", marker: "diamond", width: 3, highlight: true, estimate: true },
+  ];
+  const mid = 2;
+  const takeaway = `Effective federal tax rate by income fifth: middle fifth ${fmtP(QUINTILE_TAX.today[mid])} today, ${fmtP(QUINTILE_TAX.yr10[mid])} at Year 10 (worse) and ${fmtP(QUINTILE_TAX.yr20[mid])} at Year 20 under Reclaim; lowest fifth ${fmtP(QUINTILE_TAX.today[0])} → ${fmtP(QUINTILE_TAX.yr20[0])} [estimate]`;
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "flex-end",
-        gap: 8,
-        height: 220,
-        position: "relative",
-      }}
+    <ChartFigure
+      source={`${ALL_SOURCES.tpc}`}
+      estimate
+      legend={series}
+      compact
+      table={seriesTable(QUINTILE_SHORT, series, fmtP)}
+      tableCaption="Effective federal tax rate by income fifth (%)"
     >
-      {values.map((v, i) => {
-        const h = (v / max) * 180;
-        return (
-          <div
-            key={i}
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: 6,
-              position: "relative",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                color: i === values.length - 1 ? T.gold : T.textDim,
-                fontWeight: i === values.length - 1 ? 800 : 600,
-              }}
-            >
-              {v > 0 ? `+$${Math.round(v)}K` : v < 0 ? `−$${Math.round(-v)}K` : "$0K"}
-            </div>
-            <div
-              style={{
-                width: "60%",
-                height: Math.max(2, h),
-                background:
-                  i === values.length - 1
-                    ? T.gold
-                    : `linear-gradient(180deg, ${T.gold} 0%, ${T.goldDim} 100%)`,
-                opacity: i === 0 ? 0.4 : 1,
-                borderRadius: "4px 4px 0 0",
-                boxShadow:
-                  i === values.length - 1
-                    ? "0 -2px 16px rgba(212,175,55,0.45)"
-                    : "none",
-              }}
-            />
-            <div
-              style={{
-                fontFamily: T.fontMono,
-                fontSize: 12,
-                color: T.muted,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-              }}
-            >
-              {labels[i]}
-            </div>
-          </div>
-        );
-      })}
-    </div>
+      <LineSeries
+        xLabels={QUINTILE_SHORT}
+        series={series}
+        height={220}
+        yMin={0}
+        yMax={30}
+        formatY={fmtP}
+        compactTicks={QUINTILE_SHORT}
+        ariaLabel={takeaway}
+      />
+    </ChartFigure>
+  );
+}
+
+function QuintileTaxDeltaChart() {
+  const d20 = quintileTaxDelta("yr20");
+  const fmtPt = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)} pt`;
+  const items = QUINTILE_LABELS.map((l, i) => ({ label: l, value: d20[i], sub: `${QUINTILE_TAX.today[i].toFixed(1)}% → ${QUINTILE_TAX.yr20[i].toFixed(1)}%` }));
+  const takeaway = `Year 20 change in effective federal tax rate by fifth: ${QUINTILE_LABELS.map((l, i) => `${l} ${fmtPt(d20[i])}`).join(", ")} [estimate]`;
+  return (
+    <ChartFigure
+      source={`${ALL_SOURCES.tpc}`}
+      estimate
+      compact
+      table={{ columns: ["Fifth", "Today", "Reclaim Yr 20", "Change"], rows: QUINTILE_LABELS.map((l, i) => [l, `${QUINTILE_TAX.today[i].toFixed(1)}%`, `${QUINTILE_TAX.yr20[i].toFixed(1)}%`, fmtPt(d20[i])]) }}
+      tableCaption="Year 20 tax snapshot by income fifth"
+    >
+      <DivergingBars
+        items={items}
+        format={fmtPt}
+        positiveColor={T.red}
+        negativeColor={T.blue}
+        positiveText={T.redText}
+        negativeText={T.blueText}
+        estimate
+        ariaLabel={takeaway}
+        labelWidth="minmax(72px, 110px)"
+      />
+    </ChartFigure>
   );
 }
 
@@ -2344,10 +2033,11 @@ function ChartCard({ title, subtitle, children }) {
         background: T.surface,
         border: `1px solid ${T.border}`,
         borderRadius: 8,
-        padding: "24px 26px",
+        padding: "24px clamp(12px, 2vw, 26px)",
         display: "flex",
         flexDirection: "column",
         gap: 16,
+        minWidth: 0,
       }}
     >
       <div>
@@ -2366,7 +2056,7 @@ function ChartCard({ title, subtitle, children }) {
         </div>
         {subtitle && (
           <div style={{ color: T.textDim, fontSize: 13, lineHeight: 1.5 }}>
-            {subtitle}
+            {typeof subtitle === "string" ? <MarkerText text={subtitle} /> : subtitle}
           </div>
         )}
       </div>
@@ -2375,28 +2065,35 @@ function ChartCard({ title, subtitle, children }) {
   );
 }
 
-/* ---------- HOUSEHOLD INCOME COMPARISON ---------- */
-function NetWorthFinal() {
+/* ---------- NET CHANGE BY INCOME FIFTH (household rollup) ---------- */
+function QuintileNetSection() {
   const [horizon, setHorizon] = useState(DEFAULT_HORIZON);
   const horizonInfo = getHorizon(horizon);
-  const rows = INCOME_BY_HORIZON[horizon];
-  const yr20 = INCOME_BY_HORIZON.yr20;
-  const beyond = yr20.filter((r) => r.gapK > r.rcl - r.sq).length;
+  const net = QUINTILE_NET[horizon];
+  const rows = QUINTILE_LABELS.map((l, i) => ({
+    label: l,
+    bars: [
+      { key: "yr10", label: "Yr 10", value: QUINTILE_NET.yr10[i], color: T.textDim, estimate: true },
+      { key: "yr20", label: "Yr 20", value: QUINTILE_NET.yr20[i], color: T.gold, estimate: true },
+    ],
+  }));
+  const minMax = (arr) => [Math.min(...arr), Math.max(...arr)];
+  const [lo10, hi10] = minMax(QUINTILE_NET.yr10);
+  const [lo20, hi20] = minMax(QUINTILE_NET.yr20);
+  const title =
+    horizon === "yr10"
+      ? `Year 10: the lowest two fifths gain (${fmtUsd(QUINTILE_NET.yr10[0])} and ${fmtUsd(QUINTILE_NET.yr10[1])} a year), the middle fifth is about even (${fmtUsd(QUINTILE_NET.yr10[2])}), the fourth and top fifths pay more (${fmtUsd(QUINTILE_NET.yr10[3])}, ${fmtUsd(QUINTILE_NET.yr10[4])}) — tax plus wages, excluding health and housing [estimate].`
+      : horizon === "yr20"
+        ? `Year 20: every fifth ahead on tax plus wages, from ${fmtUsd(lo20)} (lowest) to ${fmtUsd(hi20)} (top) a year, excluding health and housing [estimate].`
+        : `${horizonInfo.long}: model pending — the household rollup covers Year 10 (${fmtUsd(lo10)} to ${fmtUsd(hi10)}) and Year 20 (${fmtUsd(lo20)} to ${fmtUsd(hi20)}).`;
+  const takeaway = `Net yearly change by income fifth (tax plus wages, 2026 $): Year 10 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(QUINTILE_NET.yr10[i])}`).join(", ")}; Year 20 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(QUINTILE_NET.yr20[i])}`).join(", ")} [estimate]`;
   return (
     <section style={{ padding: "80px 24px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
-          eyebrow={`Household Income — Today → ${horizonInfo.long}`}
-          title={
-            horizon === "yr1"
-              ? "Year 1: WES, Survival Deduction, and CDCTC start raising every bracket — even before FCT and SRA fully kick in."
-              : horizon === "yr5"
-              ? "Year 5: WES raise credits and the FCT compound; domestic-production support runs as a capped appropriation. Reclaim incomes are pulling away from the status quo. [DRAFT]"
-              : horizon === "yr10"
-              ? "Year 10: Wage-driven recovery in full effect. Reclaim incomes 25–35% above status quo across the board. [DRAFT]"
-              : `Year 20: Every bracket earns more under Reclaim — and the cost-side wins (FCT-free necessities, healthcare reform, tax cuts) push the discretionary-income gap beyond the raw income gap in ${beyond} of ${yr20.length} brackets.`
-          }
-          intro={`Read each row as: starting income today (grey), Status Quo at ${horizonInfo.long} (red), Reclaim at ${horizonInfo.long} (gold). The trailing badge is the ${INCOME_BADGE_DEFINITION}; it includes cost-side wins as well as the raw RCL − SQ income delta. ${UNSCORED_SUBTITLE}`}
+          eyebrow={`Net Change by Income Fifth — ${horizonInfo.long}`}
+          title={<MarkerText text={title} />}
+          intro={<MarkerText text={`Each row is one income fifth; bars show the yearly change against the CBO baseline at Year 10 and Year 20 (tax plus wages, excluding health and housing), negative to the left of zero. ${ROLLUP_HONEST} ${UNSCORED_SUBTITLE}`} />}
         />
         <div
           style={{
@@ -2417,7 +2114,7 @@ function NetWorthFinal() {
               lineHeight: 1.5,
             }}
           >
-            {horizonInfo.long} · {horizonInfo.desc}
+            {horizonInfo.long} · <MarkerText text={horizonInfo.desc} />
           </div>
           <HorizonToggle value={horizon} onChange={setHorizon} />
         </div>
@@ -2427,50 +2124,28 @@ function NetWorthFinal() {
             background: T.surface,
             border: `1px solid ${T.border}`,
             borderRadius: 8,
-            padding: "20px 28px 24px",
+            padding: "20px clamp(14px, 3vw, 28px) 24px",
           }}
         >
-          <IncomeBars
-            rows={rows}
-            horizonLabel={horizonInfo.long}
-            ariaLabel={`Household income comparison at ${horizonInfo.long} — five brackets`}
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            display: "flex",
-            justifyContent: "center",
-            gap: 22,
-            flexWrap: "wrap",
-            fontSize: 12,
-            color: T.muted,
-            fontFamily: T.fontMono,
-          }}
-        >
-          <LegendDot color={T.muted} label="Today (baseline income)" />
-          <LegendDot color={T.crimsonHi} label="Status Quo at horizon" />
-          <LegendDot color={T.gold} label="Reclaim at horizon" />
+          <ChartFigure
+            source={`${ROLLUP_SOURCE}; tax plus wages, excluding health and housing, 2026 dollars`}
+            estimate
+            legend={[
+              { label: "Year 10", color: T.textDim, bar: true, estimate: true },
+              { label: "Year 20", color: T.gold, bar: true, estimate: true, highlight: true },
+            ]}
+            table={{ columns: ["Income fifth", "Yr 10", "Yr 20"], rows: QUINTILE_LABELS.map((l, i) => [l, fmtUsd(QUINTILE_NET.yr10[i]), fmtUsd(QUINTILE_NET.yr20[i])]) }}
+            tableCaption="Net yearly change by income fifth (2026 $)"
+          >
+            {net ? (
+              <GroupedDivergingBars rows={rows} format={fmtUsd} ariaLabel={takeaway} />
+            ) : (
+              <ModelPending title="Model pending" reason={`The household rollup covers Years 10 and 20; ${horizonInfo.long} is not modeled.`} ariaLabel={`Net change by income fifth at ${horizonInfo.long}: model pending`} />
+            )}
+          </ChartFigure>
         </div>
       </div>
     </section>
-  );
-}
-
-function LegendDot({ color, label }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-      <span
-        style={{
-          width: 14,
-          height: 8,
-          background: color,
-          borderRadius: 2,
-          display: "inline-block",
-        }}
-      />
-      <span>{label}</span>
-    </div>
   );
 }
 
@@ -2506,7 +2181,7 @@ function Methodology() {
             letterSpacing: "-0.02em",
           }}
         >
-          The platform works on BOTH sides of the ledger simultaneously: you earn more AND things cost less.
+          The platform works on BOTH sides of the ledger: what you earn and what you pay. The charts show where the evidence supports that and where it does not yet.
         </h3>
         <div
           style={{
@@ -2518,27 +2193,24 @@ function Methodology() {
           }}
         >
           <p style={{ margin: 0 }}>
-            Every household bracket sees improvement under Reclaim in these
-            projections — from low-income single parents to high earners. The
-            gains compound over time as structural reforms mature. {WIN_COUNTS.methodology}
+            <MarkerText text={`${ROLLUP_HONEST} ${WIN_COUNTS.methodology}`} />
           </p>
           <p style={{ margin: 0 }}>
-            Household necessity spending anchored to BLS Consumer Expenditure
-            Survey 2023. Reclaim cost reductions applied per-chapter
-            trajectories with CAGRs of 2.5–3.5% (Reclaim projection, unscored).
+            Household necessity spending in the Feb 2026 tables anchored to BLS Consumer Expenditure
+            Survey 2023 (Reclaim projection, unscored; essentials and discretionary income now show Model pending).
             Status quo uses the CBO Feb 2026 baseline (real wages about +0.7%/yr
-            = ECI wages ÷ CPI-U; CPI-U 2.3% over 2031–36). Tax calculations
-            trace to specific credits, deductions, and rate schedules per
-            chapter; the v3 per-child Survival Deduction (Ch 16) and the
-            Legacy-and-Floor Charge (Ch 32) are not yet scored into the tables.{" "}
-            {SRA.returnsNote}
+            = ECI wages ÷ CPI-U; CPI-U 2.3% over 2031–36). The Dec 2026 household rollup counts
+            all federal taxes (TPC method) including the FCT and the Legacy-and-Floor Charge with the
+            revenue-neutral $13,500 wage exemption; the $85K P&L table does not yet include the charge.{" "}
+            <MarkerText text={SRA.returnsNote} />
           </p>
           <p style={{ margin: 0 }}>
             Every baseline value on this page cites CBO (Feb 2026), CMS, KFF,
-            Census, Pew or JCHS under its chart. Party and Reclaim columns are
-            Reclaim projections, unscored; every count, total and headline is
+            Census, Pew, JCHS or TPC under its chart. Reclaim series are Dec 2026 lever-model estimates
+            (dashed, labelled [estimate], with their range) where a model exists and Reclaim projections, unscored, where it does not;
+            party columns are direction grades from each party's official platform, never the deck's numbers. Every count, total and headline is
             computed from one data table (src/data/projections), never typed
-            twice. Where a value has no source yet, the page shows [TO FILL].
+            twice. Where a value has no source yet, the page shows [TO FILL] or Model pending.
           </p>
         </div>
         <div style={{ marginTop: 32 }}>
