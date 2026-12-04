@@ -9,7 +9,7 @@ import {
   PLACEHOLDER_EXAMPLES,
   PLACEHOLDER_STATIC,
 } from "../lib/issuesStore.js";
-import { usePrefersReducedMotion, CategoryTag, Eyebrow } from "./issueUi.jsx";
+import { usePrefersReducedMotion, useIsMobile, CategoryTag, Eyebrow } from "./issueUi.jsx";
 import "../styles/issues.css";
 
 // ---------------------------------------------------------------------------
@@ -514,6 +514,19 @@ export function NavSearch() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const btnRef = useRef(null);
   const sheetBtnRef = useRef(null);
+  const isMobile = useIsMobile();
+
+  // "/" on pages without a hero box opens the nav search (priority 1; the
+  // home/search/index page boxes register at 2 and win when present).
+  const openFromHotkey = useCallback(() => {
+    if (isMobile) setSheetOpen(true);
+    else {
+      setInlineOpen(true);
+      const el = document.querySelector(".is-nav-inline input[role=combobox]");
+      if (el) el.focus();
+    }
+  }, [isMobile]);
+  useHotkey(1, openFromHotkey);
 
   const iconBtn = {
     display: "inline-flex",

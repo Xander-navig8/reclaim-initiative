@@ -12,7 +12,7 @@ import {
   Eyebrow,
   NoteBanner,
 } from "./issueUi.jsx";
-import { clarityLabel, EMPTY_QUANTIFIED, NO_PROJECTION, sourceTypeLabel } from "../lib/issuesStore.js";
+import { clarityLabel, EMPTY_QUANTIFIED, NO_PROJECTION } from "../lib/issuesStore.js";
 import "../styles/issues.css";
 
 // Three-column comparison: Reclaim | Republican approach | Democratic approach.
@@ -432,4 +432,3 @@ function SharedRecord({ items, footnotes }) {
   );
 }
 
-export { sourceTypeLabel };
