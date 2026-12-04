@@ -174,8 +174,9 @@ html[data-theme="paper"] .chip {
   color: var(--ink-900);
 }
 .badge-red {
-  background: var(--red);
-  color: var(--ink-900);
+  /* outlined: ink-on-red is 4.49:1, just under AA for 12px text */
+  border: 1px solid var(--red-fg);
+  color: var(--red-fg);
 }
 .badge-draft {
   margin-right: 10px;
@@ -359,8 +360,14 @@ html[data-theme="paper"] .chip {
   background: var(--tier-1);
 }
 .glance-tier.tier-2 { background: var(--tier-2); }
-.glance-tier.tier-3 { background: var(--tier-3); color: var(--text); }
-.glance-tier.tier-4 { background: var(--tier-4); color: var(--text); }
+/* Tiers 3–4 are outlined: cream on their darker ramp colours is under 4.5:1. */
+.glance-tier.tier-3,
+.glance-tier.tier-4 {
+  background: transparent;
+  color: var(--fg);
+  border: 2px solid var(--tier-3);
+}
+.glance-tier.tier-4 { border-color: var(--tier-4); }
 .glance-bars {
   display: grid;
   gap: 6px;

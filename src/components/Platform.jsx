@@ -284,7 +284,13 @@ function ChapterTile({ chapter }) {
     >
       <span
         className={`ptile-n data${pending ? " is-pending" : ""}`}
-        style={color ? { background: color, color: tier >= 3 ? T.text : T.ink900 } : undefined}
+        style={
+          color
+            ? tier >= 3
+              ? { border: `2px solid ${color}`, color: T.text }
+              : { background: color, color: T.ink900 }
+            : undefined
+        }
       >
         {chapter.ch}
       </span>
