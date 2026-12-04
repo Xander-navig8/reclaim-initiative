@@ -20,6 +20,11 @@
 // This file is now hand-maintained; scripts/extract-favorability.mjs predates the
 // December 2026 renumbering and must not be re-run over it.
 
+// Every favorability number on the site (the matrix, its averages, tiers,
+// rankings and the chapter tables) is a Reclaim self-estimate from comparable
+// polling, not a poll of this platform. Shown next to each display (Dec 4 2026).
+export const FAVORABILITY_SELF_ESTIMATE_LABEL = "Reclaim self-estimate, not a poll.";
+
 export const FAVORABILITY_SUMMARY = {
   "totalChapters": 56,
   "scoredChapters": 54,

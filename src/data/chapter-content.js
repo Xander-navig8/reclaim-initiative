@@ -1047,7 +1047,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Overall Digital Privacy 76% 77% 78% 80% Tier 1 (HIGH) Data Ownership as Property 74% 72% 76% 78% Tier 1 PATRIOT Act Repeal 65% 62% 68% 70% Tier 2 Data Compensation 72% 68% 76% 74% Tier 1"
+          "Component Total GOP DEM IND Tier Overall Digital Privacy 76% 77% 78% 80% Tier 1 (HIGH) Data Ownership as Property 74% 72% 76% 78% Tier 1 Surveillance reform (Section 702 warrant requirement and data-broker ban) 65% 62% 68% 70% Tier 2 Data Compensation 72% 68% 76% 74% Tier 1"
         ]
       },
       {

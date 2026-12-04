@@ -12,6 +12,7 @@ import {
   TOTAL_CHAPTERS,
 } from "../data/chapter-slugs.js";
 import { BUILD_CONFIG, splitDraftMarker } from "../data/build-config.js";
+import { FAVORABILITY_SELF_ESTIMATE_LABEL } from "../data/favorability.js";
 import ChapterGlance from "../ui/ChapterGlance.jsx";
 import ChapterToc, { ChapterPosition, sectionId } from "../ui/ChapterToc.jsx";
 import { useReadingMode, ReadingModeToggle } from "../ui/ReadingMode.jsx";
@@ -244,9 +245,14 @@ function parseFavorabilityTable(text) {
   return rows.length ? rows : null;
 }
 
+function FavorabilitySelfEstimate() {
+  return <div className="fav-self-estimate" role="note">{FAVORABILITY_SELF_ESTIMATE_LABEL}</div>;
+}
+
 function FavorabilityTable({ rows }) {
   return (
     <div className="fav-table-wrap" tabIndex={0} role="region" aria-label="Favorability Assessment">
+      <FavorabilitySelfEstimate />
       <table className="fav-table data">
         <thead>
           <tr>
@@ -305,6 +311,17 @@ function Paragraph({ text: rawText, heading }) {
   if (!draft && heading === "Favorability Assessment") {
     const rows = parseFavorabilityTable(text);
     if (rows) return <FavorabilityTable rows={rows} />;
+    if (/^Component Total GOP DEM IND Tier |\d+%/.test(text)) {
+      return (
+        <>
+          <FavorabilitySelfEstimate />
+          <p>
+            {draftBadge}
+            <MarkerText text={text} />
+          </p>
+        </>
+      );
+    }
   }
 
   if (isBullet) {

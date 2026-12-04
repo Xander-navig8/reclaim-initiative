@@ -552,6 +552,23 @@ html[data-theme="paper"] .chip {
   border: 1px solid var(--border);
   border-radius: var(--r-card);
 }
+/* Favorability numbers are Reclaim self-estimates, not polls: label every display. */
+.fav-self-estimate {
+  display: inline-block;
+  margin: 10px 12px 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.glance-fav .fav-self-estimate {
+  margin: 8px 0 0;
+}
 .fav-table {
   width: 100%;
   border-collapse: collapse;
