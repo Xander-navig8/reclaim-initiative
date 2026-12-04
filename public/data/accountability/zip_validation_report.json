@@ -1,0 +1,171 @@
+{
+ "source": {
+  "file": "tab20_cd11920_zcta520_natl.txt",
+  "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_zcta520_natl.txt",
+  "sha256": "57fad59f65af5179ddd18dcfb8f72482dc0cf04fe26e2b9b2b34c51c04405f77",
+  "census_last_modified": "2024-10-24",
+  "zcta_vintage": "2020",
+  "congress": "119th",
+  "share_basis": "land area of the ZCTA inside each district (not population)"
+ },
+ "zctas_mapped": 33791,
+ "zctas_zero_area_skipped": 0,
+ "zctas_split_across_districts": 5346,
+ "zctas_spanning_multiple_states": 127,
+ "sliver_parts_dropped_lt_0_5pct": 624,
+ "districts_in_census_file": 441,
+ "districts_with_current_member": 439,
+ "vacant_districts": {
+  "FL-20": "VACANT in the roster file (downloaded 2026-11-18). Last held by Sheila Cherfilus-McCormick until 2026-04-21.",
+  "TX-23": "VACANT in the roster file (downloaded 2026-11-18). Last held by Tony Gonzales until 2026-04-14."
+ },
+ "zctas_in_vacant_districts": {
+  "FL-20": 42,
+  "TX-23": 138
+ },
+ "districts_not_valid": [],
+ "holders_not_in_roster_or_not_current": [],
+ "states_with_other_than_2_senators": {},
+ "roster_diff_snapshot_vs_legislators_file": {
+  "snapshot_current_not_in_file": [],
+  "file_current_not_in_snapshot": []
+ },
+ "districts_with_no_zcta": [],
+ "senate_changes": {
+  "FL": "A Senate seat changed hands during the 119th Congress: Marco Rubio served until 2025-01-20. Ashley Moody took office 2025-01-21.",
+  "OH": "A Senate seat changed hands during the 119th Congress: J.D. Vance served until 2025-01-09. Jon Husted took office 2025-01-21.",
+  "OK": "A Senate seat changed hands during the 119th Congress: Markwayne Mullin served until 2026-03-23. Alan Armstrong took office 2026-03-24.",
+  "SC": "A Senate seat changed hands during the 119th Congress: Lindsey Graham served until 2026-07-11. Darline Graham took office 2026-07-14.",
+  "WV": "A senator took office after the Congress began: James C. Justice took office 2025-01-14."
+ },
+ "house_changes": {
+  "AZ-07": "Seat changed hands during the 119th Congress; Ra\u00fal M. Grijalva served until 2025-03-13. Current member took office 2025-11-12.",
+  "CA-01": "Seat changed hands during the 119th Congress; Doug LaMalfa served until 2026-01-05. Current member took office 2026-06-10.",
+  "CA-14": "Seat changed hands during the 119th Congress; Eric Swalwell served until 2026-04-14. Current member took office 2026-09-02.",
+  "FL-01": "Seat was empty when the 119th Congress began; current member took office 2025-04-02.",
+  "FL-06": "Seat changed hands during the 119th Congress; Michael Waltz served until 2025-01-20. Current member took office 2025-04-02.",
+  "GA-13": "Seat changed hands during the 119th Congress; David Scott served until 2026-04-21. Current member took office 2026-09-01.",
+  "GA-14": "Seat changed hands during the 119th Congress; Marjorie Taylor Greene served until 2026-01-05. Current member took office 2026-04-14.",
+  "NJ-11": "Seat changed hands during the 119th Congress; Mikie Sherrill served until 2025-11-20. Current member took office 2026-04-20.",
+  "TN-07": "Seat changed hands during the 119th Congress; Mark E. Green served until 2025-07-21. Current member took office 2025-12-04.",
+  "TX-18": "Seat changed hands during the 119th Congress; Sylvester Turner served until 2025-03-04. Current member took office 2026-02-02.",
+  "VA-11": "Seat changed hands during the 119th Congress; Gerald E. Connolly served until 2025-05-21. Current member took office 2025-09-10."
+ },
+ "not_covered": "ZIP codes that are not ZCTAs (many PO-box-only, unique-organization and military ZIPs) are not in the Census file; the UI must offer a state picker and the address refine.",
+ "ok": true,
+ "test_zips": {
+  "single_district_austin": {
+   "zip": "78701",
+   "expect": "TX-37"
+  },
+  "split_zip_3plus_districts": {
+   "zip": "01731",
+   "expect": [
+    [
+     "MA-06",
+     0.51
+    ],
+    [
+     "MA-05",
+     0.37
+    ],
+    [
+     "MA-03",
+     0.121
+    ]
+   ]
+  },
+  "split_zip_2_districts": {
+   "zip": "01027",
+   "expect": [
+    [
+     "MA-02",
+     0.672
+    ],
+    [
+     "MA-01",
+     0.328
+    ]
+   ]
+  },
+  "at_large_WY": {
+   "zip": "82001",
+   "expect": "WY-AL"
+  },
+  "at_large_AK": {
+   "zip": "99501",
+   "expect": "AK-AL"
+  },
+  "at_large_VT": {
+   "zip": "05401",
+   "expect": "VT-AL"
+  },
+  "at_large_DE": {
+   "zip": "19901",
+   "expect": "DE-AL"
+  },
+  "dc": {
+   "zip": "20001",
+   "expect": "DC-DEL"
+  },
+  "puerto_rico": {
+   "zip": "00901",
+   "expect": "PR-DEL"
+  },
+  "guam": {
+   "zip": "96910",
+   "expect": "GU-DEL"
+  },
+  "multi_state_zip": {
+   "zip": "57648",
+   "expect": [
+    [
+     "ND-AL",
+     0.511
+    ],
+    [
+     "SD-AL",
+     0.489
+    ]
+   ]
+  },
+  "vacancy": {
+   "zip": "33068",
+   "expect": [
+    [
+     "FL-20",
+     0.924
+    ],
+    [
+     "FL-23",
+     0.076
+    ]
+   ]
+  },
+  "mid_term_house_change": {
+   "zip": "30012",
+   "expect": [
+    [
+     "GA-13",
+     0.966
+    ],
+    [
+     "GA-10",
+     0.028
+    ],
+    [
+     "GA-04",
+     0.006
+    ]
+   ]
+  },
+  "mid_term_senate_change": {
+   "zip": "73001",
+   "expect": "OK-03"
+  },
+  "not_a_zcta_expect_not_found": {
+   "zip": "00000",
+   "expect": null
+  }
+ }
+}

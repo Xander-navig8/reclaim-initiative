@@ -8,7 +8,10 @@ const byCh = Object.fromEntries(CHAPTERS.map((c) => [c.ch, c]));
 const text = (n) => JSON.stringify(byCh[n]);
 
 test("rule 15: no reference to the country-specific pension precedent anywhere in the site or its source", () => {
-  const re = /chile|chilean|\bAFP\b|bonos de reconocimiento/i;
+  // "AFP Action" is Americans for Prosperity Action, an FEC committee that
+  // appears in the accountability data and Money Map; it is not the pension
+  // precedent, so it is excluded from the sweep.
+  const re = /chile|chilean|\bAFP\b(?!\s+action\b)|bonos de reconocimiento/i;
   const hits = [];
   for (const f of [...sourceFiles(), "scripts/add-novelty-classifications.mjs", "scripts/extract-chapters.mjs", "scripts/extract-favorability.mjs", "docs/CHANGE_LEDGER_2026-12_v3.md"]) {
     const src = read(f);
