@@ -1026,7 +1026,7 @@
     }
    ],
    "reclaim": {
-    "summary": "Reclaim would put groceries in the 0% tier of its proposed federal consumption tax and break up concentration in meatpacking, grain, poultry and dairy. Meatpackers would report transaction prices to USDA within 24 hours, and a $2 billion-a-year fund would help farms under 1,000 acres grow, paid for by redirecting commodity subsidies.",
+    "summary": "Reclaim would put groceries in the 0% tier of its proposed federal consumption tax and break up concentration in meatpacking, grain, poultry and dairy. Reclaim would strengthen the price reporting packers already do under Livestock Mandatory Reporting (a five-year reauthorization, a minimum share of negotiated cash trade, enforcement of existing penalties), and a $2 billion-a-year fund would help farms under 1,000 acres grow, paid for by redirecting commodity subsidies.",
     "keyPoints": [
      "Groceries at 0% under the proposed consumption tax (Ch 26)",
      "Antitrust action against the Big 4 meatpackers and others (Ch 39)",
@@ -3030,9 +3030,9 @@
     }
    ],
    "reclaim": {
-    "summary": "Reclaim would expand the employer childcare tax credit (Section 45F) to $500,000 for firms with 50-500 workers and no cap above that, at a 40% rate; help small businesses pool childcare through co-ops with 50% federal matching; and simplify licensing for home-based providers. Families with a stay-at-home parent get a refundable Primary Caregiver credit and optional income-splitting (Ch 29), and the v3 build makes the Survival Deduction scale per child.",
+    "summary": "Reclaim would build on the 2025 expansion of the employer childcare tax credit (Section 45F, now 40% up to $500,000, or 50% up to $600,000 for small businesses) by removing the cap for firms with more than 500 workers; help small businesses pool childcare through co-ops with 50% federal matching; and simplify licensing for home-based providers. Families with a stay-at-home parent get a refundable Primary Caregiver credit and optional income-splitting (Ch 29), and the v3 build makes the Survival Deduction scale per child.",
     "keyPoints": [
-     "Section 45F expansion (Ch 30)",
+     "Section 45F: no cap above 500 workers, on top of the 2025 expansion (Ch 30)",
      "Small-business childcare co-ops (Ch 30)",
      "Home-based provider safe harbor (Ch 30)",
      "Refundable Primary Caregiver credit; income-splitting; no marriage penalty (Ch 29)",
@@ -3100,7 +3100,7 @@
     ]
    },
    "sharedRecord": [],
-   "comparisonNotes": "Ch 30's 45F expansion ($500,000 at 40%) has largely been current law since Jan 1, 2026 under the 2025 Republican law. The chapter should be updated to say what goes further (no cap above 500 workers, co-ops, the home-provider safe harbor). Reclaim's stay-at-home parent credit is in neither platform; the Democratic approach is direct subsidy for care.",
+   "comparisonNotes": "Ch 30's 45F expansion ($500,000 at 40%) has largely been current law since Jan 1, 2026 under the 2025 Republican law. The chapter now builds on that law and says what goes further (no cap above 500 workers, co-ops, the home-provider safe harbor). Reclaim's stay-at-home parent credit is in neither platform; the Democratic approach is direct subsidy for care.",
    "status": "complete",
    "lastVerified": "2026-12-04"
   },
@@ -6435,7 +6435,7 @@
    "rank": 52,
    "reclaim": {
     "hasPosition": true,
-    "summary": "Reclaim would enforce antitrust against the Big 4 meatpackers and equivalents in grain, poultry and dairy, require packers to report transaction prices to USDA within 24 hours, create a $2 billion a year small-farm investment fund (farms under 1,000 acres) from redirected commodity-subsidy waste, offer a 25% tax credit for diversified or regenerative farms, and phase out per-bushel commodity subsidies in favor of support tied to soil health and diversification.",
+    "summary": "Reclaim would enforce antitrust against the Big 4 meatpackers and equivalents in grain, poultry and dairy, strengthen packers' existing price reporting under Livestock Mandatory Reporting with a five-year reauthorization and a minimum share of negotiated cash trade, create a $2 billion a year small-farm investment fund (farms under 1,000 acres) from redirected commodity-subsidy waste, offer a 25% tax credit for diversified or regenerative farms, and phase out per-bushel commodity subsidies in favor of support tied to soil health and diversification.",
     "keyPoints": [
      "Antitrust enforcement against meatpackers; 24-hour price reporting (Ch 39)",
      "$2B a year small-farm investment fund (Ch 39)",
@@ -7160,7 +7160,7 @@
    "rank": 59,
    "reclaim": {
     "hasPosition": true,
-    "summary": "Reclaim's Federal Consumption Tax would exempt necessities entirely (groceries, medicine, licensed childcare, basic utilities, healthcare, rent and mortgage, tuition, transit) and tax other goods at 9% (standard), 18-25% (tobacco, ultra-processed foods, gambling, high-emission luxury vehicles, alcohol above a threshold) and 25% (luxury items). States keep authority over their own rates on the upper tiers, and the IRS gets only category totals, not itemized purchase data.",
+    "summary": "Reclaim's Federal Consumption Tax would exempt necessities entirely (groceries, medicine, licensed childcare, basic utilities, healthcare, the home you live in (buying, renting, building and repairing it), tuition, transit) and tax other goods at 9% (standard), 18-25% (tobacco, ultra-processed foods, gambling, high-emission luxury vehicles, alcohol above a threshold) and 25% (luxury items). States keep authority over their own rates on the upper tiers, and the IRS gets only category totals, not itemized purchase data.",
     "keyPoints": [
      "Tier 1 (0%): survival necessities, constitutionally protected (Ch 26)",
      "Tier 2 (9%): standard goods and services (Ch 26)",

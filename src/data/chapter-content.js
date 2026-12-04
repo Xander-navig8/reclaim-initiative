@@ -276,14 +276,14 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Platform Composition The Reclaim Initiative platform is best understood not as a collection of isolated policy ideas, but as a redesigned operating system for governance. While many individual components resemble prior proposals, the architecture that binds them together is historically distinct. Category 1: Previously Platformed Ideas (≈30–35%) These policies have appeared in mainstream or fringe platforms before, though rarely implemented with enforcement mechanisms. Examples include:",
+          "Platform Composition The Reclaim Initiative platform is best understood not as a collection of isolated policy ideas, but as a redesigned operating system for governance. While many individual components resemble prior proposals, the architecture that binds them together is historically distinct. Category 1: Proven or Previously Proposed Ideas (≈64% of 456 graded policies, Dec 2026 re-grade) These policies have appeared in mainstream or fringe platforms before, though rarely implemented with enforcement mechanisms. Examples include:",
           "• Term limits and campaign finance reform",
           "• Pentagon and Federal Reserve audits",
           "• Tariffs for domestic industry protection",
           "• Background checks for firearms",
           "• Border enforcement paired with legal immigration reform",
           "• Healthcare cost containment through transparency",
-          "• Veterans’ care expansion These aren’t new ideas. What’s new is that this platform actually designs the enforcement mechanisms, implementation timelines, and accountability metrics that previous platforms left as campaign slogans. Category 2: Rare or Partially Attempted Ideas (≈25–30%) These ideas exist primarily in academic literature, pilot programs, or foreign systems but have never been central to a major U.S. political platform. Examples include:",
+          "• Veterans’ care expansion These aren’t new ideas. What’s new is that this platform actually designs the enforcement mechanisms, implementation timelines, and accountability metrics that previous platforms left as campaign slogans. Category 2: Rare or Partially Attempted Ideas (≈25%) These ideas exist primarily in academic literature, pilot programs, or foreign systems but have never been central to a major U.S. political platform. Examples include:",
           "• Income-based student loan caps with institutional risk-sharing",
           "• Employer incentives instead of wage mandates (the Raise Credit model)",
           "• Outcome-based government contracting",
@@ -293,7 +293,7 @@ export const CHAPTERS = [
           "• Singapore-model politician pay with total financial lockdown",
           "• Income-splitting for married couples (Canadian/German precedent)",
           "• EU-aligned food chemical bans",
-          "• SMR nuclear fleet deployment with 18-month NRC licensing cap Category 3: Genuinely Novel or Structurally New Ideas (≈25–30%) These proposals represent first-of-their-kind structural reforms in U.S. governance. They have no direct precedent in any published American political platform:",
+          "• SMR nuclear fleet deployment with 18-month NRC licensing cap Category 3: Novel Combinations and Genuinely Novel Ideas (≈12%; about 1% have no precedent found anywhere) These proposals represent first-of-their-kind structural reforms in U.S. governance. Each has at least one new structural element, though several have partial precedents abroad or in past bills (Latvia’s citizen dissolution vote, Fannie Mae payment deferral, the 2019 Own Your Own Data Act, Japan’s wage-raise credit, Chile’s 1981 account switch), as each chapter’s classification now notes:",
           "• The Population Branch — a fourth branch of government with citizen oversight authority, mandatory audit power, and structural accountability enforcement",
           "• The Five-Pillar Law Test — binding legislative gate requiring every federal bill to advance at least one of five pillars (Freedom, Household Finances, Public Health, Transparency, or Smaller Government) without regressing the others, with no exceptions for emergency, omnibus, or reconciliation procedures",
           "• National Vote of No Confidence & Constituent Recall — citizen-initiated mechanism for peaceful, structured dissolution and replacement of the entire federal government via a national vote carried by 60% of votes cast and at least 33% of registered voters, plus 60% district-level recall of individual representatives",
@@ -308,7 +308,7 @@ export const CHAPTERS = [
           "• The Invisible Surcharge elimination — seller-blind financing and corporate debt discipline requiring transparency on hidden cost pass-throughs",
           "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff revenue (deficit reduction only), IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
           "• Tax-Free Necessities — constitutional-level protection exempting groceries, medicine, childcare, and basic utilities from all federal taxation",
-          "• The Employer Raise Credit — making it cheaper for employers to give raises than to absorb turnover, through 1.10x deductions and tax-free profit sharing",
+          "• The Employer Raise Credit — making it cheaper to pay well than for government to fill the gap: a credit on new raises for workers under $60K (75%, falling to 50% by Year 12 and a permanent 10% from Year 16) plus a permanent sliding raise deduction (up to 1.15x, tapering to 1.00x at $120K)",
           "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 56 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
         ]
       },
@@ -340,7 +340,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Overall Chapter 66% 60% 65% 72% Tier 2 Intellectual Honesty Frame 70% 62% 72% 78% HIGH (Tier 1) Pilot-Before-Scale Approach 72% 68% 74% 76% HIGH (Tier 1)"
+          "Component Total GOP DEM IND Tier Overall Chapter 65% 60% 65% 72% Tier 2 Intellectual Honesty Frame 70% 62% 72% 78% HIGH (Tier 1) Pilot-Before-Scale Approach 72% 68% 74% 76% HIGH (Tier 1)"
         ]
       },
       {
@@ -560,7 +560,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. No federal precedent exists in the United States. Swiss cantons represent the closest international model, where direct democracy operates alongside representative government. Swiss cantons where new spending above a threshold needs a referendum spend about 19% less per capita (Feld & Matsusaka 2003), and Swiss voters have struck down 91 of the 219 federal laws put to an optional referendum. Direct democratic oversight can discipline spending without destabilizing governance. The specific design — a formal constitutional branch with supermajority thresholds, party neutrality requirements, and judicial review integration — has no direct precedent in any published political platform worldwide."
+          "Classification: Novel combination. No federal precedent exists in the United States, but the parts exist elsewhere: Switzerland lets 50,000 citizens force a national vote on any new federal law, about two dozen U.S. states let citizens veto state laws by referendum, and Ecuador’s 2008 Constitution created a separate Transparency and Social Control branch with an elected citizen council. Combining these into one constitutional branch with audit and override powers is the new part. Swiss cantons represent the closest international model, where direct democracy operates alongside representative government. Swiss cantons where new spending above a threshold needs a referendum spend about 19% less per capita (Feld & Matsusaka 2003), and Swiss voters have struck down 91 of the 219 federal laws put to an optional referendum. Direct democratic oversight can discipline spending without destabilizing governance. The specific design — a formal constitutional branch with supermajority thresholds, party neutrality requirements, and judicial review integration — has no direct precedent in any published political platform worldwide."
         ]
       },
       {
@@ -661,7 +661,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. This is, to our knowledge, the first fully designed citizen-initiated mechanism for peaceful, structured dissolution and replacement of an entire national government. No existing democracy combines citizen-initiated no-confidence, simultaneous executive/legislative dissolution, a constructive transition with caretaker limits and a single national election within 90 days, structural safeguards against abuse, and constitutional protections for continuity of essential functions. The closest analogues — Latvia’s Article 14, Bavaria’s Landtag dismissal, Colombia’s recall referendums — apply only to legislatures, lack phased transitions, and do not address executive dissolution. This is the platform’s most structurally ambitious and lowest-favorability proposal."
+          "Classification: Novel combination. Citizen-initiated dissolution of a national legislature already exists: since 2009, one-tenth of Latvia’s voters can force a referendum to dissolve its parliament. What is new is extending it to the President and Vice President at the same time, with one national election within 90 days and caretaker limits. No existing democracy combines citizen-initiated no-confidence, simultaneous executive/legislative dissolution, a constructive transition with caretaker limits and a single national election within 90 days, structural safeguards against abuse, and constitutional protections for continuity of essential functions. The closest analogues — Latvia’s Article 14, Bavaria’s Landtag dismissal, Colombia’s recall referendums — apply only to legislatures, lack phased transitions, and do not address executive dissolution. This is the platform’s most structurally ambitious and lowest-favorability proposal."
         ]
       },
       {
@@ -846,7 +846,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. The Fairness Doctrine is proven (operated 1949–1987, upheld unanimously by SCOTUS). Journalist licensing through personal credentialing rather than institutional regulation is novel. The high-reach creator disclosure threshold (100K followers) has no direct precedent. The per-post license toggle is genuinely novel. The combination of personal licensing, creator disclosure, algorithmic transparency, and propaganda prohibition into a unified information integrity framework is structurally new. This is the platform’s most polarizing chapter in Part II (52% overall favorability). First Amendment concerns drive opposition from both sides, but the design is specifically built to avoid censorship — no content is removed, no speech is restricted. Accountability is through disclosure only."
+          "Classification: Rare. The Fairness Doctrine is proven (operated 1949–1987, upheld unanimously by SCOTUS). Journalist licensing through personal credentialing has a precedent. Under Italy’s 1963 law (Law 69/1963), only members registered with the Ordine dei Giornalisti may use the title or practice as journalists, and the Ordine runs an entry exam and handles discipline. Italy shows a personal press license can run for decades, but there it is a mandatory gate on the profession. Reclaim’s license is voluntary, and the per-post toggle applies standards only to a post the creator labels as news, not to the person’s right to publish. The high-reach creator disclosure threshold (100K followers) has no direct precedent. The per-post license toggle is genuinely novel. The combination of personal licensing, creator disclosure, algorithmic transparency, and propaganda prohibition into a unified information integrity framework is structurally new. This is the platform’s most polarizing chapter in Part II (52% overall favorability). First Amendment concerns drive opposition from both sides, but the design is specifically built to avoid censorship — no content is removed, no speech is restricted. Accountability is through disclosure only."
         ]
       },
       {
@@ -1006,7 +1006,7 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The U.S. remains the only major Western democracy without comprehensive federal data privacy legislation. Tech companies generate $200+ billion annually from personal data with zero compensation to the individuals who generate it. The PATRIOT Act Section 215 authorized bulk collection of Americans’ phone records. FISA Section 702, designed for foreign surveillance, routinely captures domestic communications. The Fourth Amendment has been functionally gutted by technology that the Founders could not have anticipated. 78%+ of Americans support a federal privacy law. The fact that one doesn’t exist is not a policy failure — it’s a lobbying success by Big Tech and intelligence agencies who profit from the status quo."
+          "The U.S. remains the only major Western democracy without comprehensive federal data privacy legislation. Tech companies generate $200+ billion annually from personal data with zero compensation to the individuals who generate it. PATRIOT Act Section 215 once authorized bulk collection of Americans’ phone records. Congress ended that bulk program in 2015, and Section 215 lapsed in March 2020. FISA Section 702, designed for foreign surveillance, sweeps in Americans’ communications with people abroad. Its statute lapsed on June 12, 2026, but collection continues under court certifications issued before the lapse, and Congress is weighing renewal (as of December 2026). Executive Order 12333 collection, national security letters and agency purchases of Americans’ data from data brokers need no warrant at all. The Fourth Amendment has been functionally gutted by technology that the Founders could not have anticipated. 78%+ of Americans support a federal privacy law. The fact that one doesn’t exist is not a policy failure — it’s a lobbying success by Big Tech and intelligence agencies who profit from the status quo."
         ]
       },
       {
@@ -1016,13 +1016,13 @@ export const CHAPTERS = [
           "Corporate Data Transparency Any company collecting personal data must publish standardized disclosures and provide real-time dashboards showing what data is held and how it has been used.",
           "Data Compensation When personal data generates commercial value, the individual whose data is used is entitled to fair compensation. Your browsing history, your location data, your purchase patterns — these built trillion-dollar companies. You got $0. This changes that.",
           "Government Surveillance Reform Warrantless mass surveillance permanently prohibited.",
-          "PATRIOT Act Section 215 bulk collection repealed. FISA Section 702 reformed to require individualized warrants. All intelligence agencies subject to annual independent audits reported to the Population Branch. Enforcement Government officials who authorize warrantless surveillance face criminal prosecution. Corporate executives who violate data ownership face personal criminal liability. Not fines — prison."
+          "Any renewal of FISA Section 702 requires a warrant before Americans’ data is searched. The same rule applies by statute to Americans’ communications collected under Executive Order 12333. National security letters require court approval. Agencies may not buy Americans’ data from data brokers to get around a warrant (the Fourth Amendment Is Not For Sale Act passed the House in 2024). Section 215 stays lapsed, and no authority may be used for bulk collection. All intelligence agencies subject to annual independent audits reported to the Population Branch. Enforcement Intentional surveillance without legal authority is already a federal crime (50 U.S.C. 1809, up to 10 years). Reclaim enforces it first: every inspector-general finding of unauthorized surveillance goes to the Justice Department, and the outcome is reported publicly, before any new penalty is added. Corporate executives who violate data ownership face personal criminal liability. Not fines — prison."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): PATRIOT Act bulk collection repeal. FISA 702 warrant requirement. Data ownership legislation introduced. Corporate disclosure standards drafted.",
+          "• Phase 1 (0–12 Months): Warrant requirement written into any Section 702 renewal. Data-broker purchase ban. Court approval for national security letters. Data ownership legislation introduced. Corporate disclosure standards drafted.",
           "• Phase 2 (1–3 Years): Corporate compliance rollout. Compensation infrastructure deployment. Surveillance audit program operational. Privacy certification launches.",
           "• Phase 3 (3–10 Years): Full data ownership ecosystem operational. Compensation normalized. Surveillance reform institutionalized. International privacy leadership established."
         ]
@@ -1041,7 +1041,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel. GDPR exists internationally but the U.S. has never passed comprehensive federal privacy legislation. Data as legal property with mandatory compensation is genuinely novel — no existing law treats personal data as a property right equivalent to real estate. The PATRIOT Act repeal has been proposed repeatedly but never passed. The combination of data ownership, compensation, corporate transparency, and surveillance reform into a unified framework is structurally new."
+          "Classification: Proposed. GDPR exists internationally but the U.S. has never passed comprehensive federal privacy legislation. Data as legal property was introduced in Congress as the Own Your Own Data Act (S.806, 2019), and California’s governor proposed paying people a “data dividend” for their data the same year; neither was enacted, and no law yet treats personal data like real estate. Section 215 already lapsed in 2020. A warrant rule for Section 702 searches failed on a 212–212 House tie in 2024. A data-broker purchase ban passed the House in 2024 but not the Senate. The combination of data ownership, compensation, corporate transparency, and surveillance reform into a unified framework is structurally new."
         ]
       },
       {
@@ -1078,7 +1078,7 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 77% Republican support. Fourth Amendment restoration. PATRIOT Act repeal. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology. Democrats: 78% Democratic support. Comprehensive privacy legislation progressives have demanded. Corporate accountability for data exploitation. Mandatory compensation for data labor. Surveillance state dismantled. Independents: 80% support — the highest independent favorability in Part II. This is the issue that unites the politically homeless. Everyone wants their data protected, everyone wants compensation, and everyone wants the government to need a warrant."
+          "Republicans: 77% Republican support. Fourth Amendment restoration. Warrants for searches of Americans’ data. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology. Democrats: 78% Democratic support. Comprehensive privacy legislation progressives have demanded. Corporate accountability for data exploitation. Mandatory compensation for data labor. Surveillance state dismantled. Independents: 80% support — the highest independent favorability in Part II. This is the issue that unites the politically homeless. Everyone wants their data protected, everyone wants compensation, and everyone wants the government to need a warrant."
         ]
       }
     ]
@@ -1137,7 +1137,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Spending caps are proven (multiple international examples). The staged ceiling is within historical U.S. norms (federal spending fell from about 21–22% to 17.6% of GDP in 1992–2000); the 15% end-state applies only once legacy Social Security outlays fall below 1% of GDP. Consultant dependency reduction is rarely proposed. The Quarter-Dollar Doctrine framing is novel. The combination of spending cap, waste audit mandate, lifecycle economics requirement, and consultant reduction into a unified efficiency obligation framework is structurally new. This is DOGE without the political theater. DOGE identified the problem using the GAO’s own data. This platform has a structural solution with timelines, metrics, and accountability. They grabbed headlines. We wrote a blueprint."
+          "Classification: Proven. Spending caps are proven (Switzerland’s debt brake since 2003, the EU deficit rule, U.S. statutory caps from 2011). The staged ceiling is within historical U.S. norms (federal spending fell from about 21–22% to 17.6% of GDP in 1992–2000); the 15% end-state applies only once legacy Social Security outlays fall below 1% of GDP. Consultant dependency reduction is rarely proposed. The Quarter-Dollar Doctrine framing is novel. The combination of spending cap, waste audit mandate, lifecycle economics requirement, and consultant reduction into a unified efficiency obligation framework is structurally new. This is DOGE without the political theater. DOGE identified the problem using the GAO’s own data. This platform has a structural solution with timelines, metrics, and accountability. They grabbed headlines. We wrote a blueprint."
         ]
       },
       {
@@ -1234,7 +1234,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Genuinely novel. No prior U.S. legislative framework has imposed a binding multi-pillar analytical gate on every federal law and regulation, with quantified deltas across freedom, finances, health, transparency, and government size — and with no exemption for omnibus, reconciliation, or emergency procedures. CBO scoring exists for fiscal effects; OIRA review exists for executive branch rules; legislative impact assessment exists in some state legislatures (notably the UK Regulatory Impact Assessment, the EU Better Regulation framework, and Australia's Regulatory Impact Statement). None have the five-pillar structure or the no-exemption rule. Pilot-before-scale: Phase 1 covers new bills only; retroactive scoring rolled out in Phase 2 once methodology is calibrated."
+          "Classification: Rare. Bhutan screens every draft policy against fixed Gross National Happiness pillars, and Wales’s Well-being of Future Generations Act (2015) makes public bodies show how decisions advance seven statutory goals, but no prior U.S. legislative framework has imposed a binding multi-pillar analytical gate on every federal law and regulation, with quantified deltas across freedom, finances, health, transparency, and government size — and with no exemption for omnibus, reconciliation, or emergency procedures. CBO scoring exists for fiscal effects; OIRA review exists for executive branch rules; legislative impact assessment exists in some state legislatures (notably the UK Regulatory Impact Assessment, the EU Better Regulation framework, and Australia's Regulatory Impact Statement). None have the five-pillar structure or the no-exemption rule. Pilot-before-scale: Phase 1 covers new bills only; retroactive scoring rolled out in Phase 2 once methodology is calibrated."
         ]
       },
       {
@@ -1575,13 +1575,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. The unified three-bucket fiscal model integrating all 56 chapters into a single deficit-elimination trajectory with conservative/midpoint/optimistic bands has no precedent in any published political platform."
+          "Classification: Proposed. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. Published paths to a balanced budget are common, such as the House Republican Study Committee’s annual budgets and the 2011 “Path to Prosperity,” and none was enacted. Scoring all 56 chapters in one deficit-elimination trajectory with conservative, midpoint and optimistic bands is the distinctive part."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Path to Surplus Framework 68% 72% 60% 72% Tier 2"
+          "Component Total GOP DEM IND Tier Path to Surplus Framework 72% 80% 60% 75% Tier 1"
         ]
       },
       {
@@ -1640,7 +1640,7 @@ export const CHAPTERS = [
           "The Survival Deduction Replaces the standard deduction with one national, standardized amount: no federal income tax on the first $60,000 of each adult's income, with a married couple or two unmarried partners who share a home capped at $90,000 combined, plus $12,000 for each child or other dependent (the existing IRS dependent rules), added on top of the cap. The same figures apply in every state and region, and they rise every year with inflation (chained CPI-U, the index the IRS already uses for tax brackets). A single parent gets $60,000 plus $12,000 per child. Couples do not share one $60,000: each adult has $60,000, and a married or live-in couple's combined amount is capped at $90,000, split between their returns any way they choose. The cap is the same whether or not the couple marries, so marrying never raises a couple's income tax; roommates, adult children and other relatives who are not partners keep their own $60,000. [DRAFT FOR XANDER'S REVIEW] Above $400,000 of household income the deduction phases down by 20 cents per dollar, but never below today's standard deduction, a floor a household without children reaches at about $620,000 for a single filer or $690,000 for a couple; there is no cliff. It is an income-tax rule only: the Federal Consumption Tax on non-essentials and the Legacy-and-Floor Charge still apply, with the first $13,500 of each worker's wages exempt from the charge (Ch 32). The amounts are sized to cover the basic cost of living (housing, food, healthcare, childcare, transportation and utilities), but they are flat figures, not receipts: nobody documents costs, which keeps out fraud and paperwork. Worked examples (2026 dollars, 2026 brackets): a single worker earning $50,000 owes no income tax; a married couple earning $84,000 with no children owes no income tax; a married couple earning $150,000 with two children pays income tax on $36,000 of income. Static cost: about $620 billion a year in 2026 (1.9% of GDP) against today's standard deduction [estimate; Tax-Calculator microsimulation, Dec 2026]. The logic is simple: businesses deduct necessary operating expenses before calculating taxable profit — rent, utilities, supplies, insurance. Individuals should get the same treatment. The cost of keeping yourself alive and employable is not discretionary income — it is a necessary personal expense, and it should be written off the same way a business writes off its operating costs. No American pays federal income tax on the cost of staying alive. II.",
           "[DRAFT FOR XANDER'S REVIEW] Low-income families. A deduction is worth more to higher earners — $12,000 is worth about $1,440 at a 12% bracket and about $4,440 at 37% — and worth little to a family with little or no income-tax liability. Decision: the per-child amount stays a deduction. The cost of raising a child is not income, and this is a tax-base rule, not a new federal payment; families with little or no income-tax liability keep the refundable Child Tax Credit and are helped through the refundable Primary Caregiver Tax Credit (Ch 29) and tax-free necessities, not through this deduction.",
           "[DRAFT FOR XANDER'S REVIEW] Stacking rule with Chapters 29 and 30. The 0% consumption-tax tier on childcare applies at the register regardless. The Survival Deduction's $12,000 per child is a flat amount, not a claim for costs, so it stacks with the Ch 30 childcare credit ($6,000 per child, up to $18,000), a Dependent Care FSA and the Ch 29 Primary Caregiver Tax Credit, and no childcare cost is counted twice. Worked example, two children: the per-child part is 2 × $12,000 = $24,000 on top of the $60,000-per-adult amount or the $90,000 couple cap. The refundable credits for a child (Ch 29 caregiver credit, Ch 30 childcare credit) run through one Family Account capped at $18,000 per family per year, indexed to inflation; a family claims the caregiver credit for months a parent is at home or the childcare credit for paid care, not both for the same months [DRAFT FOR XANDER'S REVIEW].",
-          "Federal Consumption Tax (FCT) Tier 1 (Survival — 0%): Groceries, medicine, childcare, basic utilities, healthcare. Tier 2 (Standard — 9%): All non-necessity goods and services. Tier 3 (Vice/Harm — 18–25%): Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles. Tier 4 (Luxury — 25% cap): Supercars, yachts, private jets, jewelry over $10K. Collection through existing state sales tax infrastructure. No new bureaucracy. IRS receives aggregate totals only — no itemized purchase data. III.",
+          "Federal Consumption Tax (FCT) Tier 1 (Survival — 0%): Groceries, medicine, childcare, basic utilities, healthcare, and the home you live in (buying it, renting it, and building, repairing or improving it; Ch 26). Tier 2 (Standard — 9%): All non-necessity goods and services. Tier 3 (Vice/Harm — 18–25%): Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles. Tier 4 (Luxury — 25% cap): Supercars, yachts, private jets, jewelry over $10K. Collection through existing state sales tax infrastructure. No new bureaucracy. IRS receives aggregate totals only — no itemized purchase data. III.",
           "[DRAFT FOR XANDER'S REVIEW] Strategic Tariff Revenue (deficit reduction only; see Ch 15): net revenue from strategic tariffs is counted once, in the budget, and is not dedicated to any other use. IV.",
           "IRS Tax Gap Recovery: goal $200–280B/yr through transparency mandates, digital ledgers, and whistleblower incentives; evidence-based estimate $30–130B/yr at maturity [estimate] (gross gap $696B, net $606B after IRS collections, TY2022). V. Citizen-Directed Tax Allocation Each taxpayer allocates a defined portion of their tax liability across broad categories (defense, infrastructure, healthcare, education, debt paydown). Democratic signal mechanism — not binding but publicly reported. VI.",
           "Sovereign Wealth Fund Surplus revenue invested in a nationally owned fund modeled on Norway’s Government Pension Fund ($1.7T), Singapore’s GIC, and Alaska’s Permanent Fund. Seeded from royalties, spectrum, asset sales and audited surplus — about $23B/yr, never tariffs or borrowing [estimate] — the fund reaches about $685B (2026 $) by Year 20 and pays about $21B/yr at a 3% payout of its 5-year average, assigned to one use: the retirement floor for low earners (Ch 32).",
@@ -1676,7 +1676,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Sovereignty Revenue Model 65% 68% 60% 70% Tier 2 Tax-Free Necessities 82% 78% 85% 84% Tier 1 Sovereign Wealth Fund 62% 55% 65% 68% Tier 2"
+          "Component Total GOP DEM IND Tier Sovereignty Revenue Model 65% 68% 58% 68% Tier 2 Tax-Free Necessities 82% 78% 85% 84% Tier 1 Sovereign Wealth Fund 62% 55% 65% 68% Tier 2"
         ]
       },
       {
@@ -1762,13 +1762,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. Pay transparency is partially attempted (Colorado, NYC). Wage theft criminalization exists in limited forms. Portable benefits are largely theoretical. The Benefits Transition Bridge — automatic, gradual benefit phase-out triggered by wage increases — is genuinely novel. The five-mechanism structural approach combining transparency, enforcement, antitrust, portability, and profit-sharing as unified wage architecture has no U.S. platform precedent."
+          "Classification: Proven. Pay-range disclosure is law in Colorado, New York, California and Washington, and the EU adopted it in 2023. Felony wage theft exists in California and Minnesota. Portable benefits are still mostly proposals. France has required profit sharing at firms with 50 or more workers since 1967. The Benefits Transition Bridge has working models: the UK’s Universal Credit phases benefits out at a single 55% rate, adjusted every month from employers’ payroll reports, and DC’s Career MAP pilot bridges the benefits cliff for up to five years. Reclaim’s 24-month, 50-cent bridge triggered by IRS payroll data is a U.S. version of these, and the five mechanisms together form one wage plan."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Structural Wage Growth 68% 65% 72% 70% Tier 2 Pay Transparency 74% 68% 80% 76% Tier 1 Benefits Transition Bridge 72% 68% 76% 74% Tier 1"
+          "Component Total GOP DEM IND Tier Structural Wage Growth 64% 70% 55% 68% Tier 2 Pay Transparency 74% 68% 80% 76% Tier 1 Benefits Transition Bridge 72% 68% 76% 74% Tier 1"
         ]
       },
       {
@@ -1852,7 +1852,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Inflation Suppression 72% 80% 60% 75% Tier 1"
+          "Component Total GOP DEM IND Tier Inflation Suppression 53% 62% 42% 55% Tier 3"
         ]
       },
       {
@@ -2028,7 +2028,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Federal Reserve Reform 62% 70% 52% 65% Tier 2"
+          "Component Total GOP DEM IND Tier Federal Reserve Reform 57% 62% 48% 60% Tier 3"
         ]
       },
       {
@@ -2277,13 +2277,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Predominantly Genuinely Novel. Healthcare reimbursement model exists in veterinary/auto insurance and Singapore’s Medisave. Student-direct disbursement has no U.S. precedent. Corporate Debt Discipline tiers linked to leverage are genuinely novel. Cross-sector Seller-Blind Doctrine unifying healthcare, education, housing, and consumer goods under financing-invisibility has no equivalent in any current or historical political platform."
+          "Classification: Novel combination. Paying the patient instead of the provider is how U.S. indemnity health insurance worked before managed care, and it still works this way in veterinary and auto insurance and Singapore’s Medisave. Student-direct disbursement has no U.S. precedent. Limits on large-company interest deductions are already law: since 2017, IRC §163(j) caps business interest deductions at 30% of adjusted taxable income and exempts businesses under about $25M in gross receipts; Reclaim’s phase-out goes further. Applying one Seller-Blind Doctrine across healthcare, education, housing and consumer goods has no equivalent in any current or historical political platform."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Invisible Surcharge Framework 68% 65% 70% 72% Tier 2 Healthcare Cash-Price 75% 72% 78% 76% Tier 1 Small Biz Protection 80% 82% 78% 82% Tier 1"
+          "Component Total GOP DEM IND Tier Invisible Surcharge Framework 70% 68% 70% 74% Tier 1 Healthcare Cash-Price 75% 72% 78% 76% Tier 1 Small Biz Protection 80% 82% 78% 82% Tier 1"
         ]
       },
       {
@@ -2395,7 +2395,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel. Missed payment restructuring to interest-only with end-of-term addition is genuinely novel. Portable mortgages are proven abroad (Canada, UK) and tried once in the U.S. after 1982 without GSE support. A securitized conventional portable loan does not exist in the U.S. Assumption is law for FHA, VA and USDA loans; the novelty is making it work and pricing it. Danish-style match-funded mortgages already work in Denmark; in the U.S. the buy-back is tested first as a small, priced pilot. The combination creates a housing stability framework without parallel in any published platform."
+          "Classification: Proven. Moving missed payments to the end of the loan already exists: Fannie Mae and Freddie Mac’s payment deferral puts past-due amounts at the end of the loan as a balance that charges no interest, used more than a million times during COVID and made standard by FHFA in 2023, and FHA uses partial claims. Portable mortgages are proven abroad (Canada, UK) and tried once in the U.S. after 1982 without GSE support. A securitized conventional portable loan does not exist in the U.S. Assumption is law for FHA, VA and USDA loans; the novelty is making it work and pricing it. Danish-style match-funded mortgages already work in Denmark; in the U.S. the buy-back is tested first as a small, priced pilot. Putting these together in one housing-stability package is the new part."
         ]
       },
       {
@@ -2491,7 +2491,7 @@ export const CHAPTERS = [
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Anti-Monopoly Framework 68% 62% 72% 70% Tier 2 Homeownership Protection 76% 72% 78% 80% Tier 1"
+          "Component Total GOP DEM IND Tier Anti-Monopoly Framework 66% 62% 68% 70% Tier 2 Homeownership Protection 76% 72% 78% 80% Tier 1"
         ]
       },
       {
@@ -2534,7 +2534,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "No American pays any sales tax — federal, state, or local — on the cost of staying alive. Groceries, medicine, childcare, basic utilities, and healthcare are constitutionally protected from all federal taxation. The Federal Consumption Tax applies only to non-necessity goods at tiered rates: 9% standard, 18–25% vice/harm, 25% cap luxury."
+          "No American pays any sales tax — federal, state, or local — on the cost of staying alive. Groceries, medicine, childcare, basic utilities, and healthcare are constitutionally protected from all federal taxation, and buying, renting, building or repairing the home you live in is free of the FCT. The Federal Consumption Tax applies only to non-necessity goods at tiered rates: 9% standard, 18–25% vice/harm, 25% cap luxury."
         ]
       },
       {
@@ -2546,7 +2546,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Tier 1: Survival (0% — Constitutional Protection) Groceries, medicine, licensed childcare, basic utilities (first 1,000 kWh/month, first 5,000 gallons water), healthcare services and insurance, basic hygiene and clothing (first $2,000/year), housing costs (rent and mortgage payments — not subject to the FCT; covered by the national Survival Deduction, not deducted dollar for dollar), education tuition and materials, public transit. Tier 2: Standard (9%) All non-necessity goods and services. Electronics, dining out, entertainment, clothing above threshold, professional services. Tier 3: Vice & Harm (18–25%) Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles, alcohol above threshold. Tier 4: Luxury (25% Cap) Supercars, yachts, private jets, jewelry over $10K. States retain full authority over their own rates on Tiers 2–4. Collection & Privacy Point-of-sale through existing state infrastructure. 45 states already collect sales tax — the infrastructure exists. IRS receives aggregate category totals only. No itemized purchase data. Less data than your credit card company already has."
+          "Tier 1: Survival (0% — Constitutional Protection) Groceries, medicine, licensed childcare, basic utilities (first 1,000 kWh/month, first 5,000 gallons water), healthcare services and insurance, basic hygiene and clothing (first $2,000/year), the home you live in (buying it, new or existing; rent and mortgage payments; the materials and contractor work to build, repair or improve it; closing costs and the agent's commission — see the Primary Residence Rule below; none of it is subject to the FCT; for income tax, housing is covered by the national Survival Deduction, not deducted dollar for dollar), education tuition and materials, public transit. Tier 2: Standard (9%) All non-necessity goods and services. Electronics, dining out, entertainment, clothing above threshold, professional services. Tier 3: Vice & Harm (18–25%) Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles, alcohol above threshold. Tier 4: Luxury (25% Cap) Supercars, yachts, private jets, jewelry over $10K. Primary Residence Rule (new) The home you live in is a necessity, so the FCT never touches it. Tier 1 (0%) covers: buying the home you live in, new or existing; rent on a home you live in under a lease of 30 days or more, including lot rent for a manufactured home; the materials and contractor work to build, repair or improve a primary residence or a home rented long term to someone who lives in it; and the closing costs and agent's commission when a primary residence is bought or sold. The resale of an existing home is never subject to the FCT, whoever buys it: the tax applies to new things, not to a house changing hands. [policy choice] Checked without new paperwork: builders and contractors buy materials tax-free with a Residential Exemption Certificate tied to the building permit, the way contractors use resale certificates today. A buyer signs one residence certificate at closing (the owner-occupancy statement lenders already collect), under the federal false-statement law. A homeowner buying building materials at a store gives the home's exemption number at the register, up to $10,000 a year per home; bigger jobs go through a contractor or a permit. Only the state sees the purchase; the IRS still receives category totals only. [design choice: the $10,000] What stays at 9% (Tier 2): a newly built home sold as a second or vacation home, or bought for short-term rental, pays 9% on the price of the house, not the land, collected at closing, and so does work done on those homes. Stays of fewer than 30 days pay 9%, like a hotel. Furniture, movable appliances and décor stay at 9%, and so do pools, spas and outdoor kitchens. A home bought tax-free as a primary residence that becomes a second home or a short-term rental within three years owes the tax it skipped, less one-third for each full year the owner lived in it. Homes built or bought to rent long term to someone who lives there count as primary residences, because taxing them would raise rents. [design choice: 30 days, 3 years] This keeps housing out of the 9% tier, so it prevents a new cost; it does not cut today's prices, because there is no federal tax on buying a home today. The FCT revenue estimate already leaves housing out, so the rule costs nothing against it; against a reading that taxed new homes, repairs and closing costs at 9%, it gives up about $48–61B a year, net (0.16–0.20% of GDP) [estimate]. States keep their own sales taxes on building materials [policy choice: Xander to confirm]. States retain full authority over their own rates on Tiers 2–4. Collection & Privacy Point-of-sale through existing state infrastructure. 45 states already collect sales tax — the infrastructure exists. IRS receives aggregate category totals only. No itemized purchase data. Less data than your credit card company already has."
         ]
       },
       {
@@ -2570,7 +2570,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Consumption taxes are proven (170+ countries). Tiered rates by harm category exist. Constitutional protection of necessities from all taxation is genuinely novel. The specific architecture — 0% survival, 9% standard, 18–25% vice, 25% luxury — with income tax integration and no prebate mechanism has no direct precedent."
+          "Classification: Rare. Consumption taxes are proven (170+ countries), and zero rates on necessities are standard (the UK zero-rates most food and children’s clothing; Canada zero-rates basic groceries). Tiered rates by harm category exist. Constitutional protection already exists at the state level for food: California’s Constitution has barred sales tax on food since 1992. Extending it to all necessities at the federal level is new. The specific architecture — 0% survival, 9% standard, 18–25% vice, 25% luxury — with income tax integration and no prebate mechanism has no direct precedent."
         ]
       },
       {
@@ -2748,13 +2748,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel framing. Debt reduction plans exist. Honest accounting of unfunded liabilities is rare in political platforms. The explicit connection between SS transition and debt elimination, combined with the interest savings cascade model and generational fairness framing, is structurally new. No prior platform has published a chapter explicitly acknowledging the moral dimension of intergenerational debt."
+          "Classification: Proven. Debt reduction plans exist. Unfunded Social Security and Medicare obligations are already published every year in the Financial Report of the U.S. Government and the Trustees Reports; what is rare is a political platform putting them up front. The explicit connection between SS transition and debt elimination, combined with the interest savings cascade model and generational fairness framing, is structurally new. No prior platform has published a chapter explicitly acknowledging the moral dimension of intergenerational debt."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier National Debt & Fiscal Honesty 70% 75% 62% 74% Tier 1"
+          "Component Total GOP DEM IND Tier National Debt & Fiscal Honesty 72% 78% 62% 76% Tier 1"
         ]
       },
       {
@@ -2852,7 +2852,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. The Child Tax Credit (existing) and proposals like the Family Security Act recognize parenting economically, but the Primary Caregiver Tax Credit pegged to the $13–20K market replacement cost of full-time childcare — refundable, paired with comprehensive marriage-penalty elimination across the federal tax code, EITC, ACA subsidies, and student-loan formulas — has no enacted U.S. precedent. Hungary's family tax policy is the closest international analog; no effect on births is claimed [PENDING: KSH/Eurostat check of Hungary's fertility trend against its family-tax timeline]. The unified single-income-viability framework treating at-home parenting as a recognized economic contribution is structurally new in U.S. policy."
+          "Classification: Proposed. The Child Tax Credit (existing) and proposals like the Family Security Act recognize parenting economically, but the Primary Caregiver Tax Credit pegged to the $13–20K market replacement cost of full-time childcare — refundable, paired with comprehensive marriage-penalty elimination across the federal tax code, EITC, ACA subsidies, and student-loan formulas — has no enacted U.S. precedent. Hungary's family tax policy is the closest international analog; no effect on births is claimed [PENDING: KSH/Eurostat check of Hungary's fertility trend against its family-tax timeline]. The unified single-income-viability framework treating at-home parenting as a recognized economic contribution is structurally new in U.S. policy."
         ]
       },
       {
@@ -2890,7 +2890,7 @@ export const CHAPTERS = [
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "I.",
-          "Employer Childcare Incentive Program Expand Section 45F from $150,000 cap to $500,000 for 50–500 employees, uncapped above 500. Increase credit rate from 25% to 40% for on-site/near-site centers. 30% credit for contracted provider slots. Dollar-for-dollar deduction plus 15% bonus credit for direct childcare stipends ($3,000–$10,000/year per child). Integration with WES retention incentives — companies providing childcare benefits that meet retention benchmarks qualify for highest-tier federal business loan access and tax incentive stacking. II.",
+          "Employer Childcare Incentive Program Build on the 2025 Section 45F expansion. Since January 1, 2026, current law (P.L. 119-21) has paid 40% of qualified employer childcare costs (50% for small businesses), up to $500,000 a year ($600,000 for small businesses), indexed to inflation after 2026. It already covers on-site centers, contracted slots and slots bought through intermediaries. Reclaim adds one change: no cap for employers with more than 500 workers. Treasury also publishes yearly 45F claims by firm size, so any further change targets why employers don't claim the credit, not just how big it is. Dollar-for-dollar deduction plus 15% bonus credit for direct childcare stipends ($3,000–$10,000/year per child). Integration with WES retention incentives — companies providing childcare benefits that meet retention benchmarks qualify for highest-tier federal business loan access and tax incentive stacking. II.",
           "Small Business Cooperative Model Businesses under 50 employees form cooperatives pooling resources for shared childcare facilities or reserved provider slots. Federal 50% matching grant for cooperative startup, 25% ongoing operational credit.",
           "Proven in rural Europe and American Midwest. Eliminates the “too small to offer benefits” barrier. III.",
           "Regulatory Simplification Federal Home-Based Childcare Safe Harbor: providers caring for six or fewer children face streamlined licensing focused on safety basics (background checks, fire safety, first aid, ratios) rather than institutional-scale requirements.",
@@ -2906,7 +2906,7 @@ export const CHAPTERS = [
       {
         "heading": "Timeline",
         "paragraphs": [
-          "Phase 1 (0–12 Months): Expand Section 45F, make CDCTC refundable, increase DCAP limit, publish Home-Based Safe Harbor, launch cooperative pilot in 5 states, integrate childcare into welfare exit. Phase 2 (1–3 Years): National employer incentive rollout, provider wage incentive operational, apprenticeship pipeline established, benefits cliff elimination active, Caregiver Tax Credit implemented. Phase 3 (3–10 Years): Childcare deserts reduced 50%+, worker wages approaching teaching assistant levels, employer-sponsored childcare becomes standard benefit, net fiscal impact turns positive."
+          "Phase 1 (0–12 Months): Remove the Section 45F cap above 500 workers and publish 45F claims data, make CDCTC refundable, increase DCAP limit, publish Home-Based Safe Harbor, launch cooperative pilot in 5 states, integrate childcare into welfare exit. Phase 2 (1–3 Years): National employer incentive rollout, provider wage incentive operational, apprenticeship pipeline established, benefits cliff elimination active, Caregiver Tax Credit implemented. Phase 3 (3–10 Years): Childcare deserts reduced 50%+, worker wages approaching teaching assistant levels, employer-sponsored childcare becomes standard benefit, net fiscal impact turns positive."
         ]
       },
       {
@@ -2918,7 +2918,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms are proven: Section 45F credits exist (capped at $150K, 25% rate); employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F expanded fivefold, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and the capped domestic-production appropriation, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
+          "Classification: Proposed. Individual mechanisms are proven: Section 45F credits exist and the 2025 reconciliation law already raised them to $500K ($600K for small businesses) at a 40% rate (50% for small businesses) from 2026; employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F uncapped for employers with more than 500 workers, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and the capped domestic-production appropriation, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
         ]
       }
     ]
@@ -2940,21 +2940,21 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Restructure the relationship between corporations, employees, and customers by shifting fiduciary duty from exclusive shareholder primacy to a dual fiduciary obligation — employees and customers alongside shareholders. Rather than mandating compliance through regulation, the framework makes responsible corporate behavior the most financially rational choice through tiered tax deduction multipliers (up to 1.10x), graduated-rate federal business loans (down to 0% interest), and complete tax exemption on profit sharing and bonuses at fully qualifying companies."
+          "Restructure the relationship between corporations, employees, and customers by shifting fiduciary duty from exclusive shareholder primacy to a dual fiduciary obligation — employees and customers alongside shareholders. Rather than mandating compliance through regulation, the framework makes responsible corporate behavior the most financially rational choice through the Employer Raise Credit and a sliding deduction on new raises (up to 1.15x for the lowest-paid, tapering to 1.00x at $120K), graduated-rate federal business loans (down to 0% interest), and complete tax exemption on profit sharing and bonuses at fully qualifying companies."
         ]
       },
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "Average hourly earnings: $35.87. Real median wages grew only 17% since 1979 while productivity grew 62%. CEO-to-worker ratio: 272:1 (up from 21:1 in 1965). $5.3 trillion in stock buybacks 2010–2022 while real wages stagnated. The system rewards extraction over investment. Workers produce more, shareholders capture the gains, and the government subsidizes the shortfall through $153 billion in annual taxpayer assistance to low-wage workers employed by profitable corporations."
+          "Average hourly earnings: $35.87. Real median wages grew only 17% since 1979 while productivity grew 62%. CEO-to-worker ratio: 272:1 (up from 21:1 in 1965). $5.3 trillion in stock buybacks 2010–2022 while real wages stagnated. The system rewards extraction over investment. Workers produce more, shareholders capture the gains, and taxpayers fill part of the gap: about $153 billion a year in Medicaid/CHIP, EITC, SNAP and TANF cash aid went to working families in 2009–2011 (2013 dollars) [UC Berkeley Labor Center, The High Public Cost of Low Wages, April 2015, Tables 2–3]. A working family is one where anyone in the family worked 27+ weeks a year at 10+ hours a week, at any employer, so the figure is not limited to profitable corporations; it predates the ACA Medicaid expansion and needs a current update."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "I. Workforce Excellence Score (WES) — Seven-component employer scoring system: Retention Rate (25%), Full-Time Employee Ratio (20%), Wage Growth YoY (15%), Pay Compliance (15%), Workplace Safety Index (10%), Payroll-to-Revenue Ratio (5%), and Age Diversity (5%). Platinum (85+), Gold (70–84), Silver (55–69), Bronze (40–54), Standard (25–39), Flagged (<25). Each tier unlocks different levels of tax benefits, loan access, contract priority, and domestic-production appropriation eligibility.",
-          "II. Employer Raise Credit System — Universal credit bands: Below $40K = 100% credit on raises. $40–$50K = 90%. $50–$60K = 80%. Age-based enhancement kicks in above $60K for workers below target pay. The credit is paid every year the raise stays in place (same worker, still employed), at the full band rate, with no phase-down and no sunset. It applies only to raises for the same worker kept at least 24 months; employers under common control and contracted labor are counted together; the credit is clawed back if the worker's hours or pay fall or the job is outsourced; and no credit is paid for a headcount that was already above the median. The credit makes giving raises cheaper than employee turnover ($25K average replacement cost). An employer giving a $4,000 raise to a $35K worker gets $4,000 back each year that raise is kept — making the raise free for as long as that worker stays and reducing turnover costs simultaneously.",
-          "III. Benefits Transition Bridge — A worker earning $30K receiving $12K in benefits who gets raised to $38K currently loses $14K in benefits — net income drops by $2K. Under the Bridge: benefits phase out at 50 cents per dollar of wage increase over 24 months instead of hard cutoffs. Automatic activation through IRS payroll data. Estimated cost: $3–7B annually against $153B in annual taxpayer subsidies it helps eliminate.",
+          "II. Employer Raise Credit System — Goal: make it cheaper to pay well than for government to fill the gap. It pays only for real new raises: the above-baseline raise, measured at the firm level for workers who stay. Baseline = the firm's prior-year average pay per continuing worker, grown by the Employment Cost Index (private wages and salaries), with a 2% floor. Raises within the baseline, bonuses and one-time payments earn nothing, and below-baseline raises or pay cuts for some workers offset raises for others. Two parts run together from Year 1. (1) Sliding raise deduction, permanent: the employer deducts 1.15x the above-baseline raise for a worker whose pre-raise wage is at or below $25K, tapering on a convex curve to 1.00x at $120K [multiplier = 1 + 0.15 × ((120K − wage) ÷ 95K)²]. (2) Raise credit, permanent: government pays 75% of the above-baseline raise in Years 1–4, stepping down evenly to 50% in Year 12, then 40%, 30% and 20% in Years 13–15 and a permanent 10% from Year 16, times a taper factor of 1.0 at or below $25K that falls on the same convex shape to 0 at $60K [factor = ((60K − wage) ÷ 35K)²]. No credit for workers already at or above $60K, and none for pay above $60K. Both parts are permanent, and every step down is gradual, so there is no one-year cliff. No double benefit: the ordinary wage deduction is reduced by the credit (280C-style), and only the extra multiplier applies to the full raise. The combined government share (credit plus the tax value of the extra deduction) is capped at 90% of the raise, so the employer always pays part. Firms with no income tax liability and nonprofits take the deduction's value against employer payroll tax. Wage tests use the prior-year W-2 wage and hours (an hourly-equivalent test, so part-timers are judged on their hourly rate). The $25K, $60K and $120K lines rise with chained CPI-U exactly like the Survival Deduction: same indexing base year, same rounding. Claims are verified against payroll data (W-2 and quarterly Form 941). Guards: a raise must be kept 12 months; the credit is clawed back if the worker's hours or pay are cut or the job is outsourced; employers under common control and contracted labor are counted together. Government share of a $1 new raise (Year 1 / Year 8 / Year 12 / Year 14 / Year 16 on): $25K or less 78% / 66% / 53% / 33% / 13%; $40K 27% / 23% / 19% / 12% / 5.5%; $60K 1.3% in every year; $80K 0.6%; $100K 0.1%; $120K 0. Deduction multiplier: 1.15x / 1.11x / 1.06x / 1.03x / 1.01x / 1.00x. Example: a $4,000 Year 1 raise for a $25K worker earns a $3,000 credit; after deductions it costs a profitable corporation about $660. The credit still makes raises cheaper than turnover ($25K average replacement cost). Estimated net federal cost: about $9–13B in Year 4, $13–18B in Year 10, $7.5–9B in Year 14, and in the permanent state (Year 16 on) between a $2B net gain and a $3B cost a year, after taxes and benefit savings on the new raises; about 27–53 cents of net cost per $1 of worker gain over 20 years (about 5 cents, range −4 to 18, in the permanent state) [estimate; CPS microsimulation, Dec 2026].",
+          "III. Benefits Transition Bridge — A worker earning $30K receiving $12K in benefits who gets raised to $38K currently loses $14K in benefits — net income drops by $2K. Under the Bridge: benefits phase out at 50 cents per dollar of wage increase over 24 months instead of hard cutoffs. Automatic activation through IRS payroll data. Estimated cost: $3–7B annually [estimate]. The Bridge cuts what a worker loses when pay rises; it does not by itself eliminate the ~$153B a year (2009–2011) in public assistance to working families [UC Berkeley Labor Center, The High Public Cost of Low Wages, April 2015, Tables 2–3]. For workers under $60K, each $1 of raise saves about 5–8 cents of SNAP, housing, SSI, TANF, Medicaid/CHIP and WIC on average, about 30–40 cents for families already receiving SNAP, housing, SSI or TANF [estimate; CPS microsimulation, Dec 2026].",
           "IV. Sovereign Retirement Account Employer Sliding Scale — SRA employer contribution decreases 0.5% per decade from age 30: 6.2% at ages 26–29 down to 4.2% at 60+. Young-worker rate: for ages 18–25 the employer pays the flat 4.2% rate, and a 2.0-point federal top-up keeps the worker's account at the full 12.4%, so a young hire is never the costliest hire (about $17 billion a year, 0.05% of GDP). Employee contribution remains 6.2% regardless. Creates a built-in age discrimination eliminator — older workers are structurally cheaper to employ. Combined with WES age diversity scoring, this creates positive financial incentive to hire experienced workers.",
           "V. SRA Tier 3 Employer Match Credit — Under the unified retirement architecture (Ch 33), employers may voluntarily match Tier 2 employee SRA contributions up to 6% of salary. WES-qualifying employers (Gold tier or higher) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. This pairs the Employer Raise Credit (raises) with the match credit (retirement contributions) so WES employers can stack both benefits on the same low-wage worker. Maximum 2-year vesting; match contributions are 100% retained by the worker with no solidarity redistribution.",
           "VI. Fiduciary Duty Expansion — Corporate fiduciary duty expanded from shareholders-only to include employees and customers alongside shareholders. Enforcement through WES integration: safe harbor provisions tied to WES scores. Companies meeting WES Silver or above are presumed compliant. Phased activation by company size — starting with 10,000+ employees, expanding to 500+ over 15 years. Permanent small business exemption.",
@@ -2976,7 +2976,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. Stakeholder capitalism is a recurring discussion (Business Roundtable 2019 statement, ESG frameworks, Benefit Corporation statutes in 36 states), but statutory re-anchoring of fiduciary duty from shareholder primacy to employees and consumers — with personal officer/director liability for wage theft, concealed pricing, forced arbitration, and stealth product degradation — has no U.S. precedent. The Workforce Excellence Score (WES) with tiered tax, loan, and contract benefits, the Employer Raise Credit System with universal credit bands, and the Workforce Responsibility Assessment integrated into the same regime is structurally new. Germany's codetermination model is the closest international analog but lacks the personal-liability and consumer-fiduciary dimensions."
+          "Classification: Novel combination. Stakeholder capitalism is a recurring discussion (Business Roundtable 2019 statement, ESG frameworks, Benefit Corporation statutes in 36 states). A statutory stakeholder duty was introduced in Congress as the Accountable Capitalism Act (2018) but never enacted, and Germany already puts workers on company boards. Other core pieces have models too: Japan gives companies a tax credit on payroll increases, and the Stop BEZOS Act (2018) proposed charging large employers for their workers’ public benefits. What has no U.S. precedent is re-anchoring fiduciary duty to employees and consumers with personal officer/director liability for wage theft, concealed pricing, forced arbitration, and stealth product degradation. The Workforce Excellence Score (WES) with tiered tax, loan, and contract benefits, the Employer Raise Credit System with its sliding raise deduction, and the Workforce Responsibility Assessment integrated into the same regime is structurally new. Germany's codetermination model is the closest international analog but lacks the personal-liability and consumer-fiduciary dimensions."
         ]
       }
     ],
@@ -3100,7 +3100,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
+          "Classification: Novel combination. The core is proven abroad: Chile replaced its pay-as-you-go pensions with individual accounts in 1981 and paid earlier contributors with recognition bonds, Australia requires employer contributions to individual super accounts, and Singapore runs the CPF. The 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
         ]
       }
     ]
@@ -3158,7 +3158,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. Insurance profit caps exist in ACA Medical Loss Ratio rules (80/85%). Hospital price transparency rules exist (CMS 2021). Surprise-billing limits exist (No Surprises Act 2022). Pharmacist minor-ailment prescribing and test-and-treat already operate in Idaho, the UK, Canada, and several U.S. states — the practice is not new. What is genuinely new is the unified cost-control framework: insurance profit caps paired with Seller-Blind Doctrine application to healthcare (cash-cost-plus-margin pricing visible to the patient, not financing capacity), preventive-care reimbursement parity with intervention care, a federal pharmacist-prescribing floor with reimbursement below urgent-care and ER rates, pairing with nurse practitioner clinics, administrative simplification mandates, and outcome-tied reimbursement bonuses. Singapore's healthcare cost-control architecture is the closest international analog; no current U.S. platform unifies these mechanisms into a single framework with binding enforcement."
+          "Classification: Proven. Insurance profit caps exist in ACA Medical Loss Ratio rules (80/85%). Hospital price transparency rules exist (CMS 2021). Surprise-billing limits exist (No Surprises Act 2022). Pharmacist minor-ailment prescribing and test-and-treat already operate in Idaho, the UK, Canada, and several U.S. states — the practice is not new. What is new is the unified cost-control framework: insurance profit caps paired with Seller-Blind Doctrine application to healthcare (cash-cost-plus-margin pricing visible to the patient, not financing capacity), preventive-care reimbursement parity with intervention care, a federal pharmacist-prescribing floor with reimbursement below urgent-care and ER rates, pairing with nurse practitioner clinics, administrative simplification mandates, and outcome-tied reimbursement bonuses. Singapore's healthcare cost-control architecture is the closest international analog; no current U.S. platform unifies these mechanisms into a single framework with binding enforcement."
         ]
       }
     ]
@@ -3207,7 +3207,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. The proposed structural separation of FDA safety validation, clinical-trial oversight, and market approval into independent functions has been discussed in academic literature (Avorn, Kesselheim) but never enacted. PDUFA repeal — eliminating industry funding of FDA approval operations — has been proposed by both progressive and libertarian critics for two decades; no U.S. platform has built it into a binding statutory framework. International drug reciprocity with EMA/Health Canada/PMDA exists in narrow contexts (orphan drugs, COVID emergency); broad conditional approval is novel. The integration of these mechanisms with right-to-try expansion and post-market surveillance reform is structurally new."
+          "Classification: Proposed. The proposed structural separation of FDA safety validation, clinical-trial oversight, and market approval into independent functions has been discussed in academic literature (Avorn, Kesselheim) but never enacted. PDUFA repeal — eliminating industry funding of FDA approval operations — has been proposed by both progressive and libertarian critics for two decades; no U.S. platform has built it into a binding statutory framework. International drug reciprocity with EMA/Health Canada/PMDA exists in narrow contexts (orphan drugs, COVID emergency); broad conditional approval is novel. The integration of these mechanisms with right-to-try expansion and post-market surveillance reform is structurally new."
         ]
       }
     ]
@@ -3299,7 +3299,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. The Earnings-to-Debt accountability framework adapts the Obama-era Gainful Employment Rule (revoked 2019, partially restored 2023) and the UK Teaching Excellence Framework. Lender risk-sharing — making originators absorb a defined percentage of default loss — has theoretical support in the academic finance literature but no enacted U.S. precedent for federal student lending. Trade-school parity at full federal loan eligibility is rare; income-capped repayment has international precedent (UK, Australia, New Zealand). The unified framework forcing institutional skin-in-the-game across the Green/Yellow/Red rating, lender risk, repayment cap, and trade-school parity is novel as a single integrated reform."
+          "Classification: Proven. Income-capped repayment at 10% of income above 150% of the poverty line is already U.S. law (PAYE, 2012). The Earnings-to-Debt accountability framework adapts the Obama-era Gainful Employment Rule (revoked 2019, partially restored 2023) and the UK Teaching Excellence Framework. Lender risk-sharing — making originators absorb a defined percentage of default loss — has theoretical support in the academic finance literature but no enacted U.S. precedent for federal student lending. Trade-school parity at full federal loan eligibility is rare; income-capped repayment has international precedent (UK, Australia, New Zealand). The unified framework forcing institutional skin-in-the-game across the Green/Yellow/Red rating, lender risk, repayment cap, and trade-school parity is novel as a single integrated reform."
         ]
       }
     ]
@@ -3318,7 +3318,7 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The current welfare system is designed to manage poverty, not end it. Benefits cliffs punish recipients who earn more: a single mother earning $1 over the Medicaid threshold can lose $8,000+ in benefits overnight. The rational economic response is to stay poor. Multiple overlapping programs with different eligibility rules, different agencies, and different bureaucracies create a maze that traps people rather than guiding them out. $153 billion in annual taxpayer subsidies effectively subsidize profitable corporations’ low-wage labor practices."
+          "The current welfare system is designed to manage poverty, not end it. Benefits cliffs punish recipients who earn more: a single mother earning $1 over the Medicaid threshold can lose $8,000+ in benefits overnight. The rational economic response is to stay poor. Multiple overlapping programs with different eligibility rules, different agencies, and different bureaucracies create a maze that traps people rather than guiding them out. About $153 billion a year in public assistance went to working families in 2009–2011 [UC Berkeley Labor Center, The High Public Cost of Low Wages, April 2015, Tables 2–3]; that covers workers at every kind of employer, not only profitable corporations, and predates the ACA."
         ]
       },
       {
@@ -3345,7 +3345,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Conditional cash transfer programs exist internationally (Mexico Oportunidades/Prospera, Brazil Bolsa Família). Lump-sum housing-voucher exits and Section 8 homeownership conversion exist in narrow U.S. pilots. Benefits cliff elimination is widely studied but rarely enacted comprehensively. The Reclaim framework — lump-sum investment paired with a certified financial advisor (not a caseworker), education/job placement pipeline tied to graduation metrics, automatic benefits cliff smoothing, and outcome-measured exit rates — has no direct precedent in U.S. welfare policy. The closest international analog is Singapore's Workfare Income Supplement, which lacks the lump-sum and advisor components."
+          "Classification: Proven. Most states already offer TANF “diversion” lump sums instead of monthly cash aid. Conditional cash transfer programs exist internationally (Mexico Oportunidades/Prospera, Brazil Bolsa Família). Lump-sum housing-voucher exits and Section 8 homeownership conversion exist in narrow U.S. pilots. Benefits cliff elimination is widely studied but rarely enacted comprehensively. The Reclaim framework — lump-sum investment paired with a certified financial advisor (not a caseworker), education/job placement pipeline tied to graduation metrics, automatic benefits cliff smoothing, and outcome-measured exit rates — has no direct precedent in U.S. welfare policy. The closest international analog is Singapore's Workfare Income Supplement, which lacks the lump-sum and advisor components."
         ]
       },
       {
@@ -3397,7 +3397,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. SSI/SSDI cost-of-living adjustments are inflation-indexed but not geographically adjusted; benefit levels in Manhattan and rural Mississippi are identical. The proposal to index benefits to local cost of living and raise the floor to a $62K+ Sovereign Disability target with recovery pathways that don't punish improvement has no enacted U.S. precedent. Independent verification to eliminate fraud while protecting legitimate recipients exists in OIG audit literature but is structurally separated from benefit-setting in current policy. The integrated framework — geographic COLA, livable floor, recovery-friendly trial work periods, and fraud-redirection funding the benefit increase — is novel."
+          "Classification: Novel combination. Geographic adjustment is proven elsewhere in federal policy (locality pay for federal workers; state SSI supplements already vary by state), and SSDI’s trial work period already protects people who try to work. SSI/SSDI cost-of-living adjustments are inflation-indexed but not geographically adjusted; benefit levels in Manhattan and rural Mississippi are identical. The proposal to index benefits to local cost of living and raise the floor to a $62K+ Sovereign Disability target with recovery pathways that don't punish improvement has no enacted U.S. precedent. Independent verification to eliminate fraud while protecting legitimate recipients exists in OIG audit literature but is structurally separated from benefit-setting in current policy. The integrated framework — geographic COLA, livable floor, recovery-friendly trial work periods, and fraud-redirection funding the benefit increase — is novel."
         ]
       },
       {
@@ -3452,7 +3452,7 @@ export const CHAPTERS = [
           "• Aggressive antitrust enforcement against Big 4 meatpackers and equivalents in grain, poultry, and dairy.",
           "• Ban anti-competitive packer-owned livestock arrangements that trap contract farmers in dependency.",
           "• Mandatory competitive bidding for USDA commodity purchases — no sole-source contracts to consolidated processors.",
-          "• Price transparency: meatpackers must report transaction prices to USDA within 24 hours, restoring cash market integrity. 2. Incentivize Small & Mid-Sized Farm Expansion",
+          "• Price transparency: build on Livestock Mandatory Reporting, which already requires large packers to report cattle, hog and lamb prices to USDA (twice a day for steers and heifers). Reauthorize it for five years instead of stopgap extensions (it has run on short-term extensions since 2020), set a minimum share of negotiated cash trade (cash purchases fell from more than half of cattle transactions in 2005 to under 18% in 2025, per USDA), and enforce the existing penalties (up to $10,000 per violation) before adding new ones. 2. Incentivize Small & Mid-Sized Farm Expansion",
           "• Direct investment fund: $2B/year from redirected commodity subsidy waste, prioritizing farms under 1,000 acres.",
           "• 25% tax credit on capital investment for diversified or regenerative farming operations.",
           "• Federal loan guarantees for small farm infrastructure: cold storage, processing equipment, direct-sale facilities.",
@@ -3529,7 +3529,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. Antitrust action against the Big 4 meatpackers has been discussed since the Packers and Stockyards Act (1921) and has rare modern enforcement (Biden 2022 executive order). EU restrictions on glyphosate, neonicotinoids, and synthetic food dyes are established; U.S. lacks comparable federal restrictions. Mandatory country-of-origin labeling existed (repealed 2015) and is proposed for restoration. Seed-saving rights have international precedent (India Plant Variety Act). What is structurally new is the unified food sovereignty framework treating food supply as national security: antitrust + glyphosate phase-down + small-farm capital pipeline + transparent supply chains + seed sovereignty + procurement reform, all in a single integrated framework."
+          "Classification: Proposed. Antitrust action against the Big 4 meatpackers has been discussed since the Packers and Stockyards Act (1921) and has rare modern enforcement (Biden 2022 executive order). EU restrictions on glyphosate, neonicotinoids, and synthetic food dyes are established; U.S. lacks comparable federal restrictions. Mandatory country-of-origin labeling existed (repealed 2015) and is proposed for restoration. Seed-saving rights have international precedent (India Plant Variety Act). What is structurally new is the unified food sovereignty framework treating food supply as national security: antitrust + glyphosate phase-down + small-farm capital pipeline + transparent supply chains + seed sovereignty + procurement reform, all in a single integrated framework."
         ]
       },
       {
@@ -3565,7 +3565,7 @@ export const CHAPTERS = [
           "• Yet Vogtle Units 3 and 4 came in at $34–36.8 billion — 2.5x the original estimate. South Korea builds equivalent reactors for $4,000–4,350/kW. China: $2,500–3,500/kW. U.S.: $10,800/kW at Vogtle. The problem is regulatory and procurement dysfunction, not the technology.",
           "• Germany’s nuclear phase-out: doubled electricity prices, raised carbon intensity to 381 gCO2/kWh versus France’s 56, and total Energiewende costs may reach €1 trillion. Not a model. A warning.",
           "• ERCOT’s 2030 peak demand forecast was revised upward 64% in April 2024, driven by 340+ data centers and population growth. Texas needs baseload power — not intermittent sources.",
-          "• Nuclear waste: total U.S. commercial spent fuel fits on one football field stacked 30 feet high. Dry cask storage has zero harmful releases in 40 years. The 1977 reprocessing ban has needlessly blocked recycling that existing spent fuel could power every American household for 12 years."
+          "• Nuclear waste: total U.S. commercial spent fuel fits on one football field stacked 30 feet high. Dry cask storage has zero harmful releases in 40 years. Recycling spent fuel is legal: President Reagan lifted the 1977 deferral on commercial reprocessing in 1981. It is blocked by other things. No commercial plant is licensed, and the NRC found little applicant interest in 2021. There is no permanent disposal path for reprocessing waste. Separated plutonium raises proliferation concerns. And the NRC has no reprocessing-specific licensing rule, because it dropped that rulemaking in 2021 for lack of applicants."
         ]
       },
       {
@@ -3581,7 +3581,7 @@ export const CHAPTERS = [
           "• Support U.S. uranium mining, enrichment, fuel fabrication (including TRISO-X pellets for high-temperature reactors), and workforce training.",
           "• Eliminate dependency on Russian TENEX enrichment — accelerate domestic centrifuge enrichment capacity.",
           "• Workforce pipeline: expand nuclear engineering programs at land-grant universities and trade schools. Nuclear Waste Realism",
-          "• Lift the 1977 reprocessing ban. Existing U.S. spent fuel contains enough recoverable energy to power every American household for 12 years.",
+          "• Clear the real barriers to fuel recycling (the 1977 ban was lifted in 1981). Use existing authority first: the NRC can already license a plant under 10 CFR Part 50, and Executive Order 14302 (2025) directs DOE to evaluate a government-owned, privately operated recycling facility. Then direct the NRC to finish a reprocessing-specific licensing rule with fixed review timelines, including the material-accounting safeguards in the pending petition PRM-74-1, and give reprocessing waste a permanent disposal path. Existing U.S. spent fuel contains enough recoverable energy to power every American household for 12 years.",
           "• Consolidated interim storage: centralized dry cask facilities while permanent repository is developed.",
           "• France recycles 96% of its spent nuclear fuel. The U.S. buries 100%. That ends. Diversified Energy Mix",
           "• Maintain oil, gas, hydro, and renewables to ensure redundancy and price stability during nuclear buildout.",
@@ -3596,7 +3596,7 @@ export const CHAPTERS = [
           "• NRC licensing acceleration for all SMRs in current review queue.",
           "• First commercial SMR operations: Dow Seadrift (X-energy), Hermes demonstration (Kairos).",
           "• Domestic enrichment capacity expansion initiated.",
-          "• 1977 reprocessing ban lifted; pilot reprocessing program launched. 5–15 Years",
+          "• Reprocessing licensing rule final; waste disposal path set; pilot recycling facility launched. 5–15 Years",
           "• 10–15 GW of new SMR capacity online.",
           "• Nuclear’s share of U.S. electricity generation growing toward 30%.",
           "• Domestic fuel cycle largely self-sufficient. 15–30 Years",
@@ -3635,7 +3635,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Aggressive nuclear expansion has international precedent (France 70% nuclear, South Korea 30%, UAE Barakah). The U.S. has not pursued similar scale since the Carter/Reagan era. Small Modular Reactor (SMR) commercialization is underway (NuScale NRC-certified, TerraPower, X-energy) but is not federal policy. The ADVANCE Act (2024) accelerated NRC approvals; this platform extends that with binding timeline targets. The 400 GW capacity target by 2050, paired with conditional reciprocity with allied nuclear nations, federal SMR procurement, and the Texas RELLIS pipeline as a proving ground, is rare in modern U.S. policy and has no enacted equivalent at this scale."
+          "Classification: Proven. Aggressive nuclear expansion has international precedent (France 70% nuclear, South Korea 30%, UAE Barakah). The U.S. has not pursued similar scale since the Carter/Reagan era. Small Modular Reactor (SMR) commercialization is underway (NuScale NRC-certified, TerraPower, X-energy) but is not federal policy. The ADVANCE Act (2024) accelerated NRC approvals; this platform extends that with binding timeline targets. The 400 GW capacity target by 2050, paired with conditional reciprocity with allied nuclear nations, federal SMR procurement, and the Texas RELLIS pipeline as a proving ground, is rare in modern U.S. policy and has no enacted equivalent at this scale."
         ]
       }
     ]
@@ -3748,7 +3748,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Graphene-enhanced asphalt is proven (UK A1 deployment, Australia Newcastle, China Jiangsu). Rubber-modified asphalt has 30+ years of U.S. precedent (California, Arizona). Self-healing asphalt is proven in the Netherlands and Denmark. NEPA reform has been proposed repeatedly. Pavement preservation as a federal funding priority exists in FHWA guidance but is not binding. What is structurally new is the lifecycle-economics mandate: a single statute requiring every federally funded infrastructure project to be scored on whole-life cost, not capital cost — with advanced-material defaults, 1-year EIS deadlines, 150-day statute of limitations, and the value-engineering audit. The integration into a unified Infrastructure That Pays for Itself framework has no direct U.S. precedent."
+          "Classification: Proven. Graphene-enhanced asphalt is proven (UK A1 deployment, Australia Newcastle, China Jiangsu). Rubber-modified asphalt has 30+ years of U.S. precedent (California, Arizona). Self-healing asphalt is proven in the Netherlands and Denmark. NEPA reform has been proposed repeatedly. Pavement preservation as a federal funding priority exists in FHWA guidance but is not binding. What is structurally new is the lifecycle-economics mandate: a single statute requiring every federally funded infrastructure project to be scored on whole-life cost, not capital cost — with advanced-material defaults, 1-year EIS deadlines, 150-day statute of limitations, and the value-engineering audit. The integration into a unified Infrastructure That Pays for Itself framework has no direct U.S. precedent."
         ]
       }
     ]
@@ -3851,7 +3851,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Risk-priced flood insurance is the explicit goal of Risk Rating 2.0 (FEMA 2021) but is being phased in slowly with substantial political resistance. Wildfire and hurricane-corridor risk pricing exists in private insurance but is structurally subsidized by NFIP. Resilience incentives (FORTIFIED, IBHS) exist as voluntary programs. State backstops (Florida Citizens, California FAIR Plan) exist as last-resort coverage with no federal cascade. What is structurally new is the unified risk-priced + resilience-incentivized + cascade-funded architecture: NFIP phase-out over 5 years, premium discounts for resilient construction, federal catastrophic-only backstop above state capacity, and elimination of repetitive-loss subsidies. No current U.S. platform integrates these mechanisms into a single reform."
+          "Classification: Proven. Risk-priced flood insurance is the explicit goal of Risk Rating 2.0 (FEMA 2021) but is being phased in slowly with substantial political resistance. Wildfire and hurricane-corridor risk pricing exists in private insurance but is structurally subsidized by NFIP. Resilience incentives (FORTIFIED, IBHS) exist as voluntary programs. State backstops (Florida Citizens, California FAIR Plan) exist as last-resort coverage with no federal cascade. What is structurally new is the unified risk-priced + resilience-incentivized + cascade-funded architecture: NFIP phase-out over 5 years, premium discounts for resilient construction, federal catastrophic-only backstop above state capacity, and elimination of repetitive-loss subsidies. No current U.S. platform integrates these mechanisms into a single reform."
         ]
       },
       {
@@ -4320,8 +4320,8 @@ export const CHAPTERS = [
         "heading": "Intro",
         "paragraphs": [
           "Novelty: Rare",
-          "• Favorability: 58% (Tier 3)",
-          "• GOP 68% / DEM 42% / IND 62%"
+          "• Favorability: 70% (Tier 1)",
+          "• GOP 82% / DEM 52% / IND 72%"
         ]
       },
       {
@@ -4375,7 +4375,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Surplus-gating non-emergency foreign aid is structurally novel — no major nation formally ties development aid to surplus status. The three-tier framework with distinct triggers, caps, and accountability requirements is unique. Emergency humanitarian aid remaining permanent regardless of fiscal status distinguishes this from isolationist proposals. The combination of fiscal realism with maintained humanitarian capacity is the novel synthesis."
+          "Classification: Novel combination. Surplus-gating non-emergency foreign aid is structurally novel — no major nation formally ties development aid to surplus status. The three-tier framework with distinct triggers, caps, and accountability requirements is unique. Emergency humanitarian aid remaining permanent regardless of fiscal status distinguishes this from isolationist proposals. The combination of fiscal realism with maintained humanitarian capacity is the novel synthesis."
         ]
       },
       {
@@ -4932,7 +4932,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. The EU AI Act (2024) regulates high-risk AI applications and creates disclosure requirements; it does not categorically prohibit AI-generated legislation, AI-generated news by licensed broadcasters, or AI-assisted consequential decision-making by appointed officials. No U.S. or international framework imposes personal-liability penalties on elected officials for undisclosed AI-authored constituent communications, removes ballot eligibility for repeat violations, or revokes broadcast licenses for undisclosed AI-generated news. The integration of automation-tax-disclosure, displacement-recapture funding, and consumer-facing AI-decision-disclosure with the categorical government and licensed-media prohibition is structurally new in the world."
+          "Classification: Novel combination. Human review of consequential automated decisions is already law in Europe (GDPR Article 22), and several U.S. states require AI disclosure in political ads. The EU AI Act (2024) regulates high-risk AI applications and creates disclosure requirements; it does not categorically prohibit AI-generated legislation, AI-generated news by licensed broadcasters, or AI-assisted consequential decision-making by appointed officials. No U.S. or international framework imposes personal-liability penalties on elected officials for undisclosed AI-authored constituent communications, removes ballot eligibility for repeat violations, or revokes broadcast licenses for undisclosed AI-generated news. The integration of automation-tax-disclosure, displacement-recapture funding, and consumer-facing AI-decision-disclosure with the categorical government and licensed-media prohibition is structurally new in the world."
         ]
       }
     ]
@@ -5034,7 +5034,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. VA mental health funding exists and has been expanded under the PACT Act (2022) and the MISSION Act (2018). Outcome-measured mental health care exists in academic literature (measurement-based care, collaborative care models) but is not a binding federal mandate. Automatic suicide-intervention protocols exist in narrow contexts (988 Crisis Lifeline, Veterans Crisis Line). What is structurally new is the unified framework: a binding, published allocation from foreign-aid savings to veteran mental health and transition services, outcome-tied reimbursement, peer-led recovery infrastructure, and automatic post-deployment screening with mandatory follow-up. The funding-from-restraint architecture — tying mental-health care to money no longer borrowed for foreign aid rather than competing for new appropriations — is novel."
+          "Classification: Proven. VA mental health funding exists and has been expanded under the PACT Act (2022) and the MISSION Act (2018). Outcome-measured mental health care exists in academic literature (measurement-based care, collaborative care models) but is not a binding federal mandate. Automatic suicide-intervention protocols exist in narrow contexts (988 Crisis Lifeline, Veterans Crisis Line). What is structurally new is the unified framework: a binding, published allocation from foreign-aid savings to veteran mental health and transition services, outcome-tied reimbursement, peer-led recovery infrastructure, and automatic post-deployment screening with mandatory follow-up. The funding-from-restraint architecture — tying mental-health care to money no longer borrowed for foreign aid rather than competing for new appropriations — is novel."
         ]
       }
     ]

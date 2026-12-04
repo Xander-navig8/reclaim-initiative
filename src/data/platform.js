@@ -74,7 +74,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "10",
         title: "Digital Privacy, Data Sovereignty & Surveillance",
-        body: "Personal data treated as legal property. Mandatory compensation when data generates commercial value. PATRIOT Act 215 bulk collection repealed. FISA 702 reformed to require individualized warrants.",
+        body: "Personal data treated as legal property. Mandatory compensation when data generates commercial value. Warrants required for searches of Americans under Section 702, EO 12333 data and national security letters; no buying Americans’ data from brokers to get around a warrant.",
         tag: "76% • Tier 1",
       },
       {
@@ -181,7 +181,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "26",
         title: "Tax-Free Necessities & Federal Consumption Tax",
-        body: "Necessary expenses are write-offs — just like businesses. Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare. If a business can deduct the cost of keeping its doors open, a family can deduct the cost of keeping its members alive. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
+        body: "Necessary expenses are write-offs — just like businesses. Constitutional protection: no federal, state, or local sales tax on groceries, medicine, childcare, basic utilities, or healthcare, and no FCT on buying, renting, building or repairing the home you live in. If a business can deduct the cost of keeping its doors open, a family can deduct the cost of keeping its members alive. 9% standard, 18–25% vice/harm, 25% luxury cap. One page of logic — not 75,000.",
         tag: "65% • Tier 2",
       },
       {
@@ -215,7 +215,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "30",
         title: "Childcare & Family Economic Policy",
-        body: "Section 45F expansion to $500K, small-business cooperative model, Home-Based Safe Harbor licensing, refundable CDCTC, $10K DCAP limit, childcare worker wage incentives, no new federal bureaucracy.",
+        body: "Section 45F (already $500K at 40% under 2025 law) uncapped above 500 workers, small-business cooperative model, Home-Based Safe Harbor licensing, refundable CDCTC, $10K DCAP limit, childcare worker wage incentives, no new federal bureaucracy.",
         tag: "68% • Tier 2",
       },
       {
@@ -285,7 +285,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "40",
         title: "Energy Independence & Pro-Nuclear Infrastructure",
-        body: "Nuclear as primary baseload — 400 GW by 2050. SMRs, ADVANCE Act framework, 18-month NRC licensing cap. Lift the 1977 reprocessing ban. Domestic enrichment. Germany's Energiewende as a warning, not a model.",
+        body: "Nuclear as primary baseload — 400 GW by 2050. SMRs, ADVANCE Act framework, 18-month NRC licensing cap. Clear the real barriers to fuel recycling: a licensing rule and a waste disposal path. Domestic enrichment. Germany's Energiewende as a warning, not a model.",
         tag: "61% • Tier 2",
       },
       {

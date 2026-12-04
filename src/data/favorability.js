@@ -782,7 +782,7 @@ export const FAVORABILITY = [
     "partRoman": "II",
     "partTitle": "Reclaiming Power",
     "crossPartisan": {
-      "republicans": "77% Republican support. Fourth Amendment restoration. PATRIOT Act repeal. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology.",
+      "republicans": "77% Republican support. Fourth Amendment restoration. Warrants for searches of Americans’ data. Constitutional rights protected against government overreach. Property rights extended to the digital domain. This is conservative constitutionalism applied to modern technology.",
       "democrats": "78% Democratic support. Comprehensive privacy legislation progressives have demanded. Corporate accountability for data exploitation. Mandatory compensation for data labor. Surveillance state dismantled.",
       "independents": "80% support — the highest independent favorability in Part II. This is the issue that unites the politically homeless. Everyone wants their data protected, everyone wants compensation, and everyone wants the government to need a warrant."
     },
