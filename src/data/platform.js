@@ -169,7 +169,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "24",
         title: "Housing, Credit & Loan Market Stabilization",
-        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you. 50% interest-to-principal ceiling over loan life. ~$30–50B/yr in unlocked GDP.",
+        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you, and assumable loans the next buyer can take over. Danish-style mortgages you can buy back; no prepayment penalties; total-interest disclosure. [TO FILL — Xander: wording]",
         tag: "70% • Tier 1",
       },
       {

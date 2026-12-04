@@ -151,3 +151,60 @@ Ch 42–54 → +2. 41 chapters renumbered, 13 unchanged, 2 new, total 56.
 - `[TO FILL]`: Metrics "Public confidence … [TO FILL — commission a poll]"; Favorability
   Assessment table (all cells); Cross-Partisan Appeal percentages. `[design choice]`: the nine
   settings; placement.
+
+---
+
+## Draft-marker switch (used by Tasks 5–14)
+
+The site had no draft-marker switch. `src/data/build-config.js` adds `BUILD_CONFIG.showDraftMarkers`
+(true on this review branch) and the prefix `[DRAFT FOR XANDER'S REVIEW] `. Chapter paragraphs that
+start with the prefix render a red "Draft for Xander's review" badge in `Chapter.jsx` while the
+switch is on; the prefix stays in the data until each paragraph is approved. Card copy outside the
+chapter bodies (Part cards, hub cards, Ch 55 cards) cannot carry the badge, so DRAFT wording there is
+listed in this ledger instead.
+
+## Task 5 — Ch 24: drop the 50% interest-to-principal cap; Danish-style match-funded fix
+
+All eight snapshot strings matched the live file exactly.
+- Policy Design: the single run-in paragraph was split into one paragraph per item; the
+  "Interest-to-Principal Balance Rule …" item removed and replaced by the 5b DRAFT paragraph
+  ("Match-Funded Mortgages and Honest Disclosure. The platform does not cap interest rates. …",
+  `[DRAFT FOR XANDER'S REVIEW]`, with its `[TO FILL — Xander: which loans … standard product or a
+  pilot]`).
+- Objective: "and capping predatory interest accumulation" → "and replacing predatory loan terms
+  with disclosure, exit rights, and bans on penalty traps" (DRAFT wording; the Objective is a
+  plain paragraph so the badge is not shown there — listed here).
+- Timeline Phase 1, Metrics, Novelty (with `[TO FILL — Xander: confirm the Novelty classification
+  wording …]`) edited as 5a.3–5a.5. Favorability table on Ch 24 unchanged; no row is labeled for
+  the cap.
+- Cards: `platform.js` Ch 24 body and `Housing.jsx` hub card → "Danish-style mortgages you can buy
+  back; no prepayment penalties; total-interest disclosure." (DRAFT). Ch 55 body and
+  `implementation.js` Homeowners & Borrowers → "Mortgages you can buy back when rates rise, no
+  prepayment penalties, and total-interest disclosure." (DRAFT).
+- 5d: Ch 19 and Ch 23 searched for "interest-to-principal", "I:P", "50%": no hits.
+- 5e verify (test `tasks5-7-housing`): zero hits for the banned phrases across src, scripts,
+  index.html.
+- Open: `[TO FILL — Xander to reconcile: standard product vs pilot]` (5c / 1h). Unticked 1h →
+  both texts kept: the S28 standard-approach DRAFT paragraph and the S218 pilot line.
+
+## Task 7 — Ch 24: portable and assumable mortgages package
+
+All snapshot strings matched. Paste-ready draft Part 3 text used for 3.1 (with Task 5's wording,
+not "capping predatory interest accumulation"), 3.2, 3.3, 3.4, 3.5, 3.7. Built as DRAFT from the
+S-fix bullets only: S214 (value disclosure / appraisal guidance), S215 (fraud controls), S216
+(added after the Federal Backstop paragraph), S218 (Danish payoff pilot, with the 5c `[TO FILL —
+reconcile]`). Not built: 3.6 Costing (`[TO FILL — Xander: place it in an "Economic Impact"
+paragraph or leave it in the study files]`), Part 4 holes, 3.8 philosophy notes, any package cost.
+- Metrics: the lead "Labor mobility metrics pre/post portable mortgages" dropped for the draft's
+  six metrics (incl. "moves within and across labor markets by rate gap").
+- Favorability table: "Assumable Mortgages Pending poll … Tier TBD" row added; nothing recomputed.
+- Cards: `platform.js` and `Housing.jsx` lost "~$30–50B/yr in unlocked GDP" and gained the
+  assumable clause `[TO FILL — Xander: wording]`. Ch 55/56 keep "Portable mortgages that follow
+  you when you move" (the "and can be taken over by the next buyer" addition is `[TO FILL]`, not
+  added).
+- Appendix D4: Part III summary table row 24 "Portable mortgages $30–50B GDP unlock" → "Portable +
+  assumable mortgages [TO FILL — wording per Task 7] Foreclosure prevention; no GDP figure
+  claimed" in both copies (Ch 28 body, favorability.js Ch 28 copy).
+- 7c: Ch 23, Ch 25, Ch 56 contain no "portable"/"assumable" mention; Ch 55 has the two lines above.
+- Remaining "$30–50B" on the site: one in Ch 44's Economic Impact table ("Fiscal Savings … $30–50B/yr"),
+  unrelated to mortgages; untouched.

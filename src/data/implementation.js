@@ -29,7 +29,7 @@ export const HELPS = [
   },
   {
     group: "Homeowners & Borrowers",
-    body: "Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Interest-to-principal caps ending the front-loaded interest scam. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25). The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
+    body: "Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Mortgages you can buy back when rates rise, no prepayment penalties, and total-interest disclosure. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25). The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
     chapters: [23, 24, 25],
   },
   {

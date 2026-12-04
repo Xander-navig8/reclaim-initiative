@@ -2306,7 +2306,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Stabilize housing and credit markets by preventing unnecessary foreclosures, improving labor mobility through portable mortgages, and capping predatory interest accumulation — while preserving contract integrity and lender discipline."
+          "Stabilize housing and credit markets by preventing unnecessary foreclosures, restoring turnover through transferable loans, and replacing predatory loan terms with disclosure, exit rights, and bans on penalty traps, while preserving contract integrity and lender discipline."
         ]
       },
       {
@@ -2318,15 +2318,32 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Missed Payment Stabilization Missed payments applied to interest only. Do not increase principal. Added to end of loan term without compounding penalties. Preserves the loan. Preserves the home. Preserves the neighborhood. Interest-to-Principal Balance Rule Interest payments may not exceed 50% of total payment allocation over the life of the loan. Prevents predatory front-loading where borrowers pay years of interest before touching principal. Federal Backstop Program Conditional federal guarantee covers missed payments when lenders offer favorable rates and demonstrate proper underwriting. Abuse triggers exclusion and clawbacks. Portable Mortgages Borrowers may transfer existing mortgage terms to a new property of equivalent or lesser value. Eliminates the rate-lock trap that prevents labor mobility. Unlocks an estimated $30–50B annually in GDP from better job matching."
+          "Missed Payment Stabilization Missed payments applied to interest only. Do not increase principal. Added to end of loan term without compounding penalties. Preserves the loan. Preserves the home. Preserves the neighborhood.",
+          "[DRAFT FOR XANDER'S REVIEW] Match-Funded Mortgages and Honest Disclosure. The platform does not cap interest rates. Instead it changes the loan so the borrower is not trapped: a Danish-style match-funded mortgage lets the borrower buy back their own loan at market value when rates rise. Prepayment penalties and balloon traps are banned. Every loan must show total interest over its life before signing. [TO FILL — Xander: which loans this applies to (all new owner-occupied loans? an option next to the 30-year fixed?) and whether the Danish-style form is the standard product or a pilot; see Task 5c / decision 1h.]",
+          "Federal Backstop Program Conditional federal guarantee covers missed payments when lenders offer favorable rates and demonstrate proper underwriting. Abuse triggers exclusion and clawbacks.",
+          "[DRAFT FOR XANDER'S REVIEW] Backstop and transfers. A loan must be current to be assumed or ported; cure with cash at closing is allowed, cure by modification is not. Any deferred balance is underwritten as part of the transferred liability. Loans in backstop deferral cannot port until cured. Before any foreclosure, the servicer must consider a pre-foreclosure assumption by a qualified buyer who assumes and cures.",
+          "Portable Mortgages (revised). A borrower with a new federally backed mortgage may buy a portability rider. At sale, the borrower carries the balance, rate and remaining term to a new one-to-four-unit home within 90 days. The new home must be appraised. The loan-to-value ratio may not rise above the loan's current ratio, and the borrower's income is verified again. If the borrower needs more money, the added amount is a separate loan at the current rate, blended into one payment. The borrower pays a published exercise fee to the investor who holds the loan. The loan stays in the ordinary securities market, so the rate on everyone else's loan does not move. Existing conventional loans are not changed.",
+          "Assumable Mortgages (new). Assumption lets a qualified buyer take over the seller's loan and add a second loan for the gap. FHA, VA and USDA loans already allow it. Almost no one uses it. Fewer than 6,000 FHA loans were assumed in FY2024 out of about 7.8 million outstanding. Reclaim makes the existing right work:",
+          "• Servicers must decide within 45 days of a complete application, and the clock starts when the file is complete, on a standard checklist.",
+          "• The processing fee is set at cost, paid by the buyer, refunded if the servicer refuses.",
+          "• A servicer that stalls or refuses on its own overlay loses the government guaranty on that loan, as VA already rules. HUD adopts the same rule.",
+          "• The seller is released the day the assumption closes, and not before.",
+          "• A standard second loan fills the gap: a new junior loan with a combined-LTV cap, no cash back, and standard forms.",
+          "• A veteran who sells to a non-veteran gets entitlement back when the assumed balance is at most 80% of the appraised value.",
+          "• Before any foreclosure, the servicer must consider a sale to a qualified buyer who assumes and cures.",
+          "• New GSE loans may carry an assumption rider at the same type of price.",
+          "[DRAFT FOR XANDER'S REVIEW] • The listing and the contract state the present value of the rate savings at today's rate. HUD, VA and the GSEs issue appraisal guidance for assumable financing.",
+          "[DRAFT FOR XANDER'S REVIEW] • Fraud controls: assumption only through the servicer; due-on-sale stays enforceable on unapproved \"subject-to\" transfers; the seller is released only on the signed approval; FHA's ban on private investors assuming covered loans and its refusal of seller cash contributions are kept.",
+          "What this is not. The buyer is fully underwritten. The seller is released only on approval. No one is bailed out. The borrower who uses the right pays for it.",
+          "[DRAFT FOR XANDER'S REVIEW] Danish-style payoff pilot. The Danish buy-back is not portability: the borrower retires the loan at market price and refinances, which lowers the value of the mortgage bonds and raises future rates unless it is priced. It is run only as a small, separately priced pilot and reported to Congress. [TO FILL — Xander to reconcile: standard product vs pilot; see Task 5 and decision 1h.]"
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Missed payment stabilization enacted. I:P ratio standards published. Backstop framework established. Portable mortgage pilot.",
-          "• Phase 2 (1–3 Years): Full implementation across federally backed mortgages. Portable mortgages expanded nationwide.",
-          "• Phase 3 (3–10 Years): Norms institutionalized. Foreclosure rates structurally reduced. Labor mobility improved."
+          "• Phase 1 (0–12 months): Missed payment stabilization enacted. Total-interest disclosure rules and the ban on prepayment penalties and balloon traps published. Backstop framework established. Servicing rules for FHA/VA/USDA assumptions (45-day clock, cost-based fee, scorecards, guaranty penalty at HUD). Assumption and port counts published quarterly. Pilot design for the portability and assumption riders with FHFA, FHA and VA, including the fee schedule. Congress asked to fix VA entitlement.",
+          "• Phase 2 (1–3 years): Riders offered on new FHA, VA and GSE loans in a pilot. The 40-bp pricing cap applies. Pre-foreclosure assumption right in the servicing rules.",
+          "• Phase 3 (3–10 years): Expansion only if the gates are met: rider adds under 40 bp to base pricing, take-up is measurable, ported and assumed loans do not default more than matched loans, and servicers meet the clock. Danish-style pilot reported to Congress."
         ]
       },
       {
@@ -2334,21 +2351,26 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Foreclosure rates (target: 50%+ reduction within 5 years)",
           "• Missed payment recovery rates",
-          "• Labor mobility metrics pre/post portable mortgages",
+          "• Assumptions completed per year (FHA, VA, USDA) and the share of eligible sellers who use them. Baseline: about 6,400 FHA + VA in 2023.",
+          "• Median days from complete application to decision; share over 45 days; denial reasons; servicer scorecard.",
+          "• Ported loans per year; the rider's price in basis points versus the standard loan.",
+          "• Default and delinquency on ported and assumed loans versus matched loans.",
+          "• Home sales in the lock-in cohort versus matched non-lock-in borrowers (FHFA method).",
+          "• Moves within and across labor markets by rate gap, so the data separate local trade-ups from job moves.",
           "• Lender participation in backstop program",
-          "• I:P compliance rates"
+          "• Disclosure compliance, and share of owner-occupied loans still carrying prepayment penalties or balloon terms"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel. Missed payment restructuring to interest-only with end-of-term addition is genuinely novel. Portable mortgages have no U.S. precedent. The I:P 50% balance rule is new. The combination creates a housing stability framework without parallel in any published platform."
+          "Classification: Novel. Missed payment restructuring to interest-only with end-of-term addition is genuinely novel. Portable mortgages are proven abroad (Canada, UK) and tried once in the U.S. after 1982 without GSE support. A securitized conventional portable loan does not exist in the U.S. Assumption is law for FHA, VA and USDA loans; the novelty is making it work and pricing it. Danish-style match-funded mortgages already work in Denmark. [TO FILL — Xander: confirm the Novelty classification wording once the paragraph is rewritten.] The combination creates a housing stability framework without parallel in any published platform."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Housing Stabilization 70% 65% 72% 72% Tier 1 Portable Mortgages 74% 70% 76% 78% Tier 1"
+          "Component Total GOP DEM IND Tier Housing Stabilization 70% 65% 72% 72% Tier 1 Portable Mortgages 74% 70% 76% 78% Tier 1 Assumable Mortgages Pending poll Pending poll Pending poll Pending poll Tier TBD"
         ]
       },
       {
@@ -2357,7 +2379,9 @@ export const CHAPTERS = [
           "• Homeowners and first-time buyers",
           "• Labor mobility advocates",
           "• Lenders (reduced foreclosure costs)",
-          "• Community stability advocates"
+          "• Community stability advocates",
+          "• Sellers holding cheap loans, veterans selling homes, buyers who can bring the gap",
+          "• Servicers that get paid at cost, investors who get an exercise fee"
         ]
       },
       {
@@ -2365,13 +2389,16 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Banks preferring foreclosure (asset seizure)",
           "• Mortgage servicers profiting from fees",
-          "• Distressed asset investors"
+          "• Distressed asset investors",
+          "• Investors who want no change to prepayment behavior, servicers who profit from slow refinance",
+          "• Lenders who lose origination fees when loans transfer, supply advocates who say turnover is not supply"
         ]
       },
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Lost your job? Mortgage drops to interest-only. Keep your home. Bank loses nothing — they still get paid. Got a better job across the state? Take your mortgage with you. This isn’t charity. It’s better contract design."
+          "Lost your job? Mortgage drops to interest-only. Keep your home. Bank loses nothing — they still get paid. Got a better job across the state? Take your mortgage with you. This isn’t charity. It’s better contract design.",
+          "“Your loan, your option, your price. If you want to take your rate with you, you pay for that right. If you don't, you pay nothing.”"
         ]
       },
       {
@@ -2729,7 +2756,7 @@ export const CHAPTERS = [
           "Republicans: 75% support. Fiscal responsibility is supposed to be a conservative value. This makes it real with honest numbers, structural solutions, and accountability. Democrats: 62% support. Every progressive priority competes for dollars against $1T+ in annual interest. Debt reduction frees resources. And the generational fairness argument resonates — taxing children who can’t vote is not progressive. Independents: 74% support. The math speaks for itself. $38.4 trillion in debt is a bipartisan failure. This is a bipartisan solution.",
           "Part III Summary: The Economic Engine at a Glance",
           "Part III contains fourteen chapters that construct the platform’s complete fiscal and economic architecture. From deficit elimination to revenue redesign to structural wage growth to housing stabilization, these chapters collectively demonstrate how the platform pays for itself and creates compounding prosperity.",
-          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 15 Path to Surplus Novel synth 68% T2 3-bucket model $1.9T deficit→surplus 16 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 17 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge 10–18% real growth Yr10 18 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 19 Currency Stability Rare 65% T2 5-channel reversal Dollar strengthening 20 Fed Reform Proven/Novel 62% T2 Money creation limits $16.1T secret lending ended 21 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 22 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 23 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 24 Housing & Credit Novel 70% T1 Portable mortgages $30–50B GDP unlock 25 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 26 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 27 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 28 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
+          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 15 Path to Surplus Novel synth 68% T2 3-bucket model $1.9T deficit→surplus 16 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 17 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge 10–18% real growth Yr10 18 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 19 Currency Stability Rare 65% T2 5-channel reversal Dollar strengthening 20 Fed Reform Proven/Novel 62% T2 Money creation limits $16.1T secret lending ended 21 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 22 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 23 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 24 Housing & Credit Novel 70% T1 Portable + assumable mortgages [TO FILL — wording per Task 7] Foreclosure prevention; no GDP figure claimed 25 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 26 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 27 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 28 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
           "Combined Cross-Partisan Average Part III overall: 68% estimated favorability. Led by Tax-Free Necessities (82%), Fiscal Accountability (78%), and Inflation Suppression (72%) as Tier 1 anchors. Tariff Reinvestment (58%) is the most polarizing chapter due to the 30-point Republican-Democrat gap. The Economic Engine establishes the mathematical credibility that makes every subsequent policy chapter fundable.",
           "Part III’s Structural Contribution",
           "• Closes the $1.9T deficit and achieves surplus within 6–10 years (midpoint)",
@@ -5072,7 +5099,7 @@ export const CHAPTERS = [
           "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
           "Who This Helps Workers Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
           "Key Chapters: Ch 17, 22, 31, 32 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 25). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 17). Access to capital through housing and credit reform (Ch 24). Tax-free necessities reducing employee cost-of-living pressure (Ch 26). No more competing against corporations getting bailouts you’ll never see (Ch 22).",
-          "Key Chapters: Ch 9, 17, 22, 24, 25, 26 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Interest-to-principal caps ending the front-loaded interest scam. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25).",
+          "Key Chapters: Ch 9, 17, 22, 24, 25, 26 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Mortgages you can buy back when rates rise, no prepayment penalties, and total-interest disclosure. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25).",
           "The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
           "Key Chapters: Ch 23, 24, 25 Patients Transparent healthcare pricing—94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 34). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
           "Key Chapters: Ch 33, 34 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",

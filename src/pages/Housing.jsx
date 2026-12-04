@@ -2,7 +2,7 @@ import React from "react";
 import ImpactTopicPage from "../components/ImpactTopicPage.jsx";
 
 const CHAPTERS = [
-  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages. 50% interest-to-principal ceiling. ~$30–50B/yr in unlocked GDP." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable and assumable mortgages. Danish-style mortgages you can buy back; no prepayment penalties; total-interest disclosure. [TO FILL — Xander: wording]" },
   { ch: 25, title: "Anti-Monopoly & Homeownership Protection", desc: "Cross-ownership caps on the BlackRock/Vanguard/State Street triopoly. Institutional housing acquisition caps. 30-day first-time buyer priority window." },
   { ch: 23, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine — providers price to cash, insurance and loans reimburse the buyer. Phased elimination of corporate interest deductibility above $25M revenue." },
   { ch: 29, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification reform so a family with one earner can still buy a home on one salary." },

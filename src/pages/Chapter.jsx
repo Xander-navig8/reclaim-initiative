@@ -12,6 +12,7 @@ import {
   TOTAL_CHAPTERS,
 } from "../data/chapter-slugs.js";
 import TriBand from "../components/TriBand.jsx";
+import { BUILD_CONFIG, splitDraftMarker } from "../data/build-config.js";
 
 // Map a chapter number to its parent Part for breadcrumb display.
 function findPart(chNum) {
@@ -342,7 +343,11 @@ function Section({ section, accent }) {
 // Render a single paragraph. Bullet lines (start with •/·) get a hanging
 // indent + colored marker. Numbered "I.", "II.", "1." subheadings get
 // emphasised.
-function Paragraph({ text, accent }) {
+function Paragraph({ text: rawText, accent }) {
+  // Paragraphs stitched from study text carry a DRAFT prefix (see data/build-config.js).
+  const { draft, body: text } = splitDraftMarker(rawText);
+  const draftBadge =
+    draft && BUILD_CONFIG.showDraftMarkers ? <DraftBadge /> : null;
   const isBullet = /^[•·]\s/.test(text);
   const isRomanSubhead = /^[IVX]+\.\s+[A-Z]/.test(text);
 
@@ -378,6 +383,7 @@ function Paragraph({ text, accent }) {
             flex: 1,
           }}
         >
+          {draftBadge}
           {body}
         </p>
       </div>
@@ -395,6 +401,7 @@ function Paragraph({ text, accent }) {
           fontWeight: 700,
         }}
       >
+        {draftBadge}
         {text}
       </p>
     );
@@ -409,8 +416,33 @@ function Paragraph({ text, accent }) {
         lineHeight: 1.75,
       }}
     >
+      {draftBadge}
       {text}
     </p>
+  );
+}
+
+function DraftBadge() {
+  return (
+    <span
+      title="Stitched from the study text for Xander's review. Not final copy."
+      style={{
+        display: "inline-block",
+        marginRight: 10,
+        padding: "2px 8px",
+        borderRadius: 3,
+        border: `1px solid ${T.red}`,
+        color: T.red,
+        fontFamily: T.fontMono,
+        fontSize: 10,
+        fontWeight: 800,
+        letterSpacing: "0.12em",
+        textTransform: "uppercase",
+        verticalAlign: "middle",
+      }}
+    >
+      Draft for Xander’s review
+    </span>
   );
 }
 
