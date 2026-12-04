@@ -46,7 +46,7 @@ export const RECLAMATIONS = [
     title: "Reclaim Our Independence",
     lost: "Energy dependence, hollowed-out manufacturing, and fragile supply chains.",
     line: "Build it here. Power it here. Own it here.",
-    chapters: "Ch 32, 40–43", // [design choice — Xander can move] Ch 43 added Dec 2026
+    chapters: "Ch 21, 40–43", // [design choice — Xander can move] Ch 43 added Dec 2026
   },
   {
     n: "07",

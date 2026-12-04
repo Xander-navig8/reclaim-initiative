@@ -110,12 +110,12 @@ export const PLATFORM_PARTS = [
     label: "The Economic Engine",
     range: "Chapters 15–28",
     blurb:
-      "From a $1.85T annual deficit toward structural surplus, timed by the scored model [TO FILL — pending scored fiscal model] — and the revenue, monetary, wage, housing, and tax architecture that makes it real.",
+      "From a $1.85T annual deficit toward structural surplus, timed by the scored model [PENDING: scored fiscal model] — and the revenue, monetary, wage, housing, and tax architecture that makes it real.",
     chapters: [
       {
         ch: "15",
         title: "Path to Surplus — Fiscal Trajectory",
-        body: "A unified three-bucket model — new revenue, waste recovery, and structural growth — building deficit-closing capacity of $1.05–2.15T a year against a $1.85T FY2026 deficit, with surplus timing set by the scored model [TO FILL — pending scored fiscal model].",
+        body: "A unified three-bucket model — new revenue, waste recovery, and structural growth — building deficit-closing capacity of $1.00–2.08T a year against a $1.85T FY2026 deficit, with surplus timing set by the scored model [PENDING: scored fiscal model].",
         tag: "72% • Tier 1",
       },
       {
@@ -169,7 +169,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "24",
         title: "Housing, Credit & Loan Market Stabilization",
-        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you, and assumable loans the next buyer can take over. Danish-style mortgages you can buy back; no prepayment penalties; total-interest disclosure. [TO FILL — Xander: wording]",
+        body: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages that move with you, and assumable loans the next buyer can take over. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure.",
         tag: "70% • Tier 1",
       },
       {

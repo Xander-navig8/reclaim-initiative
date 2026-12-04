@@ -64,7 +64,7 @@ export const HELPS = [
   },
   {
     group: "Every Taxpayer",
-    body: "Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). A path to surplus whose timing depends on the scored model (Ch 15) [TO FILL — pending scored fiscal model]. National debt paydown strategy that's honest about tradeoffs (Ch 28).",
+    body: "Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) — not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). A path to surplus whose timing depends on the scored model (Ch 15) [PENDING: scored fiscal model]. National debt paydown strategy that's honest about tradeoffs (Ch 28).",
     chapters: [11, 13, 15, 28],
   },
   {
@@ -298,8 +298,8 @@ export const RECLAIMED = [
 export const DELIVERS = [
   {
     v: "24% → 20% / 18%",
-    l: "Federal spending as share of GDP (20% ceiling by Year 10; 18% target by Year 20; 15% only once legacy Social Security is under 1% of GDP) [TO FILL — Xander to confirm, decision 1g]",
-    s: "$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment — without gutting services. [TO FILL — figure derived from the former 15% end-state; not recomputed]",
+    l: "Federal spending as share of GDP (20% ceiling by Year 10; 18% target by Year 20; 15% only once legacy Social Security is under 1% of GDP)",
+    s: "About $1.07 trillion a year at the 20% ceiling and $1.71 trillion at the 18% target (2026 dollars, from CBO's FY2026 outlays of 23.35% of GDP) [estimate] in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment — without gutting services.",
   },
   {
     v: "−30 to −40%",
@@ -314,7 +314,7 @@ export const DELIVERS = [
   {
     v: "$1.9T → Surplus",
     l: "Federal deficit closure",
-    s: "From a $1.85 trillion annual deficit (FY2026, CBO) toward a federal surplus, with deficit-closing capacity of $1.05–2.15 trillion a year at maturity [estimate] (Ch 15). When surplus arrives depends on the scored model [TO FILL — pending scored fiscal model]. The low end covers about 57% of the FY2026 deficit [recomputed: $1.05T ÷ $1.85T; projections audit P24].",
+    s: "From a $1.85 trillion annual deficit (FY2026, CBO) toward a federal surplus, with deficit-closing capacity of $1.00–2.08 trillion a year at maturity [estimate] (Ch 15). Surplus size and timing are published only from a scored model [PENDING: scored fiscal model]. The low end covers about 54% of the FY2026 deficit [recomputed: $1.00T ÷ $1.85T].",
   },
 ];
 

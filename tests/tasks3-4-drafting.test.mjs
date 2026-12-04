@@ -35,20 +35,16 @@ test("Task 3: per-child formula — editable parameter, bracket values, stacking
 test("Task 3: household range cannot be recomputed until the base adult amount is set (reported, not guessed)", () => {
   assert.equal(BASE_ADULT_DEDUCTION, null);
   assert.equal(householdDeduction(2, 2), null);
-  assert.match(text(16), /\$28–57K per household depending on geography and family size \[TO FILL — recompute the household range/);
+  assert.match(text(16), /\$28–57K per household depending on geography and family size \[PENDING: recompute this range from the base-plus-per-child formula/); // decision 10
 });
 
-test("Task 4: Ch 38 carries the DRAFT lump-sum + advisor section with conditional rows; Ch 37 cross-links; no S3 mechanism added", () => {
+test("Task 4 (superseded by decision 20): the Ch 38 lump-sum + advisor section is held, not published; Ch 38 runs Policy Design straight into Timeline; Ch 37 cross-links; no S3 mechanism added", () => {
   const c38 = byCh[38];
-  const sec = c38.sections.find((s) => s.heading.startsWith("Capital Where It Builds"));
-  assert.ok(sec);
-  assert.ok(sec.paragraphs.every((p) => p.startsWith("[DRAFT FOR XANDER'S REVIEW] ")));
-  const t = JSON.stringify(sec);
-  assert.match(t, /\[Conditional — survivor and disability insurance of this design is NOT on the site and NOT approved/);
-  assert.match(t, /child's part is never commuted/);
-  assert.match(t, /42 U\.S\.C\. 407\(a\)/);
-  assert.match(t, /30-day cooling-off/);
-  assert.match(t, /\$0\.1–2B a year \[ROUGH ESTIMATE/);
+  const heads = c38.sections.map((s) => s.heading);
+  assert.ok(!heads.some((h) => h.startsWith("Capital Where It Builds")), "held section must not be published");
+  assert.doesNotMatch(JSON.stringify(c38), /Lump-Sum and Advisor Option|child's part is never commuted|30-day cooling-off/);
+  const i = heads.indexOf("Policy Design & Implementation");
+  assert.ok(i >= 0 && heads[i + 1] === "Timeline", `Policy Design is followed by ${heads[i + 1]}`);
   assert.doesNotMatch(JSON.stringify(c38), /\bS3\b|S111|S114|S117|S118/);
   const x37 = byCh[37].sections.find((s) => s.heading === "Cross-References");
   assert.ok(x37 && x37.paragraphs.some((p) => p.startsWith("• Ch 38:")));

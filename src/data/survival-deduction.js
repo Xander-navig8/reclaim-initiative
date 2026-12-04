@@ -4,7 +4,7 @@
 // children; each child raises the household's non-taxable income by a defined
 // amount. The per-child figure is the owner's STARTING figure and an editable
 // parameter: it has not been benchmarked yet.
-// [TO FILL — benchmark PER_CHILD_DEDUCTION against the USDA "Expenditures on
+// [PENDING: benchmark PER_CHILD_DEDUCTION against the USDA "Expenditures on
 // Children by Families" report (inflation-adjusted update) and the Census
 // Supplemental Poverty Measure thresholds by family size, citing table and year;
 // if the sources do not support $15,000 show the supported range for Xander.]
@@ -12,18 +12,18 @@ export const PER_CHILD_DEDUCTION = 15000; // $/child/year [design choice — Xan
 
 // Base amount per adult. Not set in the study files; the household range
 // ($28–57K) cannot be recomputed until it is.
-// [TO FILL — Xander: base adult amount, by region]
+// [PENDING: base adult amount, by region, set when the deduction is re-scored]
 export const BASE_ADULT_DEDUCTION = null;
 
 // Form of the per-child amount: "flat" (recommended: a flat formula per child,
 // adjusted by region), "regional", or "actual-cost" (receipt-based; invites fraud
-// and paperwork). [TO FILL — Xander's call]
+// and paperwork). Decided: flat formula per child, indexed by region (decision 10).
 export const PER_CHILD_FORM = "flat";
 
 // Fairness option for low-income families: "deduction" (as drafted), "refundable-credit"
 // (per-child part as a refundable credit of equal value) or "convert-unused".
-// [TO FILL — Xander's call; presented as options, not chosen]
-export const LOW_INCOME_OPTION = null;
+// Decided: "deduction" (decision 11); low-income families are helped through the refundable Ch 29 caregiver credit.
+export const LOW_INCOME_OPTION = "deduction";
 
 export function perChildTotal(children, perChild = PER_CHILD_DEDUCTION) {
   return Math.max(0, Math.floor(children)) * perChild;

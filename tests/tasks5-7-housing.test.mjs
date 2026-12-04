@@ -19,7 +19,7 @@ test("Task 5: no interest-rate cap anywhere on the site (rule 10 / 5e)", () => {
   assert.deepEqual(hits, [], hits.join("\n"));
   const c24 = JSON.stringify(byCh[24]);
   assert.match(c24, /The platform does not cap interest rates\./);
-  assert.match(c24, /Danish-style match-funded mortgages already work in Denmark\./);
+  assert.match(c24, /Danish-style match-funded mortgages already work in Denmark; in the U\.S\. the buy-back is tested first as a small, priced pilot\./); // decision 15
   assert.match(c24, /Total-interest disclosure rules and the ban on prepayment penalties and balloon traps published\./);
   assert.match(c24, /replacing predatory loan terms with disclosure, exit rights, and bans on penalty traps/);
   assert.doesNotMatch(c24, /capping predatory interest accumulation/);

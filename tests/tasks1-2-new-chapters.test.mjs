@@ -23,7 +23,7 @@ test("Task 1: Chapter 43 exists with the Part V template sections and the draft'
   const all = JSON.stringify(c);
   assert.match(all, /2,602 sorties and 47,409 seeding units/);
   assert.match(all, /No ban\. HAARP’s radio waves are not absorbed/);
-  assert.match(all, /\[TO FILL — commission a poll\]/);
+  assert.match(all, /\[PENDING: commission a poll\]/); // decision 29
   assert.match(all, /\[estimate, no official score\]/);
   assert.match(all, /No operator may claim to stop a storm system/);
   // Part V, last chapter, directly after Ch 42

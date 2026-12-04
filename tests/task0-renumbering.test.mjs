@@ -334,7 +334,7 @@ test("0i.7 no stale labels: Part III summary table rows read 15..28; 'Ch 54' mea
   const rec = Object.fromEntries(RECLAMATIONS.map((r) => [r.n, r.chapters]));
   assert.equal(rec["01"], "Ch 4–9, 11–14, 27");
   assert.equal(rec["02"], "Ch 15–28");
-  assert.equal(rec["06"], "Ch 32, 40–43");
+  assert.equal(rec["06"], "Ch 21, 40–43"); // decision 31
   assert.equal(rec["09"], "Ch 12, 27, 37, 55–56");
 });
 
