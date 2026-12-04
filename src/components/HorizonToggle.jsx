@@ -64,7 +64,7 @@ export default function HorizonToggle({
       ? "flex-end"
       : "flex-start";
   const padding = size === "sm" ? "8px 14px" : "11px 18px";
-  const fontSize = 12;
+  const fontSize = 13;
   const active = getHorizon(value);
 
   return (
@@ -97,7 +97,7 @@ export default function HorizonToggle({
                 color: on ? T.bg : T.textDim,
                 border: "none",
                 borderRadius: 999,
-                fontFamily: T.fontMono,
+                fontFamily: T.fontSans,
                 fontSize,
                 fontWeight: 800,
                 letterSpacing: "0.08em",
@@ -120,7 +120,7 @@ export default function HorizonToggle({
       {showCaption && (
         <div
           style={{
-            fontSize: 12,
+            fontSize: 13,
             color: T.muted,
             fontStyle: "italic",
             lineHeight: 1.5,

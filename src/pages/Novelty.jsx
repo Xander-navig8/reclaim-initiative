@@ -193,8 +193,8 @@ function Hero({ count, unclassified }) {
             padding: "8px 14px",
             border: `1px solid ${T.borderStrong}`,
             borderRadius: 999,
-            fontSize: 12,
-            letterSpacing: "0.16em",
+            fontSize: 13,
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: T.gold,
             fontWeight: 700,
@@ -217,8 +217,8 @@ function Hero({ count, unclassified }) {
             margin: 0,
             fontSize: "clamp(36px, 5vw, 60px)",
             fontWeight: 900,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.04,
+            letterSpacing: "-0.01em",
+            lineHeight: 1.05,
             color: T.text,
           }}
         >
@@ -228,7 +228,7 @@ function Hero({ count, unclassified }) {
         <p
           style={{
             margin: "20px auto 0",
-            maxWidth: 820,
+            maxWidth: 720,
             fontSize: "clamp(15px, 1.3vw, 17px)",
             lineHeight: 1.6,
             color: T.textDim,
@@ -280,10 +280,11 @@ function Stat({ label, value, note }) {
     >
       <div
         style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          letterSpacing: "0.15em",
+          fontFamily: T.fontSans,
+          fontSize: 13,
+          letterSpacing: "0.08em",
           color: T.muted,
+          fontWeight: 600,
           textTransform: "uppercase",
           marginBottom: 6,
         }}
@@ -304,7 +305,7 @@ function Stat({ label, value, note }) {
       {note && (
         <div
           style={{
-            fontSize: 12,
+            fontSize: 13,
             color: T.muted,
             marginTop: 6,
             lineHeight: 1.4,
@@ -399,9 +400,9 @@ function DistributionBar({ data }) {
             >
               <div
                 style={{
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
-                  letterSpacing: "0.12em",
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
+                  letterSpacing: "0.08em",
                   color: s.color,
                   textTransform: "uppercase",
                   fontWeight: 700,
@@ -421,7 +422,7 @@ function DistributionBar({ data }) {
                 {s.count}
                 <span
                   style={{
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: 600,
                     color: T.muted,
                     marginLeft: 6,
@@ -484,9 +485,9 @@ function TierBlock({ tier, items }) {
         <div>
           <div
             style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
+              fontFamily: T.fontSans,
+              fontSize: 13,
+              letterSpacing: "0.08em",
               color: tier.color,
               textTransform: "uppercase",
               fontWeight: 800,
@@ -525,7 +526,7 @@ function TierBlock({ tier, items }) {
             borderRadius: 999,
             padding: "8px 16px",
             color: T.text,
-            fontFamily: T.fontMono,
+            fontFamily: T.fontSans,
             fontSize: 13,
             fontWeight: 800,
             letterSpacing: "0.05em",
@@ -569,7 +570,7 @@ function ChapterCard({ item, accent }) {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 800,
             letterSpacing: "0.12em",
             color: accent,
@@ -598,10 +599,11 @@ function ChapterCard({ item, accent }) {
 
       <div
         style={{
-          fontSize: 12,
-          fontFamily: T.fontMono,
+          fontSize: 13,
+          fontFamily: T.fontSans,
           color: T.muted,
           letterSpacing: "0.04em",
+          fontWeight: 600,
           textTransform: "uppercase",
         }}
       >
@@ -632,9 +634,10 @@ function ChapterCard({ item, accent }) {
             color: T.muted,
             padding: "6px 10px",
             borderRadius: 4,
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             letterSpacing: "0.06em",
+            fontWeight: 600,
             textTransform: "uppercase",
             cursor: "pointer",
             transition: "all 0.18s",
@@ -654,7 +657,7 @@ function ChapterCard({ item, accent }) {
           to={chapterPath(item.ch)}
           style={{
             color: accent,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
             letterSpacing: "0.04em",
             textTransform: "uppercase",
@@ -689,9 +692,9 @@ function Methodology({ unclassified }) {
         >
           <div
             style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
+              fontFamily: T.fontSans,
+              fontSize: 13,
+              letterSpacing: "0.08em",
               color: T.gold,
               textTransform: "uppercase",
               fontWeight: 800,
@@ -752,12 +755,12 @@ const sectionTitleStyle = {
   fontSize: "clamp(28px, 3.4vw, 42px)",
   fontWeight: 900,
   color: T.text,
-  letterSpacing: "-0.02em",
+  letterSpacing: "-0.01em",
   lineHeight: 1.1,
 };
 const sectionIntroStyle = {
   margin: 0,
-  maxWidth: 820,
+  maxWidth: 720,
   color: T.textDim,
   fontSize: 15,
   lineHeight: 1.6,
@@ -767,9 +770,9 @@ function SectionEyebrow({ text }) {
   return (
     <div
       style={{
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.2em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
         color: T.gold,
         textTransform: "uppercase",
         fontWeight: 700,

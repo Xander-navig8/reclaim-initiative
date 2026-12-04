@@ -81,7 +81,7 @@ export default function Chapter() {
           <div className="label" style={{ marginBottom: 16 }}>
             Not Found
           </div>
-          <h1 className="serif" style={{ fontSize: 36, fontWeight: 600, marginBottom: 16 }}>
+          <h1 className="display" style={{ fontSize: 36, fontWeight: 800, marginBottom: 16 }}>
             Chapter {ch} doesn't exist.
           </h1>
           <p style={{ color: T.textDim, marginBottom: 32 }}>
@@ -135,7 +135,7 @@ export default function Chapter() {
           />
 
           {summary?.body && (
-            <p className="chapter-deck serif">
+            <p className="chapter-deck">
               <MarkerText text={summary.body} />
             </p>
           )}
@@ -175,6 +175,15 @@ function Breadcrumb({ part }) {
   );
 }
 
+// Headlines never break inside a hyphenated compound ("Five-Pillar"): each
+// such word is wrapped in a no-wrap span so `text-wrap: balance` breaks between
+// words instead ("The Five-Pillar / Law Test" at 390px). Text is unchanged.
+function keepHyphenatedWords(text) {
+  return String(text)
+    .split(/(\S+-\S+)/)
+    .map((part, i) => (i % 2 === 1 ? <span key={i} className="nobr">{part}</span> : part));
+}
+
 function ChapterHeader({ chNum, title, tag, isNew, isReanchored, isPendingPoll }) {
   return (
     <header className="chapter-header">
@@ -192,10 +201,10 @@ function ChapterHeader({ chNum, title, tag, isNew, isReanchored, isPendingPoll }
           </span>
         )}
       </div>
-      <div className={`chapter-numeral serif${chNum < 10 ? " is-padded" : ""}`} aria-hidden="true">
+      <div className={`chapter-numeral display${chNum < 10 ? " is-padded" : ""}`} aria-hidden="true">
         {chNum}
       </div>
-      <h1 className="chapter-title serif">{title}</h1>
+      <h1 className="chapter-title display">{keepHyphenatedWords(title)}</h1>
     </header>
   );
 }
@@ -283,7 +292,7 @@ function Section({ section, index }) {
   const id = sectionId(section.heading, index);
   return (
     <section className="chapter-section" id={id} tabIndex={-1}>
-      <h2 className="section-heading serif">{section.heading}</h2>
+      <h2 className="section-heading display">{section.heading}</h2>
       <div className="chapter-prose">
         {section.paragraphs.map((p, i) => (
           <Paragraph key={i} text={p} heading={section.heading} />
@@ -401,7 +410,7 @@ function ChapterLink({ to, eyebrow, ch, title, align = "left" }) {
     <Link to={to} className={`card card-link pn-card pn-${align}`}>
       <div className="pn-eyebrow">{eyebrow}</div>
       <div className="pn-ch data">Chapter {ch}</div>
-      <div className="pn-title serif">{title}</div>
+      <div className="pn-title display">{title}</div>
     </Link>
   );
 }

@@ -36,9 +36,10 @@ export const LEAN_COLOR = {
 };
 
 export const mono = {
-  fontFamily: T.fontMono,
-  fontSize: 12,
-  letterSpacing: "0.12em",
+  fontFamily: T.fontSans,
+  fontSize: 13,
+  letterSpacing: "0.08em",
+  fontWeight: 600,
   textTransform: "uppercase",
 };
 
@@ -54,8 +55,8 @@ export const selectStyle = {
   color: T.text,
   padding: "10px 12px",
   borderRadius: 4,
-  fontFamily: T.fontMono,
-  fontSize: 12,
+  fontFamily: T.fontSans,
+  fontSize: 13,
   letterSpacing: "0.06em",
   cursor: "pointer",
   minWidth: 100,
@@ -88,9 +89,9 @@ export function Pill({ children, color = T.muted, bg, title, style }) {
         display: "inline-block",
         padding: "2px 8px",
         borderRadius: 4,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: 800,
-        fontFamily: T.fontMono,
+        fontFamily: T.fontSans,
         letterSpacing: "0.08em",
         textTransform: "uppercase",
         color,
@@ -138,7 +139,7 @@ export function GradeBadge({ grade, letter, small }) {
         color: T.bg,
         fontFamily: T.fontMono,
         fontWeight: 900,
-        fontSize: 12,
+        fontSize: 13,
         flexShrink: 0,
       }}
     >
@@ -202,7 +203,7 @@ export function Switch({ checked, onChange, label, hint, disabled, id }) {
       </span>
       <span style={{ fontSize: 13, color: T.text, lineHeight: 1.4, minWidth: 0 }}>
         <span id={id ? `${id}-label` : undefined}>{label}</span>
-        {hint && <div style={{ fontSize: 12, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
+        {hint && <div style={{ fontSize: 13, color: T.muted, marginTop: 2, lineHeight: 1.45 }}>{hint}</div>}
       </span>
     </label>
   );
@@ -237,11 +238,11 @@ export function Segmented({ value, onChange, options, small }) {
               color: active ? T.bg : T.textDim,
               border: "none",
               borderRadius: 4,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 800,
               letterSpacing: "0.04em",
               cursor: "pointer",
-              fontFamily: small ? T.fontMono : T.fontSans,
+              fontFamily: small ? T.fontSans : T.fontSans,
             }}
           >
             {o.label}
@@ -275,7 +276,7 @@ export function InfoTip({ text, label = "i" }) {
           border: `1px solid ${T.borderStrong}`,
           background: "transparent",
           color: T.muted,
-          fontSize: 12,
+          fontSize: 13,
           fontFamily: T.fontMono,
           fontWeight: 700,
           lineHeight: 1,
@@ -304,7 +305,7 @@ export function InfoTip({ text, label = "i" }) {
             border: `1px solid ${T.borderStrong}`,
             borderRadius: 6,
             boxShadow: T.shadowSm,
-            fontSize: 12,
+            fontSize: 13,
             lineHeight: 1.5,
             color: T.textDim,
             textTransform: "none",
@@ -376,7 +377,7 @@ export function Btn({ children, onClick, variant = "outline", small, type = "but
         border: `1px solid ${primary ? T.gold : T.borderStrong}`,
         borderRadius: 4,
         fontWeight: 800,
-        fontSize: 12,
+        fontSize: 13,
         textTransform: "uppercase",
         letterSpacing: "0.06em",
         cursor: disabled ? "not-allowed" : "pointer",
@@ -392,7 +393,7 @@ export function Btn({ children, onClick, variant = "outline", small, type = "but
 
 export function Loading({ label = "Loading data…" }) {
   return (
-    <div style={{ padding: "48px 24px", textAlign: "center", color: T.muted, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em" }}>
+    <div style={{ padding: "48px 24px", textAlign: "center", color: T.muted, fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.06em" }}>
       {label}
     </div>
   );
@@ -436,7 +437,7 @@ export function Collapsible({ title, children, defaultOpen = false, count }) {
             <span style={{ ...mono, color: T.muted, marginLeft: 10, fontWeight: 700 }}>{count}</span>
           )}
         </span>
-        <span style={{ color: T.muted, fontSize: 12 }}>{open ? "▲" : "▼"}</span>
+        <span style={{ color: T.muted, fontSize: 13 }}>{open ? "▲" : "▼"}</span>
       </button>
       {open && <div style={{ padding: 18 }}>{children}</div>}
     </div>

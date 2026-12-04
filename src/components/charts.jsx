@@ -151,7 +151,7 @@ export function ChartFigure({
       {(title || subtitle) && (
         <figcaption style={{ marginBottom: 10 }}>
           {title && (
-            <div style={{ fontFamily: FONT_MONO, fontSize: 12, fontWeight: 800, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase" }}>
+            <div style={{ fontFamily: T.fontSans, fontSize: 13, fontWeight: 800, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               {title}
               {estimate && <span style={{ color: T.muted, fontWeight: 600, marginLeft: 8, letterSpacing: "0.06em", textTransform: "none" }}>[estimate]</span>}
             </div>
@@ -175,7 +175,7 @@ export function ChartFigure({
           gap: "6px 16px",
         }}
       >
-        <p className="chart-source" style={{ margin: 0, fontSize: 12, lineHeight: 1.5, color: "var(--fg-muted)", flex: "1 1 240px", minWidth: 0 }}>
+        <p className="chart-source" style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--fg-muted)", flex: "1 1 240px", minWidth: 0 }}>
           Source: {source}
           {estimate && estimateNote ? ` ${estimateNote}` : ""}
         </p>
@@ -193,8 +193,8 @@ export function ChartFigure({
               border: `1px solid ${T.borderStrong}`,
               borderRadius: 6,
               color: T.text,
-              fontFamily: FONT_MONO,
-              fontSize: 12,
+              fontFamily: T.fontSans,
+              fontSize: 13,
               fontWeight: 700,
               letterSpacing: "0.06em",
               textTransform: "uppercase",
@@ -208,8 +208,8 @@ export function ChartFigure({
       </div>
       {table && open && (
         <div id={tid} style={{ marginTop: 10, overflowX: "auto" }}>
-          <table className="chart-table" style={{ borderCollapse: "collapse", width: "100%", fontSize: 12, fontFamily: FONT_MONO, color: T.textDim }}>
-            <caption style={{ textAlign: "left", color: T.muted, padding: "4px 0 8px", fontSize: 12 }}>{tableCaption || title || "Chart data"}</caption>
+          <table className="chart-table" style={{ borderCollapse: "collapse", width: "100%", fontSize: 13, fontFamily: FONT_MONO, color: T.textDim }}>
+            <caption style={{ textAlign: "left", color: T.muted, padding: "4px 0 8px", fontSize: 13 }}>{tableCaption || title || "Chart data"}</caption>
             <thead>
               <tr>
                 {table.columns.map((c, i) => (
@@ -239,7 +239,7 @@ export function ChartFigure({
           </table>
         </div>
       )}
-      {footnote && <div style={{ marginTop: 10, fontSize: 12, lineHeight: 1.6, color: T.muted }}>{footnote}</div>}
+      {footnote && <div style={{ marginTop: 10, fontSize: 13, lineHeight: 1.6, color: T.muted }}>{footnote}</div>}
     </figure>
   );
 }
@@ -280,7 +280,7 @@ export function ModelPending({ title = "Model pending", reason, height = 220, ar
         background: hatch("rgba(255,255,255,0.03)"),
       }}
     >
-      <div style={{ fontFamily: FONT_MONO, fontSize: 14, fontWeight: 800, color: T.text, letterSpacing: "0.1em", textTransform: "uppercase" }}>{title}</div>
+      <div style={{ fontFamily: T.fontSans, fontSize: 14, fontWeight: 800, color: T.text, letterSpacing: "0.08em", textTransform: "uppercase" }}>{title}</div>
       {reason && <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.5, color: T.textDim, maxWidth: 480 }}>{reason}</div>}
     </div>
   );
@@ -320,7 +320,7 @@ export function BarGroup({
     >
       {hasNeg && (
         <div style={{ position: "absolute", top: zeroY, left: 0, right: 0, height: 2, background: T.borderStrong, zIndex: 1 }}>
-          <span style={{ position: "absolute", right: 0, top: -8, fontFamily: FONT_MONO, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>0</span>
+          <span style={{ position: "absolute", right: 0, top: -8, fontFamily: FONT_MONO, fontSize: 13, color: T.muted, letterSpacing: "0.08em" }}>0</span>
         </div>
       )}
 
@@ -356,7 +356,7 @@ export function BarGroup({
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: T.muted, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 4 }}>
+                  <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 4 }}>
                     {s.label}
                     {est ? " [estimate]" : ""}
                   </div>
@@ -371,7 +371,7 @@ export function BarGroup({
                   transform: "translateX(-50%)",
                   top: isNeg ? zeroY + barH + 4 : zeroY - barH - 18,
                   fontFamily: FONT_MONO,
-                  fontSize: 12,
+                  fontSize: 13,
                   color: s.highlight ? T.gold : T.textDim,
                   fontWeight: s.highlight ? 800 : 600,
                   whiteSpace: "nowrap",
@@ -408,8 +408,8 @@ export function BarGroup({
                   left: 2,
                   right: 2,
                   textAlign: "center",
-                  fontFamily: FONT_MONO,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   lineHeight: 1.2,
                   color: hovered || s.highlight ? T.gold : T.muted,
                   fontWeight: hovered || s.highlight ? 800 : 600,
@@ -569,7 +569,7 @@ export function LineSeries({
         {tickVals.map((v, i) => (
           <g key={`y${i}`}>
             <line x1={padL} y1={y(v)} x2={W - padR} y2={y(v)} stroke={T.border} strokeWidth={1} />
-            <text x={padL - 8} y={y(v) + 4} fill={T.muted} fontSize={12} fontFamily={FONT_MONO} textAnchor="end">
+            <text x={padL - 8} y={y(v) + 4} fill={T.muted} fontSize={13} fontFamily={FONT_MONO} textAnchor="end">
               {fmtVal(v)}
             </text>
           </g>
@@ -588,11 +588,11 @@ export function LineSeries({
               x={x(i)}
               y={H - 12}
               fill={active ? T.gold : T.muted}
-              fontSize={12}
-              fontFamily={FONT_MONO}
+              fontSize={13}
+              fontFamily={T.fontSans}
               textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}
               letterSpacing="0.06em"
-              fontWeight={active ? 800 : 400}
+              fontWeight={active ? 800 : 600}
             >
               {lbl.toUpperCase()}
             </text>
@@ -646,7 +646,7 @@ export function LineSeries({
         {endLabels.map((e) => (
           <g key={`el${e.si}`}>
             <Marker shape={e.s.marker} x={x(e.i) + 12} y={e.yv} r={3.5} color={e.s.color} />
-            <text x={x(e.i) + 20} y={e.yv + 4} fill={e.s.highlight ? T.gold : T.textDim} fontSize={12} fontFamily={FONT_MONO} fontWeight={e.s.highlight ? 800 : 600}>
+            <text x={x(e.i) + 20} y={e.yv + 4} fill={e.s.highlight ? T.gold : T.textDim} fontSize={13} fontFamily={FONT_MONO} fontWeight={e.s.highlight ? 800 : 600}>
               {e.text}
               {e.s.estimate ? " ·est" : ""}
             </text>
@@ -689,17 +689,17 @@ export function LineSeries({
             boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
           }}
         >
-          <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: T.gold, letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8, paddingBottom: 6, borderBottom: `1px solid ${T.border}` }}>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.gold, letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: 8, paddingBottom: 6, borderBottom: `1px solid ${T.border}` }}>
             {xLabels[activeIdx]}
           </div>
           {activeRows.map((s) => (
             <div key={s._si} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0" }}>
               <Swatch series={s} />
-              <span style={{ fontFamily: FONT_MONO, fontSize: 12, color: s.highlight ? T.gold : T.textDim, fontWeight: s.highlight ? 800 : 600, flex: 1 }}>
+              <span style={{ fontFamily: T.fontSans, fontSize: 13, color: s.highlight ? T.gold : T.textDim, fontWeight: s.highlight ? 800 : 600, flex: 1 }}>
                 {s.label}
                 {s.estimate ? " [estimate]" : ""}
               </span>
-              <span style={{ fontFamily: FONT_MONO, fontSize: 12, color: s.highlight ? T.gold : T.text, fontWeight: 800 }}>
+              <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: s.highlight ? T.gold : T.text, fontWeight: 800 }}>
                 {isNum(s.values[activeIdx]) ? fmtVal(s.values[activeIdx]) : "pending"}
                 {s.band && isNum(s.band.low[activeIdx]) && isNum(s.band.high[activeIdx]) ? (
                   <span style={{ color: T.muted, fontWeight: 600 }}> ({fmtVal(s.band.low[activeIdx])}–{fmtVal(s.band.high[activeIdx])})</span>
@@ -727,8 +727,8 @@ export function ChartLegend({ series }) {
         display: "flex",
         flexWrap: "wrap",
         gap: "8px 18px",
-        fontFamily: FONT_MONO,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         color: T.muted,
       }}
     >
@@ -792,7 +792,7 @@ export function DivergingBars({
               minHeight: 28,
             }}
           >
-            <div style={{ gridArea: "label", fontSize: 12, lineHeight: 1.3, color: T.textDim, textAlign: stacked ? "left" : "right", fontWeight: it.strong ? 800 : 500 }}>
+            <div style={{ gridArea: "label", fontSize: 13, lineHeight: 1.3, color: T.textDim, textAlign: stacked ? "left" : "right", fontWeight: it.strong ? 800 : 500 }}>
               {it.label}
             </div>
             <div style={{ gridArea: "bar", position: "relative", height: 24, background: T.bg, borderRadius: 3, border: `1px solid ${T.border}` }}>
@@ -833,7 +833,7 @@ export function DivergingBars({
                 </div>
               )}
             </div>
-            <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.3, color: pending ? T.muted : pos ? posText : negText, fontWeight: 800, textAlign: stacked ? "right" : "left" }}>
+            <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 13, lineHeight: 1.3, color: pending ? T.muted : pos ? posText : negText, fontWeight: 800, textAlign: stacked ? "right" : "left" }}>
               {pending ? it.pendingText || "Model pending" : fmt(it.value)}
               {it.range && (
                 <div style={{ color: T.muted, fontWeight: 600 }}>
@@ -902,7 +902,7 @@ export function GroupedDivergingBars({ rows, ariaLabel, format, labelWidth = "mi
               );
             })}
           </div>
-          <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 12, lineHeight: 1.35, textAlign: stacked ? "right" : "left" }}>
+          <div style={{ gridArea: "value", fontFamily: FONT_MONO, fontSize: 13, lineHeight: 1.35, textAlign: stacked ? "right" : "left" }}>
             {r.bars.map((b, bi) => (
               <div key={bi} style={{ color: T.textDim, fontWeight: 600 }}>
                 <span style={{ color: T.muted }}>{b.label} </span>
@@ -938,7 +938,7 @@ export function SegmentBar({ segments, total, ariaLabel }) {
           />
         ))}
       </div>
-      <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "flex", flexWrap: "wrap", gap: "6px 18px", fontFamily: FONT_MONO, fontSize: 12, color: T.textDim }}>
+      <ul style={{ listStyle: "none", margin: "10px 0 0", padding: 0, display: "flex", flexWrap: "wrap", gap: "6px 18px", fontFamily: T.fontSans, fontSize: 13, color: T.textDim }}>
         {segments.map((s) => (
           <li key={s.key} style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <span aria-hidden="true" style={{ width: 14, height: 12, borderRadius: 2, display: "inline-block", background: s.hatched ? hatch(s.color) : s.color, border: `1px solid ${s.color}` }} />
@@ -977,8 +977,8 @@ export function DirectionChip({ grade, party, partyColor, long = false, title })
         borderRadius: 999,
         border: `1px solid ${g === "pending" ? T.border : T.borderStrong}`,
         background: g === "pending" ? "transparent" : T.bg,
-        fontFamily: FONT_MONO,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         fontWeight: 700,
         color: g === "pending" ? T.muted : T.textDim,
         letterSpacing: "0.04em",
@@ -1017,7 +1017,7 @@ export function IncomeBars({ rows, horizonLabel = "Yr 20", ariaLabel }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12, gap: 12, flexWrap: "wrap" }}>
               <div style={{ fontWeight: 800, color: T.text, fontSize: 14 }}>{r.label}</div>
               <div style={{ display: "flex", gap: 14, alignItems: "baseline" }}>
-                <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: T.muted, fontWeight: 600, letterSpacing: "0.06em" }}>Income +{fmt(incomeDelta)}</div>
+                <div style={{ fontFamily: FONT_MONO, fontSize: 13, color: T.muted, fontWeight: 600, letterSpacing: "0.06em" }}>Income +{fmt(incomeDelta)}</div>
                 <div style={{ fontFamily: FONT_MONO, fontSize: 14, color: multipleNeg ? T.crimsonHi : T.gold, fontWeight: 900 }}>{r.multiple}</div>
               </div>
             </div>
@@ -1034,14 +1034,14 @@ export function IncomeBars({ rows, horizonLabel = "Yr 20", ariaLabel }) {
 function BarRow({ label, sublabel, valueLabel, widthPct, color, opacity = 1, highlight }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(90px, 120px) 1fr 84px", gap: 12, alignItems: "center", marginBottom: 6 }}>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: highlight ? T.gold : T.muted, fontWeight: highlight ? 800 : 600, letterSpacing: "0.04em", textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+      <div style={{ fontFamily: T.fontSans, fontSize: 13, color: highlight ? T.gold : T.muted, fontWeight: highlight ? 800 : 600, letterSpacing: "0.04em", textTransform: "uppercase", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
         {label}
         {sublabel && <span style={{ color: T.muted, fontWeight: 600, marginLeft: 6 }}>· {sublabel}</span>}
       </div>
       <div style={{ height: 16, background: T.bg, borderRadius: 3, border: `1px solid ${T.border}`, overflow: "hidden" }}>
         <div style={{ height: "100%", width: `${Math.max(widthPct, 0.5)}%`, background: color, opacity }} />
       </div>
-      <div style={{ fontFamily: FONT_MONO, fontSize: 12, color: highlight ? T.gold : T.textDim, fontWeight: highlight ? 800 : 600, textAlign: "right" }}>{valueLabel}</div>
+      <div style={{ fontFamily: FONT_MONO, fontSize: 13, color: highlight ? T.gold : T.textDim, fontWeight: highlight ? 800 : 600, textAlign: "right" }}>{valueLabel}</div>
     </div>
   );
 }
@@ -1076,7 +1076,7 @@ export function CompareBars({ rows, height = 28, ariaLabel }) {
                 <div style={{ position: "absolute", left: 0, bottom: 0, height: "55%", width: `${(Math.max(0, r.rcl) / max) * 100}%`, background: T.gold }} />
               )}
             </div>
-            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontFamily: FONT_MONO, fontSize: 12, color: T.muted }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontFamily: FONT_MONO, fontSize: 13, color: T.muted }}>
               <span style={{ color: sqUnderwater ? T.crimsonHi : T.muted }}>SQ {fmt(r.sq)}{sqUnderwater ? " · underwater" : ""}</span>
               <span style={{ color: rclUnderwater ? T.crimsonHi : T.gold }}>RCL {fmt(r.rcl)}</span>
             </div>

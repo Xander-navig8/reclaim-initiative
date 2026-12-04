@@ -20,7 +20,7 @@ function Row({ k, v, title }) {
   return (
     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, padding: "6px 0", borderTop: `1px solid ${T.border}` }} title={title}>
       <span style={{ color: T.muted }}>{k}</span>
-      <span style={{ color: T.text, textAlign: "right", fontFamily: T.fontMono, fontSize: 12 }}>{v}</span>
+      <span style={{ color: T.text, textAlign: "right", fontFamily: T.fontMono, fontSize: 13 }}>{v}</span>
     </div>
   );
 }
@@ -102,12 +102,12 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
             )}
             {node.estimated_via_pass_through && node.usd_est_reaching_members != null && (
               <Notice color={T.muted} style={{ marginTop: 10, padding: "10px 12px" }}>
-                <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.text }}>{fmtUsdFull(node.usd_est_reaching_members)} est. reaching members</div>
-                <div style={{ fontSize: 12, marginTop: 4 }}>{PASS_THROUGH_NOTE}</div>
+                <div style={{ fontFamily: T.fontMono, fontSize: 13, color: T.text }}>{fmtUsdFull(node.usd_est_reaching_members)} est. reaching members</div>
+                <div style={{ fontSize: 13, marginTop: 4 }}>{PASS_THROUGH_NOTE}</div>
               </Notice>
             )}
             {sizeBy === "derived" && node.score_current_formula != null && (
-              <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>Circle size uses the derived donor score. {methodology?.donor_node_score}</div>
+              <div style={{ fontSize: 13, color: T.muted, marginTop: 8 }}>Circle size uses the derived donor score. {methodology?.donor_node_score}</div>
             )}
             {node.fec_url && (
               <div style={{ marginTop: 10, display: "flex", gap: 12, flexWrap: "wrap", fontSize: 13 }}>
@@ -120,13 +120,13 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
 
       <div style={{ marginTop: 14 }}>
         <div style={{ ...mono, color: T.gold, fontWeight: 800 }}>Links in this view · {inView.length}</div>
-        <div style={{ fontSize: 12, color: T.textDim, marginTop: 6 }}>
+        <div style={{ fontSize: 13, color: T.textDim, marginTop: 6 }}>
           Counted flows shown: <strong style={{ color: T.text, fontFamily: T.fontMono }}>{fmtUsd(totalCounted)}</strong>
           {against.length > 0 && (
             <span style={{ color: T.redText }}> · {against.length} spending-against link{against.length === 1 ? "" : "s"} shown separately, never summed</span>
           )}
         </div>
-        <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>{PAC_GIFT_NOTE} A donor's own gift and a PAC's total are always separate numbers.</div>
+        <div style={{ fontSize: 13, color: T.muted, marginTop: 4 }}>{PAC_GIFT_NOTE} A donor's own gift and a PAC's total are always separate numbers.</div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
           {!expanded && !node.synthetic && (
             <Btn small variant="primary" onClick={() => onExpand(node)}>Expand: load its top 25 links</Btn>
@@ -139,9 +139,9 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
         </div>
         {showTable && allEdgesTable && (
           <div style={{ marginTop: 10, maxHeight: 320, overflow: "auto", border: `1px solid ${T.border}`, borderRadius: 6 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead>
-                <tr style={{ ...mono, color: T.muted, fontSize: 12, textAlign: "left" }}>
+                <tr style={{ ...mono, color: T.muted, fontSize: 13, textAlign: "left" }}>
                   <th style={{ padding: "6px 8px", fontWeight: 700 }}>Counterparty</th>
                   <th style={{ padding: "6px 8px", fontWeight: 700 }}>Kind</th>
                   <th style={{ padding: "6px 8px", fontWeight: 700, textAlign: "right" }}>{cycle === "both" ? "Total" : cycle}</th>
@@ -154,7 +154,7 @@ export function NodeDrawer({ node, links, onClose, onExpand, expanded, allEdgesT
                   return (
                     <tr key={i} style={{ borderTop: `1px solid ${T.border}`, color: l.kind === "ie_against" ? T.redText : T.textDim }}>
                       <td style={{ padding: "5px 8px" }}>{other.name}</td>
-                      <td style={{ padding: "5px 8px", fontFamily: T.fontMono, fontSize: 12 }}>{l.kind.replace(/_/g, " ")}{l.kind === "ie_against" ? " (not counted)" : ""}</td>
+                      <td style={{ padding: "5px 8px", fontFamily: T.fontSans, fontSize: 13 }}>{l.kind.replace(/_/g, " ")}{l.kind === "ie_against" ? " (not counted)" : ""}</td>
                       <td style={{ padding: "5px 8px", textAlign: "right", fontFamily: T.fontMono, color: T.text }}>{fmtUsd(l.usd)}</td>
                       <td style={{ padding: "5px 8px" }}>{l.url ? <ExternalLink href={l.url}>FEC</ExternalLink> : "—"}</td>
                     </tr>
@@ -196,7 +196,7 @@ export function LinkDrawer({ link, onClose }) {
             Unverified lead — not a finding. Grade C or unconfirmed. Shown only because the “Show unverified leads” switch is on. Never scored.
           </Notice>
         )}
-        <div style={{ fontSize: 12, color: T.muted, marginTop: 10 }}>{PAC_GIFT_NOTE}</div>
+        <div style={{ fontSize: 13, color: T.muted, marginTop: 10 }}>{PAC_GIFT_NOTE}</div>
       </DrawerShell>
     );
   }
@@ -226,10 +226,10 @@ export function LinkDrawer({ link, onClose }) {
         {src.fecId && src.fecId !== cmte && <ExternalLink href={committeeUrl(src.fecId)}>Source committee</ExternalLink>}
         {dst.bioguide && <Link to={`/scorecard/member/${dst.bioguide}`} style={{ color: T.gold }}>Member profile →</Link>}
       </div>
-      <p style={{ fontSize: 12, color: T.textDim, lineHeight: 1.55, marginTop: 12, marginBottom: 0 }}>
+      <p style={{ fontSize: 13, color: T.textDim, lineHeight: 1.55, marginTop: 12, marginBottom: 0 }}>
         {relationshipText(link)}
       </p>
-      <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
+      <div style={{ fontSize: 13, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
     </DrawerShell>
   );
 }

@@ -114,7 +114,8 @@ test("every chart figure has a source line (≥12px, --fg-muted) and the Show th
     assert.equal(sources, figures, `${route}: ${figures} figures, ${sources} source lines`);
     // Source lines never go below 12px and use the muted token.
     for (const tag of tags(markup, /<p class="chart-source"[^>]*>/g)) {
-      assert.match(tag, /font-size:12px/);
+      const px = Number((tag.match(/font-size:(\d+(?:\.\d+)?)px/) || [])[1]);
+      assert.ok(px >= 12, `${route}: chart-source font-size ${px}px is below 12px`);
       assert.match(tag, /color:var\(--fg-muted\)/);
     }
     assert.ok((markup.match(/class="chart-numbers-toggle"/g) || []).length > 0, `${route} has a numbers toggle`);

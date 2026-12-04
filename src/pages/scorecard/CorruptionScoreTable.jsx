@@ -203,10 +203,10 @@ function Th({ label, k, sortKey, dir, onClick, tip, color }) {
           background: "none",
           border: "none",
           color: active ? T.gold : color || T.muted,
-          fontFamily: T.fontMono,
-          fontSize: 12,
+          fontFamily: T.fontSans,
+          fontSize: 13,
           fontWeight: 800,
-          letterSpacing: "0.12em",
+          letterSpacing: "0.08em",
           textTransform: "uppercase",
           cursor: k ? "pointer" : "default",
           padding: 0,
@@ -220,7 +220,7 @@ function Th({ label, k, sortKey, dir, onClick, tip, color }) {
         }}
       >
         {label}
-        {active && <span style={{ fontSize: 12 }}>{dir === "asc" ? "▲" : "▼"}</span>}
+        {active && <span style={{ fontSize: 13 }}>{dir === "asc" ? "▲" : "▼"}</span>}
       </button>
       {tip && <InfoTip text={tip} />}
     </div>
@@ -240,11 +240,11 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
         style={{ display: "block", padding: "14px 16px", background: T.surface, borderBottom: `1px solid ${T.border}`, color: T.text, textDecoration: "none" }}
       >
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, width: 24 }}>{rank}</span>
+          <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted, width: 24 }}>{rank}</span>
           <LazyPhoto bioguide={m.bioguide} name={m.name} size={40} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 15, fontWeight: 700 }}>{m.name}</div>
-            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans, display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
               <PartyPill party={m.party} /> {sub}
             </div>
           </div>
@@ -255,7 +255,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
           {compKeys.map((k) => (
-            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 12, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
+            <span key={k} style={{ fontFamily: T.fontMono, fontSize: 13, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_COLOR[k], fontWeight: 700 }}>
               {COMPONENT_SHORT[k]} {fmtScore(m.components?.[k])}
             </span>
           ))}
@@ -284,7 +284,7 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
         onMouseEnter={(e) => (e.currentTarget.style.background = T.surface2)}
         onMouseLeave={(e) => (e.currentTarget.style.background = T.surface)}
       >
-        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{rank}</div>
+        <div style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{rank}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
           <LazyPhoto bioguide={m.bioguide} name={m.name} size={32} />
           <div style={{ minWidth: 0 }}>
@@ -294,22 +294,22 @@ function Row({ m, rank, compKeys, gridCols, mobile }) {
                 <Pill key={f} color={T.yellow} title={f}>{FLAG_LABEL[f] || f.replace(/_/g, " ")}</Pill>
               ))}
             </div>
-            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>{sub}</div>
+            <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>{sub}</div>
           </div>
         </div>
         <div><PartyPill party={m.party} /></div>
-        <div style={{ fontFamily: T.fontMono, fontSize: 12 }}>{m.state}</div>
-        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.textDim }}>{m.chamber}</div>
+        <div style={{ fontFamily: T.fontMono, fontSize: 13 }}>{m.state}</div>
+        <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.textDim }}>{m.chamber}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
           <span style={{ fontFamily: T.fontMono, fontSize: 15, fontWeight: 800 }}>{fmtScore(m._score)}</span>
           <RevisedTag status={m.score_status} />
         </div>
         {compKeys.map((k) => (
-          <div key={k} style={{ fontFamily: T.fontMono, fontSize: 12, color: Number(m.components?.[k]) > 0 ? T.text : T.muted }}>
+          <div key={k} style={{ fontFamily: T.fontMono, fontSize: 13, color: Number(m.components?.[k]) > 0 ? T.text : T.muted }}>
             {fmtScore(m.components?.[k])}
           </div>
         ))}
-        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
+        <div style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>
           <span title="A: primary record" style={{ color: T.blueText }}>A{ev.A ?? 0}</span>{" "}
           <span title="B: credible reporting" style={{ color: T.yellow }}>B{ev.B ?? 0}</span>{" "}
           <span title="C: allegation, not scored">C{ev.C ?? 0}</span>

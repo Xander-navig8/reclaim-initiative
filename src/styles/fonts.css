@@ -1,5 +1,7 @@
 /* Self-hosted variable fonts (Latin subset only), served from the bundle.
-   Files come from @fontsource-variable/* and are resolved by Vite. */
+   Files come from @fontsource-variable/* and are resolved by Vite.
+   Inter = body/UI, Archivo (wght + wdth axes) = headlines, JetBrains Mono =
+   numbers in data tables and stats. */
 @font-face {
   font-family: "Inter Variable";
   font-style: normal;
@@ -15,18 +17,20 @@
   src: url("@fontsource-variable/inter/files/inter-latin-wght-italic.woff2") format("woff2-variations");
 }
 @font-face {
-  font-family: "Fraunces Variable";
+  font-family: "Archivo Variable";
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2-variations");
 }
 @font-face {
-  font-family: "Fraunces Variable";
+  font-family: "Archivo Variable";
   font-style: italic;
   font-display: swap;
   font-weight: 100 900;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2") format("woff2-variations");
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2") format("woff2-variations");
 }
 @font-face {
   font-family: "JetBrains Mono Variable";

@@ -64,7 +64,7 @@ export default function ComponentBar({ components = {}, enabled, max = 55, heigh
             <span
               key={k}
               title={noteFor(k)}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontFamily: T.fontMono, color: T.textDim }}
+              style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontFamily: T.fontMono, color: T.textDim }}
             >
               <span style={{ width: 8, height: 8, borderRadius: 2, background: COMPONENT_COLOR[k], display: "inline-block" }} />
               {COMPONENT_SHORT[k]} <strong style={{ color: T.text }}>{fmtScore(components[k])}</strong>

@@ -94,8 +94,8 @@ function HeroSection() {
             padding: "8px 14px",
             border: `1px solid ${T.borderStrong}`,
             borderRadius: 999,
-            fontSize: 12,
-            letterSpacing: "0.16em",
+            fontSize: 13,
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             color: T.gold,
             fontWeight: 700,
@@ -110,9 +110,9 @@ function HeroSection() {
           style={{
             margin: 0,
             fontSize: "clamp(44px, 7vw, 96px)",
-            lineHeight: 0.95,
+            lineHeight: 1.05,
             fontWeight: 900,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.01em",
             color: T.text,
           }}
         >
@@ -289,7 +289,7 @@ function ScorecardSection() {
 
 function ScoreBar({ accent }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 13, color: T.muted, fontWeight: 700 }}>
       <span>−5</span>
       <span
         style={{
@@ -342,10 +342,10 @@ function AdoptionSection() {
             >
               <div
                 style={{
-                  fontFamily: T.fontMono,
-                  fontSize: 12,
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
                   fontWeight: 800,
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   color: tier.color,
                   paddingBottom: 16,
@@ -356,7 +356,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 8 }}>
                   What You Commit To
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -365,7 +365,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase", marginBottom: 8 }}>
                   What You Get
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -387,7 +387,7 @@ function AdoptionSection() {
                     border: tier.id === "full" ? "none" : `1px solid ${T.borderStrong}`,
                     borderRadius: 4,
                     fontWeight: 800,
-                    fontSize: 12,
+                    fontSize: 13,
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
                     textDecoration: "none",
@@ -465,10 +465,10 @@ function BriefsSection() {
                     alignSelf: "start",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: textTone(accent) }}>
+                  <div style={{ fontFamily: T.fontSans, fontSize: 13, fontWeight: 700, letterSpacing: "0.06em", color: textTone(accent) }}>
                     Reclamation {r.n}
                   </div>
-                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
+                  <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em" }}>
                     {chapterNums.length} chapters
                   </div>
                 </div>
@@ -504,8 +504,8 @@ function BriefsSection() {
                       color: T.textDim,
                       borderRadius: 4,
                       fontWeight: 700,
-                      fontSize: 12,
-                      fontFamily: T.fontMono,
+                      fontSize: 13,
+                      fontFamily: T.fontSans,
                       letterSpacing: "0.04em",
                       textTransform: "uppercase",
                       textDecoration: "none",
@@ -591,7 +591,7 @@ function EndorsementTracker() {
               <div style={{ fontSize: 16, fontWeight: 800, color: T.muted, marginBottom: 4 }}>
                 {p.name}
               </div>
-              <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.08em", marginBottom: 16 }}>
+              <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.08em", marginBottom: 16 }}>
                 {p.district}
               </div>
               <div style={{ display: "flex", gap: 4, justifyContent: "center", marginBottom: 16 }}>
@@ -607,7 +607,7 @@ function EndorsementTracker() {
                   />
                 ))}
               </div>
-              <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
+              <div style={{ fontSize: 13, fontFamily: T.fontSans, color: T.muted, letterSpacing: "0.06em" }}>
                 {p.adopted} / 56 CHAPTERS
               </div>
             </div>
@@ -679,11 +679,11 @@ function ClosingCTA() {
       <div style={{ maxWidth: 720, margin: "0 auto" }}>
         <div
           style={{
-            fontFamily: T.fontMono,
-            fontSize: 12,
+            fontFamily: T.fontSans,
+            fontSize: 13,
             color: T.gold,
             fontWeight: 700,
-            letterSpacing: "0.2em",
+            letterSpacing: "0.08em",
             textTransform: "uppercase",
             marginBottom: 16,
           }}
@@ -695,7 +695,7 @@ function ClosingCTA() {
             margin: "0 0 24px 0",
             fontSize: "clamp(28px, 4vw, 48px)",
             fontWeight: 900,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.01em",
             lineHeight: 1.05,
             color: T.text,
           }}

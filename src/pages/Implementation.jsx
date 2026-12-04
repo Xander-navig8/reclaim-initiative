@@ -29,11 +29,11 @@ function SectionHead({ eyebrow, title, intro, accent = T.gold }) {
     <div style={{ maxWidth: 880, margin: "0 auto 56px" }}>
       <div
         style={{
-          fontSize: 12,
-          fontFamily: T.fontMono,
+          fontSize: 13,
+          fontFamily: T.fontSans,
           color: accent,
           textTransform: "uppercase",
-          letterSpacing: "0.22em",
+          letterSpacing: "0.08em",
           fontWeight: 700,
           marginBottom: 16,
         }}
@@ -60,7 +60,7 @@ function SectionHead({ eyebrow, title, intro, accent = T.gold }) {
             lineHeight: 1.65,
             color: T.textDim,
             margin: 0,
-            maxWidth: 760,
+            maxWidth: 720,
           }}
         >
           {intro}
@@ -98,7 +98,7 @@ function ChapterPill({ ch }) {
         background: "rgba(244,196,48,0.08)",
         border: `1px solid rgba(244,196,48,0.28)`,
         color: T.gold,
-        fontSize: 12,
+        fontSize: 13,
         fontFamily: T.fontMono,
         fontWeight: 700,
         letterSpacing: "0.04em",
@@ -157,11 +157,11 @@ function Hero() {
       <div style={{ maxWidth: MAX, margin: "0 auto" }}>
         <div
           style={{
-            fontSize: 12,
-            fontFamily: T.fontMono,
+            fontSize: 13,
+            fontFamily: T.fontSans,
             color: T.gold,
             textTransform: "uppercase",
-            letterSpacing: "0.22em",
+            letterSpacing: "0.08em",
             fontWeight: 700,
             marginBottom: 20,
           }}
@@ -172,8 +172,8 @@ function Hero() {
           style={{
             fontSize: "clamp(40px, 6vw, 72px)",
             fontWeight: 900,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.04,
+            letterSpacing: "-0.01em",
+            lineHeight: 1.05,
             margin: 0,
             marginBottom: 28,
             maxWidth: 1100,
@@ -190,7 +190,7 @@ function Hero() {
             lineHeight: 1.55,
             color: T.textDim,
             margin: 0,
-            maxWidth: 920,
+            maxWidth: 720,
             marginBottom: 36,
           }}
         >
@@ -202,7 +202,7 @@ function Hero() {
             lineHeight: 1.7,
             color: T.muted,
             margin: 0,
-            maxWidth: 920,
+            maxWidth: 720,
             marginBottom: 48,
           }}
         >
@@ -254,13 +254,13 @@ function HeroStat({ v, l, color }) {
       </div>
       <div
         style={{
-          fontSize: 12,
+          fontSize: 13,
           color: T.muted,
           textTransform: "uppercase",
-          letterSpacing: "0.14em",
+          letterSpacing: "0.08em",
           marginTop: 4,
           fontWeight: 700,
-          fontFamily: T.fontMono,
+          fontFamily: T.fontSans,
         }}
       >
         {l}
@@ -322,11 +322,11 @@ function HelpsSection() {
                 </h3>
                 <div
                   style={{
-                    fontSize: 12,
-                    fontFamily: T.fontMono,
+                    fontSize: 13,
+                    fontFamily: T.fontSans,
                     color: T.muted,
                     textTransform: "uppercase",
-                    letterSpacing: "0.14em",
+                    letterSpacing: "0.08em",
                     fontWeight: 700,
                     flexShrink: 0,
                   }}
@@ -356,11 +356,11 @@ function HelpsSection() {
               >
                 <div
                   style={{
-                    fontSize: 12,
-                    fontFamily: T.fontMono,
+                    fontSize: 13,
+                    fontFamily: T.fontSans,
                     color: T.muted,
                     textTransform: "uppercase",
-                    letterSpacing: "0.14em",
+                    letterSpacing: "0.08em",
                     fontWeight: 700,
                     marginRight: 8,
                     alignSelf: "center",
@@ -441,8 +441,8 @@ function ThreatsSection() {
                 {t.extraction && (
                   <div
                     style={{
-                      fontSize: 12,
-                      fontFamily: T.fontMono,
+                      fontSize: 13,
+                      fontFamily: T.fontSans,
                       color: T.redText,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
@@ -479,11 +479,11 @@ function ThreatsSection() {
               >
                 <div
                   style={{
-                    fontSize: 12,
-                    fontFamily: T.fontMono,
+                    fontSize: 13,
+                    fontFamily: T.fontSans,
                     color: T.muted,
                     textTransform: "uppercase",
-                    letterSpacing: "0.14em",
+                    letterSpacing: "0.08em",
                     fontWeight: 700,
                     marginRight: 8,
                     alignSelf: "center",
@@ -678,11 +678,11 @@ function SequencingSection() {
           <div>
             <div
               style={{
-                fontSize: 12,
-                fontFamily: T.fontMono,
+                fontSize: 13,
+                fontFamily: T.fontSans,
                 color: accent,
                 textTransform: "uppercase",
-                letterSpacing: "0.16em",
+                letterSpacing: "0.08em",
                 fontWeight: 700,
                 marginBottom: 12,
               }}
@@ -750,11 +750,11 @@ function SequencingSection() {
                   <div style={{ minWidth: 0 }}>
                     <div
                       style={{
-                        fontSize: 12,
-                        fontFamily: T.fontMono,
+                        fontSize: 13,
+                        fontFamily: T.fontSans,
                         color: T.muted,
                         textTransform: "uppercase",
-                        letterSpacing: "0.1em",
+                        letterSpacing: "0.08em",
                         fontWeight: 700,
                         marginBottom: 4,
                       }}
@@ -846,11 +846,11 @@ function ReclaimedSection() {
             >
               <div
                 style={{
-                  fontSize: 12,
-                  fontFamily: T.fontMono,
+                  fontSize: 13,
+                  fontFamily: T.fontSans,
                   color: T.muted,
                   textTransform: "uppercase",
-                  letterSpacing: "0.16em",
+                  letterSpacing: "0.08em",
                   fontWeight: 700,
                   marginBottom: 8,
                 }}
@@ -1176,11 +1176,11 @@ function CTASection() {
       <div style={{ maxWidth: 880, margin: "0 auto" }}>
         <div
           style={{
-            fontSize: 12,
-            fontFamily: T.fontMono,
+            fontSize: 13,
+            fontFamily: T.fontSans,
             color: T.gold,
             textTransform: "uppercase",
-            letterSpacing: "0.22em",
+            letterSpacing: "0.08em",
             fontWeight: 700,
             marginBottom: 24,
           }}
@@ -1191,7 +1191,7 @@ function CTASection() {
           style={{
             fontSize: "clamp(32px, 5vw, 56px)",
             fontWeight: 900,
-            letterSpacing: "-0.02em",
+            letterSpacing: "-0.01em",
             lineHeight: 1.05,
             margin: 0,
             marginBottom: 28,

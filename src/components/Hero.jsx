@@ -52,12 +52,12 @@ export default function Hero() {
             {/* [COPY OPTION — Xander to confirm] was: "Not left. Not right. Forward — and accountable." */}
             <div className="eyebrow fadeUp hero-eyebrow">{HOME_COPY.eyebrow}</div>
 
-            <h1 className="hero-title serif fadeUp-1">
+            <h1 className="hero-title display fadeUp-1">
               Reclaim Our <em className="hero-title-em">Country.</em>
             </h1>
 
             {/* Thesis — elevated from footnote to subhead */}
-            <p className="hero-sub serif fadeUp-2">
+            <p className="hero-sub display fadeUp-2">
               A Government You Own{" "}
               <span className="hero-sub-em">
                 &mdash; Not One That Owns You.
@@ -114,7 +114,7 @@ export default function Hero() {
             </div>
 
             <div className="glance-fav">
-              <div className="glance-fav-pct serif data">{fav.avgFavorability}%</div>
+              <div className="glance-fav-pct display data">{fav.avgFavorability}%</div>
               <div className="glance-fav-caption">
                 Average favorability across the {fav.scoredChapters} scored chapters ({fav.pendingPollChapters} pending poll)
               </div>
@@ -156,7 +156,7 @@ export default function Hero() {
             {PRINCIPLES.map((p, i) => (
               <li key={i} className="principles-item">
                 <span className="principles-n data">{String(i + 1).padStart(2, "0")}</span>
-                <span className="principles-text serif">{p}</span>
+                <span className="principles-text">{p}</span>
               </li>
             ))}
           </ol>
@@ -173,7 +173,7 @@ export default function Hero() {
 function Count({ n, label }) {
   return (
     <div className="glance-count">
-      <span className="glance-count-n serif data">{n}</span>
+      <span className="glance-count-n display data">{n}</span>
       <span className="glance-count-label label">{label}</span>
     </div>
   );

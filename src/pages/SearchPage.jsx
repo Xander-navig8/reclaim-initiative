@@ -67,7 +67,7 @@ export default function SearchPage() {
       <PageBreadcrumb label="Search" />
       <div style={{ ...WRAP, paddingTop: 28, paddingBottom: 80 }}>
         <Eyebrow style={{ marginBottom: 12 }}>Issue search</Eyebrow>
-        <h1 className="section-title serif" style={{ margin: "0 0 20px" }}>
+        <h1 className="section-title display" style={{ margin: "0 0 20px" }}>
           {q ? <>Results for “{q}”</> : "What's on your mind?"}
         </h1>
 
@@ -126,7 +126,7 @@ export default function SearchPage() {
 
         {result && count === 0 && (
           <section aria-labelledby="nomatch-h" style={{ marginTop: 28 }}>
-            <h2 id="nomatch-h" style={{ margin: "0 0 10px", fontSize: 24, fontWeight: 900, letterSpacing: "-0.02em" }}>
+            <h2 id="nomatch-h" style={{ margin: "0 0 10px", fontSize: 24, fontWeight: 900, letterSpacing: "-0.01em" }}>
               We don't have a page for that yet.
             </h2>
             <p style={{ margin: "0 0 18px", color: T.textDim, fontSize: 15, lineHeight: 1.6 }}>
@@ -134,7 +134,7 @@ export default function SearchPage() {
             </p>
             <PopularChips compact />
             <div style={{ marginTop: 18 }}>
-              <Btn to="/issues" style={{ fontSize: 12 }}>All issues A–Z</Btn>
+              <Btn to="/issues" style={{ fontSize: 13 }}>All issues A–Z</Btn>
             </div>
             <h3 style={{ margin: "32px 0 12px", fontSize: 18, fontWeight: 900 }}>Chapters</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
@@ -150,7 +150,7 @@ export default function SearchPage() {
             <Eyebrow color={T.muted} style={{ marginBottom: 10 }}>Popular issues</Eyebrow>
             <PopularChips compact />
             <div style={{ marginTop: 18 }}>
-              <Btn to="/issues" style={{ fontSize: 12 }}>All issues A–Z</Btn>
+              <Btn to="/issues" style={{ fontSize: 13 }}>All issues A–Z</Btn>
             </div>
           </section>
         )}

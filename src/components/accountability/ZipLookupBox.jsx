@@ -81,11 +81,11 @@ export default function ZipLookupBox({ compact = false, autoFocus = false, onSub
         </Btn>
       </div>
       {error && (
-        <div role="alert" style={{ fontSize: 12, color: T.redText }}>
+        <div role="alert" style={{ fontSize: 13, color: T.redText }}>
           {error}
         </div>
       )}
-      <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.5 }}>{ZIP_PRIVACY_NOTE}</div>
+      <div style={{ fontSize: 13, color: T.muted, lineHeight: 1.5 }}>{ZIP_PRIVACY_NOTE}</div>
     </form>
   );
 }
@@ -231,7 +231,7 @@ export function AddressRefine({ seats, onResolved }) {
           <Btn small onClick={() => setOpen(true)}>
             Use my street address to find my exact district
           </Btn>
-          <div style={{ fontSize: 12, color: T.muted }}>
+          <div style={{ fontSize: 13, color: T.muted }}>
             This sends your address to the U.S. Census Bureau's geocoder (not to us).
           </div>
         </div>
@@ -254,7 +254,7 @@ export function AddressRefine({ seats, onResolved }) {
               Cancel
             </Btn>
           </div>
-          <div style={{ fontSize: 12, color: T.muted }}>
+          <div style={{ fontSize: 13, color: T.muted }}>
             This sends your address to the U.S. Census Bureau's geocoder (not to us). It is not kept after the lookup.
           </div>
           {msg && (

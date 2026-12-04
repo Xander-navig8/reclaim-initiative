@@ -1,6 +1,9 @@
 /* "The Public Ledger" design tokens — mirrored in src/styles/theme.js (T).
    Dark is the default; html[data-theme="paper"] swaps surfaces/text for the
-   long-form reading mode (chapter pages first). */
+   long-form reading mode (chapter pages first).
+   Readability pass (Dec 2026): body/muted text brightened (body ≥ 7:1 and
+   muted ≥ 4.5:1 on every dark surface, incl. surface-2), base size 17/16px,
+   Archivo replaces Fraunces for headlines. */
 :root {
   --ink-950: #070b15;
   --ink-900: #0b1220;
@@ -12,14 +15,14 @@
   --rule: #d8cfbb;
 
   --text: #f5f1e8;
-  --text-dim: #c8cedb;
-  --muted: #8b96ab;
+  --text-dim: #dbe0ea; /* 11.5:1 on ink-600, 14.1:1 on ink-900 */
+  --muted: #aab4c8; /* 7.3:1 on ink-600, 9.0:1 on ink-900 */
 
   --gold: #f4c430;
   --gold-hi: #ffd84d;
   --gold-ink: #7a5c00;
   --red: #e63946;
-  --red-text: #f25762;
+  --red-text: #f7646e; /* 5.1:1 on ink-600 */
   --red-ink: #b3202c;
   --blue: #3b82f6;
   --blue-text: #5a9bfb;
@@ -54,7 +57,8 @@
   --focus: var(--gold);
   --header-bg: rgba(11, 18, 32, 0.92);
 
-  --serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --display: "Archivo Variable", Archivo, "Helvetica Neue", Arial, sans-serif;
+  --display-stretch: 87%; /* Archivo wdth axis — slight condensing for headlines */
   --sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -63,9 +67,10 @@
   --fs-h1: clamp(36px, 4.2vw, 60px);
   --fs-h2: clamp(28px, 2.6vw, 36px);
   --fs-h3: clamp(20px, 1.7vw, 24px);
-  --fs-body: 18px;
+  --fs-body: 17px;
   --fs-ui: 15px;
-  --fs-label: 12px;
+  --fs-label: 13px; /* floor for any UI text; 12px only for legal footnotes */
+  --lh-body: 1.65;
 
   /* 8-pt spacing */
   --s-1: 8px;
@@ -78,7 +83,7 @@
   --s-16: 128px;
   --section-pad: 96px;
   --container: 1240px;
-  --measure: 720px;
+  --measure: 65ch; /* ≈ 70 characters of body text ("0" is wider than the average glyph) */
 
   --r-control: 6px;
   --r-card: 12px;
@@ -96,7 +101,7 @@ html[data-theme="paper"] {
   --border-strong: rgba(11, 18, 32, 0.24);
   --fg: var(--ink-900);
   --fg-dim: #2a3448;
-  --fg-muted: #5b6577;
+  --fg-muted: #4e596b; /* 6.3:1 on paper */
   --accent: var(--gold-ink);
   --accent-fg: var(--paper);
   --red-fg: var(--red-ink);
@@ -109,6 +114,6 @@ html[data-theme="paper"] {
 @media (max-width: 768px) {
   :root {
     --section-pad: 64px;
-    --fs-body: 17px;
+    --fs-body: 16px;
   }
 }

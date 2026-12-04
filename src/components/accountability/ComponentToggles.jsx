@@ -33,7 +33,7 @@ export default function ComponentToggles({ methodology, compact = false }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
         <div style={{ ...mono, color: T.gold, fontWeight: 800 }}>Score parts</div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
+          <span style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>
             {isDefault ? "Published default set" : "Custom set — recomputed client-side"}
           </span>
           {!isDefault && (
@@ -58,7 +58,7 @@ export default function ComponentToggles({ methodology, compact = false }) {
             <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               <span style={{ width: 9, height: 9, borderRadius: 2, background: COMPONENT_COLOR[k], display: "inline-block" }} />
               <strong>{meta?.label || COMPONENT_SHORT[k]}</strong>
-              <span style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
+              <span style={{ fontSize: 13, color: T.muted, fontFamily: T.fontMono }}>
                 {k} · max {meta?.max ?? "—"}
                 {!isDefaultPart && " · off by default"}
               </span>

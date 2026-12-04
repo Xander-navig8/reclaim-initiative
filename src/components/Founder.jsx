@@ -4,7 +4,7 @@ import { SectionHeader } from "./Reclamations.jsx";
 import { FOUNDER } from "../data/founder.js";
 
 // Founder section, ported from the live site (Dec 2026) into the "Public
-// Ledger" design: serif section header, card surface, shared .btn classes.
+// Ledger" design: Archivo section header, card surface, shared .btn classes.
 // variant="home"  — short bio + "Read Xander's Story" link (home page)
 // variant="full"  — full biography, h1 title (the /about page)
 export default function Founder({ variant = "home" }) {
@@ -26,7 +26,7 @@ export default function Founder({ variant = "home" }) {
           <aside className="founder-aside" aria-label="Founder">
             <div>
               <div className="eyebrow founder-kicker">Founder</div>
-              <h2 className="founder-name serif">{FOUNDER.name}</h2>
+              <h2 className="founder-name display">{FOUNDER.name}</h2>
               <p className="founder-title">{FOUNDER.title}</p>
             </div>
             <ul className="founder-roles label" aria-label="Roles">

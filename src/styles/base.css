@@ -9,6 +9,42 @@ body,
   font-family: var(--sans);
 }
 
+/* Base type (Dec 2026 readability pass): 17px desktop / 16px mobile body
+   (tokens.css --fs-body), 1.65 line-height. Inline sizes still win. */
+body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+/* Headlines: Archivo 800–900, slightly condensed (wdth 87 via font-stretch),
+   tight-but-open tracking. h1/h2 everywhere + .display for other elements
+   that carry a headline (recl-title, pcard-title, big numerals, …). Component
+   classes may raise the weight to 900 or set their own size/line-height. */
+h1,
+h2,
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.display.data {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep a hyphenated compound on one line inside headlines. */
+.nobr {
+  white-space: nowrap;
+}
+
+/* Long-form prose never runs wider than ~70 characters. */
+.prose p,
+.prose li {
+  max-width: var(--measure);
+}
+
 /* Focus ring on every interactive element (3px gold, 2px offset; paper theme
    swaps --focus to gold-ink). */
 :focus {
@@ -100,10 +136,10 @@ select {
   border: 1px dashed var(--gold);
   border-radius: var(--r-chip);
   color: var(--gold);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.4;
   white-space: nowrap;

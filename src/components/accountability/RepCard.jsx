@@ -45,7 +45,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
             <PartyPill party={holder?.party} />
           </div>
           <div style={{ ...mono, color: T.muted, marginTop: 4 }}>{roleLabel}</div>
-          {note && <div style={{ fontSize: 12, color: T.textDim, marginTop: 6, lineHeight: 1.5 }}>{note}</div>}
+          {note && <div style={{ fontSize: 13, color: T.textDim, marginTop: 6, lineHeight: 1.5 }}>{note}</div>}
         </div>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
           <div style={{ ...mono, color: T.muted }}>{SCORE_NAME}</div>
@@ -54,7 +54,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
             <RevisedTag status={status} />
           </div>
           {partyMean != null && (
-            <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: T.muted, marginTop: 4 }}>
               {holder?.party === "R" ? "R" : holder?.party === "D" ? "D" : "Party"} current-member mean {fmtScore(partyMean)}
             </div>
           )}
@@ -65,9 +65,9 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
         {profile ? (
           <ComponentBar components={profile.components} enabled={enabled} showLegend methodology={methodology} />
         ) : loading ? (
-          <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>Loading profile…</div>
+          <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>Loading profile…</div>
         ) : (
-          <div style={{ fontSize: 12, color: T.muted }}>
+          <div style={{ fontSize: 13, color: T.muted }}>
             Score shown from the seat roster; the full profile is not available{error ? "" : ""}.
           </div>
         )}
@@ -77,37 +77,37 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
         <>
           <Section title={donorsLabel}>
             {donors.length === 0 ? (
-              <div style={{ fontSize: 12, color: T.muted }}>No mapped money-in rows in the dataset for this member.</div>
+              <div style={{ fontSize: 13, color: T.muted }}>No mapped money-in rows in the dataset for this member.</div>
             ) : (
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 6 }}>
                 {donors.map((d, i) => (
-                  <li key={`${d.src}-${d.kind}-${i}`} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 12, lineHeight: 1.4 }}>
+                  <li key={`${d.src}-${d.kind}-${i}`} style={{ display: "flex", gap: 8, alignItems: "baseline", fontSize: 13, lineHeight: 1.4 }}>
                     <span style={{ fontFamily: T.fontMono, color: T.text, fontWeight: 700, minWidth: 64 }}>{fmtUsd(d.usd_total)}</span>
                     <span style={{ flex: 1, color: T.textDim }}>
                       {d.name}
                       <span style={{ color: T.muted }}> · {d.kind.replace(/_/g, " ")}</span>
                     </span>
                     <GradeBadge grade={d.grade} small />
-                    <ExternalLink href={d.link} style={{ fontSize: 12, whiteSpace: "nowrap" }}>Filing</ExternalLink>
+                    <ExternalLink href={d.link} style={{ fontSize: 13, whiteSpace: "nowrap" }}>Filing</ExternalLink>
                   </li>
                 ))}
               </ul>
             )}
-            <div style={{ fontSize: 12, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
+            <div style={{ fontSize: 13, color: T.muted, marginTop: 8 }}>{PAC_GIFT_NOTE}</div>
           </Section>
 
           <Section title="Official record (in the record's own words)">
             {officialRows.length === 0 ? (
-              <div style={{ fontSize: 12, color: T.muted }}>No official-record items in the dataset.</div>
+              <div style={{ fontSize: 13, color: T.muted }}>No official-record items in the dataset.</div>
             ) : (
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 10 }}>
                 {(showAllRecord ? officialRows : officialRows.slice(0, 2)).map((r, i) => (
-                  <li key={i} style={{ fontSize: 12, lineHeight: 1.55, color: T.textDim }}>
+                  <li key={i} style={{ fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 4, flexWrap: "wrap" }}>
                       <Pill color={T.muted}>{recordStatusWord(r.text)}</Pill>
                       <GradeBadge grade={r.grade} small />
-                      {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{r.year}</span>}
-                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>{fmtScore(r.points)} pts</span>
+                      {r.year && <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{r.year}</span>}
+                      <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.muted }}>{fmtScore(r.points)} pts</span>
                     </div>
                     {r.text}{" "}
                     {r.source_url && <ExternalLink href={r.source_url.split(" ; ")[0]}>View record</ExternalLink>}
@@ -119,7 +119,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
               <button
                 type="button"
                 onClick={() => setShowAllRecord((v) => !v)}
-                style={{ marginTop: 8, background: "none", border: "none", color: T.gold, fontSize: 12, padding: 0, cursor: "pointer", textDecoration: "underline" }}
+                style={{ marginTop: 8, background: "none", border: "none", color: T.gold, fontSize: 13, padding: 0, cursor: "pointer", textDecoration: "underline" }}
               >
                 {showAllRecord ? "Show fewer" : `Show all ${officialRows.length} items`}
               </button>
@@ -128,7 +128,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
 
           {(profile.gaps || /no committee snapshot|not available|n\/a/i.test(profile.coverage || "")) && (
             <Section title="Coverage gaps (insufficient data, not a clean record)">
-              <div style={{ fontSize: 12, color: T.textDim, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 13, color: T.textDim, lineHeight: 1.5 }}>
                 {profile.gaps || "Some checks could not be run for this member; see the full profile for coverage."}
               </div>
             </Section>
@@ -136,7 +136,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
         </>
       )}
 
-      <div style={{ marginTop: "auto", padding: "12px 18px", borderTop: `1px solid ${T.border}`, display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12 }}>
+      <div style={{ marginTop: "auto", padding: "12px 18px", borderTop: `1px solid ${T.border}`, display: "flex", gap: 14, flexWrap: "wrap", fontSize: 13 }}>
         <Link to={`/scorecard/member/${bioguide}`} style={{ color: T.gold, fontWeight: 700 }}>
           Full profile →
         </Link>

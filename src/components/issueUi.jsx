@@ -46,9 +46,9 @@ export function Eyebrow({ children, color = T.gold, style }) {
   return (
     <div
       style={{
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.2em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
         color,
         fontWeight: 800,
@@ -65,9 +65,9 @@ export function CategoryTag({ children }) {
     <span
       style={{
         display: "inline-block",
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.14em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
         fontWeight: 800,
         color: T.textDim,
@@ -88,9 +88,9 @@ export function GapTag({ children = "Reclaim gap" }) {
     <span
       style={{
         display: "inline-block",
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.12em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
         fontWeight: 800,
         color: T.textDim,
@@ -110,9 +110,9 @@ export function SourceChip({ type }) {
     <span
       style={{
         display: "inline-block",
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.1em",
+        fontFamily: T.fontSans,
+        fontSize: 13,
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
         fontWeight: 800,
         color: T.textDim,
@@ -142,7 +142,7 @@ export function FootnoteRefs({ nums, prefix = "src" }) {
           aria-label={`Source ${n}`}
           style={{
             fontFamily: T.fontMono,
-            fontSize: 12,
+            fontSize: 13,
             fontWeight: 700,
             marginLeft: i ? 3 : 0,
             // Enlarge the hit area without moving the text (inline-link exception
@@ -170,12 +170,12 @@ export function ChapterChip({ ch, title, role }) {
       <span style={{ fontFamily: T.fontMono, fontWeight: 800, color: T.gold, whiteSpace: "nowrap" }}>Ch {ch}</span>
       {title && <span style={{ color: T.text }}>{title}</span>}
       {role === "primary" && (
-        <span style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", color: T.muted, textTransform: "uppercase" }}>
+        <span style={{ fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", color: T.muted, fontWeight: 600, textTransform: "uppercase" }}>
           primary
         </span>
       )}
       {draft && (
-        <span style={{ fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em", color: T.muted, textTransform: "uppercase" }}>
+        <span style={{ fontFamily: T.fontSans, fontSize: 13, letterSpacing: "0.08em", color: T.muted, fontWeight: 600, textTransform: "uppercase" }}>
           draft · not yet published
         </span>
       )}

@@ -24,7 +24,7 @@ export default function LazyPhoto({ bioguide, src, name, size = 36, eager = fals
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: Math.max(10, size * 0.34),
+          fontSize: Math.max(13, size * 0.34),
           fontWeight: 800,
           fontFamily: T.fontMono,
           color: T.muted,

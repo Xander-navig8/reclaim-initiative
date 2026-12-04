@@ -21,11 +21,11 @@ function Eyebrow({ children }) {
   return (
     <div
       style={{
-        fontFamily: T.fontMono,
+        fontFamily: T.fontSans,
         color: T.gold,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: 700,
-        letterSpacing: "0.2em",
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
         marginBottom: 16,
       }}
@@ -42,7 +42,7 @@ function SectionHeading({ children, maxWidth }) {
         margin: "0 0 12px 0",
         fontSize: "clamp(24px, 3vw, 36px)",
         fontWeight: 900,
-        letterSpacing: "-0.02em",
+        letterSpacing: "-0.01em",
         lineHeight: 1.1,
         color: T.text,
         maxWidth: maxWidth || 880,
@@ -61,7 +61,7 @@ function SectionBody({ children }) {
         fontSize: 16,
         lineHeight: 1.65,
         color: T.textDim,
-        maxWidth: 800,
+        maxWidth: 720,
       }}
     >
       {children}
@@ -95,13 +95,14 @@ function StatCallout({ value, label, source }) {
         }}
       >
         {value}
-        {estimate && <span style={{ fontSize: 12, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
+        {estimate && <span style={{ fontSize: 13, fontWeight: 700, color: T.muted, marginLeft: 8, letterSpacing: "0.04em" }}>[estimate]</span>}
       </div>
       <div
         style={{
-          fontSize: 12,
+          fontSize: 13,
           color: T.textDim,
           marginTop: 4,
+          fontWeight: 600,
           textTransform: "uppercase",
           letterSpacing: "0.06em",
           lineHeight: 1.4,
@@ -109,7 +110,7 @@ function StatCallout({ value, label, source }) {
       >
         {label}
       </div>
-      {source && <div style={{ fontSize: 12, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.4 }}>Source: {source}</div>}
+      {source && <div style={{ fontSize: 13, color: "var(--fg-muted)", marginTop: 6, lineHeight: 1.4 }}>Source: {source}</div>}
     </div>
   );
 }
@@ -131,11 +132,11 @@ export default function Economy() {
         <div style={{ maxWidth: 860, margin: "0 auto" }}>
           <div
             style={{
-              fontFamily: T.fontMono,
+              fontFamily: T.fontSans,
               color: T.gold,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 700,
-              letterSpacing: "0.18em",
+              letterSpacing: "0.08em",
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -149,7 +150,7 @@ export default function Economy() {
               fontWeight: 900,
               color: T.text,
               lineHeight: 1.1,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.01em",
             }}
           >
             {c.hero.headline}
@@ -194,12 +195,13 @@ export default function Economy() {
             >
               <div
                 style={{
-                  fontFamily: T.fontMono,
+                  fontFamily: T.fontSans,
                   fontSize: 13,
                   color: T.muted,
                   marginBottom: 16,
+                  fontWeight: 600,
                   textTransform: "uppercase",
-                  letterSpacing: "0.1em",
+                  letterSpacing: "0.08em",
                 }}
               >
                 Cumulative SRA Capital Entering U.S. Markets ($T) · 4% real planning return
@@ -292,12 +294,13 @@ export default function Economy() {
           >
             <div
               style={{
-                fontFamily: T.fontMono,
+                fontFamily: T.fontSans,
                 fontSize: 13,
                 color: T.muted,
                 marginBottom: 16,
+                fontWeight: 600,
                 textTransform: "uppercase",
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
               }}
             >
               Real GDP Growth (%) · CBO Baseline vs Reclaim Lever Model
@@ -359,12 +362,13 @@ export default function Economy() {
           >
             <div
               style={{
-                fontFamily: T.fontMono,
+                fontFamily: T.fontSans,
                 fontSize: 13,
                 color: T.muted,
                 marginBottom: 16,
+                fontWeight: 600,
                 textTransform: "uppercase",
-                letterSpacing: "0.1em",
+                letterSpacing: "0.08em",
               }}
             >
               Small Business Growth (%) · Model pending
@@ -437,8 +441,8 @@ export default function Economy() {
                         minWidth: 44,
                         marginLeft: 4,
                         padding: "0 8px",
-                        fontFamily: T.fontMono,
-                        fontSize: 12,
+                        fontFamily: T.fontSans,
+                        fontSize: 13,
                         color: T.textDim,
                         textDecoration: "none",
                       }}
@@ -556,10 +560,11 @@ export default function Economy() {
                   <span style={{ fontSize: 22 }}>{p.icon}</span>
                   <span
                     style={{
-                      fontFamily: T.fontMono,
-                      fontSize: 12,
+                      fontFamily: T.fontSans,
+                      fontSize: 13,
                       color: T.muted,
-                      letterSpacing: "0.12em",
+                      letterSpacing: "0.08em",
+                      fontWeight: 600,
                       textTransform: "uppercase",
                     }}
                   >
@@ -643,10 +648,11 @@ export default function Economy() {
               >
                 <div
                   style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 12,
+                    fontFamily: T.fontSans,
+                    fontSize: 13,
                     color: T.muted,
-                    letterSpacing: "0.12em",
+                    letterSpacing: "0.08em",
+                    fontWeight: 600,
                     textTransform: "uppercase",
                     paddingBottom: 6,
                     alignSelf: "start",

@@ -7,8 +7,10 @@ export const T = {
   borderStrong: "rgba(255,255,255,0.16)",
 
   text: "#F5F1E8",
-  textDim: "#C8CEDB",
-  muted: "#8B96AB",
+  // Readability pass (Dec 2026): body ≥ 7:1 and muted ≥ 4.5:1 on every dark
+  // surface (textDim 11.5:1, muted 7.3:1 on surface2). Mirrors tokens.css.
+  textDim: "#DBE0EA",
+  muted: "#AAB4C8",
 
   // Tri-color brand palette — Yellow / Red / Blue (incorporates all parties)
   // The Reclaim brand color is yellow; red and blue are equal-weight accents.
@@ -17,7 +19,7 @@ export const T = {
   yellowDim: "#7A6526",
 
   red: "#E63946",
-  redHi: "#F25762",
+  redHi: "#F7646E",
   redDim: "#7A1F26",
 
   blue: "#3B82F6",
@@ -36,7 +38,7 @@ export const T = {
   goldDim: "#7A6526",
 
   crimson: "#E63946",
-  crimsonHi: "#F25762",
+  crimsonHi: "#F7646E",
 
   steel: "#3B82F6",
   // sage previously meant "positive trend" — re-aliased to blue so it stays
@@ -52,14 +54,15 @@ export const T = {
   // Self-hosted variable fonts (src/styles/fonts.css). Names mirror tokens.css.
   fontSans:
     "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-  fontDisplay:
-    "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+  // Headlines: Archivo 800–900, wdth 87 (see the h1/h2/.display rules in
+  // base.css + components.css). Replaced Fraunces (serif) in Dec 2026.
+  fontDisplay: "'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif",
   fontMono:
     "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
 
   // ── December 2026 "Public Ledger" tokens (additive; mirrors tokens.css) ──
-  fontSerif: "'Fraunces Variable', Georgia, 'Times New Roman', serif",
-
+  // fontSerif (Fraunces) removed in the Dec 2026 readability pass; use
+  // fontDisplay for headlines.
   ink950: "#070B15",
   ink900: "#0B1220",
   ink800: "#0F1830",
@@ -70,7 +73,7 @@ export const T = {
   rule: "#D8CFBB",
 
   // Text-safe party tones: use these (not red/blue fills) for text under 24px.
-  redText: "#F25762",
+  redText: "#F7646E",
   redInk: "#B3202C",
   blueText: "#5A9BFB",
   blueInk: "#1F4FB5",

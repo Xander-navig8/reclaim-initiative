@@ -67,11 +67,11 @@ export function TriBadge({ children }) {
         borderRadius: 999,
         border: `1px solid ${T.borderStrong}`,
         background: "rgba(255,255,255,0.03)",
-        fontFamily: T.fontMono,
-        fontSize: 12,
+        fontFamily: T.fontSans,
+        fontSize: 13,
         fontWeight: 700,
         color: T.text,
-        letterSpacing: "0.14em",
+        letterSpacing: "0.08em",
         textTransform: "uppercase",
       }}
     >
