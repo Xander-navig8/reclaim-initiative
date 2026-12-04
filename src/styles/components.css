@@ -203,9 +203,12 @@ html[data-theme="paper"] .chip {
   color: var(--fg-muted);
 }
 .crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0;
   color: var(--fg-muted);
   text-decoration: none;
-  padding: 6px 0;
 }
 .crumbs a:hover {
   color: var(--accent);
@@ -641,7 +644,7 @@ html[data-theme="paper"] .chip {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  min-height: 36px;
+  min-height: 40px;
   padding: 7px 0 7px 14px;
   border-left: 2px solid var(--border);
   color: var(--fg-muted);
@@ -727,11 +730,11 @@ html[data-theme="paper"] .chip {
   display: inline-flex;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-chip);
-  padding: 3px;
+  padding: 0;
   background: var(--surface);
 }
 .reading-mode-btn {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: var(--r-chip);
@@ -899,7 +902,7 @@ html[data-theme="paper"] .chip {
   margin-right: 4px;
 }
 .chip-btn {
-  min-height: 36px;
+  min-height: 44px;
   cursor: pointer;
   font-family: var(--sans);
   font-size: 13px;
@@ -1417,12 +1420,17 @@ html[data-theme="paper"] .chip {
 }
 @media (max-width: 768px) {
   .part-band {
-    height: 48px;
-    gap: 2px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 3px;
     margin-top: 40px;
   }
   .part-band-seg {
+    flex-grow: 0 !important;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0 6px;
+    box-sizing: content-box;
   }
   .part-band-label,
   .part-band-word {
@@ -1654,9 +1662,10 @@ html[data-theme="paper"] .chip {
   flex-shrink: 0;
 }
 .recl-pill {
+  position: relative;
   justify-content: center;
   min-width: 36px;
-  min-height: 32px;
+  min-height: 36px;
   padding: 0 8px;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
@@ -1666,6 +1675,11 @@ html[data-theme="paper"] .chip {
   text-decoration: none;
   flex-shrink: 0;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.recl-pill::after {
+  content: "";
+  position: absolute;
+  inset: -4px -3px;
 }
 .recl-pill:hover {
   border-color: var(--rc);
@@ -1844,8 +1858,10 @@ textarea.field {
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .footer-link {
-  display: inline-block;
-  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -10px 0;
   color: var(--text-dim);
   font-size: 14px;
   text-decoration: none;
@@ -2048,4 +2064,23 @@ textarea.field {
 @keyframes route-progress {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(260%); }
+}
+
+/* Grid items must be allowed to shrink below their min-content on narrow
+   screens (fixes the /implementation horizontal overflow at 390px). */
+.grid-2 > *,
+.grid-4 > *,
+.hero-stats > * {
+  min-width: 0;
+}
+
+/* Tap-target padding for small chips/links: the visual box stays the same,
+   the hit area grows to ≥44px. */
+.tap-pad {
+  position: relative;
+}
+.tap-pad::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
 }

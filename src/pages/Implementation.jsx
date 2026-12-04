@@ -91,6 +91,7 @@ function ChapterPill({ ch }) {
   return (
     <Link
       to={chapterPath(ch)}
+      className="tap-pad"
       style={{
         display: "inline-block",
         padding: "4px 10px",
@@ -442,14 +443,14 @@ function ThreatsSection() {
                     style={{
                       fontSize: 12,
                       fontFamily: T.fontMono,
-                      color: T.red,
+                      color: T.redText,
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
                       fontWeight: 800,
                       background: "rgba(230,57,70,0.10)",
                       padding: "4px 10px",
                       borderRadius: 3,
-                      whiteSpace: "nowrap",
+                      textAlign: "right",
                     }}
                   >
                     {t.extraction}

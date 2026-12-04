@@ -154,6 +154,7 @@ export default function Nav() {
               display: "flex",
               alignItems: "center",
               gap: 10,
+              minHeight: 44,
               fontWeight: 900,
               letterSpacing: "0.04em",
               fontSize: 14,

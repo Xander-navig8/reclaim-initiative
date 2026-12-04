@@ -34,6 +34,9 @@ textarea:focus-visible {
 
 /* Skip link — first focusable element, visible only on focus. */
 .skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   position: fixed;
   top: 12px;
   left: 12px;

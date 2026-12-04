@@ -26,6 +26,7 @@ export default function PageBreadcrumb({ label }) {
     >
       <Link
         to="/"
+        className="tap"
         style={{
           color: T.muted,
           textDecoration: "none",
