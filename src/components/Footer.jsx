@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { T, SLOGAN } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
+import { CONTACT_MAILTO } from "../data/founder.js";
+import { BOOK_PDF_HREF, BOOK_PDF_LABEL } from "../ui/BookDownload.jsx";
 
 export default function Footer() {
   return (
@@ -68,7 +70,7 @@ export default function Footer() {
                 maxWidth: 360,
               }}
             >
-              The Reclaim Initiative · 54 Chapters · 9 Parts · 12 Reclamations.
+              The Reclaim Initiative · 56 Chapters · 9 Parts · 12 Reclamations.
             </p>
           </div>
 
@@ -77,7 +79,8 @@ export default function Footer() {
             links={[
               ["The Five-Pillar Law Test", "/five-pillar-test"],
               ["The Twelve Reclamations", "/reclamations"],
-              ["Complete Platform · All 54 Chapters", "/platform"],
+              ["Complete Platform · All 56 Chapters", "/platform"],
+              [BOOK_PDF_LABEL, BOOK_PDF_HREF],
               ["IX. Implementation & Reality", "/implementation"],
             ]}
           />
@@ -97,9 +100,10 @@ export default function Footer() {
           <FooterCol
             title="Engage"
             links={[
+              ["About the Founder", "/about"],
               ["For Candidates", "/candidates"],
               ["Congressional Scorecard", "/scorecard"],
-              ["Press Kit", "mailto:press@thereclaiminitiative.org"],
+              ["Press Kit", CONTACT_MAILTO],
               ["Contact", "/#contact"],
               ["Annual Audit", "#"],
             ]}
@@ -124,15 +128,19 @@ export default function Footer() {
             affiliated with any political party.
           </div>
           <div style={{ display: "flex", gap: 20 }}>
-            <a href="#" style={{ color: T.muted }}>
-              Privacy
-            </a>
-            <a href="#" style={{ color: T.muted }}>
-              Terms
-            </a>
-            <a href="#" style={{ color: T.muted }}>
-              Accessibility
-            </a>
+            {/* Placeholder targets — see PR notes; disabled until pages exist. */}
+            {["Privacy", "Terms", "Accessibility"].map((label) => (
+              <a
+                key={label}
+                href="#"
+                aria-disabled="true"
+                tabIndex={-1}
+                onClick={(e) => e.preventDefault()}
+                style={{ color: T.muted }}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -184,26 +192,28 @@ function FooterCol({ title, links }) {
           // Anchors that aren't routable (e.g. mailto:, raw #fragments, or
           // /#donate) keep using a plain <a>; internal routes use <Link> so
           // navigation stays SPA-fast and the scroll manager fires properly.
+          // Static files under public/ (e.g. the platform book PDF) are plain anchors.
+          const isFile = /\.[a-z0-9]{2,4}$/i.test(href);
           const isRoute =
-            href.startsWith("/") && !href.startsWith("/#");
-          const linkStyle = {
-            color: T.textDim,
-            fontSize: 14,
-            transition: "color 0.2s",
-            textDecoration: "none",
-          };
-          const handlers = {
-            onMouseEnter: (e) => (e.currentTarget.style.color = T.gold),
-            onMouseLeave: (e) => (e.currentTarget.style.color = T.textDim),
-          };
+            href.startsWith("/") && !href.startsWith("/#") && !isFile;
+          // Bare "#" targets are placeholders (no page exists yet): keep the
+          // target, mark the link disabled so it does not read as live.
+          const isDead = href === "#";
           return (
             <li key={i}>
               {isRoute ? (
-                <Link to={href} style={linkStyle} {...handlers}>
+                <Link to={href} className="footer-link">
                   {label}
                 </Link>
               ) : (
-                <a href={href} style={linkStyle} {...handlers}>
+                <a
+                  href={href}
+                  className="footer-link"
+                  download={isFile ? href.split("/").pop() : undefined}
+                  aria-disabled={isDead ? "true" : undefined}
+                  tabIndex={isDead ? -1 : undefined}
+                  onClick={isDead ? (e) => e.preventDefault() : undefined}
+                >
                   {label}
                 </a>
               )}

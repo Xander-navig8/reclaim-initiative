@@ -1,0 +1,114 @@
+/* "The Public Ledger" design tokens — mirrored in src/styles/theme.js (T).
+   Dark is the default; html[data-theme="paper"] swaps surfaces/text for the
+   long-form reading mode (chapter pages first). */
+:root {
+  --ink-950: #070b15;
+  --ink-900: #0b1220;
+  --ink-800: #0f1830;
+  --ink-700: #131c2e;
+  --ink-600: #1a2540;
+  --paper: #f6f1e7;
+  --paper-2: #ede6d6;
+  --rule: #d8cfbb;
+
+  --text: #f5f1e8;
+  --text-dim: #c8cedb;
+  --muted: #8b96ab;
+
+  --gold: #f4c430;
+  --gold-hi: #ffd84d;
+  --gold-ink: #7a5c00;
+  --red: #e63946;
+  --red-text: #f25762;
+  --red-ink: #b3202c;
+  --blue: #3b82f6;
+  --blue-text: #5a9bfb;
+  --blue-ink: #1f4fb5;
+
+  --tier-1: #f4c430;
+  --tier-2: #c79b22;
+  --tier-3: #8a6d1e;
+  --tier-4: #52451f;
+  --tier-green: #4fc18b;
+
+  --pillar-freedom: #e63946;
+  --pillar-finances: #f4c430;
+  --pillar-health: #3b82f6;
+  --pillar-transparency: #f5f1e8;
+  --pillar-smaller-gov: #9fb0cc;
+
+  /* Semantic surfaces (theme-aware) */
+  --bg: var(--ink-900);
+  --bg-2: var(--ink-800);
+  --surface: var(--ink-700);
+  --surface-2: var(--ink-600);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg: var(--text);
+  --fg-dim: var(--text-dim);
+  --fg-muted: var(--muted);
+  --accent: var(--gold);
+  --accent-fg: var(--ink-900);
+  --red-fg: var(--red-text);
+  --blue-fg: var(--blue-text);
+  --focus: var(--gold);
+  --header-bg: rgba(11, 18, 32, 0.92);
+
+  --serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale (desktop → mobile) */
+  --fs-display: clamp(52px, 7.2vw, 104px);
+  --fs-h1: clamp(36px, 4.2vw, 60px);
+  --fs-h2: clamp(28px, 2.6vw, 36px);
+  --fs-h3: clamp(20px, 1.7vw, 24px);
+  --fs-body: 18px;
+  --fs-ui: 15px;
+  --fs-label: 12px;
+
+  /* 8-pt spacing */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-12: 96px;
+  --s-16: 128px;
+  --section-pad: 96px;
+  --container: 1240px;
+  --measure: 720px;
+
+  --r-control: 6px;
+  --r-card: 12px;
+  --r-chip: 99px;
+
+  color-scheme: dark;
+}
+
+html[data-theme="paper"] {
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --surface: #ffffff;
+  --surface-2: var(--paper-2);
+  --border: rgba(11, 18, 32, 0.12);
+  --border-strong: rgba(11, 18, 32, 0.24);
+  --fg: var(--ink-900);
+  --fg-dim: #2a3448;
+  --fg-muted: #5b6577;
+  --accent: var(--gold-ink);
+  --accent-fg: var(--paper);
+  --red-fg: var(--red-ink);
+  --blue-fg: var(--blue-ink);
+  --focus: var(--gold-ink);
+  --header-bg: rgba(246, 241, 231, 0.94);
+  color-scheme: light;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 64px;
+    --fs-body: 17px;
+  }
+}

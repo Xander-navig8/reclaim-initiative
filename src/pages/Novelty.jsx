@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import { CHAPTERS } from "../data/chapter-content.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // ---------------------------------------------------------------------------
 // Novelty tier system
@@ -271,7 +272,7 @@ function Stat({ label, value, note }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.15em",
           color: T.muted,
           textTransform: "uppercase",
@@ -294,7 +295,7 @@ function Stat({ label, value, note }) {
       {note && (
         <div
           style={{
-            fontSize: 11,
+            fontSize: 12,
             color: T.muted,
             marginTop: 6,
             lineHeight: 1.4,
@@ -390,7 +391,7 @@ function DistributionBar({ data }) {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: "0.12em",
                   color: s.color,
                   textTransform: "uppercase",
@@ -475,7 +476,7 @@ function TierBlock({ tier, items }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               color: tier.color,
               textTransform: "uppercase",
@@ -559,7 +560,7 @@ function ChapterCard({ item, accent }) {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             letterSpacing: "0.12em",
             color: accent,
@@ -569,7 +570,7 @@ function ChapterCard({ item, accent }) {
           Ch {String(item.ch).padStart(2, "0")}
         </div>
         <Link
-          to={`/chapter/${item.ch}`}
+          to={chapterPath(item.ch)}
           style={{
             color: T.text,
             fontWeight: 800,
@@ -623,7 +624,7 @@ function ChapterCard({ item, accent }) {
             padding: "6px 10px",
             borderRadius: 4,
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
             cursor: "pointer",
@@ -641,7 +642,7 @@ function ChapterCard({ item, accent }) {
           {open ? "Show Less" : "Read Full Classification"}
         </button>
         <Link
-          to={`/chapter/${item.ch}`}
+          to={chapterPath(item.ch)}
           style={{
             color: accent,
             fontSize: 12,
@@ -680,7 +681,7 @@ function Methodology({ unclassified }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               color: T.gold,
               textTransform: "uppercase",
@@ -718,7 +719,9 @@ function Methodology({ unclassified }) {
             classification verbatim from the source platform documents; 19
             (Parts IV/V/VIII policy chapters and the Part IX closing essays)
             were classified after the fact in the same voice and against the
-            same precedent standard. Every classification names the U.S. or
+            same precedent standard; the two chapters added in December 2026
+            (Ch 14 and Ch 43) carry the classification written with their
+            draft. Every classification names the U.S. or
             international precedent (or its absence) that justifies the tier.
             {unclassified.length > 0
               ? ` ${unclassified.length} chapter${

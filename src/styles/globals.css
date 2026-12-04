@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+/* Fonts are self-hosted — see fonts.css (Inter, Fraunces, JetBrains Mono variable, Latin subset). */
 
 *,
 *::before,
@@ -11,10 +11,10 @@ body,
 #root {
   margin: 0;
   padding: 0;
-  background: #0b1220;
-  color: #f5f1e8;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  background: var(--bg, #0b1220);
+  color: var(--fg, #f5f1e8);
+  font-family: var(--sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -157,13 +157,8 @@ html {
 }
 
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: clamp(40px, 9vw, 72px) !important;
-    letter-spacing: -0.02em !important;
-  }
-  .section-title {
-    font-size: clamp(28px, 6vw, 48px) !important;
-  }
+  /* .hero-title / .section-title mobile sizes now come from components.css
+     (clamp-based scale, Dec 2026). */
   .nav-links {
     display: none !important;
   }

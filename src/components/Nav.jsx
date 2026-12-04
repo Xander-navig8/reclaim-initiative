@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import TriBand from "./TriBand.jsx";
+import { NavSearch } from "./SearchBox.jsx";
 
 // ---------------------------------------------------------------------------
 // Nav model
@@ -15,9 +16,11 @@ const MENU_GROUPS = [
     label: "Start Here",
     items: [
       { to: "/", label: "Home", route: true },
+      { to: "/about", label: "About the Founder", route: true },
       { to: "/five-pillar-test", label: "The Five-Pillar Law Test", route: true },
       { to: "/reclamations", label: "The Twelve Reclamations", route: true },
       { to: "/platform", label: "Complete Platform", route: true },
+      { to: "/issues", label: "Issues A–Z", route: true },
     ],
   },
   {
@@ -48,10 +51,16 @@ const MENU_GROUPS = [
     items: [
       { to: "/candidates", label: "For Candidates", route: true },
       { to: "/scorecard", label: "Congressional Scorecard", route: true },
+      { to: "/money-map", label: "Money Map", route: true },
       { to: "/#contact", label: "Contact" },
     ],
   },
 ];
+
+// Desktop top-bar picks — must be items that already exist in MENU_GROUPS.
+const TOPBAR = ["/platform", "/five-pillar-test", "/analysis", "/candidates"].map((to) =>
+  MENU_GROUPS.flatMap((g) => g.items).find((i) => i.to === to)
+);
 
 // ---------------------------------------------------------------------------
 // Component
@@ -61,6 +70,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
@@ -114,19 +124,18 @@ export default function Nav() {
   return (
     <>
       <header
+        className={`site-header${scrolled || open ? " is-solid" : ""}`}
         style={{
           position: "fixed",
           top: 0,
           left: 0,
           right: 0,
           zIndex: 60,
-          background: scrolled || open
-            ? "rgba(11,18,32,0.92)"
-            : "rgba(11,18,32,0.0)",
+          background: scrolled || open ? "var(--header-bg)" : "transparent",
           backdropFilter: scrolled || open ? "blur(14px)" : "none",
           borderBottom:
             scrolled || open
-              ? `1px solid ${T.border}`
+              ? "1px solid var(--border)"
               : "1px solid transparent",
           transition: "background 0.3s ease, border-color 0.3s ease",
         }}
@@ -149,6 +158,7 @@ export default function Nav() {
               display: "flex",
               alignItems: "center",
               gap: 10,
+              minHeight: 44,
               fontWeight: 900,
               letterSpacing: "0.04em",
               fontSize: 14,
@@ -157,23 +167,43 @@ export default function Nav() {
             }}
           >
             <Mark />
-            <span style={{ color: T.text }}>The</span>
-            <span style={{ color: T.gold }}>Reclaim</span>
-            <span style={{ color: T.text }}>Initiative</span>
+            <span style={{ color: "var(--fg)" }}>The</span>
+            <span style={{ color: "var(--accent)" }}>Reclaim</span>
+            <span style={{ color: "var(--fg)" }}>Initiative</span>
           </Link>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div className="nav-actions" style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {/* Desktop top bar (≥1000px): the four most-used menu destinations,
+                labels exactly as in the menu. Hidden on mobile via CSS. */}
+            <nav className="topbar" aria-label="Primary">
+              {TOPBAR.map((item) => {
+                const isActive = location.pathname.startsWith(item.to);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`topbar-link${isActive ? " is-active" : ""}`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <NavSearch />
             <button
+              ref={menuButtonRef}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls="site-menu"
               onClick={() => setOpen((v) => !v)}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 10,
-                background: open ? T.surface2 : "transparent",
-                border: `1px solid ${open ? T.borderStrong : T.border}`,
-                color: T.text,
+                background: open ? "var(--surface-2)" : "transparent",
+                border: `1px solid ${open ? "var(--border-strong)" : "var(--border)"}`,
+                color: "var(--fg)",
                 padding: "10px 14px 10px 12px",
                 borderRadius: 4,
                 cursor: "pointer",
@@ -185,20 +215,20 @@ export default function Nav() {
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = T.borderStrong;
-                e.currentTarget.style.background = T.surface2;
+                e.currentTarget.style.borderColor = "var(--border-strong)";
+                e.currentTarget.style.background = "var(--surface-2)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = open
-                  ? T.borderStrong
-                  : T.border;
+                  ? "var(--border-strong)"
+                  : "var(--border)";
                 e.currentTarget.style.background = open
-                  ? T.surface2
+                  ? "var(--surface-2)"
                   : "transparent";
               }}
             >
               <BurgerIcon open={open} />
-              <span>{open ? "Close" : "Menu"}</span>
+              <span className="menu-label">{open ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>
@@ -210,6 +240,7 @@ export default function Nav() {
         onClose={() => setOpen(false)}
         location={location}
         onLinkClick={handleLinkClick}
+        returnFocusRef={menuButtonRef}
       />
     </>
   );
@@ -218,12 +249,54 @@ export default function Nav() {
 // ---------------------------------------------------------------------------
 // Overlay
 // ---------------------------------------------------------------------------
-function MenuOverlay({ open, onClose, location, onLinkClick }) {
+function MenuOverlay({ open, onClose, location, onLinkClick, returnFocusRef }) {
+  const ref = useRef(null);
+
+  // Focus management: on open move focus to the first link and trap Tab /
+  // Shift+Tab inside the dialog; on close return focus to the Menu button.
+  // While closed the overlay is `inert` so its links are not tabbable.
+  useEffect(() => {
+    const root = ref.current;
+    if (!open || !root) return undefined;
+    const focusables = () =>
+      Array.from(root.querySelectorAll('a[href], button:not([disabled])')).filter(
+        (el) => el.offsetParent !== null
+      );
+    const first = focusables()[0];
+    if (first) first.focus();
+    const onKey = (e) => {
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+      const firstEl = items[0];
+      const lastEl = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === firstEl || !root.contains(document.activeElement))) {
+        e.preventDefault();
+        lastEl.focus();
+      } else if (!e.shiftKey && (document.activeElement === lastEl || !root.contains(document.activeElement))) {
+        e.preventDefault();
+        firstEl.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      const btn = returnFocusRef && returnFocusRef.current;
+      if (btn && (document.activeElement === document.body || root.contains(document.activeElement))) {
+        btn.focus();
+      }
+    };
+  }, [open, returnFocusRef]);
+
   return (
     <div
+      id="site-menu"
+      ref={ref}
       role="dialog"
       aria-modal="true"
+      aria-label="Site menu"
       aria-hidden={!open}
+      inert={open ? undefined : ""}
       style={{
         position: "fixed",
         inset: 0,
@@ -251,9 +324,10 @@ function MenuOverlay({ open, onClose, location, onLinkClick }) {
         }}
       >
         <div
+          className="site-menu-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
             gap: 36,
           }}
         >
@@ -281,13 +355,13 @@ function MenuOverlay({ open, onClose, location, onLinkClick }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color: T.muted,
             }}
           >
-            — The Reclaim Initiative · 54 Chapters · 12 Reclamations
+            — The Reclaim Initiative · 56 Chapters · 12 Reclamations
           </div>
         </div>
       </div>
@@ -301,7 +375,7 @@ function MenuGroup({ group, location, onLinkClick }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           letterSpacing: "0.22em",
           textTransform: "uppercase",
           color: T.gold,
@@ -374,10 +448,10 @@ function BurgerIcon({ open }) {
         y1={open ? "7" : "2"}
         x2="17"
         y2={open ? "7" : "2"}
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
-        transform={open ? "rotate(45 9 7)" : "none"}
+        transform={open ? "rotate(45 9 7)" : undefined}
         style={{ transition: "transform 0.22s ease" }}
       />
       <line
@@ -385,7 +459,7 @@ function BurgerIcon({ open }) {
         y1="7"
         x2="17"
         y2="7"
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         opacity={open ? 0 : 1}
@@ -396,10 +470,10 @@ function BurgerIcon({ open }) {
         y1={open ? "7" : "12"}
         x2="17"
         y2={open ? "7" : "12"}
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
-        transform={open ? "rotate(-45 9 7)" : "none"}
+        transform={open ? "rotate(-45 9 7)" : undefined}
         style={{ transition: "transform 0.22s ease" }}
       />
     </svg>
@@ -412,14 +486,14 @@ function Mark() {
       <path
         d="M16 16 L32 12 L48 16 L48 30 C48 42 40 50 32 53 C24 50 16 42 16 30 Z"
         fill="none"
-        stroke={T.gold}
+        stroke="var(--accent)"
         strokeWidth="3"
         strokeLinejoin="round"
       />
       <path
         d="M24 30 L30 36 L42 22"
         fill="none"
-        stroke={T.gold}
+        stroke="var(--accent)"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"

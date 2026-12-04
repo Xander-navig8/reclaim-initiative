@@ -4,8 +4,293 @@
   "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/chapter/1",
+      "destination": "/chapter/the-reclaim-doctrine",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/2",
+      "destination": "/chapter/core-principles-consistency-framework",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/3",
+      "destination": "/chapter/what-is-new-what-is-proven",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/4",
+      "destination": "/chapter/anti-corruption-radical-transparency",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/5",
+      "destination": "/chapter/the-population-branch",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/6",
+      "destination": "/chapter/national-vote-of-no-confidence-constituent-recall",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/7",
+      "destination": "/chapter/democratic-reform-political-accountability",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/8",
+      "destination": "/chapter/media-accountability-information-integrity",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/9",
+      "destination": "/chapter/deregulation-with-enforcement",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/10",
+      "destination": "/chapter/digital-privacy-data-sovereignty",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/11",
+      "destination": "/chapter/government-efficiency-the-obligation-doctrine",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/12",
+      "destination": "/chapter/the-five-pillar-law-test",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/13",
+      "destination": "/chapter/politician-pay-financial-isolation",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/14",
+      "destination": "/chapter/path-to-surplus",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/15",
+      "destination": "/chapter/the-sovereignty-revenue-model",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/16",
+      "destination": "/chapter/structural-wage-growth-wes",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/17",
+      "destination": "/chapter/inflation-suppression-fiscal-discipline",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/18",
+      "destination": "/chapter/currency-stability-inflation-reversal",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/19",
+      "destination": "/chapter/federal-reserve-reform",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/20",
+      "destination": "/chapter/tariff-backed-domestic-reinvestment",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/21",
+      "destination": "/chapter/corporate-stabilization-without-bailouts",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/22",
+      "destination": "/chapter/the-invisible-surcharge",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/23",
+      "destination": "/chapter/housing-credit-loan-market-stabilization",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/24",
+      "destination": "/chapter/anti-monopoly-homeownership-protection",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/25",
+      "destination": "/chapter/tax-free-necessities-federal-consumption-tax",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/26",
+      "destination": "/chapter/fiscal-accountability-results-based-budgeting",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/27",
+      "destination": "/chapter/national-debt-fiscal-honesty",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/28",
+      "destination": "/chapter/family-sovereignty",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/29",
+      "destination": "/chapter/childcare-family-economic-policy",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/30",
+      "destination": "/chapter/labor-wages-workforce-utilization",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/31",
+      "destination": "/chapter/unified-retirement-architecture-sra",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/32",
+      "destination": "/chapter/healthcare-cost-control-preventive-care",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/33",
+      "destination": "/chapter/fda-accountability-drug-innovation",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/34",
+      "destination": "/chapter/education-reform-school-efficiency",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/35",
+      "destination": "/chapter/student-loan-higher-ed-rationalization",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/36",
+      "destination": "/chapter/welfare-exit-economic-independence",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/37",
+      "destination": "/chapter/disability-reform-livable-benefits",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/38",
+      "destination": "/chapter/food-sovereignty-farming-public-health",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/39",
+      "destination": "/chapter/energy-independence-pro-nuclear",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/40",
+      "destination": "/chapter/infrastructure-that-pays-for-itself",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/41",
+      "destination": "/chapter/insurance-natural-disasters-resilience",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/42",
+      "destination": "/chapter/immigration-border-rationalization",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/43",
+      "destination": "/chapter/gun-rights-with-responsibility",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/44",
+      "destination": "/chapter/military-restraint-national-defense",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/45",
+      "destination": "/chapter/foreign-aid-reform-americans-first",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/46",
+      "destination": "/chapter/criminal-justice-no-victim-no-cage",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/47",
+      "destination": "/chapter/reproductive-rights-bodily-sovereignty",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/48",
+      "destination": "/chapter/government-liability-qi-abolition",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/49",
+      "destination": "/chapter/consumer-protection-product-accountability",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/50",
+      "destination": "/chapter/ai-automation-innovation-accountability",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/51",
+      "destination": "/chapter/veterans-mental-health-suicide-prevention",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/52",
+      "destination": "/chapter/federal-agency-decentralization",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/53",
+      "destination": "/chapter/who-this-helps-who-it-threatens-and-why",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/54",
+      "destination": "/chapter/a-government-you-own-not-one-that-owns-you",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/55",
+      "destination": "/platform",
+      "permanent": false
+    },
+    {
+      "source": "/chapter/56",
+      "destination": "/platform",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

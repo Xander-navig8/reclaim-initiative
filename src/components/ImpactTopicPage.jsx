@@ -5,6 +5,8 @@ import PageBreadcrumb from "./PageBreadcrumb.jsx";
 import { PLATFORMS, FISCAL_METRICS, FISCAL_PLATFORMS } from "../data/analysis.js";
 import { LineSeries, ChartLegend } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 export default function ImpactTopicPage({
   breadcrumb,
@@ -29,7 +31,7 @@ export default function ImpactTopicPage({
             style={{
               fontFamily: T.fontMono,
               color: T.gold,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -86,7 +88,7 @@ export default function ImpactTopicPage({
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -207,7 +209,7 @@ export default function ImpactTopicPage({
             {chapters.map((c) => (
               <Link
                 key={c.ch}
-                to={`/chapter/${c.ch}`}
+                to={chapterPath(c.ch)}
                 style={{
                   background: T.surface,
                   border: `1px solid ${T.border}`,
@@ -234,7 +236,7 @@ export default function ImpactTopicPage({
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
@@ -259,7 +261,7 @@ export default function ImpactTopicPage({
                 <div
                   style={{ fontSize: 13, color: T.textDim, lineHeight: 1.5 }}
                 >
-                  {c.desc}
+                  <MarkerText text={c.desc} />
                 </div>
               </Link>
             ))}

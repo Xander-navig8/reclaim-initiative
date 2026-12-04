@@ -14,6 +14,8 @@ import {
 } from "../data/favorability.js";
 import { HELPS, THREATS } from "../data/implementation.js";
 import LinkifyChapters from "../components/LinkifyChapters.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // Tier → color (red/yellow/blue/grey) mapped to the platform's tri-color palette.
 const TIER_COLORS = {
@@ -104,7 +106,7 @@ function Hero() {
               boxShadow: `0 0 12px ${T.gold}`,
             }}
           />
-          Complete Platform Favorability Analysis · 54 Chapters · Every Policy Scored
+          Complete Platform Favorability Analysis · 56 Chapters (54 scored, 2 pending poll)
         </div>
         <h1
           style={{
@@ -159,7 +161,7 @@ function Hero() {
               letterSpacing: "0.06em",
             }}
           >
-            Skip to the full 54-chapter matrix ↓
+            Skip to the full 56-chapter matrix ↓
           </a>
         </div>
       </div>
@@ -172,7 +174,7 @@ function HeadlineStats() {
   const stats = [
     {
       v: `${FAVORABILITY_SUMMARY.avgFavorability}%`,
-      l: "Average favorability across all 54 chapters",
+      l: "Average favorability across the 54 scored chapters (2 pending poll)",
       s: "Cross-partisan support score, source-published.",
       c: T.gold,
     },
@@ -346,7 +348,7 @@ function TierDistribution() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     color: t.color,
                     letterSpacing: "0.12em",
@@ -422,7 +424,7 @@ function TierDistribution() {
                     justifyContent: "center",
                     color: t.color,
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.06em",
                     textTransform: "uppercase",
@@ -463,7 +465,7 @@ function TierDistribution() {
                     {chaps.map((ch) => (
                       <Link
                         key={ch.ch}
-                        to={`/chapter/${ch.ch}`}
+                        to={chapterPath(ch.ch)}
                         style={{
                           display: "flex",
                           justifyContent: "space-between",
@@ -489,7 +491,7 @@ function TierDistribution() {
                               fontFamily: T.fontMono,
                               fontWeight: 700,
                               color: T.muted,
-                              fontSize: 10,
+                              fontSize: 12,
                               marginRight: 6,
                             }}
                           >
@@ -501,7 +503,7 @@ function TierDistribution() {
                           style={{
                             fontFamily: T.fontMono,
                             fontWeight: 800,
-                            fontSize: 11,
+                            fontSize: 12,
                             color: t.color,
                             marginLeft: 8,
                             flexShrink: 0,
@@ -569,7 +571,7 @@ function PartAverages() {
                 style={{
                   padding: "14px 18px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -640,7 +642,7 @@ function PartAverages() {
                 fontSize: 13,
               }}
             >
-              Average across all 54 chapters
+              Average across the 54 scored chapters (2 pending poll)
             </div>
             <PartCell value={FAVORABILITY_SUMMARY.avgFavorability} color={T.gold} bold />
             <PartCell value={FAVORABILITY_SUMMARY.avgGOP} color={T.red} bold />
@@ -759,7 +761,7 @@ function StrategicSequencing() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     color: b.color,
                     letterSpacing: "0.16em",
@@ -860,7 +862,7 @@ function RankedTabs() {
                   ...partCell,
                   padding: "12px 16px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -883,7 +885,7 @@ function RankedTabs() {
           {data.map((r, i) => (
             <Link
               key={i}
-              to={`/chapter/${r.ch}`}
+              to={chapterPath(r.ch)}
               className="rank-row"
               style={{
                 display: "grid",
@@ -944,7 +946,7 @@ function RankedTabs() {
                   ...partCell,
                   padding: "14px 16px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: TIER_COLORS[r.tier],
                   letterSpacing: "0.06em",
@@ -970,20 +972,27 @@ function RankedTabs() {
   );
 }
 
+// null/undefined = "Pending poll" (new chapters with no favorability data; excluded
+// from every average, ranking and tier count).
 function ScoreCell({ value, color, bold }) {
+  const pending = value == null;
   return (
     <div
       style={{
         ...partCell,
         padding: "14px 16px",
         fontFamily: T.fontMono,
-        color,
+        color: pending ? T.muted : color,
         fontWeight: bold ? 900 : 700,
+        fontSize: pending ? 12 : undefined,
+        letterSpacing: pending ? "0.06em" : undefined,
+        textTransform: pending ? "uppercase" : undefined,
         textAlign: "right",
         justifyContent: "flex-end",
       }}
+      title={pending ? "Pending poll — not yet scored" : undefined}
     >
-      {value}%
+      {pending ? <span className="marker marker-muted">Pending poll</span> : `${value}%`}
     </div>
   );
 }
@@ -1044,7 +1053,7 @@ function PartisanGapsSection() {
             return (
               <Link
                 key={i}
-                to={`/chapter/${g.ch}`}
+                to={chapterPath(g.ch)}
                 style={{
                   display: "grid",
                   gridTemplateColumns: "0.7fr 2fr 1fr 1fr 0.7fr",
@@ -1191,7 +1200,7 @@ function StakeholderMap() {
         <SectionHead
           eyebrow="Stakeholder Map · Who's With Us — Who's Against Us"
           title="Every policy creates winners and losers. We name both."
-          intro="Chapter 53 maps every group that benefits and every group that's threatened — and explains exactly why. No other platform publishes this list. Transparency about opposition is the strongest proof of credibility."
+          intro="Chapter 55 maps every group that benefits and every group that's threatened — and explains exactly why. No other platform publishes this list. Transparency about opposition is the strongest proof of credibility."
         />
 
         {/* Allies / Opponents tab toggle */}
@@ -1237,7 +1246,7 @@ function StakeholderMap() {
                 <span
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 800,
                     background: active ? "rgba(0,0,0,0.2)" : T.bg2,
                     padding: "2px 8px",
@@ -1275,7 +1284,7 @@ function StakeholderMap() {
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
             : [
@@ -1288,7 +1297,7 @@ function StakeholderMap() {
                     {stat.v}
                   </div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginTop: 8 }}>{stat.l}</div>
-                  <div style={{ fontSize: 11, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
+                  <div style={{ fontSize: 12, color: T.muted, marginTop: 4, lineHeight: 1.4 }}>{stat.s}</div>
                 </div>
               ))
           }
@@ -1334,7 +1343,7 @@ function StakeholderMap() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 800,
                       color: T.crimson,
                       background: "rgba(230,57,70,0.08)",
@@ -1366,10 +1375,10 @@ function StakeholderMap() {
                 {item.chapters.map((ch) => (
                   <Link
                     key={ch}
-                    to={`/chapter/${ch}`}
+                    to={chapterPath(ch)}
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: 700,
                       color: T.gold,
                       letterSpacing: "0.1em",
@@ -1441,8 +1450,15 @@ function FullMatrix() {
     let rows = FAVORABILITY.slice();
     if (filterPart !== "ALL") rows = rows.filter((r) => r.partRoman === filterPart);
     if (filterTier !== "ALL") rows = rows.filter((r) => r.tier === filterTier);
-    if (sort === "total-desc") rows.sort((a, b) => b.total - a.total);
-    else if (sort === "total-asc") rows.sort((a, b) => a.total - b.total);
+    // Pending-poll rows (total == null) always sort to the end.
+    const byTotal = (dir) => (a, b) => {
+      if (a.total == null && b.total == null) return a.ch - b.ch;
+      if (a.total == null) return 1;
+      if (b.total == null) return -1;
+      return dir === "desc" ? b.total - a.total : a.total - b.total;
+    };
+    if (sort === "total-desc") rows.sort(byTotal("desc"));
+    else if (sort === "total-asc") rows.sort(byTotal("asc"));
     else rows.sort((a, b) => a.ch - b.ch);
     return rows;
   }, [filterPart, filterTier, sort]);
@@ -1452,7 +1468,7 @@ function FullMatrix() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHead
           eyebrow="Complete Platform Favorability Matrix"
-          title="All 54 chapters. Sortable. Filterable. Every number from the source."
+          title="All 56 chapters (54 scored, 2 pending poll). Sortable. Filterable. Every number from the source."
           intro="Click any row to open the full chapter. Every favorability score, every tier, every cross-partisan appeal note traces back to a specific source document."
         />
 
@@ -1528,7 +1544,7 @@ function FullMatrix() {
                   ...partCell,
                   padding: "12px 14px",
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
                   color:
                     h === "GOP"
@@ -1574,8 +1590,11 @@ function FullMatrix() {
           }}
         >
           Hand-authored row marker: Ch 12 (The Five-Pillar Law Test) was added
-          on top of the canonical 54-chapter matrix and is flagged with the
-          "Novel" tag and the project-forecast favorability values.
+          on top of the canonical 54-chapter source matrix and is flagged with the
+          "Novel" tag and the project-forecast favorability values. Ch 14
+          (Undivided Allegiance) and Ch 43 (Weather Modification), added December
+          2026, show "Pending poll": no favorability has been polled for them,
+          and they are excluded from every average, ranking and tier count.
         </div>
       </div>
 
@@ -1603,7 +1622,7 @@ function FilterSelect({ label, value, onChange, options }) {
         style={{
           display: "block",
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
@@ -1641,7 +1660,7 @@ function FilterSelect({ label, value, onChange, options }) {
 
 function MatrixRow({ row, last }) {
   const [open, setOpen] = useState(false);
-  const tierColor = TIER_COLORS[row.tier];
+  const tierColor = TIER_COLORS[row.tier] || T.muted;
 
   return (
     <>
@@ -1690,7 +1709,7 @@ function MatrixRow({ row, last }) {
             <span
               style={{
                 marginLeft: 8,
-                fontSize: 10,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 fontWeight: 700,
                 color: T.gold,
@@ -1707,7 +1726,7 @@ function MatrixRow({ row, last }) {
             padding: "14px 14px",
             fontFamily: T.fontMono,
             color: T.muted,
-            fontSize: 11,
+            fontSize: 12,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -1723,14 +1742,14 @@ function MatrixRow({ row, last }) {
             ...partCell,
             padding: "14px 14px",
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             color: tierColor,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
         >
-          Tier {row.tier}
+          {row.tier === "TBD" || row.tier == null ? "Tier TBD" : `Tier ${row.tier}`}
         </div>
       </div>
       {open && (
@@ -1789,7 +1808,7 @@ function MatrixRow({ row, last }) {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: T.gold,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
@@ -1808,7 +1827,7 @@ function MatrixRow({ row, last }) {
           )}
           <div style={{ marginTop: 14 }}>
             <Link
-              to={`/chapter/${row.ch}`}
+              to={chapterPath(row.ch)}
               style={{
                 fontFamily: T.fontMono,
                 fontSize: 12,
@@ -1850,7 +1869,7 @@ function CPCell({ color, label, body }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 800,
           color,
           letterSpacing: "0.16em",
@@ -1861,7 +1880,7 @@ function CPCell({ color, label, body }) {
         {label}
       </div>
       <div style={{ color: T.textDim, fontSize: 13, lineHeight: 1.6 }}>
-        {body}
+        <MarkerText text={body} />
       </div>
     </div>
   );
@@ -1880,7 +1899,7 @@ function Footer() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             color: T.gold,
             letterSpacing: "0.18em",
@@ -1929,7 +1948,7 @@ function Footer() {
               textDecoration: "none",
             }}
           >
-            Read the 54-chapter platform →
+            Read the 56-chapter platform →
           </Link>
           <Link
             to="/analysis"

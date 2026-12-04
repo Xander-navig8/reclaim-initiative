@@ -9,6 +9,7 @@ import {
   POLICY_STACK,
   SECTION_COPY,
 } from "../data/economy.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 const HORIZONS = ["yr1", "yr5", "yr10", "yr20"];
 const X_LABELS = ["Yr 1", "Yr 5", "Yr 10", "Yr 20"];
@@ -137,7 +138,7 @@ export default function Economy() {
             style={{
               fontFamily: T.fontMono,
               color: T.gold,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -374,7 +375,7 @@ export default function Economy() {
               {
                 title: "Tax Simplification",
                 desc: "FCT replaces the 74,000-page income tax code. Small businesses file one return, not twelve. Compliance costs drop by 60–80%.",
-                ch: 15,
+                ch: 16,
               },
               {
                 title: "$2.1T Regulatory Burden Lifted",
@@ -384,7 +385,7 @@ export default function Economy() {
               {
                 title: "Equal Emergency Credit",
                 desc: "In 2008, big banks got $700B in TARP while small businesses got nothing. Structured stabilization provides equal access to emergency credit.",
-                ch: 21,
+                ch: 22,
               },
               {
                 title: "Wealthier Customer Base",
@@ -408,11 +409,11 @@ export default function Economy() {
                   {d.title}
                   {d.ch && (
                     <Link
-                      to={`/chapter/${d.ch}`}
+                      to={chapterPath(d.ch)}
                       style={{
                         marginLeft: 8,
                         fontFamily: T.fontMono,
-                        fontSize: 11,
+                        fontSize: 12,
                         color: T.muted,
                         textDecoration: "none",
                       }}
@@ -510,7 +511,7 @@ export default function Economy() {
           >
             <StatCallout value="$1.42T/yr" label="Locked-in annual equity demand" />
             <StatCallout value="59.5" label="Earliest tax-free withdrawal age" />
-            <StatCallout value="$2.8T" label="SWF countercyclical buyer · Yr 20" />
+            <StatCallout value="$0.7T" label="SWF countercyclical buyer · Yr 20 (2026 $, estimate)" />
           </div>
         </div>
       </section>
@@ -559,7 +560,7 @@ export default function Economy() {
                   <span
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 11,
+                      fontSize: 12,
                       color: T.muted,
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
@@ -619,7 +620,7 @@ export default function Economy() {
             {ECONOMY_CHAPTERS.map((ch) => (
               <Link
                 key={ch.ch}
-                to={`/chapter/${ch.ch}`}
+                to={chapterPath(ch.ch)}
                 style={{
                   background: T.surface,
                   border: `1px solid ${T.border}`,
@@ -646,7 +647,7 @@ export default function Economy() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",

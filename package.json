@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:search": "node src/lib/searchEngine.test.mjs",
     "deploy": "npm run build && firebase deploy --only hosting",
     "deploy:firebase": "npm run build && firebase deploy --only hosting",
     "deploy:vercel": "npm run build && vercel --prod",
@@ -16,6 +18,9 @@
     "firebase:serve": "npm run build && firebase emulators:start --only hosting"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "react": "^18.3.1",

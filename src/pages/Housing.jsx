@@ -2,12 +2,12 @@ import React from "react";
 import ImpactTopicPage from "../components/ImpactTopicPage.jsx";
 
 const CHAPTERS = [
-  { ch: 23, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable mortgages. 50% interest-to-principal ceiling. ~$30–50B/yr in unlocked GDP." },
-  { ch: 24, title: "Anti-Monopoly & Homeownership Protection", desc: "Cross-ownership caps on the BlackRock/Vanguard/State Street triopoly. Institutional housing acquisition caps. 30-day first-time buyer priority window." },
-  { ch: 22, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine — providers price to cash, insurance and loans reimburse the buyer. Phased elimination of corporate interest deductibility above $25M revenue." },
-  { ch: 28, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification reform so a family with one earner can still buy a home on one salary." },
-  { ch: 41, title: "Insurance, Natural Disasters & Resilience", desc: "Risk-priced insurance phased over 5 years. Resilience discounts. Repetitive-loss reform with mitigation or buyout." },
-  { ch: 40, title: "Infrastructure That Pays for Itself", desc: "Mandatory underground power in new development. NEPA reform with 1-year EIS deadlines. VMT replaces the gas tax — housing supply unlocked by faster permitting." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Missed payments redirected to interest-only and end-of-term — no foreclosure spirals. Portable and assumable mortgages. A priced pilot of Danish-style buy-back mortgages; no prepayment penalties; total-interest disclosure." },
+  { ch: 25, title: "Anti-Monopoly & Homeownership Protection", desc: "Cross-ownership caps on the BlackRock/Vanguard/State Street triopoly. Institutional housing acquisition caps. 30-day first-time buyer priority window." },
+  { ch: 23, title: "The Invisible Surcharge", desc: "Seller-Blind Financing Doctrine — providers price to cash, insurance and loans reimburse the buyer. Phased elimination of corporate interest deductibility above $25M revenue." },
+  { ch: 29, title: "Family Sovereignty & Single-Income Viability", desc: "Single-income mortgage qualification reform so a family with one earner can still buy a home on one salary." },
+  { ch: 42, title: "Insurance, Natural Disasters & Resilience", desc: "Risk-priced insurance phased over 5 years. Resilience discounts. Repetitive-loss reform with mitigation or buyout." },
+  { ch: 41, title: "Infrastructure That Pays for Itself", desc: "Mandatory underground power in new development. NEPA reform with 1-year EIS deadlines. VMT replaces the gas tax — housing supply unlocked by faster permitting." },
 ];
 
 export default function Housing() {

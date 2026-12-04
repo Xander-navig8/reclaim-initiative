@@ -48,7 +48,7 @@ Headline copy and policy chapters are summarized from the working documents in
 the Reclaim Initiative Data Room, in particular:
 
 - *Reclaim Initiative Impact Summary* (chapter cross-references and impact figures)
-- *Complete Platform PDD* (54 chapters across 9 parts)
+- *Complete Platform PDD* (54 chapters across 9 parts in the source document; the site has 56 chapters since the December 2026 build added Ch 14 and Ch 43)
 - *Executive Spine* and *One-page Doctrine*
 - *Novelty Positioning and Cross-Partisan Appeal*
 

@@ -3,19 +3,21 @@ import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
 import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { FiscalSection } from "./Analysis.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
+import { FISCAL_TARGET_LINES, FISCAL_CH15_CARD, FY2026_DEFICIT_T } from "../data/analysis.js";
 
 const FISCAL_CHAPTERS = [
-  { ch: 14, title: "Path to Surplus — Fiscal Trajectory", desc: "Three-bucket model — new revenue, waste recovery, structural growth — closing the $1.9T deficit and reaching surplus in 6–10 years." },
-  { ch: 17, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Tariff-recycled domestic supply expansion. Sustained sub-2% inflation without rate-hike-induced recessions." },
-  { ch: 15, title: "The Sovereignty Revenue Model", desc: "Survival Deduction lets individuals write off the cost of staying alive — just like businesses write off operating costs. FCT, tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund." },
-  { ch: 11, title: "Government Efficiency — The Obligation Doctrine", desc: "Federal spending phased toward 15% of GDP through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits." },
-  { ch: 18, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, tariff-driven dollar demand, and confidence restoration." },
-  { ch: 19, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit. Money creation constrained to market-priced collateral. $16.1T in secret lending ended. Emergency lending disclosed within 12 months." },
-  { ch: 39, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
-  { ch: 23, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
-  { ch: 25, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
-  { ch: 26, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
-  { ch: 27, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: under 75% within 15 years." },
+  { ch: 15, title: "Path to Surplus — Fiscal Trajectory", desc: FISCAL_CH15_CARD },
+  { ch: 18, title: "Inflation Suppression & Fiscal Discipline", desc: "Swiss-debt-brake spending cap with cyclical adjustment. Domestic-production support through a capped annual appropriation (Ch 21); tariff revenue goes to deficit reduction (Ch 15). [DRAFT] Sustained sub-2% inflation without rate-hike-induced recessions." },
+  { ch: 16, title: "The Sovereignty Revenue Model", desc: "Survival Deduction lets individuals write off the cost of staying alive — just like businesses write off operating costs. FCT, tariff revenue, IRS gap recovery, and a Sovereign Wealth Fund." },
+  { ch: 11, title: "Government Efficiency — The Obligation Doctrine", desc: "Federal spending capped by law (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through reallocation, not austerity. $400–700B/yr in recoverable waste. Mandatory annual audits." },
+  { ch: 19, title: "Currency Stability & Inflation Reversal", desc: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, supply-chain resilience, and confidence restoration — with a published 1%-a-year price-level path." },
+  { ch: 20, title: "Federal Reserve Reform & Monetary Accountability", desc: "Full GAO audit. Money creation constrained to market-priced collateral. Secret emergency lending (peak ~$1.2T; $16T cumulative) ended. Emergency lending disclosed within 12 months." },
+  { ch: 40, title: "Energy Independence & Pro-Nuclear Infrastructure", desc: "Nuclear as primary baseload — 400 GW by 2050. Cheap, stable energy costs suppress the structural price floor that feeds CPI." },
+  { ch: 24, title: "Housing, Credit & Loan Market Stabilization", desc: "Housing costs are the single largest CPI component. Restoring the 3.0–3.5x price-to-income norm directly compresses shelter inflation." },
+  { ch: 26, title: "Tax-Free Necessities & Federal Consumption Tax", desc: "Necessary expenses are write-offs — just like businesses. Constitutional 0% tax on survival necessities. Removes the bottom of the CPI basket from the tax base entirely." },
+  { ch: 27, title: "Fiscal Accountability & Results-Based Budgeting", desc: "Single-subject bills, mandatory spending offsets, citizen-benefit statements, Independent Legislative Impact Office." },
+  { ch: 28, title: "National Debt & Fiscal Honesty", desc: "Real-time public debt dashboard. Surplus dedicated to paydown. Debt-to-GDP target: under 75% within 15 years." },
 ];
 
 export default function Fiscal() {
@@ -40,7 +42,7 @@ export default function Fiscal() {
             style={{
               fontFamily: T.fontMono,
               color: T.gold,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
@@ -70,11 +72,13 @@ export default function Fiscal() {
               color: T.textDim,
             }}
           >
-            Eleven chapters build the fiscal architecture — from the $1.9T
-            deficit to structural surplus, from 24% government spending to 15%
-            of GDP, from 100%+ debt-to-GDP to 66%, and from 3%+ inflation
-            to sub-1% by Year 20. National Debt and Inflation
-            projected across six platforms over twenty years.
+            Eleven chapters build the fiscal architecture — from the {FY2026_DEFICIT_T}
+            deficit [CBO] toward surplus (path pending the scored v3 model),
+            from 23.4% of GDP in federal spending to a 20% ceiling with an 18%
+            target by Year 20, from 100.6% debt-to-GDP toward a declining path
+            (illustration: about 76% by Year 20 [estimate]), and from 2.9%
+            inflation to about 1% by Year 20. National Debt and Inflation
+            projected across six platforms over twenty years. [DRAFT]
           </p>
         </div>
       </section>
@@ -118,12 +122,13 @@ export default function Fiscal() {
                 lineHeight: 1.65,
               }}
             >
-              The federal government currently consumes roughly 24% of GDP. The
-              Reclaim Initiative holds that everything government needs to
-              accomplish can be achieved through reallocation and waste
-              elimination at a fraction of current consumption — targeting 15%
-              of GDP long-term. An estimated $400–700 billion in annual federal
-              spending is recoverable waste.
+              The federal government currently consumes 23.4% of GDP (FY2026,
+              CBO). The Reclaim Initiative holds that everything government
+              needs to accomplish can be achieved through reallocation and waste
+              elimination inside a staged cap: at most 20% of GDP by Year 10, a
+              20% ceiling with an 18% target by Year 20, and 15% only once
+              legacy Social Security outlays fall below 1% of GDP. An estimated
+              $400–700 billion in annual federal spending is recoverable waste.
             </p>
           </div>
           <div
@@ -141,22 +146,21 @@ export default function Fiscal() {
           >
             <span style={{ color: T.gold }}># Federal target — Year 20</span>
             <br />
-            spending = 15–17% of GDP
+            {FISCAL_TARGET_LINES.spending}
             <br />
-            deficit_to_gdp = -0.5% (surplus territory)
+            {FISCAL_TARGET_LINES.deficit}
             <br />
-            debt_to_gdp = 66% (vs CBO 155%)
+            {FISCAL_TARGET_LINES.debt}
             <br />
-            inflation = 1.0% (vs CBO 3.2%)
+            {FISCAL_TARGET_LINES.inflation}
             <br />
-            interest_savings = $40–50B per $1T paid down
+            {FISCAL_TARGET_LINES.interest}
             <br />
-            unfunded_liabilities = $0 (SRA transition complete)
+            {FISCAL_TARGET_LINES.legacyBonds}
             <br />
             <span style={{ color: T.gold }}># Result</span>
             <br />
-            debt_trajectory.declining ={" "}
-            <span style={{ color: T.sage }}>true</span>
+            {FISCAL_TARGET_LINES.result}
           </div>
         </div>
         <style>{`
@@ -207,7 +211,7 @@ export default function Fiscal() {
             {FISCAL_CHAPTERS.map((c) => (
               <Link
                 key={c.ch}
-                to={`/chapter/${c.ch}`}
+                to={chapterPath(c.ch)}
                 style={{
                   background: T.surface,
                   border: `1px solid ${T.border}`,
@@ -234,7 +238,7 @@ export default function Fiscal() {
                 <div
                   style={{
                     fontFamily: T.fontMono,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: T.muted,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",

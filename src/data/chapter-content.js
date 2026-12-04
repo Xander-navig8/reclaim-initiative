@@ -5,8 +5,14 @@
 // Novelty Classifications for the 19 chapters lacking one in the source
 // (Parts IV/V/VIII policy chapters + Part IX closing essays) are
 // hand-authored — applied via scripts/add-novelty-classifications.mjs.
-// Do not edit by hand — regenerate via: node scripts/extract-chapters.mjs
-//                              then:   node scripts/add-novelty-classifications.mjs
+// Historically regenerated via: node scripts/extract-chapters.mjs
+//                         then:   node scripts/add-novelty-classifications.mjs
+// December 2026 (v3 build): this file is now HAND-MAINTAINED. Task 0 renumbered
+// the chapters (new Ch 14 Undivided Allegiance and Ch 43 Weather Modification;
+// Nov-2026 live Ch 14–41 -> +1, Ch 42–54 -> +2) and rewrote every in-text
+// "Ch N" reference to the new numbers. `oldCh` is the untouched V4.0 source
+// number (nothing reads it). The generator scripts above predate this
+// renumbering: do NOT re-run them over this file.
 
 export const CHAPTERS = [
   {
@@ -17,7 +23,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "To establish the foundational philosophy, core identity, and governing logic of The Reclaim Initiative. The Reclaim Doctrine is not a policy — it is the operating system from which every policy is generated, tested, and enforced. Every chapter in this 54-chapter platform must trace back to the doctrine. If it can’t, it doesn’t belong here."
+          "To establish the foundational philosophy, core identity, and governing logic of The Reclaim Initiative. The Reclaim Doctrine is not a policy — it is the operating system from which every policy is generated, tested, and enforced. Every chapter in this 56-chapter platform must trace back to the doctrine. If it can’t, it doesn’t belong here."
         ]
       },
       {
@@ -48,9 +54,9 @@ export const CHAPTERS = [
           "• 5. Decentralized Power. Strong states, limited federal government. Federal authority is restricted to defense, borders, currency stability, interstate commerce, and constitutional rights enforcement. No lifetime appointments anywhere in government. Federal agencies relocate to the communities they serve. Washington answers to America.",
           "• 6. Anti-Corruption Governance. Term limits for all elected and appointed positions. Complete ban on stock trading by officials and regulators. Super PACs abolished. Lobbying severely restricted. All political donations disclosed in real-time on immutable ledgers. Whistleblower protections with financial incentives. Departmental budget liability for lawsuit settlements. Qualified immunity abolished.",
           "• 7. Financial Sovereignty. Individual Americans own their retirement, their data, and the economic value they create. Social Security transitions to individually owned accounts. Personal data is legal property with mandatory compensation. The Federal Reserve operates under public audit with money creation constraints. Currency stability is maintained through productive investment, not printing.",
-                    "• 8. Government Efficiency as Obligation. The federal government currently consumes roughly 24% of GDP. The Reclaim Initiative holds that everything government needs to accomplish can be achieved through reallocation and waste elimination at a fraction of current consumption — targeting 15% of GDP long-term.",
+          "• 8. Government Efficiency as Obligation. The federal government currently consumes roughly 24% of GDP. The Reclaim Initiative holds that everything government needs to accomplish can be achieved through reallocation and waste elimination at a fraction of current consumption — targeting a staged ceiling: at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP.",
           "The Twelve Reclamations",
-          "The Reclaim Framework organizes the party’s 54-chapter platform into twelve action-oriented Reclamations. Each Reclamation names something specific that was lost, who lost it, and how this platform takes it back. Every chapter, every policy, and every campaign message maps to at least one Reclamation.",
+          "The Reclaim Framework organizes the party’s 56-chapter platform into twelve action-oriented Reclamations. Each Reclamation names something specific that was lost, who lost it, and how this platform takes it back. Every chapter, every policy, and every campaign message maps to at least one Reclamation.",
           "• RECLAIM OUR POWER — What was lost: Citizen control of government lost to career politicians, donor networks, lobbyists. — \\\"They work for you. Start acting like it.\\\"",
           "• RECLAIM OUR MONEY — What was lost: Purchasing power destroyed by deficit spending, money printing, unaccountable Fed. — \\\"Every dollar they print steals from the one in your pocket.\\\"",
           "• RECLAIM THE DREAM — What was lost: The American Dream hollowed by predatory lending, wage stagnation, welfare traps. — \\\"One income used to buy a house. We're bringing that back.\\\"",
@@ -86,7 +92,7 @@ export const CHAPTERS = [
         "heading": "Metrics & Accountability",
         "paragraphs": [
           "• Number of platform policies traceable to at least one governing principle (target: 100%)",
-          "• Internal consistency audit pass rate across all 54 chapters",
+          "• Internal consistency audit pass rate across all 56 chapters",
           "• Cross-partisan favorability score maintained above 65% overall",
           "• Public engagement metrics on Twelve Reclamations messaging campaigns",
           "• Candidate policy literacy scores on doctrine principles"
@@ -95,7 +101,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "The Reclaim Doctrine as a standalone philosophy is a framework — it draws on standard liberty-first principles that have deep roots in American political thought. However, the specific combination of liberty-first philosophy paired with aggressive accountability enforcement, the integration of Results-First Compassion as a governing doctrine (not just rhetoric), and the Government Efficiency as Obligation framing are structurally novel in their codification. No prior U.S. political party has published a doctrine requiring every policy to trace back to enumerated governing principles, with non-conforming policies subject to removal. The self-auditing requirement is unique. The Twelve Reclamations messaging architecture — organizing an entire 54-chapter platform around a single action verb with audience-segmented messaging — has no direct precedent in published U.S. political strategy."
+          "The Reclaim Doctrine as a standalone philosophy is a framework — it draws on standard liberty-first principles that have deep roots in American political thought. However, the specific combination of liberty-first philosophy paired with aggressive accountability enforcement, the integration of Results-First Compassion as a governing doctrine (not just rhetoric), and the Government Efficiency as Obligation framing are structurally novel in their codification. No prior U.S. political party has published a doctrine requiring every policy to trace back to enumerated governing principles, with non-conforming policies subject to removal. The self-auditing requirement is unique. The Twelve Reclamations messaging architecture — organizing an entire 56-chapter platform around a single action verb with audience-segmented messaging — has no direct precedent in published U.S. political strategy."
         ]
       },
       {
@@ -134,7 +140,13 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Republicans & Conservatives: Defends gun rights without compromise, free speech without exception, strong borders with merit-based immigration, fiscal discipline with a real spending cap, military strength without endless war, deregulation with enforcement, and decentralized power. Unlike traditional conservatism, it pairs these with enforcement against corruption, monopolies, and abuse.",
           "• Democrats & Progressives: Anti-corruption enforcement, healthcare cost control, environmental protection through evidence-based chemical reduction, worker protection through retention incentives, media accountability, digital privacy, criminal justice reform, and limits on corporate exploitation — without censorship or expansive bureaucracy.",
-          "• Independents & the Politically Homeless: For the 40–45% of Americans who identify as independent: transparency instead of spin, accountability instead of ideology, ownership instead of dependency, and results instead of rhetoric. The only platform with 53 detailed policy chapters, implementation timelines, accountability metrics, and honest acknowledgment of tradeoffs."
+          "• Independents & the Politically Homeless: For the 40–45% of Americans who identify as independent: transparency instead of spin, accountability instead of ideology, ownership instead of dependency, and results instead of rhetoric. The only platform with [TO FILL — Xander: correct count] detailed policy chapters, implementation timelines, accountability metrics, and honest acknowledgment of tradeoffs."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (sovereignty: power is loaned, never surrendered — applied to foreign allegiance in office)"
         ]
       }
     ]
@@ -147,7 +159,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "To standardize interpretive guardrails across all 54 policy chapters. This chapter ensures philosophical consistency, constitutional durability, and clear boundaries on government power while preserving flexibility for implementation. It is the internal quality control mechanism — the thing that keeps the platform from contradicting itself."
+          "To standardize interpretive guardrails across all 56 policy chapters. This chapter ensures philosophical consistency, constitutional durability, and clear boundaries on government power while preserving flexibility for implementation. It is the internal quality control mechanism — the thing that keeps the platform from contradicting itself."
         ]
       },
       {
@@ -159,7 +171,7 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I. Foundational Principles (Non-Negotiable) These are the ten governing principles from Chapter 1, restated here as binding interpretive standards for all 54 chapters. Note: Chapter 1 also defines eight structural pillars (organizational commitments) and twelve reclamations (messaging architecture). Only the ten principles below carry binding interpretive force across the platform:",
+          "I. Foundational Principles (Non-Negotiable) These are the ten governing principles from Chapter 1, restated here as binding interpretive standards for all 56 chapters. Note: Chapter 1 also defines eight structural pillars (organizational commitments) and twelve reclamations (messaging architecture). Only the ten principles below carry binding interpretive force across the platform:",
           "• Freedom is prioritized over safety, paired with personal responsibility.",
           "• Economic strength is the primary social policy.",
           "• Transparency replaces trust; all institutions are auditable.",
@@ -169,7 +181,7 @@ export const CHAPTERS = [
           "• Facts and results outweigh ideology and rhetoric.",
           "• No institution is sacred or immune from scrutiny.",
           "• Compassion is measured by outcomes, not enrollment or spending levels.",
-          "• Government efficiency is an obligation owed to taxpayers, not a partisan agenda. II. Standardized Guardrail Language All 54 chapters are subject to the following interpretive standards:",
+          "• Government efficiency is an obligation owed to taxpayers, not a partisan agenda. II. Standardized Guardrail Language All 56 chapters are subject to the following interpretive standards:",
           "• All policies shall be interpreted to expand individual liberty wherever possible.",
           "• No policy may restrict enumerated constitutional rights unless required to prevent direct, demonstrable harm.",
           "• Government authority applies to conduct and outcomes, not beliefs or speech.",
@@ -181,7 +193,7 @@ export const CHAPTERS = [
           "• Programs that do not produce measurable improvement in recipient independence within defined timeframes shall be restructured or terminated.",
           "• Benefit structures that create effective marginal tax rates exceeding 50% on earned income, penalize marriage, or discourage asset accumulation are prohibited.",
           "• The Key Insight: Dependency is a design flaw, not a character flaw. When millions of people behave identically within a system, the system is producing that behavior. Government compassion without government discipline is government negligence. IV. Government Efficiency Guardrails",
-          "• Federal spending as a share of GDP shall be reduced toward the platform’s long-term target of 15% through phased reform, not sudden austerity.",
+          "• Federal spending as a share of GDP shall be reduced under the platform’s staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through phased reform, not sudden austerity.",
           "• Every dollar in recoverable waste identified through audit must be reallocated to higher-ROI functions before any new spending is authorized.",
           "• Infrastructure investment shall prioritize lifecycle economics over lowest initial cost.",
           "• Federal agencies shall maintain sufficient in-house technical capacity to avoid consultant dependency that inflates costs 16–20%. V. Interpretation Clause Ambiguities shall be resolved in favor of liberty, transparency, accountability, and individual ownership."
@@ -190,7 +202,7 @@ export const CHAPTERS = [
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Consistency framework formally adopted as binding internal standard. All 54 chapters audited for conformity. Conflict resolution procedures established. Results-First Compassion guardrails integrated into welfare, education, disability, and foreign aid chapters.",
+          "• Phase 1 (0–12 Months): Consistency framework formally adopted as binding internal standard. All 56 chapters audited for conformity. Conflict resolution procedures established. Results-First Compassion guardrails integrated into welfare, education, disability, and foreign aid chapters.",
           "• Phase 2 (1–3 Years): Automated consistency checking tools deployed for all new policy proposals. Government Efficiency guardrails applied to all budget decisions. Benefit cliff analysis required for every assistance program design. Sunset review process operational for all regulations.",
           "• Phase 3 (3–10 Years): Framework embedded in legislative drafting standards. Published consistency reports issued annually. External review boards assess guardrail adherence. Framework refined based on implementation data."
         ]
@@ -284,26 +296,26 @@ export const CHAPTERS = [
           "• SMR nuclear fleet deployment with 18-month NRC licensing cap Category 3: Genuinely Novel or Structurally New Ideas (≈25–30%) These proposals represent first-of-their-kind structural reforms in U.S. governance. They have no direct precedent in any published American political platform:",
           "• The Population Branch — a fourth branch of government with citizen oversight authority, mandatory audit power, and structural accountability enforcement",
           "• The Five-Pillar Law Test — binding legislative gate requiring every federal bill to advance at least one of five pillars (Freedom, Household Finances, Public Health, Transparency, or Smaller Government) without regressing the others, with no exceptions for emergency, omnibus, or reconciliation procedures",
-          "• National Vote of No Confidence & Constituent Recall — citizen-initiated mechanism for peaceful, structured dissolution and replacement of the entire federal government via 65% national supermajority, plus 60% district-level recall of individual representatives",
+          "• National Vote of No Confidence & Constituent Recall — citizen-initiated mechanism for peaceful, structured dissolution and replacement of the entire federal government via a national vote carried by 60% of votes cast and at least 33% of registered voters, plus 60% district-level recall of individual representatives",
           "• Deregulation paired with criminal liability — fewer rules, but the ones that remain carry prison time for executives, not fines for companies",
           "• Radical transparency as primary regulation — replacing bureaucratic compliance theater with mandatory public disclosure as the enforcement mechanism",
           "• Criminalization of domestic government propaganda",
           "• Missed payment mortgage stabilization with portable mortgages — missed payments go to the end of the loan term; mortgages transfer between properties",
           "• Data ownership as legal property with mandatory compensation — your personal data treated like real estate, not a free resource for Big Tech",
-          "• The Quarter-Dollar Doctrine — federal spending targeted to 15% of GDP through reallocation, not austerity",
+          "• The Quarter-Dollar Doctrine — federal spending capped by law (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) through reallocation, not austerity",
           "• Departmental budget liability for lawsuit settlements — police brutality settlements come from the department budget, not the general fund",
           "• The Sovereign Retirement Account (SRA) — individually owned, market-invested retirement accounts replacing Social Security for workers under 30",
           "• The Invisible Surcharge elimination — seller-blind financing and corporate debt discipline requiring transparency on hidden cost pass-throughs",
-          "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff reinvestment, IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
+          "• The Sovereignty Revenue Model — Federal Consumption Tax, tariff revenue (deficit reduction only), IRS gap recovery, VMT fees, and citizen-directed tax allocation as an integrated revenue system",
           "• Tax-Free Necessities — constitutional-level protection exempting groceries, medicine, childcare, and basic utilities from all federal taxation",
           "• The Employer Raise Credit — making it cheaper for employers to give raises than to absorb turnover, through 1.10x deductions and tax-free profit sharing",
-          "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 54 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
+          "• Sovereign Disability at $62,000/year — livable benefits with recovery protocols that don’t punish improvement What Distinguishes This Platform No prior platform has unified these concepts into a coherent governing framework spanning 56 chapters with implementation timelines, accountability metrics, honest acknowledgment of tradeoffs, and binding consistency guardrails from Chapter 2. The individual pieces may have precedent; the architecture does not. Both parties have slogans. This platform has a blueprint. Both parties promise reform. This platform shows the math."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Full novelty classification published for all 54 chapters. Each chapter labeled with its precedent status, international comparisons, and risk assessment. Public transparency dashboard launched showing what’s proven, what’s experimental, and what we’re monitoring.",
+          "• Phase 1 (0–12 Months): Full novelty classification published for all 56 chapters. Each chapter labeled with its precedent status, international comparisons, and risk assessment. Public transparency dashboard launched showing what’s proven, what’s experimental, and what we’re monitoring.",
           "• Phase 2 (1–3 Years): Pilot programs launched for Category 3 novel proposals wherever possible before full-scale implementation. Data collection frameworks established. International advisory consultations for policies based on foreign precedent. Annual review cycle for reclassifying policies as data accumulates.",
           "• Phase 3 (3–10 Years): Full implementation of proven and partially-proven policies. Novel policies either validated by pilot data and scaled, or reformed based on results. Continuous transparency reporting. No policy receives permanent status without performance data."
         ]
@@ -363,7 +375,7 @@ export const CHAPTERS = [
           "• Democrats: Values the evidence-based approach and willingness to learn from international precedent. The transparency framework mirrors progressive calls for data-driven policy.",
           "• Independents: This is the most independent-friendly chapter in the platform. 72% estimated support. The intellectual honesty is exactly what the politically homeless have been asking for — a party that admits what it doesn’t know and designs systems to learn.",
           "Part I Summary: First Principles at a Glance",
-          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining 50 chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
+          "Part I establishes the philosophical foundation, internal quality control, and intellectual honesty framework that govern the remaining 53 chapters of the platform. These three chapters don’t propose specific policies — they establish the rules every policy must follow.",
           "Ch Title Novelty Favor. Tier Key Novel Element 1 The Reclaim Doctrine Framework 72% Tier 1 Self-auditing doctrine; Twelve Reclamations messaging 2 Core Principles & Consistency Rare 68% Tier 2 Binding guardrails; benefit cliff prohibition 3 What Is New / Proven Framework 65% Tier 2 Novelty transparency; pilot-before-scale",
           "Combined Cross-Partisan Average Part I overall: 68% estimated favorability. Strongest with independents (74% average) and Republicans (71% average). Democratic appeal at 62% average, driven primarily by the benefit cliff elimination and evidence-based approach. The “liberty-first” framing is the primary drag on Democratic favorability, which is addressed by leading with accountability enforcement in messaging.",
           "What Part I Establishes for the Rest of the Platform",
@@ -373,7 +385,7 @@ export const CHAPTERS = [
           "• Every regulation must identify specific harm and sunset automatically without evidence",
           "• Ambiguities resolved in favor of liberty, transparency, accountability, and ownership",
           "• All novel proposals are classified honestly and piloted before full-scale deployment",
-          "• Government efficiency is an obligation, not a talking point — the 15% GDP target is binding",
+          "• Government efficiency is an obligation, not a talking point — the staged spending ceiling (20% of GDP by Year 10, 18% target by Year 20, 15% only once legacy Social Security outlays fall below 1% of GDP) is binding",
           "• Results-First Compassion governs all assistance programs: success = self-sufficiency, not enrollment",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
           "• Continue to Part II: Reclaiming Power"
@@ -473,6 +485,13 @@ export const CHAPTERS = [
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
           "Republicans: Drain the swamp — for real this time. Every promise about accountability that’s been broken, this delivers. Trading bans, audit mandates, revolving-door restrictions, and propaganda prohibition. This is what fiscal conservatism actually looks like when it means it. Democrats: Structural anti-corruption enforcement that goes further than any progressive proposal. No dark money, no insider trading, mandatory audits of the Pentagon and intelligence agencies. This is the institutional reform the left has demanded for decades — without expanding government. Independents: 85%+ cross-partisan support says it all. The only people who oppose this are the ones it would hold accountable. 88% independent support makes this the platform’s most unifying chapter."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (Open Sky Registry; repeal of the federal contractor exclusion in 15 CFR 908.1(b))",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (revolving door now covers foreign governments; foreign-agent law with teeth)"
         ]
       }
     ]
@@ -580,7 +599,7 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This policy establishes a citizen-initiated National Vote of No Confidence as a structural check on the entire federal government. When 65% of voting citizens (with 55% turnout floor) determine that government has fundamentally betrayed its mandate, a binding, phased dissolution and replacement occurs over twelve months through structured special elections designed to ensure continuity of essential functions while maximizing democratic renewal."
+          "This policy establishes a citizen-initiated National Vote of No Confidence as a structural check on the entire federal government. [DRAFT FOR XANDER'S REVIEW] When citizens determine that government has fundamentally betrayed its mandate — yes votes of at least 60% of votes cast and at least 33% of registered voters (or at least the winning presidential candidate's last vote total, whichever is higher) — a binding dissolution and replacement follows: incumbents stay on as caretakers under hard limits and one national general election for every dissolved office is held within 90 days, designed to ensure continuity of essential functions while maximizing democratic renewal."
         ]
       },
       {
@@ -592,15 +611,13 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Stage 1 — Petition Threshold A minimum of 10% of registered voters (approximately 17–18 million signatures) must sign a verified petition within a 120-day window. This ensures the effort reflects genuine, sustained public outrage rather than astroturf manipulation. Stage 2 — National Vote Within 90 days of petition certification, a national referendum is conducted. A vote of 65% or greater for “No Confidence” with turnout meeting or exceeding 55% triggers the phased dissolution. Constituent Recall — Individual Representatives In addition to the national nuclear option, constituents may recall their direct representative — House member or Senator — through a district-level or state-level recall vote. If 60% of a representative’s constituents vote to recall, the seat is vacated and a special election is triggered within 90 days. This is the targeted version: you don’t have to fire the entire government to remove one bad actor. Your representative works for you. If they stop, you fire them. No impeachment theater, no waiting for the next cycle, no relying on party leadership to police their own. What Gets Dissolved (National NVNC) The President and Vice President, all 435 House members, all 100 Senators, and all Senate-confirmed Cabinet members and agency heads. Explicitly excluded: federal judiciary, active-duty military chain of command, federal civil service below Senate-confirmed positions, and state and local governments. The Twelve-Month Phased Transition",
-          "• Months 1–2: Transition Authority Commission activated; election preparation begins",
-          "• Months 3–4: Congressional primary elections conducted nationwide",
-          "• Months 5–6: Congressional general elections; new Congress seated",
-          "• Months 7–8: Presidential primary elections",
-          "• Months 9–10: Presidential general election",
-          "• Months 11–12: Executive transition and government reset; 12-month cooldown begins Safeguards Against Abuse",
-          "• 65% supermajority prevents narrow partisan weaponization",
-          "• 55% turnout floor prevents motivated minority manipulation",
+          "Stage 1 — Petition Threshold A minimum of 10% of registered voters (approximately 17–18 million signatures) must sign a verified petition within a 120-day window. This ensures the effort reflects genuine, sustained public outrage rather than astroturf manipulation. Stage 2 — National Vote Within 90 days of petition certification, a national referendum is conducted. The vote is held on a fixed national date with mail voting. An approval quorum replaces any turnout floor: “No Confidence” carries when yes votes of at least 60% of votes cast and at least 33% of registered voters (or at least the winning presidential candidate's last vote total, whichever is higher). That triggers the dissolution. Constituent Recall — Individual Representatives In addition to the national nuclear option, constituents may recall their direct representative — House member or Senator — through a district-level or state-level recall vote. If 60% of a representative’s constituents vote to recall, the seat is vacated and a special election is triggered within 90 days. This is the targeted version: you don’t have to fire the entire government to remove one bad actor. Your representative works for you. If they stop, you fire them. No impeachment theater, no waiting for the next cycle, no relying on party leadership to police their own. What Gets Dissolved (National NVNC) The President and Vice President, all 435 House members, all 100 Senators, and all Senate-confirmed Cabinet members and agency heads. Explicitly excluded: federal judiciary, active-duty military chain of command, federal civil service below Senate-confirmed positions, and state and local governments. The 90-Day Constructive Transition",
+          "[DRAFT FOR XANDER'S REVIEW] • On passage: incumbents stay in office as caretakers until successors are sworn in. Caretaker limits: no new non-emergency executive orders; any emergency action reported to Congress within 48 hours; no pardons; no permanent appointments; no contracts over 12 months; no new war deployments without the caretaker Congress's vote.",
+          "[DRAFT FOR XANDER'S REVIEW] • Day 45: open or top-two primaries for every dissolved office, run on existing state election machinery.",
+          "[DRAFT FOR XANDER'S REVIEW] • Day 90: one national general election for all dissolved offices. Winners serve the unexpired terms, which preserves the Senate classes and the regular calendar.",
+          "[DRAFT FOR XANDER'S REVIEW] • No unelected Transition Authority Commission. If any body is kept it is limited to logistics, staffed by election officials, with no policy powers and public meetings. Cost about $3.2B for the referendum plus one combined election, against about $8B for five sequenced national votes [estimate; S271]. 12-month cooldown begins after the new officeholders are sworn in. Safeguards Against Abuse",
+          "[DRAFT FOR XANDER'S REVIEW] • 60% of votes cast plus 33% of registered voters (or the winning presidential candidate's last vote total, whichever is higher) sits above any modern partisan majority, so a narrow faction cannot trigger it",
+          "[DRAFT FOR XANDER'S REVIEW] • The approval quorum replaces a turnout floor, so defenders cannot win by abstaining and a motivated minority cannot carry a low-turnout vote",
           "• No petition within 12 months of inauguration or 6 months of scheduled election",
           "• Dissolved officials may run again in special elections — this is a reset, not a purge",
           "• No lame-duck entrenchment: prohibition on long-term contracts and executive orders after trigger Constitutional Requirement This mechanism requires a constitutional amendment. There is no viable path through statute alone. The amendment process ensures dissolution authority is broadly consensual before it becomes operational. The very institutions this mechanism checks must approve it — that’s a feature, not a bug."
@@ -619,7 +636,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Petition signature verification accuracy and processing time",
           "• Voter turnout in no-confidence referendums versus general elections",
-          "• Transition timeline adherence",
+          "• Transition timeline adherence (primaries at day 45, general election at day 90)",
           "• Essential service continuity during transition",
           "• Special election participation rates and candidate diversity",
           "• Frequency of petition attempts versus successful triggers (deterrence effectiveness)"
@@ -628,7 +645,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. This is, to our knowledge, the first fully designed citizen-initiated mechanism for peaceful, structured dissolution and replacement of an entire national government. No existing democracy combines citizen-initiated no-confidence, simultaneous executive/legislative dissolution, a phased twelve-month transition with sequenced elections, structural safeguards against abuse, and constitutional protections for continuity of essential functions. The closest analogues — Latvia’s Article 14, Bavaria’s Landtag dismissal, Colombia’s recall referendums — apply only to legislatures, lack phased transitions, and do not address executive dissolution. This is the platform’s most structurally ambitious and lowest-favorability proposal."
+          "Classification: Genuinely Novel. This is, to our knowledge, the first fully designed citizen-initiated mechanism for peaceful, structured dissolution and replacement of an entire national government. No existing democracy combines citizen-initiated no-confidence, simultaneous executive/legislative dissolution, a constructive transition with caretaker limits and a single national election within 90 days, structural safeguards against abuse, and constitutional protections for continuity of essential functions. The closest analogues — Latvia’s Article 14, Bavaria’s Landtag dismissal, Colombia’s recall referendums — apply only to legislatures, lack phased transitions, and do not address executive dissolution. This is the platform’s most structurally ambitious and lowest-favorability proposal."
         ]
       },
       {
@@ -658,13 +675,13 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "The 65% supermajority with 55% turnout makes this virtually impossible to abuse. It’s a fire extinguisher, not a flamethrower. It exists for the scenario where the system has catastrophically failed and there’s no election close enough to fix it. Its primary value is deterrence — the threat of dissolution incentivizes responsible governance. Zero cost unless triggered."
+          "[DRAFT FOR XANDER'S REVIEW] Two thresholds must both be met: 60% of votes cast, and yes votes equal to at least a third of all registered voters (or the last winning presidential vote total, whichever is higher). It’s a fire extinguisher, not a flamethrower. It exists for the scenario where the system has catastrophically failed and there’s no election close enough to fix it. Its primary value is deterrence — the threat of dissolution incentivizes responsible governance. Zero cost unless triggered."
         ]
       },
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: The ultimate limited-government mechanism. If you believe government derives its power from the consent of the governed, this gives the governed the power to revoke that consent. The 65% threshold is so high that only genuine, broad-based failure triggers it. Democrats: Protection against authoritarian capture. If a president or Congress openly defies the will of the people, this provides a peaceful, constitutional exit without waiting for the next election cycle. Structural reform, not revolution. Independents: 55% support from independents — highest of any voter group. This chapter speaks to the fundamental independent frustration: the system protects itself. This creates one mechanism where it can’t."
+          "Republicans: The ultimate limited-government mechanism. If you believe government derives its power from the consent of the governed, this gives the governed the power to revoke that consent. The double threshold — 60% of votes cast and a third of all registered voters — means only genuine, broad-based failure triggers it. Democrats: Protection against authoritarian capture. If a president or Congress openly defies the will of the people, this provides a peaceful, constitutional exit without waiting for the next election cycle. Structural reform, not revolution. Independents: 55% support from independents — highest of any voter group. This chapter speaks to the fundamental independent frustration: the system protects itself. This creates one mechanism where it can’t."
         ]
       }
     ]
@@ -753,6 +770,12 @@ export const CHAPTERS = [
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
           "Republicans: 86% Republican support for term limits — the highest of any voter segment. This is the structural accountability conservatives have demanded for decades. Combined with dark money elimination and redistricting reform, it makes government genuinely competitive. Democrats: Citizens United effectively overturned. Dark money eliminated. Redistricting reform ends Republican gerrymandering advantage. Voter access expanded. This delivers the democratic reform progressives have fought for without expanding federal power. Independents: 84% support. The system is broken and both parties broke it. This fixes the machinery. Fair districts, visible money, and politicians who can’t make a career out of a seat that should rotate."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (sworn allegiance disclosure for candidates; lobbying limits extend to foreign principals)"
         ]
       }
     ]
@@ -846,6 +869,12 @@ export const CHAPTERS = [
         "paragraphs": [
           "Republicans: Smith-Mundt repeal kills government propaganda capability. Algorithmic transparency exposes Big Tech’s thumb on the scale. The Fairness Doctrine forces left-leaning media to present conservative viewpoints. No content is censored — this is accountability, not restriction. Democrats: Media accountability without censorship. Counterpoint requirements force right-wing media to present progressive perspectives. Algorithmic transparency ends hidden amplification. Creator disclosure ensures audiences know what they’re consuming. Independents: 55% support reflects healthy skepticism of any media regulation — which is appropriate. The sell is simple: this doesn’t tell anyone what to say. It tells audiences what they’re hearing. Disclosure, not censorship."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (14-day published determinations on rumor clusters; open sampling network)"
+        ]
       }
     ]
   },
@@ -935,6 +964,13 @@ export const CHAPTERS = [
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
           "Republicans: 78% Republican support. Cuts $630B–$840B in regulatory compliance costs while making enforcement real. This is pro-business AND pro-accountability. Small businesses get relief; corporate bad actors get prison. Democrats: Personal executive liability finally holds decision-makers accountable. No more golden parachutes after destroying communities. Revenue-based fines mean a billion-dollar company pays billion-dollar penalties, not $100K slaps on the wrist. Independents: 72% support. Fewer rules, better enforcement. The current system is the worst of both worlds — maximum paperwork, minimum accountability. This inverts it."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (revenue-based penalties for non-reporting)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (civil penalty: greater of $250,000 or 3× undisclosed foreign payments)"
         ]
       }
     ]
@@ -1053,11 +1089,11 @@ export const CHAPTERS = [
           "The Quarter-Dollar Doctrine Of every dollar America produces, the federal government takes roughly twenty-five cents. State and local governments take another ten to fifteen cents.",
           "Before an American worker sees a paycheck, government has consumed up to forty cents of the value they created.",
           "The Reclaim Initiative’s position: that’s too much, and the results don’t justify the price.",
-          "Spending Cap Federal spending capped as a percentage of GDP with a long-term target of 15%, phased over 20 years. Emergency overrides require Population Branch approval. This is not austerity — it’s demanding that government deliver the same services for less waste.",
+          "[DRAFT FOR XANDER'S REVIEW] Spending Cap Federal spending is capped by law: at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once the old Social Security payments fall below 1% of GDP. Overruns are cut automatically, in the order of a published Shrink List. Emergency spending needs a two-thirds vote of Congress; once the Population Branch is ratified (Ch 5), emergency overrides also need its approval. This is not austerity — it’s demanding that government deliver the same services for less waste.",
           "Mandatory Waste Audits Every federal agency subject to annual independent audit. Recoverable waste must be reallocated before any new spending is authorized. The GAO identifies hundreds of billions in overlap and inefficiency annually that Congress ignores.",
           "Consultant Dependency Reduction Federal agencies required to maintain in-house technical capacity to avoid the 16–20% cost premium associated with consultant reliance. When the government can’t do its own work, it pays a 20% premium to someone who can.",
           "Lifecycle Economics Infrastructure and procurement decisions judged on total lifecycle cost, not lowest initial bid. A road that costs $1M and lasts 50 years is cheaper than a road that costs $600K and needs replacement in 15.",
-          "The Math An estimated $400–700 billion in annual federal spending represents recoverable waste. This alone closes 15–25% of the gap between current spending and long-term targets without cutting a single program. Combined with entitlement reform, user-fee infrastructure financing, and structural efficiency improvements, the path to 15% GDP becomes achievable over a 20-year horizon."
+          "The Math An estimated $400–700 billion in annual federal spending represents recoverable waste. This alone closes 15–25% of the gap between current spending and long-term targets without cutting a single program. Combined with entitlement reform, user-fee infrastructure financing, and structural efficiency improvements, the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP) becomes achievable."
         ]
       },
       {
@@ -1065,8 +1101,8 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Phase 1 (0–12 Months): Government-wide fraud estimation and recovery audit deployment. Outcome-based reporting mandates for all programs. DoD audit compliance deadline. Procurement competitive bidding requirements.",
           "• Phase 2 (1–3 Years): Program consolidation for duplicative services. Agency settlement accountability. IT procurement rationalization. Infrastructure procurement reform aligned with NEPA streamlining.",
-          "• Phase 3 (3–10 Years): Full entitlement structural reform operational. Phased spending-to-GDP reduction toward 18%. Interest savings compounding. Fraud recovery infrastructure mature.",
-          "• Phase 4 (10–20 Years): Approach 15–18% GDP target as entitlement transitions complete, interest burden declines, and efficiency gains institutionalize."
+          "• Phase 3 (3–10 Years): Full entitlement structural reform operational. Spending-to-GDP at or below the 20% ceiling by Year 10. Interest savings compounding. Fraud recovery infrastructure mature.",
+          "• Phase 4 (10–20 Years): Hold the 20% ceiling and approach the 18% target by Year 20 as entitlement transitions complete, interest burden declines, and efficiency gains institutionalize; 15% only once legacy Social Security outlays fall below 1% of GDP."
         ]
       },
       {
@@ -1084,7 +1120,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Spending caps are proven (multiple international examples). The 15% GDP target is aggressive but within historical U.S. norms (federal spending was 15–18% of GDP from 1950–2000 outside wartime). Consultant dependency reduction is rarely proposed. The Quarter-Dollar Doctrine framing is novel. The combination of spending cap, waste audit mandate, lifecycle economics requirement, and consultant reduction into a unified efficiency obligation framework is structurally new. This is DOGE without the political theater. DOGE identified the problem using the GAO’s own data. This platform has a structural solution with timelines, metrics, and accountability. They grabbed headlines. We wrote a blueprint."
+          "Classification: Rare. Spending caps are proven (multiple international examples). The staged ceiling is within historical U.S. norms (federal spending fell from about 21–22% to 17.6% of GDP in 1992–2000); the 15% end-state applies only once legacy Social Security outlays fall below 1% of GDP. Consultant dependency reduction is rarely proposed. The Quarter-Dollar Doctrine framing is novel. The combination of spending cap, waste audit mandate, lifecycle economics requirement, and consultant reduction into a unified efficiency obligation framework is structurally new. This is DOGE without the political theater. DOGE identified the problem using the GAO’s own data. This platform has a structural solution with timelines, metrics, and accountability. They grabbed headlines. We wrote a blueprint."
         ]
       },
       {
@@ -1297,10 +1333,141 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 58% GOP support reflects the tension between anti-corruption sentiment and resistance to paying politicians more. Lead with the lockdown, not the salary: “No more insider trading. No more revolving door. We pay them enough that they have no excuse to cheat — and then we lock them down so they can’t.” Democrats: 62% Democratic support. Anti-corruption enforcement that goes beyond rhetoric. The lockdown eliminates the corporate influence pipeline that progressives have fought for decades. Independents: 68% support — the highest segment. Independents understand the business logic: you get what you pay for. Pay for integrity, enforce integrity, and stop pretending that $174K attracts people who can resist $5M lobbying offers.",
-          "Part II Summary: Reclaiming Power at a Glance",
-          "Part II contains ten chapters that restructure the relationship between citizens and their government. From anti-corruption transparency to digital privacy to government efficiency, these chapters collectively dismantle institutional immunity and restore citizen ownership of governance.",
-          "Ch Title Novelty Favor Tier Key Novel Element Economic Impact 4 Anti-Corruption Proven 85% Tier 1 Immutable ledgers $50-100B audit savings 5 Population Branch Novel 55% Tier 3 Fourth branch Deterrence value 6 NVNC & Constituent Recall Novel 48% Tier 4 Citizen dissolution + 60% recall Zero unless triggered 7 Democratic Reform Proven 82% Tier 1 CU overturn + 90-day window $4-6B dark money eliminated 8 Media Accountability Rare 52% Tier 3 Personal licensing $78B misinfo cost reduced 9 Deregulation + Enforce Rare/Novel 68% Tier 2 Fewer rules + prison $630-840B compliance saved 10 Digital Privacy Rare/Novel 76% Tier 1 Data as property $200B+ data economy reformed 11 Govt Efficiency Rare 66% Tier 2 Quarter-Dollar Doctrine $400-700B waste recoverable 12 Five-Pillar Law Test Novel 78% Tier 1 Binding 5-pillar legislative gate Legislative accountability 13 Politician Pay Rare 62% Tier 2 Singapore model + 20% cap $5-15B insider distortions eliminated",
+          "Republicans: 58% GOP support reflects the tension between anti-corruption sentiment and resistance to paying politicians more. Lead with the lockdown, not the salary: “No more insider trading. No more revolving door. We pay them enough that they have no excuse to cheat — and then we lock them down so they can’t.” Democrats: 62% Democratic support. Anti-corruption enforcement that goes beyond rhetoric. The lockdown eliminates the corporate influence pipeline that progressives have fought for decades. Independents: 68% support — the highest segment. Independents understand the business logic: you get what you pay for. Pay for integrity, enforce integrity, and stop pretending that $174K attracts people who can resist $5M lobbying offers."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (lifetime post-office foreign-paycheck ban joins the post-service restrictions)"
+        ]
+      }
+    ]
+  },
+  {
+    "ch": 14,
+    "title": "Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office",
+    "isNew": true,
+    "sections": [
+      {
+        "heading": "Objective",
+        "paragraphs": [
+          "This policy guarantees that everyone who writes, enforces, or judges American law, and every staffer who holds its secrets, answers to one country: the United States. The objective is to make every foreign tie of a public official visible, close the door on foreign paychecks before, during, and after office, and give foreign-agent law real teeth, while protecting naturalized citizens, Americans born with a second nationality they never chose, and the right of voters to choose whom they please."
+        ]
+      },
+      {
+        "heading": "Current Problem",
+        "paragraphs": [
+          "Sovereignty means power is loaned by citizens to government — never sublet to a foreign one. Today no federal law asks a candidate for Congress whether they hold another country's citizenship. Members of Congress are exempt by statute from the security-clearance review their own staff must pass, so the people with the most access face the least screening. A senior official or former Member may go to work for a foreign government after a single year. The Department of Justice brought only 7 criminal foreign-agent cases in 49 years (1966–2015), and in the second half of 2025 it filed no civil cases and no criminal cases at all, after a February 2025 policy limited criminal charges to conduct resembling \"traditional espionage.\" The crime of a public official acting as a foreign agent carries a maximum of two years. From 2019 to 2023 the military services and State approved more than 95% of 203 requests by military retirees to work for foreign governments, with no written standard for saying no. Former U.S. intelligence and military personnel built hacking tools for a foreign government. A sitting U.S. senator was convicted of acting as an agent of Egypt and sentenced to 11 years. A former congressman was convicted of secretly working for a $50 million Venezuelan state-oil contract and sentenced to 10 years. A sitting congressman indicted on charges of taking $598,000 from an Azerbaijani state oil company and a Mexican bank was pardoned before trial. Five of the seven recent cases against officials and party figures we reviewed ended in a pardon or a dismissal. Every one of these cases was about money and secret agency, not a passport. This isn't a left or right problem. Both parties have produced the cases, and both parties' administrations have erased them."
+        ]
+      },
+      {
+        "heading": "Policy Design & Implementation",
+        "paragraphs": [
+          "Sworn Allegiance Disclosure Every candidate for federal office, every nominee, every political appointee, every senior congressional and White House staffer, and every clearance holder files a sworn disclosure: every citizenship held, every foreign passport, every job in a foreign government, military, intelligence service, civil service, or state-owned company, and every paid job for a foreign principal in the last 10 years. Published with the candidate's financial disclosure. A false filing is a federal crime. A true filing is not misconduct. Voters decide.",
+          "One Allegiance in the Chain of Command Senate-confirmed officers, political appointees, and anyone holding Top Secret access must take every step the other country allows to renounce a foreign citizenship before taking office, and finish within 180 days. If the other country will not let them go, they sign a sworn declaration of sole allegiance, surrender the foreign passport, and recuse from matters involving that country. No foreign government gets a veto over who serves America.",
+          "Members of Congress: Disclose, Recuse, Earn the Secrets The Constitution sets the qualifications for Congress, and we respect it. So each chamber adopts rules: a Member who wants access to classified material files the same foreign-ties disclosure their staff file. Seats on the Intelligence Committees and the most sensitive briefings require sole allegiance. A false or missing filing goes to an independent office, and the chamber must take a recorded vote on its finding within 60 days. No more quiet ethics deals.",
+          "Foreign Service Before Office Anyone who served as an officer in the military, intelligence service, or senior government of a foreign adversary, or ran one of its state-controlled companies, is permanently ineligible for appointed federal office and security clearances. Service for any other foreign government requires a three-year cooling-off period before a Senate-confirmed post, a senior appointment, or Top Secret access, waivable only by a written, public national-interest finding sent to Congress. Compulsory enlisted service is disclosed, not punished. Registered foreign agents stay out of the matters they lobbied on for two years.",
+          "No Foreign Paychecks After Office Former Members of Congress, Senate-confirmed officials, generals and admirals, and senior intelligence officials may never be paid to represent or advise a foreign government, foreign political party, or foreign-state-controlled company. Teaching, humanitarian work, and service to international bodies the United States belongs to stay open, with disclosure. Violators repay every foreign dollar and lose federal retirement pay and benefits. All other retirees keep the existing approval process, with written standards and every approval published by name.",
+          "Foreign Agents Law With Teeth The Lobbying Disclosure Act loophole that lets agents of foreign companies skip foreign-agent registration is closed. The Justice Department gets subpoena-style civil investigative power and penalties scaled to the money: the greater of $250,000 or three times the undisclosed foreign payments. The penalty for a public official acting as a foreign agent rises from two years to ten, with forfeiture. Every decision not to prosecute a current or former official is reported to the Judiciary Committees.",
+          "No Quiet Pardons Within 30 days of any pardon, commutation, or Justice Department-requested dismissal in a foreign-agent or foreign-bribery case involving a current or former official, the record and the reason are published. The pardon power stays where the Constitution put it. The public gets to see it used.",
+          "Independent Enforcement A Foreign Allegiance Integrity Office, independent, with a fixed term and removal only for cause, audits disclosures, takes complaints, verifies renunciations and passport use, and refers crimes. It reports to the public, not to the party in power.",
+          "One Adversary List The same foreign-adversary list used for the Chapter 44 land-ownership ban governs this chapter, changed only by an Act of Congress. Every other country, every ally, gets the identical rule. No favorites. No exemptions.",
+          "What This Does Not Do No test based on birthplace, ancestry, religion, or how you became a citizen. No stripping of anyone's citizenship. No ban on dual citizenship for ordinary Americans. No punishment for a nationality you were born with and cannot shed. This applies only to people who choose to hold power or secrets.",
+          "The Amendment Only the Constitution can change who may sit in Congress, the White House, or the federal bench. Reclaim proposes an amendment requiring sole allegiance for those offices, judged at swearing-in, satisfied by taking every reasonable step the other country allows, with details set by Congress in law. Australia's rule removed 15 lawmakers in one parliament because it was too rigid to fix. Ours will not be.",
+          "[design choice] Each setting in this chapter — the 10-year look-back, the 180-day renunciation window, the permanent Tier A bar and the 3-year Tier B cooling-off, the lifetime post-office foreign-paycheck ban and its scope, the civil penalty of the greater of $250,000 or 3× undisclosed payments, the 18 U.S.C. 219 maximum raised from 2 to 10 years, sole allegiance for intelligence-committee seats, the 15 CFR 791.4 adversary list changed only by Act of Congress, and the fixed-term independent office — is a drafted default, not a confirmed decision."
+        ]
+      },
+      {
+        "heading": "Timeline",
+        "paragraphs": [
+          "• Phase 1 (0–12 Months): Sworn allegiance disclosure enacted for candidates, nominees, appointees, staff, and clearance holders. Foreign-agent loophole closed; penalty increases and civil investigative power enacted. House and Senate adopt disclosure and classified-access rules for Members. Pardon and declination transparency in force.",
+          "• Phase 2 (1–3 Years): Renounce-or-recuse rule and cooling-off periods enforced for all new appointments. Lifetime post-office foreign-paycheck ban in force. Foreign Allegiance Integrity Office operating; first audits published. Written standards and public, named reporting for every retiree foreign-employment approval.",
+          "• Phase 3 (3–10 Years): Sole-allegiance constitutional amendment proposed and sent to the states. Foreign-agent enforcement record reviewed against targets. Adversary list reviewed by Congress every two years."
+        ]
+      },
+      {
+        "heading": "Metrics & Accountability",
+        "paragraphs": [
+          "• Candidates, nominees, appointees, and clearance holders filing sworn allegiance disclosures (target: 100%)",
+          "• Foreign-agent civil enforcement actions per year (baseline: zero in the second half of 2025)",
+          "• Late foreign-agent registrations (baseline: 62% in the Inspector General's sample; target: under 10%)",
+          "• Retiree foreign-employment approvals published by name with written reasons (target: 100%)",
+          "• Post-office foreign-paycheck violations found by audit (target: zero)",
+          "• Integrity Office findings on Members put to a recorded chamber vote within 60 days (target: 100%)",
+          "• Pardons, commutations, and dismissals in foreign-agent cases published with reasons within 30 days (target: 100%)",
+          "• Public confidence that officials answer only to the United States [PENDING: commission a poll]"
+        ]
+      },
+      {
+        "heading": "Economic Impact",
+        "paragraphs": [
+          "Small cost, large leverage. Disclosure rides on existing financial-disclosure and FEC filings. The Integrity Office and added Justice Department enforcement cost an estimated $20–30 million a year [estimate: about 50 staff at $200,000 loaded cost plus systems for the Office; a similar addition at the FARA Unit], offset in part by forfeitures and the existing registration fees. Official scoring needed."
+        ]
+      },
+      {
+        "heading": "Novelty Classification",
+        "paragraphs": [
+          "Classification: Rare. Sole-allegiance rules for lawmakers exist in Australia's Constitution, Israel's Basic Law, the Philippines' 2003 citizenship law, and Taiwan's Nationality Act. Florida required candidates to disclose other citizenships in 2026. U.S. law already bans former service members and intelligence officers from working for adversary governments, and President Clinton's ethics pledge included a lifetime foreign-agent ban. What is structurally new is the combination: a \"reasonable steps\" standard that denies foreign governments a veto, one statutory adversary list shared with land and post-service law, entry and exit rules in one statute, Members screened by the same foreign-ties disclosure as their staff, published pardon and declination records, and an independent office in place of party-controlled enforcement."
+        ]
+      },
+      {
+        "heading": "Favorability Assessment",
+        "paragraphs": [
+          "Component Total GOP DEM IND Tier Overall Undivided Allegiance Pending poll Pending poll Pending poll Pending poll Pending poll Sworn Allegiance Disclosure Pending poll Pending poll Pending poll Pending poll Pending poll Lifetime Foreign-Paycheck Ban Pending poll Pending poll Pending poll Pending poll Pending poll Sole-Allegiance Amendment Pending poll Pending poll Pending poll Pending poll Pending poll",
+          "(Sourced anchor, not a score for this package: a December 2025 YouGov poll found 31% support requiring naturalized citizens to give up other citizenships, 59% of Republicans, 11% of Democrats, 27% of Independents. No poll of an officeholder-only rule exists.)"
+        ]
+      },
+      {
+        "heading": "Who Supports It",
+        "paragraphs": [
+          "• Voters of every party who want officials loyal only to the United States",
+          "• National-security and counterintelligence professionals",
+          "• Anti-corruption and revolving-door reformers",
+          "• Veterans who served one flag",
+          "• Immigrant and diaspora communities targeted by foreign governments' influence operations"
+        ]
+      },
+      {
+        "heading": "Who Opposes It",
+        "paragraphs": [
+          "• Former officials and lobbying firms paid by foreign governments and foreign state companies",
+          "• Foreign governments that buy access in Washington",
+          "• Members of Congress who prefer self-policing ethics committees",
+          "• Some civil-liberties advocates wary of disclosure and broad foreign-agent rules",
+          "• Ban-only advocates who want a statutory exclusion the courts would strike down"
+        ]
+      },
+      {
+        "heading": "How to Sell to Opponents",
+        "paragraphs": [
+          "“One country. One allegiance. If you want to hold our power or our secrets, tell us every flag you've served. Give up the others if you can. Never take a foreign government's paycheck after you leave. Same rule for allies and adversaries, Republicans and Democrats. You serve the public. Period.”"
+        ]
+      },
+      {
+        "heading": "Cross-Partisan Appeal",
+        "paragraphs": [
+          "Republicans: support pending a poll. Sovereignty, border-to-ballot loyalty, and the toughest adversary rules in federal law, written to survive in court. Democrats: support pending a poll. Anti-corruption with teeth: no foreign paychecks, published pardons, and real foreign-agent enforcement, without a single rule aimed at immigrants. Independents: support pending a poll. Both parties produced the cases. Both parties erased them. This writes one rule for everyone."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 1: The Reclaim Doctrine (sovereignty: power loaned, never surrendered)",
+          "• Ch 4: Anti-Corruption & Radical Transparency (revolving door, public ledgers)",
+          "• Ch 7: Democratic Reform & Political Accountability (candidate rules, lobbying limits)",
+          "• Ch 9: Deregulation With Enforcement (penalties scaled to the money)",
+          "• Ch 13: Politician Pay & Financial Isolation Reform (post-service restrictions)",
+          "• Ch 44: Immigration & Border Rationalization (shared foreign-adversary list; land-purchase ban)",
+          "• Ch 46: Military Restraint & National Defense (retired officers and foreign employment)",
+          "• Ch 47: Foreign Aid Reform (foreign governments buying influence)"
+        ]
+      },
+      {
+        "heading": "Part II Summary: Reclaiming Power at a Glance",
+        "paragraphs": [
+          "Part II contains eleven chapters that restructure the relationship between citizens and their government. From anti-corruption transparency to digital privacy to government efficiency, these chapters collectively dismantle institutional immunity and restore citizen ownership of governance.",
+          "Ch Title Novelty Favor Tier Key Novel Element Economic Impact 4 Anti-Corruption Proven 85% Tier 1 Immutable ledgers $50-100B audit savings 5 Population Branch Novel 55% Tier 3 Fourth branch Deterrence value 6 NVNC & Constituent Recall Novel 48% Tier 4 Citizen dissolution + 60% recall Zero unless triggered 7 Democratic Reform Proven 82% Tier 1 CU overturn + 90-day window $4-6B dark money eliminated 8 Media Accountability Rare 52% Tier 3 Personal licensing $78B misinfo cost reduced 9 Deregulation + Enforce Rare/Novel 68% Tier 2 Fewer rules + prison $630-840B compliance saved 10 Digital Privacy Rare/Novel 76% Tier 1 Data as property $200B+ data economy reformed 11 Govt Efficiency Rare 66% Tier 2 Quarter-Dollar Doctrine $400-700B waste recoverable 12 Five-Pillar Law Test Novel 78% Tier 1 Binding 5-pillar legislative gate Legislative accountability 13 Politician Pay Rare 62% Tier 2 Singapore model + 20% cap $5-15B insider distortions eliminated 14 Undivided Allegiance Rare Pending poll - Reasonable-steps sole allegiance + lifetime foreign-paycheck ban ~$20-30M/yr enforcement [estimate]",
           "Combined Cross-Partisan Average Part II overall: 67.2% estimated favorability. Led by Anti-Corruption (85%), Democratic Reform (82%), Five-Pillar Law Test (78%), and Digital Privacy (76%) as Tier 1 anchors. Media Accountability (52%) and NVNC (48%) are the lowest-favorability chapters but serve as aspirational architecture — the fire extinguishers the system needs but will resist installing.",
           "Part II’s Structural Contribution to the Platform",
           "• Eliminates institutional immunity across all branches of government",
@@ -1318,7 +1485,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 14,
+    "ch": 15,
     "oldCh": 13,
     "title": "Path to Surplus — Fiscal Trajectory & Deficit Elimination",
     "sections": [
@@ -1331,48 +1498,49 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This chapter presents a comprehensive fiscal trajectory demonstrating how the Reclaim Initiative platform moves the United States from a $1.9 trillion annual deficit to a federal surplus within a single two-term presidency under midpoint assumptions, and achieves 60–70% deficit closure even under conservative projections. The analysis integrates every revenue, savings, and structural reform mechanism across the platform into a unified fiscal model benchmarked against the current CBO baseline."
+          "This chapter presents a comprehensive fiscal trajectory demonstrating how the Reclaim Initiative platform moves the United States from a $1.85 trillion annual deficit (FY2026, CBO) toward a federal surplus, with deficit-closing capacity of $1.00–2.08 trillion a year at maturity [estimate]. Surplus size and timing are published only from a scored model [PENDING: scored fiscal model]. The analysis integrates every revenue, savings, and structural reform mechanism across the platform into a unified fiscal model benchmarked against the current CBO baseline."
         ]
       },
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The federal government spends $7.4 trillion annually — 23.3% of GDP — against $5.6 trillion in revenue, producing a $1.9 trillion deficit in FY2026. The national debt exceeds $38.4 trillion (101% of GDP) and is projected to reach 120% by 2036. Interest payments alone consume over $1 trillion per year — 3.5% of GDP — and are now the fastest-growing line item in the federal budget. CBO projects cumulative 10-year deficits of $23.1 trillion under baseline assumptions. Neither party has proposed a credible path to balance, let alone surplus."
+          "The federal government spends $7.4 trillion annually — 23.3% of GDP — against $5.6 trillion in revenue, producing a $1.9 trillion deficit in FY2026. The national debt exceeds $38.4 trillion (101% of GDP) and is projected to reach 120% by 2036. Interest payments alone consume over $1 trillion per year — 3.3% of GDP — and are now the fastest-growing line item in the federal budget. CBO projects cumulative 10-year deficits of $23.1 trillion under baseline assumptions. Neither party has proposed a credible path to balance, let alone surplus."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Bucket 1 — New & Restructured Revenue ($426–583B/yr at maturity)",
-          "• Tariff revenue net of existing baseline: $140–180B/yr",
+          "Bucket 1 — New & Restructured Revenue ($324–523B/yr at maturity) [recomputed from the table after the Task 8 tariff restatement; was $426–583B]",
+          "[DRAFT FOR XANDER'S REVIEW] • Tariff revenue net of existing baseline: $38–120B/yr [estimate; declining as imports are replaced; each tariff line sunsets after 5 years unless renewed; counted for deficit reduction only]",
           "• IRS tax gap recovery at 30–40% of $696B gap: $200–280B/yr",
           "• Vehicle-miles-traveled fee replacing gas tax: $33B/yr",
           "• Highway Trust Fund bailout elimination: $25–30B/yr",
           "• Congestion pricing expansion to 10 major cities: $3–5B/yr",
           "• Land value capture on federally enabled infrastructure: $5–15B/yr",
-          "• Infrastructure shifted off-balance-sheet through bonds, P3s, user fees: $20–40B/yr Bucket 2 — Waste Recovery ($480–930B/yr at maturity)",
+          "• Infrastructure shifted off-balance-sheet through bonds, P3s, user fees: $20–40B/yr Bucket 2 — Waste Recovery ($430–855B/yr at maturity) [recomputed: foreign-aid savings fund veteran care under one dollar, one job; was $480–930B]",
           "• Fraud and improper payment recovery: $150–280B/yr",
           "• Federal healthcare administrative waste reduction: $100–200B/yr",
           "• Infrastructure efficiency gains through NEPA reform and lifecycle economics: $80–200B/yr",
           "• Welfare exit model savings: $50–75B/yr",
-          "• Foreign aid reduction under surplus-gated framework: $50–75B/yr",
-          "• Military restraint savings redirected to readiness and veteran care: $50–100B/yr Bucket 3 — Structural Reduction & GDP Growth ($250–700B/yr)",
+          "• Foreign aid reduction under surplus-gated framework: $50–75B/yr — assigned to veteran care (Ch 46/53), not counted in this bucket's total",
+          "• Military restraint savings, counted as deficit reduction once verified by GAO and backed by a clean or qualified DoD audit opinion: $50–100B/yr Bucket 3 — Structural Reduction & GDP Growth ($250–700B/yr)",
           "• Spending cap discipline driving reallocation toward 18–19% of GDP: $100–200B/yr",
           "• GDP growth revenue effect (each 1% additional = ~$150–200B): $150–300B/yr",
-          "• Interest savings as debt declines (Year 10+): $0–200B/yr Combined Deficit-Closing Capacity At full maturity: $1.16T–$2.21T per year (conservative to midpoint). Against a $1.9T deficit, midpoint projections achieve surplus. Conservative projections close 60–70% of the gap. Known Costs & Internal Tensions",
-          "• Social Security transition dual-system cost: $60–125B/yr for 24 years",
+          "• Interest savings as debt declines (Year 10+): $0–200B/yr Combined Deficit-Closing Capacity At full maturity: $1.00T–$2.08T per year (conservative to midpoint) [recomputed from the three bucket totals after the Task 8 tariff restatement and the one-dollar-one-job Bucket 2 restatement; was $1.16T–$2.21T]. Against a $1.85T FY2026 deficit, which CBO projects at $3.1T by FY2036, the middle of that range ($1.54T) does not by itself close the gap; surplus size and timing are published only from a scored model [PENDING: scored fiscal model]. The low end covers about 54% of the FY2026 deficit [recomputed: $1.00T ÷ $1.85T]. Known Costs & Internal Tensions",
+          "[DRAFT FOR XANDER'S REVIEW] • Social Security transition cost: paid by a dedicated Legacy-and-Floor Charge of about 3.5% of GDP from Year 5, falling to about 2% around 2070 [estimate], shown separately from the revenue buckets (see Ch 32). The Year-5 legacy cost is about $573B (2026 dollars) [estimate]",
           "• Tariff consumer impact: $1,000–2,100/household for 2–4 years (temporary)",
+          "[DRAFT FOR XANDER'S REVIEW] • One dollar, one job: a source-and-use register is published with each budget, every dedicated revenue stream is assigned to exactly one use, and a double assignment is a point of order. Tariff revenue is booked for deficit reduction only, restated at $38–120B/yr with a glide-down as imports are replaced and a 5-year sunset for each tariff line; any tariff the budget relies on is enacted by statute, and receipts under active legal challenge are booked net of a litigation reserve.",
           "• Transparency infrastructure: $10–20B one-time",
-          "• Nuclear fleet deployment: $40–80B/yr for 15–20 years (self-liquidating through energy savings) Phased Trajectory Phase 1 (Years 1–2): Foundation. Revenue mechanisms enacted and beginning collection. Spending cap framework established. $300–500B in deficit reduction. Phase 2 (Years 3–5): Acceleration. Tax gap enforcement, tariff revenue, fraud recovery reaching scale. $800B–$1.3T deficit reduction. Midpoint approaches breakeven. Phase 3 (Years 5–10): Crossover. Full reform maturity. Conservative achieves breakeven; midpoint generates $350B–$1T+ surplus. Phase 4 (Years 10–20): Acceleration & debt paydown. Revenue reaches $8–10T. Spending holds at 15–17% of much larger GDP. Projected annual surplus: $500B–$2.5T."
+          "• Nuclear fleet deployment: $40–80B/yr for 15–20 years (self-liquidating through energy savings) Phased Trajectory Phase 1 (Years 1–2): Foundation. Revenue mechanisms enacted and beginning collection. Spending cap framework established. $300–500B in deficit reduction. Phase 2 (Years 3–5): Acceleration. Tax gap enforcement, tariff revenue, fraud recovery reaching scale. $800B–$1.3T deficit reduction. Phase 3 (Years 5–10): Full reform maturity. Deficit-closing capacity reaches $1.00–2.08T a year [estimate] against a deficit CBO projects to grow from $1.85T (FY2026) to $3.1T (FY2036); whether and when the budget crosses into surplus is published only from a scored model [PENDING: scored fiscal model]. Phase 4 (Years 10–20): Acceleration & debt paydown. Revenue reaches $8–10T. Spending holds under the 20% ceiling with an 18% target by Year 20, of much larger GDP; 15% only once legacy Social Security outlays fall below 1% of GDP. Surplus size is published only from a scored model [PENDING: scored fiscal model]."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
           "• Years 1–2: Foundation — revenue mechanisms enacted, spending cap established, $300–500B reduction",
-          "• Years 3–5: Acceleration — scale enforcement, $800B–$1.3T reduction, midpoint approaches breakeven",
-          "• Years 5–10: Crossover to surplus under midpoint; conservative breakeven",
-          "• Years 10–20: Debt paydown era — $500B–$2.5T annual surpluses"
+          "• Years 3–5: Acceleration — scale enforcement, $800B–$1.3T reduction",
+          "• Years 5–10: Reforms reach maturity; surplus timing published only from a scored model [PENDING: scored fiscal model]",
+          "• Years 10–20: Debt paydown once the budget is in surplus [PENDING: scored fiscal model]"
         ]
       },
       {
@@ -1383,13 +1551,14 @@ export const CHAPTERS = [
           "• Revenue collection by mechanism versus projection",
           "• Spending-to-GDP ratio trajectory",
           "• GDP growth rate versus CBO baseline",
-          "• Interest savings from deficit reduction"
+          "• Interest savings from deficit reduction",
+          "[DRAFT FOR XANDER'S REVIEW] • Every Reclaim score reports spending reduction and revenue separately: revenue closes the deficit, only spending reduction shrinks government"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. The unified three-bucket fiscal model integrating all 54 chapters into a single deficit-elimination trajectory with conservative/midpoint/optimistic bands has no precedent in any published political platform."
+          "Classification: Novel synthesis. Individual mechanisms (tariffs, tax gap enforcement, spending caps) are proven. The unified three-bucket fiscal model integrating all 56 chapters into a single deficit-elimination trajectory with conservative/midpoint/optimistic bands has no precedent in any published political platform."
         ]
       },
       {
@@ -1431,7 +1600,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 15,
+    "ch": 16,
     "oldCh": 14,
     "title": "The Sovereignty Revenue Model",
     "sections": [
@@ -1444,19 +1613,21 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The United States is the only OECD nation without a national consumption tax. The current revenue system depends overwhelmingly on income taxation, which punishes productive labor, creates enormous compliance costs ($400B+ annually), and generates a $696 billion tax gap — the difference between what’s owed and what’s collected. The income tax code is 75,000+ pages. 170+ countries operate value-added tax systems. America funds its government by taxing work. Every other developed nation funds its government by taxing consumption."
+          "The United States is the only OECD nation without a national consumption tax. The current revenue system depends overwhelmingly on income taxation, which punishes productive labor, creates enormous compliance costs ($400B+ annually), and generates a $696 billion tax gap (IRS projection for tax year 2022, Publication 5869, Oct 2024) — the difference between what’s owed and what’s collected. The income tax code is 75,000+ pages. 170+ countries operate value-added tax systems. America funds its government by taxing work. Every other developed nation funds its government by taxing consumption."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "I.",
-          "The Survival Deduction Replaces the standard deduction with a universal deduction covering the actual cost of survival: housing, food, healthcare, childcare, transportation, and utilities. Estimated $28–57K per household depending on geography and family size. The logic is simple: businesses deduct necessary operating expenses before calculating taxable profit — rent, utilities, supplies, insurance. Individuals should get the same treatment. The cost of keeping yourself alive and employable is not discretionary income — it is a necessary personal expense, and it should be written off the same way a business writes off its operating costs. No American pays federal income tax on the cost of staying alive. II.",
+          "The Survival Deduction Replaces the standard deduction with a universal deduction covering the actual cost of survival: housing, food, healthcare, childcare, transportation, and utilities. The deduction is a base amount per adult plus a per-child amount, adjusted by region. Each child raises the household's non-taxable income by a defined amount: a default of $15,000 per child per year [design choice — Xander's starting figure; editable parameter in src/data/survival-deduction.js] [PENDING: benchmark against the USDA Expenditures on Children by Families report and the Census Supplemental Poverty Measure thresholds, citing table and year; if the sources do not support $15,000, show the supported range], covering food, the child's share of housing, healthcare, childcare and transportation, indexed to inflation and to regional cost. Form: a flat formula per child, adjusted by region, rather than documented actual costs — receipt-based claims invite fraud and paperwork. Estimated $28–57K per household depending on geography and family size [PENDING: recompute this range from the base-plus-per-child formula once the base adult amount is set, with the math shown]. The logic is simple: businesses deduct necessary operating expenses before calculating taxable profit — rent, utilities, supplies, insurance. Individuals should get the same treatment. The cost of keeping yourself alive and employable is not discretionary income — it is a necessary personal expense, and it should be written off the same way a business writes off its operating costs. No American pays federal income tax on the cost of staying alive. II.",
+          "[DRAFT FOR XANDER'S REVIEW] Low-income families. A deduction is worth more to higher earners — $15,000 is worth about $1,800 at a 12% bracket and about $5,550 at 37% — and worth little to a family with little or no income-tax liability. Decision: the per-child amount stays a deduction. The cost of raising a child is not income, and this is a tax-base rule, not a new federal payment; families with little or no income-tax liability are helped through the refundable Primary Caregiver Tax Credit (Ch 29) and tax-free necessities, not through this deduction.",
+          "[DRAFT FOR XANDER'S REVIEW] Stacking rule with Chapters 29 and 30. The 0% consumption-tax tier on childcare applies at the register regardless. Childcare costs claimed under the Ch 30 Child and Dependent Care Tax Credit ($6,000 per child, up to $18,000) or paid through a Dependent Care FSA cannot also count toward the per-child Survival Deduction. The Ch 29 Primary Caregiver Tax Credit and the Ch 30 $2,500 Caregiver Tax Credit are credits for at-home care and stack with the deduction. Worked example, two children: the per-child part is 2 × $15,000 = $30,000 on top of the adult base. A single-earner family claims the caregiver credits and no childcare credit; a dual-earner family claims the childcare credit on childcare it paid and the per-child deduction on the other components. Every federal childcare benefit for a child (Ch 16, 29, 30) also runs through one Family Account with a combined annual cap; once the cap is reached, any further benefit is reduced dollar for dollar (study S15). [PENDING: base adult amount and Family Account cap, set when the deduction is re-scored; worked examples follow]",
           "Federal Consumption Tax (FCT) Tier 1 (Survival — 0%): Groceries, medicine, childcare, basic utilities, healthcare. Tier 2 (Standard — 9%): All non-necessity goods and services. Tier 3 (Vice/Harm — 18–25%): Tobacco, ultra-processed foods, gambling, high-emission luxury vehicles. Tier 4 (Luxury — 25% cap): Supercars, yachts, private jets, jewelry over $10K. Collection through existing state sales tax infrastructure. No new bureaucracy. IRS receives aggregate totals only — no itemized purchase data. III.",
-          "Strategic Tariff Revenue $140–180B/yr net revenue from strategic tariffs on offshore labor displacing U.S. capacity. Revenue automatically reinvested into domestic production — cannot be diverted to general spending. IV.",
+          "[DRAFT FOR XANDER'S REVIEW] Strategic Tariff Revenue (deficit reduction only; see Ch 15): net revenue from strategic tariffs is counted once, in the budget, and is not dedicated to any other use. IV.",
           "IRS Tax Gap Recovery $200–280B/yr through transparency mandates, digital ledgers, and whistleblower incentives targeting 30–40% of the $696B gap. V. Citizen-Directed Tax Allocation Each taxpayer allocates a defined portion of their tax liability across broad categories (defense, infrastructure, healthcare, education, debt paydown). Democratic signal mechanism — not binding but publicly reported. VI.",
-          "Sovereign Wealth Fund Surplus revenue invested in a nationally owned fund modeled on Norway’s Government Pension Fund ($1.7T), Singapore’s GIC, and Alaska’s Permanent Fund. Projected returns: $120–196B/yr at maturity, permanently replacing portions of the tax base.",
-          "Net Revenue Position Conservative redesigned revenue: $5.56T (current: $5.26T). Moderate: $6.32T. Net surplus: $300B–$1.06T before welfare contraction savings, fraud recovery, and growth feedback. Total fiscal improvement: $650B–$1.79T annually."
+          "Sovereign Wealth Fund Surplus revenue invested in a nationally owned fund modeled on Norway’s Government Pension Fund ($1.7T), Singapore’s GIC, and Alaska’s Permanent Fund. Seeded from royalties, spectrum, asset sales and audited surplus — about $23B/yr, never tariffs or borrowing [estimate] — the fund reaches about $685B (2026 $) by Year 20 and pays about $21B/yr at a 3% payout of its 5-year average, assigned to one use: the retirement floor for low earners (Ch 32).",
+          "Net Revenue Position Conservative redesigned revenue: $5.56T (current: $5.26T). Moderate: $6.32T. These figures predate the per-child Survival Deduction [PENDING: re-score with the per-child deduction (IRS Statistics of Income or Census child counts); if the surplus claim no longer holds, this section will say so]. Net surplus: $300B–$1.06T before welfare contraction savings, fraud recovery, and growth feedback. Total fiscal improvement: $650B–$1.79T annually."
         ]
       },
       {
@@ -1519,20 +1690,20 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds. Democrats: 60% support. Tax-free necessities is the most progressive tax reform in American history. No sales tax on groceries, medicine, or childcare. The Survival Deduction is worth $28–57K. Bottom quintiles see the largest effective rate reduction. Independents: 70% support. Simpler, fairer, and generates surplus. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
+          "Republicans: 68% GOP support. Tax rates go DOWN. Consumption replaces income as the tax base. SWF is capitalism — America investing in itself instead of borrowing from China. Alaska, Texas, Norway, Singapore all run sovereign wealth funds. Democrats: 60% support. Tax-free necessities is the most progressive tax reform in American history. No sales tax on groceries, medicine, or childcare. The Survival Deduction is worth $28–57K, plus a per-child amount [PENDING: recalculated with the base adult amount]. Bottom quintiles see the largest effective rate reduction. Independents: 70% support. Simpler, fairer, and generates surplus. The current system is 75,000 pages of complexity that benefits accountants and lobbyists. This is one page of logic."
         ]
       }
     ]
   },
   {
-    "ch": 16,
+    "ch": 17,
     "oldCh": 15,
     "title": "Structural Wage Growth & Worker Economic Security",
     "sections": [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This chapter removes the structural barriers that suppress wages: information asymmetry, wage theft, employer monopsony, benefit lock-in, and profit hoarding. Combined with Chapter 30’s employer incentive mechanisms, it creates the conditions for wages to rise with productivity for the first time in 40+ years."
+          "This chapter removes the structural barriers that suppress wages: information asymmetry, wage theft, employer monopsony, benefit lock-in, and profit hoarding. Combined with Chapter 31’s employer incentive mechanisms, it creates the conditions for wages to rise with productivity for the first time in 40+ years."
         ]
       },
       {
@@ -1557,7 +1728,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Phase 1 (0–12 Months): Pay transparency legislation. Wage theft enforcement funding. Non-compete restriction. Portable benefits framework.",
           "• Phase 2 (1–3 Years): Full enforcement operational. Profit-sharing incentives deployed. Benefits bridge activated. Monopsony investigations.",
-          "• Phase 3 (3–10 Years): Structural wage-productivity realignment. +10–18% real cumulative wage growth. CEO-to-worker ratios compressing toward 50–100:1."
+          "• Phase 3 (3–10 Years): Structural wage-productivity realignment. Goal: real wages beat CBO's baseline (about +7.2% over 10 years), with Reclaim's tax incentives expected to push gains higher. Wage model pending. CEO-to-worker ratios compressing toward 50–100:1."
         ]
       },
       {
@@ -1616,7 +1787,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 17,
+    "ch": 18,
     "oldCh": 16,
     "title": "Inflation Suppression & Fiscal Discipline",
     "sections": [
@@ -1635,13 +1806,13 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Fiscal Spending Cap Federal spending capped as a phased percentage of GDP following the Swiss debt brake model (85% voter approval in 2001, reduced Swiss debt from 54% to 30% of GDP). Cyclical adjustment factor: exceed during recessions, surplus during expansions. Emergency overrides require Population Branch approval. Tariff-Backed Reinvestment Strategic tariffs recycle capital into domestic production, expanding supply without expanding the money supply. Revenue cannot be diverted to general spending. Workforce Safeguards Reinvestment funds must support wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients."
+          "Fiscal Spending Cap Federal spending capped as a phased percentage of GDP following the Swiss debt brake model (85% voter approval in 2001, reduced Swiss debt from 54% to 30% of GDP). Cyclical adjustment factor: exceed during recessions, surplus during expansions. Emergency overrides need a two-thirds vote of Congress and, once the Population Branch is ratified (Ch 5), its approval (Ch 11). Tariff-Backed Reinvestment: Strategic tariffs support domestic production through a capped annual appropriation (Ch 21). Tariff revenue itself goes to deficit reduction (Ch 15). Workforce Safeguards Appropriation funds must support wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Spending cap enacted. Strategic tariffs initiated. Reinvestment pilots in manufacturing corridors.",
+          "• Phase 1 (0–12 Months): Spending cap enacted. Strategic tariffs initiated. Capped domestic-production appropriation piloted in manufacturing corridors.",
           "• Phase 2 (1–3 Years): Domestic supply expansion. Deficit trajectory bending. Interest rate normalization beginning.",
           "• Phase 3 (3–10 Years): Institutionalized price stability. Spending-to-GDP declining. Sustained sub-2% inflation."
         ]
@@ -1658,7 +1829,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Proven. Spending caps are well-established (Swiss debt brake, Maastricht criteria). Tariff reinvestment with workforce rules is a rare combination. The integration of fiscal discipline with supply-side expansion through tariff recycling is the novel synthesis."
+          "Classification: Proven. Spending caps are well-established (Swiss debt brake, Maastricht criteria). A capped domestic-production appropriation with workforce rules is a rare combination. The integration of fiscal discipline with supply-side expansion through that appropriation is the novel synthesis."
         ]
       },
       {
@@ -1693,15 +1864,15 @@ export const CHAPTERS = [
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 80% support. Real fiscal discipline with a real mechanism — not a promise, a cap. Democrats: 60% support. Inflation hurts the poor most. This protects purchasing power without the Fed crushing jobs through rate hikes. Independents: 75% support. The dollar bought $1 in 2020, now $0.80. This stops that trajectory."
+          "Republicans: 80% support. Real fiscal discipline with a real mechanism — not a promise, a cap. Democrats: 60% support. Inflation hurts the poor most. This protects purchasing power without the Fed crushing jobs through rate hikes. Independents: 75% support. The dollar bought $1 in 2020, now $0.76. This stops that trajectory."
         ]
       }
     ]
   },
   {
-    "ch": 18,
+    "ch": 19,
     "oldCh": 17,
-    "title": "Currency Stability & Inflation Reversal",
+    "title": "Currency Stability & the 1% Price Path",
     "sections": [
       {
         "heading": "Intro",
@@ -1712,33 +1883,35 @@ export const CHAPTERS = [
       {
         "heading": "Objective",
         "paragraphs": [
-          "This policy framework addresses inflation at its structural roots through five simultaneous channels: retirement ownership converting transfers to capital formation, employment stability tied to productivity, spending discipline anchored to GDP, monetary discipline through Fed constraints, and tariff-funded domestic production increasing dollar demand. The result is durable inflation reversal rather than temporary suppression through interest rate punishment."
+          "This policy framework addresses inflation at its structural roots through five simultaneous channels: retirement ownership converting transfers to capital formation, employment stability tied to productivity, spending discipline anchored to GDP, monetary discipline through Fed constraints, and a published price-level path, so the price level rises by no more than 1% a year and past misses are made up. [DRAFT FOR XANDER'S REVIEW]"
         ]
       },
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The dollar has lost over 97% of its purchasing power since the Federal Reserve’s creation in 1913. Five reinforcing structural factors drive modern inflation: excessive money creation ($6.6T Fed balance sheet at 22% GDP), deficit spending disconnected from productivity (6–7% GDP deficits during expansion), fragile supply chains (decades of offshoring), speculative asset inflation (low rates inflating stocks and real estate), and declining confidence in long-term currency value (debt growing at $8 billion per day)."
+          "The dollar has lost over 97% of its purchasing power since the Federal Reserve’s creation in 1913. Five reinforcing structural factors drive modern inflation: excessive money creation ($6.73T Fed balance sheet at about 20% of GDP), deficit spending disconnected from productivity (6–7% GDP deficits during expansion), fragile supply chains (decades of offshoring), speculative asset inflation (low rates inflating stocks and real estate), and declining confidence in long-term currency value (debt growing at about $11 billion per day, as of Nov 2026) [PENDING: re-pull at publication]."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Channel 1: Retirement Ownership & Capital Formation Redirecting payroll taxes into individually owned investment accounts converts mandatory transfers into long-term capital. Increases lendable capital. Reduces consumption pressure. Strengthens demand for dollar-denominated assets. Channel 2: Employment Stability & Wage Growth Incentive-based labor policies tie wage growth to productivity rather than inflationary mandates. Non-inflationary wage increases expand real purchasing power. Channel 3: Spending Discipline & Money Supply Control GDP-linked spending cap constrains deficit growth. Fed reform limits opaque money creation. Together: slower, more predictable money supply growth. Channel 4: Tariffs & Domestic Production Tariff-funded domestic reinvestment increases foreign demand for dollars (trading partners must acquire dollars to pay tariffs), rebuilds supply chains, and expands productive capacity without expanding the money supply. Channel 5: Confidence Restoration The combined effect of fiscal discipline, monetary reform, and productive investment restores long-term confidence in the dollar as a store of value. Confidence is the ultimate currency backing."
+          "Channel 1: Retirement Ownership & Capital Formation Redirecting payroll taxes into individually owned investment accounts converts mandatory transfers into long-term capital. Increases lendable capital. Reduces consumption pressure. Strengthens demand for dollar-denominated assets. Channel 2: Employment Stability & Wage Growth Incentive-based labor policies tie wage growth to productivity rather than inflationary mandates. Non-inflationary wage increases expand real purchasing power. Channel 3: Spending Discipline & Money Supply Control GDP-linked spending cap constrains deficit growth. Fed reform limits opaque money creation. Together: slower, more predictable money supply growth. Channel 4: Supply-Chain Resilience. Domestic production and supply-chain rebuilding. Near-term tariff price effects are counted in the Ch 26 household ledger. Channel 5: Confidence Restoration The combined effect of fiscal discipline, monetary reform, and productive investment restores long-term confidence in the dollar as a store of value. Confidence is the ultimate currency backing.",
+          "[DRAFT FOR XANDER'S REVIEW] Price-Level Path Mandate The Federal Reserve's mandate (12 U.S.C. §225a) is amended so the PCE price level tracks a path growing 1% a year from the reform date, with misses made up within 3 years and a public explanation letter for any miss over 1 point. No deliberate deflation to undo past inflation.",
+          "[DRAFT FOR XANDER'S REVIEW] Escape Clause A published escape clause for oil or war shocks, with a catch-up plan, so a supply shock does not force tightening into a recession."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Fed audit initiated. Spending cap enacted. Tariff reinvestment launched. Retirement infrastructure development.",
+          "• Phase 1 (0–12 Months): Fed audit initiated. Spending cap enacted. Price-level path mandate enacted. Retirement infrastructure development.",
           "• Phase 2 (1–5 Years): Domestic production expanding. Capital formation growing. Money supply constrained. Dollar strengthening.",
-          "• Phase 3 (5–10 Years): Structural inflation reversal sustained. Purchasing power recovering. Real interest rates normalized."
+          "[DRAFT FOR XANDER'S REVIEW] • Phase 3 (5–10 Years): Price level holding to the published 1%-a-year path, with misses made up within 3 years. Real interest rates normalized."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "• CPI/PCE inflation (target: sustained sub-2%)",
+          "[DRAFT FOR XANDER'S REVIEW] • PCE price level against the 1%/yr published path; misses and make-up",
           "• USD exchange rate versus major currency baskets",
           "• Long-term interest rates",
           "• Household net worth growth versus inflation",
@@ -1748,13 +1921,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Individual channels are established in economic literature. Multi-channel dollar demand through simultaneous retirement ownership, productive reinvestment, spending discipline, monetary reform, and supply expansion as an integrated framework is a novel synthesis. No prior platform has connected retirement reform, tariff policy, Fed reform, and fiscal discipline into a unified inflation reversal strategy."
+          "Classification: Rare. Individual channels are established in economic literature. [DRAFT FOR XANDER'S REVIEW] Simultaneous retirement ownership, supply-chain resilience, spending discipline, monetary reform, and a statutory price-level path as an integrated framework is a novel synthesis. No prior platform has connected retirement reform, supply-chain policy, Fed reform, and fiscal discipline into a unified price-stability strategy."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Currency Stability Framework 65% 72% 55% 68% Tier 2"
+          "Component Total GOP DEM IND Tier Currency Stability Framework 50% 55% 42% 52% Tier 3 (modeled estimate, not a poll)"
         ]
       },
       {
@@ -1777,7 +1950,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Dollar bought $1 in 2020, now $0.80. This reverses that without a recession. Five channels working simultaneously — not one lever, but a system."
+          "[DRAFT FOR XANDER'S REVIEW] Dollar bought $1 in 2020, now $0.76. This holds the price level to a published path, with a published escape clause for oil or war shocks. Five channels working simultaneously — not one lever, but a system."
         ]
       },
       {
@@ -1789,7 +1962,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 19,
+    "ch": 20,
     "oldCh": 18,
     "title": "Federal Reserve Reform & Monetary Accountability",
     "sections": [
@@ -1802,13 +1975,13 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The Federal Reserve holds $6.6 trillion in assets (22% GDP). It has accumulated $242 billion in negative net income. A 2011 GAO audit revealed $16.1 trillion in secret emergency lending disclosed only after the fact. During the 2023 banking crisis, the Bank Term Funding Program valued collateral at par rather than market value — a stealth subsidy. Current law prohibits the GAO from examining the Fed’s monetary policy deliberations, FOMC transactions, and international operations. The core decisions affecting every American’s purchasing power are shielded from public oversight."
+          "The Federal Reserve holds total assets of $6.73T (about 20% of GDP) and carries a $229.9B deferred asset (H.4.1, Nov 25 2026); losses came from paying about $150–190B a year in interest to banks and money funds. [PENDING: re-check H.4.1 at publication] A 2011 GAO audit revealed emergency lending that peaked at about $1.2T outstanding, with $16T in cumulative transactions, disclosed only after the fact. During the 2023 banking crisis, the Bank Term Funding Program lent up to $168B against par-valued collateral, a below-market transfer of risk to the Fed. It was fully repaid with $9.0B in fees and interest, so the subsidy was in the terms, not in a loss. One-year disclosure after a facility ends is already law; the ask is a GAO audit and market-value collateral [TO FILL — Xander: S278 ties the full audit to S86(b), which is not in the pick]. Current law prohibits the GAO from examining the Fed’s monetary policy deliberations, FOMC transactions, and international operations. The core decisions affecting every American’s purchasing power are shielded from public oversight."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Full Transparency Public disclosure of all Fed meetings, voting records, emergency facilities, and balance sheet operations. Annual GAO audits with no exclusions — consistent with H.R. 24 (Federal Reserve Transparency Act). Investment Prohibitions Fed officials prohibited from owning individual stocks, bonds, or financial instruments influenced by monetary policy. Blind trusts with broad-based index funds only. Money Creation Constraints The Fed may not purchase assets or create reserves except against defined economic activity or qualifying collateral valued at market prices, not par. Programs lending against below-market collateral constitute stealth subsidies and are prohibited. Emergency Lending Reform Emergency facilities require public disclosure within 12 months. All emergency lending subject to Population Branch review. No repeat of $16.1T in secret loans."
+          "Full Transparency Public disclosure of all Fed meetings, voting records, emergency facilities, and balance sheet operations. Annual GAO audits with no exclusions — consistent with H.R. 24 (Federal Reserve Transparency Act). Investment Prohibitions Fed officials prohibited from owning individual stocks, bonds, or financial instruments influenced by monetary policy. Blind trusts with broad-based index funds only. Money Creation Constraints The Fed may not purchase assets or create reserves except against defined economic activity or qualifying collateral valued at market prices, not par. Programs lending against below-market collateral constitute stealth subsidies and are prohibited. Emergency Lending Reform Emergency facilities require public disclosure within 12 months. All emergency lending subject to Population Branch review. No repeat of secret emergency lending on the 2008 scale (peak ~$1.2T outstanding; $16T cumulative)."
         ]
       },
       {
@@ -1861,7 +2034,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "The Fed printed $8T with no vote. Officials traded on inside info. A 2011 audit found $16.1T in secret loans. Basic accountability. That’s all this is."
+          "The Fed printed $8T with no vote. Officials traded on inside info. A 2011 audit found emergency lending that peaked at about $1.2T outstanding, $16T in cumulative transactions. Basic accountability. That’s all this is."
         ]
       },
       {
@@ -1873,14 +2046,14 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 20,
+    "ch": 21,
     "oldCh": 19,
     "title": "Tariff-Backed Domestic Reinvestment",
     "sections": [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Strategic tariffs on sectors where offshore labor displaces U.S. productive capacity. Revenue automatically reinvested into domestic manufacturers — cannot be diverted to general spending. Workforce utilization rules require minimum spending on wages and training. Excessive automation causing net job loss disqualifies recipients."
+          "Strategic tariffs on sectors where offshore labor displaces U.S. productive capacity. [DRAFT FOR XANDER'S REVIEW] Revenue goes to deficit reduction (Ch 15). Domestic-manufacturer support is a capped annual appropriation of up to $25B/yr. Workforce utilization rules require minimum spending on wages and training. Excessive automation causing net job loss disqualifies recipients."
         ]
       },
       {
@@ -1892,22 +2065,22 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. Automatic Reinvestment Revenue flows directly to domestic production expansion. Cannot be diverted to general fund, pork, or unrelated spending. Direct pipeline from tariff to factory. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 25 offset consumer burden."
+          "Strategic Targeting Tariffs applied to sectors where offshore production displaces domestic capacity: pharmaceuticals, electronics, defense components, critical minerals, basic manufacturing. Not blanket tariffs — strategic investment in domestic capability. [DRAFT FOR XANDER'S REVIEW] Capped Appropriation, Not a Revenue Pipe Tariff revenue goes to deficit reduction (Ch 15). Domestic-production support is a fixed annual appropriation of at most $25B/yr, counted as an outlay under the spending cap, awarded competitively to WES-qualifying firms, with grants repaid if jobs or output targets are not met within 5 years, and cost per job published. Workforce Utilization Rules Recipients must spend minimum percentages on wages, training, and job creation. Excessive automation resulting in net job loss disqualifies recipients. The money builds jobs, not replaces them. Consumer Impact Mitigation Short-term consumer price impact of $1,000–2,100/household. Temporary — domestic supply expansion replaces imports within 2–4 years. Tax-free necessities from Chapter 26 offset consumer burden."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Strategic tariff structure enacted. Reinvestment pipeline established. Pilot programs in manufacturing corridors.",
+          "• Phase 1 (0–12 Months): Strategic tariff structure enacted. Capped domestic-production appropriation established. Pilot programs in manufacturing corridors.",
           "• Phase 2 (1–3 Years): Domestic production expanding. Supply chain reshoring underway. Consumer price impact declining as domestic alternatives emerge.",
-          "• Phase 3 (3–10 Years): Critical supply chains reshored. Trade deficit reduced. Manufacturing employment growing. Tariff revenue sustaining domestic investment cycle."
+          "• Phase 3 (3–10 Years): Critical supply chains reshored. Trade deficit reduced. Manufacturing employment growing. Tariff revenue booked for deficit reduction; capped appropriation sustaining the domestic investment cycle."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
           "• Domestic manufacturing output by targeted sector",
-          "• Jobs created per tariff dollar reinvested",
+          "• Jobs created per appropriation dollar (cost per job published)",
           "• Supply chain vulnerability metrics",
           "• Consumer price impact versus projection",
           "• Trade deficit trajectory"
@@ -1916,7 +2089,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Proven mechanism, novel recycling. Tariffs are the oldest revenue tool in American history. The specific recycling mechanism — automatic reinvestment with workforce utilization rules preventing automation displacement — is novel. No prior tariff regime has tied revenue directly to domestic wage-and-job creation with disqualification for automation that reduces employment."
+          "Classification: Proven mechanism, novel recycling. Tariffs are the oldest revenue tool in American history. The specific mechanism — a capped domestic-production appropriation with workforce utilization rules preventing automation displacement — is novel. No prior tariff regime has paired tariffs with a wage-and-job appropriation that disqualifies automation reducing employment."
         ]
       },
       {
@@ -1946,19 +2119,19 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "90% of antibiotics from China. We bring it home. Tariff dollars fund jobs, not slush funds. Short-term prices go up slightly — but tax-free necessities offset the burden, and within 2–4 years domestic supply replaces imports entirely."
+          "90% of antibiotics from China. We bring it home. Tariff dollars go to deficit reduction; a capped, published appropriation funds jobs, not slush funds. Short-term prices go up slightly — but tax-free necessities offset the burden, and within 2–4 years domestic supply replaces imports entirely."
         ]
       },
       {
         "heading": "Cross-Partisan Appeal",
         "paragraphs": [
-          "Republicans: 72% support. Economic nationalism, supply chain security, manufacturing revival. This is America-first trade policy with a direct jobs pipeline. Democrats: 42% — lowest Democratic score in Part III. Free trade orthodoxy and consumer price fears drive resistance. Sell on the workforce utilization rules: unlike Trump tariffs, this money MUST go to wages and jobs, not corporate profits. Independents: 58% support. Security plus jobs plus domestic investment. The reinvestment mechanism separates this from generic protectionism."
+          "Republicans: 72% support. Economic nationalism, supply chain security, manufacturing revival. This is America-first trade policy with a direct jobs pipeline. Democrats: 42% — lowest Democratic score in Part III. Free trade orthodoxy and consumer price fears drive resistance. Sell on the workforce utilization rules: the capped appropriation MUST go to wages and jobs, not corporate profits. Independents: 58% support. Security plus jobs plus domestic investment. The reinvestment mechanism separates this from generic protectionism."
         ]
       }
     ]
   },
   {
-    "ch": 21,
+    "ch": 22,
     "oldCh": 20,
     "title": "Corporate Stabilization Without Bailouts",
     "sections": [
@@ -1971,7 +2144,7 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "Every major corporate bailout in modern American history has rewarded failure. TARP (2008): $700B to banks that engaged in reckless lending — $18.4B in exec bonuses within months. AIG: $182B; $165M in retention bonuses to the division that caused collapse. CARES Act PPP (2020): $800B with $64–117B in fraud. Airlines received $54B after spending 96% of free cash flow on buybacks the preceding decade. The pattern: companies extract during good times, claim systemic importance during crises. Public absorbs downside. Executives retain upside."
+          "Every major corporate bailout in modern American history has rewarded failure. TARP (2008): TARP disbursed $443.5B; its bank program made taxpayers a $16.3B profit, while autos cost $12.1B and housing $31.4B (GAO-24-107033). The real cost was moral hazard. NYC securities firms paid $18.4B in 2008 cash bonuses (NY Comptroller). AIG: $182B; $165M in retention bonuses to the division that caused collapse. CARES Act PPP (2020): SBA's IG estimates $64B of PPP was potentially fraudulent. Airlines got $54B in payroll support (about $140k per claimed job). The pattern: companies extract during good times, claim systemic importance during crises. Public absorbs downside. Executives retain upside."
         ]
       },
       {
@@ -2032,7 +2205,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Airlines spent 96% on buybacks, then asked for $54B. Under this framework, they wouldn’t qualify. Stabilization is earned, not entitled. If you extracted during good times, you’re on your own during bad times."
+          "Airlines got $54B in payroll support (about $140k per claimed job). Under this framework, they wouldn’t qualify. Stabilization is earned, not entitled. If you extracted during good times, you’re on your own during bad times."
         ]
       },
       {
@@ -2044,7 +2217,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 22,
+    "ch": 23,
     "oldCh": 21,
     "title": "The Invisible Surcharge — Seller-Blind Financing & Corporate Debt Discipline",
     "sections": [
@@ -2130,14 +2303,14 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 23,
+    "ch": 24,
     "oldCh": 22,
     "title": "Housing, Credit & Loan Market Stabilization",
     "sections": [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Stabilize housing and credit markets by preventing unnecessary foreclosures, improving labor mobility through portable mortgages, and capping predatory interest accumulation — while preserving contract integrity and lender discipline."
+          "Stabilize housing and credit markets by preventing unnecessary foreclosures, restoring turnover through transferable loans, and replacing predatory loan terms with disclosure, exit rights, and bans on penalty traps, while preserving contract integrity and lender discipline."
         ]
       },
       {
@@ -2149,15 +2322,32 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "Missed Payment Stabilization Missed payments applied to interest only. Do not increase principal. Added to end of loan term without compounding penalties. Preserves the loan. Preserves the home. Preserves the neighborhood. Interest-to-Principal Balance Rule Interest payments may not exceed 50% of total payment allocation over the life of the loan. Prevents predatory front-loading where borrowers pay years of interest before touching principal. Federal Backstop Program Conditional federal guarantee covers missed payments when lenders offer favorable rates and demonstrate proper underwriting. Abuse triggers exclusion and clawbacks. Portable Mortgages Borrowers may transfer existing mortgage terms to a new property of equivalent or lesser value. Eliminates the rate-lock trap that prevents labor mobility. Unlocks an estimated $30–50B annually in GDP from better job matching."
+          "Missed Payment Stabilization Missed payments applied to interest only. Do not increase principal. Added to end of loan term without compounding penalties. Preserves the loan. Preserves the home. Preserves the neighborhood.",
+          "[DRAFT FOR XANDER'S REVIEW] Match-Funded Mortgages and Honest Disclosure. The platform does not cap interest rates. Instead it changes the loan so the borrower is not trapped: a Danish-style match-funded mortgage lets the borrower buy back their own loan at market value when rates rise. Prepayment penalties and balloon traps are banned. Every loan must show total interest over its life before signing. Scope: total-interest disclosure and the ban on prepayment penalties and balloon traps apply to all new owner-occupied loans; the Danish-style buy-back is offered only through the small, separately priced pilot below, with the buy-back priced into its rate.",
+          "Federal Backstop Program Conditional federal guarantee covers missed payments when lenders offer favorable rates and demonstrate proper underwriting. Abuse triggers exclusion and clawbacks.",
+          "[DRAFT FOR XANDER'S REVIEW] Backstop and transfers. A loan must be current to be assumed or ported; cure with cash at closing is allowed, cure by modification is not. Any deferred balance is underwritten as part of the transferred liability. Loans in backstop deferral cannot port until cured. Before any foreclosure, the servicer must consider a pre-foreclosure assumption by a qualified buyer who assumes and cures.",
+          "Portable Mortgages (revised). A borrower with a new federally backed mortgage may buy a portability rider. At sale, the borrower carries the balance, rate and remaining term to a new one-to-four-unit home within 90 days. The new home must be appraised. The loan-to-value ratio may not rise above the loan's current ratio, and the borrower's income is verified again. If the borrower needs more money, the added amount is a separate loan at the current rate, blended into one payment. The borrower pays a published exercise fee to the investor who holds the loan. The loan stays in the ordinary securities market, so the rate on everyone else's loan does not move. Existing conventional loans are not changed.",
+          "Assumable Mortgages (new). Assumption lets a qualified buyer take over the seller's loan and add a second loan for the gap. FHA, VA and USDA loans already allow it. Almost no one uses it. Fewer than 6,000 FHA loans were assumed in FY2024 out of about 7.8 million outstanding. Reclaim makes the existing right work:",
+          "• Servicers must decide within 45 days of a complete application, and the clock starts when the file is complete, on a standard checklist.",
+          "• The processing fee is set at cost, paid by the buyer, refunded if the servicer refuses.",
+          "• A servicer that stalls or refuses on its own overlay loses the government guaranty on that loan, as VA already rules. HUD adopts the same rule.",
+          "• The seller is released the day the assumption closes, and not before.",
+          "• A standard second loan fills the gap: a new junior loan with a combined-LTV cap, no cash back, and standard forms.",
+          "• A veteran who sells to a non-veteran gets entitlement back when the assumed balance is at most 80% of the appraised value.",
+          "• Before any foreclosure, the servicer must consider a sale to a qualified buyer who assumes and cures.",
+          "• New GSE loans may carry an assumption rider at the same type of price.",
+          "[DRAFT FOR XANDER'S REVIEW] • The listing and the contract state the present value of the rate savings at today's rate. HUD, VA and the GSEs issue appraisal guidance for assumable financing.",
+          "[DRAFT FOR XANDER'S REVIEW] • Fraud controls: assumption only through the servicer; due-on-sale stays enforceable on unapproved \"subject-to\" transfers; the seller is released only on the signed approval; FHA's ban on private investors assuming covered loans and its refusal of seller cash contributions are kept.",
+          "What this is not. The buyer is fully underwritten. The seller is released only on approval. No one is bailed out. The borrower who uses the right pays for it.",
+          "[DRAFT FOR XANDER'S REVIEW] Danish-style payoff pilot. The Danish buy-back is not portability: the borrower retires the loan at market price and refinances, which lowers the value of the mortgage bonds and raises future rates unless it is priced. It is run only as a small, separately priced pilot and reported to Congress."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• Phase 1 (0–12 Months): Missed payment stabilization enacted. I:P ratio standards published. Backstop framework established. Portable mortgage pilot.",
-          "• Phase 2 (1–3 Years): Full implementation across federally backed mortgages. Portable mortgages expanded nationwide.",
-          "• Phase 3 (3–10 Years): Norms institutionalized. Foreclosure rates structurally reduced. Labor mobility improved."
+          "• Phase 1 (0–12 months): Missed payment stabilization enacted. Total-interest disclosure rules and the ban on prepayment penalties and balloon traps published. Backstop framework established. Servicing rules for FHA/VA/USDA assumptions (45-day clock, cost-based fee, scorecards, guaranty penalty at HUD). Assumption and port counts published quarterly. Pilot design for the portability and assumption riders with FHFA, FHA and VA, including the fee schedule. Congress asked to fix VA entitlement.",
+          "• Phase 2 (1–3 years): Riders offered on new FHA, VA and GSE loans in a pilot. The 40-bp pricing cap applies. Pre-foreclosure assumption right in the servicing rules.",
+          "• Phase 3 (3–10 years): Expansion only if the gates are met: rider adds under 40 bp to base pricing, take-up is measurable, ported and assumed loans do not default more than matched loans, and servicers meet the clock. Danish-style pilot reported to Congress."
         ]
       },
       {
@@ -2165,21 +2355,26 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Foreclosure rates (target: 50%+ reduction within 5 years)",
           "• Missed payment recovery rates",
-          "• Labor mobility metrics pre/post portable mortgages",
+          "• Assumptions completed per year (FHA, VA, USDA) and the share of eligible sellers who use them. Baseline: about 6,400 FHA + VA in 2023.",
+          "• Median days from complete application to decision; share over 45 days; denial reasons; servicer scorecard.",
+          "• Ported loans per year; the rider's price in basis points versus the standard loan.",
+          "• Default and delinquency on ported and assumed loans versus matched loans.",
+          "• Home sales in the lock-in cohort versus matched non-lock-in borrowers (FHFA method).",
+          "• Moves within and across labor markets by rate gap, so the data separate local trade-ups from job moves.",
           "• Lender participation in backstop program",
-          "• I:P compliance rates"
+          "• Disclosure compliance, and share of owner-occupied loans still carrying prepayment penalties or balloon terms"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel. Missed payment restructuring to interest-only with end-of-term addition is genuinely novel. Portable mortgages have no U.S. precedent. The I:P 50% balance rule is new. The combination creates a housing stability framework without parallel in any published platform."
+          "Classification: Novel. Missed payment restructuring to interest-only with end-of-term addition is genuinely novel. Portable mortgages are proven abroad (Canada, UK) and tried once in the U.S. after 1982 without GSE support. A securitized conventional portable loan does not exist in the U.S. Assumption is law for FHA, VA and USDA loans; the novelty is making it work and pricing it. Danish-style match-funded mortgages already work in Denmark; in the U.S. the buy-back is tested first as a small, priced pilot. The combination creates a housing stability framework without parallel in any published platform."
         ]
       },
       {
         "heading": "Favorability Assessment",
         "paragraphs": [
-          "Component Total GOP DEM IND Tier Housing Stabilization 70% 65% 72% 72% Tier 1 Portable Mortgages 74% 70% 76% 78% Tier 1"
+          "Component Total GOP DEM IND Tier Housing Stabilization 70% 65% 72% 72% Tier 1 Portable Mortgages 74% 70% 76% 78% Tier 1 Assumable Mortgages Pending poll Pending poll Pending poll Pending poll Tier TBD"
         ]
       },
       {
@@ -2188,7 +2383,9 @@ export const CHAPTERS = [
           "• Homeowners and first-time buyers",
           "• Labor mobility advocates",
           "• Lenders (reduced foreclosure costs)",
-          "• Community stability advocates"
+          "• Community stability advocates",
+          "• Sellers holding cheap loans, veterans selling homes, buyers who can bring the gap",
+          "• Servicers that get paid at cost, investors who get an exercise fee"
         ]
       },
       {
@@ -2196,13 +2393,16 @@ export const CHAPTERS = [
         "paragraphs": [
           "• Banks preferring foreclosure (asset seizure)",
           "• Mortgage servicers profiting from fees",
-          "• Distressed asset investors"
+          "• Distressed asset investors",
+          "• Investors who want no change to prepayment behavior, servicers who profit from slow refinance",
+          "• Lenders who lose origination fees when loans transfer, supply advocates who say turnover is not supply"
         ]
       },
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "Lost your job? Mortgage drops to interest-only. Keep your home. Bank loses nothing — they still get paid. Got a better job across the state? Take your mortgage with you. This isn’t charity. It’s better contract design."
+          "Lost your job? Mortgage drops to interest-only. Keep your home. Bank loses nothing — they still get paid. Got a better job across the state? Take your mortgage with you. This isn’t charity. It’s better contract design.",
+          "“Your loan, your option, your price. If you want to take your rate with you, you pay for that right. If you don't, you pay nothing.”"
         ]
       },
       {
@@ -2214,7 +2414,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 24,
+    "ch": 25,
     "oldCh": 23,
     "title": "Anti-Monopoly & Homeownership Protection",
     "sections": [
@@ -2299,7 +2499,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 25,
+    "ch": 26,
     "oldCh": 24,
     "title": "Tax-Free Necessities & Federal Consumption Tax",
     "sections": [
@@ -2385,7 +2585,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 26,
+    "ch": 27,
     "oldCh": 25,
     "title": "Fiscal Accountability, Legislative Impact Standards & Results-Based Budgeting",
     "sections": [
@@ -2471,7 +2671,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 27,
+    "ch": 28,
     "oldCh": 26,
     "title": "National Debt & Fiscal Honesty",
     "sections": [
@@ -2484,17 +2684,17 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The national debt exceeds $38.4 trillion (101% of GDP). Growing at $8 billion per day. Interest payments consume over $1 trillion annually — now the third-largest federal expenditure, projected to become the first within a decade. CBO projects debt-to-GDP reaching 120% by 2036 under current law. $22.4 trillion in unfunded Social Security and Medicare liabilities hang over the next generation. Neither party has proposed a credible debt reduction plan because both benefit from spending more than the country earns."
+          "The national debt exceeds $38.4 trillion (101% of GDP). Growing at about $11 billion per day as of Nov 2026 [PENDING: re-pull at publication]. Interest payments consume over $1 trillion annually — now the third-largest federal expenditure, projected to become the first within a decade. CBO projects debt-to-GDP reaching 120% by 2036 under current law. $22.4 trillion in unfunded Social Security and Medicare liabilities hang over the next generation. Neither party has proposed a credible debt reduction plan because both benefit from spending more than the country earns."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "Honest Accounting Publish the real national debt including unfunded liabilities ($22.4T Social Security + Medicare). Real-time public debt dashboard. Annual “Debt State of the Union” address required by statute.",
-          "Structural Debt Reduction The Path to Surplus framework (Chapter 14) is the debt reduction mechanism. Surplus years dedicated to debt paydown. Every dollar of surplus above operating needs applied to principal. Target: debt-to-GDP below 75% within 15 years, below 50% within 25 years.",
+          "Structural Debt Reduction The Path to Surplus framework (Chapter 15) is the debt reduction mechanism. Surplus years dedicated to debt paydown. Every dollar of surplus above operating needs applied to principal. Target: debt-to-GDP below 75% within 15 years, below 50% within 25 years.",
           "Generational Fairness Every American born today inherits approximately $114,000 in national debt. This is taxation without representation — literally. Future generations cannot vote on the borrowing done in their name.",
           "The Reclaim Initiative holds that this is a moral failure, not just a fiscal one.",
-          "Social Security Transition as Debt Solution The SRA transition (Chapter 31) eliminates $22.4 trillion in unfunded liabilities over 24 years. This single reform addresses the largest structural driver of long-term fiscal insolvency.",
+          "Social Security Transition as Debt Solution The SRA transition (Chapter 32) eliminates $22.4 trillion in unfunded liabilities over 24 years. This single reform addresses the largest structural driver of long-term fiscal insolvency.",
           "Interest Savings Cascade Every $1T in debt reduction saves $40–50B/yr in interest. As surplus enables paydown, interest savings compound and accelerate further reduction — a virtuous cycle replacing the current vicious one."
         ]
       },
@@ -2551,7 +2751,7 @@ export const CHAPTERS = [
       {
         "heading": "How to Sell to Opponents",
         "paragraphs": [
-          "$38.4 trillion. $8 billion per day. $114,000 per newborn. Every dollar of interest is a dollar unavailable for healthcare, education, or defense. This isn’t a political issue — it’s a math problem. And we’re the only party that shows the math."
+          "$38.4 trillion. About $11 billion per day. $114,000 per newborn. Every dollar of interest is a dollar unavailable for healthcare, education, or defense. This isn’t a political issue — it’s a math problem. And we’re the only party that shows the math."
         ]
       },
       {
@@ -2560,17 +2760,17 @@ export const CHAPTERS = [
           "Republicans: 75% support. Fiscal responsibility is supposed to be a conservative value. This makes it real with honest numbers, structural solutions, and accountability. Democrats: 62% support. Every progressive priority competes for dollars against $1T+ in annual interest. Debt reduction frees resources. And the generational fairness argument resonates — taxing children who can’t vote is not progressive. Independents: 74% support. The math speaks for itself. $38.4 trillion in debt is a bipartisan failure. This is a bipartisan solution.",
           "Part III Summary: The Economic Engine at a Glance",
           "Part III contains fourteen chapters that construct the platform’s complete fiscal and economic architecture. From deficit elimination to revenue redesign to structural wage growth to housing stabilization, these chapters collectively demonstrate how the platform pays for itself and creates compounding prosperity.",
-          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 13 Path to Surplus Novel synth 68% T2 3-bucket model $1.9T deficit→surplus 14 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 15 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge 10–18% real growth Yr10 16 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 17 Currency Stability Rare 65% T2 5-channel reversal Dollar strengthening 18 Fed Reform Proven/Novel 62% T2 Money creation limits $16.1T secret lending ended 19 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 20 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 21 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 22 Housing & Credit Novel 70% T1 Portable mortgages $30–50B GDP unlock 23 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 24 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 25 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 26 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
+          "Ch Title Novelty Favor Tier Key Innovation Economic Impact 15 Path to Surplus Novel synth 68% T2 3-bucket model Deficit-closing capacity of $1.00–2.08T a year against a $1.85T FY2026 deficit; surplus timing published only from a scored model [PENDING: scored fiscal model] 16 Sovereignty Revenue Novel synth 65% T2 FCT + SWF $5.56–6.32T redesigned 17 Wage Growth & WES Rare/Novel 68% T2 Benefits Bridge Wages above CBO's +7.2% baseline; incentives expected to push higher (model pending) 18 Inflation Suppression Proven 72% T1 Swiss debt brake Sub-2% sustained 19 Currency Stability Rare 50% T3 Prices held to a published 1%-a-year path Dollar strengthening 20 Fed Reform Proven/Novel 62% T2 Money creation limits Secret emergency lending (peak ~$1.2T; $16T cumulative) ended 21 Tariff Reinvestment Proven/Novel 58% T3 Workforce rules 500K–1M mfg jobs 22 Corp Stabilization Novel 72% T1 Pre-crisis qualification $100B+ bailout savings/crisis 23 Invisible Surcharge Novel 68% T2 Seller-Blind Doctrine $1,382/yr/family saved 24 Housing & Credit Novel 70% T1 Portable + assumable mortgages [TO FILL — wording per Task 7] Foreclosure prevention; no GDP figure claimed 25 Anti-Monopoly Rare 68% T2 30-day buyer window Homeownership restored 26 Tax-Free Necessities Novel synth 82% T1 Constitutional protection 0% on survival 27 Fiscal Accountability Proven/Rare 78% T1 Single-subject bills $15–25B pork eliminated 28 National Debt Novel framing 70% T1 Honest accounting $38.4T→paydown path",
           "Combined Cross-Partisan Average Part III overall: 68% estimated favorability. Led by Tax-Free Necessities (82%), Fiscal Accountability (78%), and Inflation Suppression (72%) as Tier 1 anchors. Tariff Reinvestment (58%) is the most polarizing chapter due to the 30-point Republican-Democrat gap. The Economic Engine establishes the mathematical credibility that makes every subsequent policy chapter fundable.",
           "Part III’s Structural Contribution",
-          "• Closes the $1.9T deficit and achieves surplus within 6–10 years (midpoint)",
+          "• Builds deficit-closing capacity of $1.00–2.08T a year against a $1.85T FY2026 deficit, with surplus timing published only from a scored model [PENDING: scored fiscal model]",
           "• Redesigns federal revenue to generate more while cutting effective income tax rates",
-          "• Creates structural conditions for 10–18% real cumulative wage growth over 10 years",
+          "• Goal: real wages beat CBO's baseline (about +7.2% over 10 years), with Reclaim's tax incentives expected to push gains higher. Wage model pending.",
           "• Stabilizes housing markets and improves labor mobility through portable mortgages",
           "• Eliminates $1,382/yr per family in hidden corporate debt costs",
           "• Establishes constitutional protection for tax-free necessities",
           "• Enforces fiscal accountability through single-subject bills and mandatory offsets",
-          "• Begins debt paydown trajectory from 101% toward 75% debt-to-GDP within 15 years",
+          "• Begins a debt paydown path from about 101% of GDP; the illustrative v3 path reaches about 87% by Year 15 and 76% by Year 20, before recognition bonds [estimate]",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
           "• Continue to Part IV: Work, Health & Human Capital"
         ]
@@ -2578,7 +2778,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 28,
+    "ch": 29,
     "oldCh": 27,
     "title": "Family Sovereignty & Single-Income Household Viability",
     "sections": [
@@ -2601,6 +2801,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "I.",
           "Primary Caregiver Tax Credit A substantial, refundable tax credit for any household with a child under 13 where one parent serves as the primary at-home caregiver. Recognizes the $13,000–20,000+ annual market replacement cost of full-time childcare. Refundable so lowest-income families receive the full benefit. II.",
+          "[DRAFT FOR XANDER'S REVIEW] Per-Child Survival Deduction (Ch 16) Each child raises the household's non-taxable income by a defined amount (default $15,000 a year [design choice]), stacking with the Primary Caregiver Tax Credit under the Ch 16 stacking rule. The case for it is fairness — the cost of raising children is not discretionary income — not fertility; any fertility effect is uncertain.",
           "Marriage Penalty Elimination Comprehensive elimination of all marriage penalties in the federal tax code and benefit programs. The current EITC cliff, ACA subsidy structures, and student loan provisions all penalize marriage. A couple filing jointly often pays thousands more than the same two people filing individually. This ends. III. Income-Splitting for Single-Earner Families Married couples with a primary caregiver can elect income-splitting, dividing the working spouse’s income equally for tax purposes.",
           "Established in Canada (pension), Germany (Ehegattensplitting), and France (quotient familial). Eliminates the bracket penalty that punishes families with one high earner and one caregiver. IV. Single-Income Mortgage Qualification Reform Lenders in federal mortgage programs must qualify single-income families based on total household economic contribution including imputed value of at-home caregiving. Debt-to-income calculations must account for reduced expenses (no childcare, commuting).",
           "Integrates with the Housing chapter’s missed-payment stabilization. V.",
@@ -2617,13 +2818,13 @@ export const CHAPTERS = [
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "Marriage penalty incidence rate (target: zero). Caregiver Tax Credit utilization rates by income and geography. Single-income household purchasing power relative to dual-income. Fertility rate trends (target: stabilization toward replacement rate). Childcare cost-to-income ratio (target: below 7% HHS threshold). Employer flexibility adoption and workforce retention rates."
+          "Marriage penalty incidence rate (target: zero). Caregiver Tax Credit utilization rates by income and geography. Single-income household purchasing power relative to dual-income. Fertility rate trends (target: stabilization toward replacement rate) [tax incentives are not claimed to raise birth rates; fertility effects are uncertain]. Childcare cost-to-income ratio (target: below 7% HHS threshold). Employer flexibility adoption and workforce retention rates."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. The Child Tax Credit (existing) and proposals like the Family Security Act recognize parenting economically, but the Primary Caregiver Tax Credit pegged to the $13–20K market replacement cost of full-time childcare — refundable, paired with comprehensive marriage-penalty elimination across the federal tax code, EITC, ACA subsidies, and student-loan formulas — has no enacted U.S. precedent. Hungary's family tax policy is the closest international analog. The unified single-income-viability framework treating at-home parenting as a recognized economic contribution is structurally new in U.S. policy."
+          "Classification: Rare/Novel combination. The Child Tax Credit (existing) and proposals like the Family Security Act recognize parenting economically, but the Primary Caregiver Tax Credit pegged to the $13–20K market replacement cost of full-time childcare — refundable, paired with comprehensive marriage-penalty elimination across the federal tax code, EITC, ACA subsidies, and student-loan formulas — has no enacted U.S. precedent. Hungary's family tax policy is the closest international analog; no effect on births is claimed [PENDING: KSH/Eurostat check of Hungary's fertility trend against its family-tax timeline]. The unified single-income-viability framework treating at-home parenting as a recognized economic contribution is structurally new in U.S. policy."
         ]
       },
       {
@@ -2635,7 +2836,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 29,
+    "ch": 30,
     "oldCh": 28,
     "title": "Childcare & Family Economic Policy",
     "sections": [
@@ -2668,7 +2869,7 @@ export const CHAPTERS = [
           "States adopting Safe Harbor qualify for enhanced block grant funding. Micro-Provider designation for 1–3 children. Outcome-based accountability replaces process-based regulation. IV.",
           "Childcare Worker Compensation Market-driven, not mandated. Providers paying workers above county median wage qualify for enhanced federal subsidy reimbursement rates. Workers eligible for expanded EITC and payroll tax reductions. Childcare apprenticeship and certification programs through workforce pipeline. Retention incentives mirror WES framework. Goal: make childcare a career worth staying in.",
           "Currently a childcare worker can make more at Target. V.",
-          "Tax Policy for Families Child and Dependent Care Tax Credit made fully refundable. Credit cap increased to $6,000 per child (up to $18,000 for 3+). Dependent Care FSA limit raised from $5,000 to $10,000.",
+          "Tax Policy for Families Child and Dependent Care Tax Credit made fully refundable. Credit cap increased to $6,000 per child (up to $18,000 for 3+). Dependent Care FSA limit raised from $5,000 to $10,000. These stack with the per-child Survival Deduction (Ch 16) under the Ch 16 stacking rule: childcare costs claimed here cannot also count toward the deduction.",
           "Caregiver Tax Credit: $2,500 annual credit for stay-at-home parents with children under five — recognizing childcare as productive work that reduces demand on external systems. VI.",
           "Flexible Work as Childcare Infrastructure Employers offering verifiable flexible work receive enhanced retention credits. Federal contractors must offer flexible scheduling where physical presence isn’t required. Companies simultaneously eliminating remote work and failing to provide childcare lose eligibility for all WES retention incentives. VII.",
           "Childcare as Welfare Exit Component Every parent entering the welfare exit program receives childcare placement as part of their employment pathway. Benefits cliff eliminated through graduated phase-outs — earning $1 more no longer costs $3,000 in lost childcare subsidies."
@@ -2689,13 +2890,13 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Novel synthesis. Individual mechanisms are proven: Section 45F credits exist (capped at $150K, 25% rate); employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F expanded fivefold, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and tariff reinvestment, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
+          "Classification: Novel synthesis. Individual mechanisms are proven: Section 45F credits exist (capped at $150K, 25% rate); employer-sponsored childcare exists in pockets; cooperative-model childcare exists in academic and labor literature; staff-ratio and square-footage regulatory reform has state-level analogs. The integration — Section 45F expanded fivefold, small-business cooperative pooling, WES-tier integration linking childcare benefits to federal loan access and the capped domestic-production appropriation, and bathroom/staff-ratio regulatory rationalization — into a single market-driven affordability framework without a new federal childcare bureaucracy has no direct precedent in U.S. policy."
         ]
       }
     ]
   },
   {
-    "ch": 30,
+    "ch": 31,
     "oldCh": 29,
     "title": "Stakeholder Fiduciary Duty & Workforce Reform",
     "sections": [
@@ -2723,11 +2924,11 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I. Workforce Excellence Score (WES) — Seven-component employer scoring system: Retention Rate (25%), Full-Time Employee Ratio (20%), Wage Growth YoY (15%), Pay Compliance (15%), Workplace Safety Index (10%), Payroll-to-Revenue Ratio (5%), and Age Diversity (5%). Platinum (85+), Gold (70–84), Silver (55–69), Bronze (40–54), Standard (25–39), Flagged (<25). Each tier unlocks different levels of tax benefits, loan access, contract priority, and tariff reinvestment eligibility.",
+          "I. Workforce Excellence Score (WES) — Seven-component employer scoring system: Retention Rate (25%), Full-Time Employee Ratio (20%), Wage Growth YoY (15%), Pay Compliance (15%), Workplace Safety Index (10%), Payroll-to-Revenue Ratio (5%), and Age Diversity (5%). Platinum (85+), Gold (70–84), Silver (55–69), Bronze (40–54), Standard (25–39), Flagged (<25). Each tier unlocks different levels of tax benefits, loan access, contract priority, and domestic-production appropriation eligibility.",
           "II. Employer Raise Credit System — Universal credit bands: Below $40K = 100% credit on raises. $40–$50K = 90%. $50–$60K = 80%. Age-based enhancement kicks in above $60K for workers below target pay. The credit makes giving raises cheaper than employee turnover ($25K average replacement cost). An employer giving a $4,000 raise to a $35K worker gets $4,000 back — making the raise free and reducing turnover costs simultaneously.",
           "III. Benefits Transition Bridge — A worker earning $30K receiving $12K in benefits who gets raised to $38K currently loses $14K in benefits — net income drops by $2K. Under the Bridge: benefits phase out at 50 cents per dollar of wage increase over 24 months instead of hard cutoffs. Automatic activation through IRS payroll data. Estimated cost: $3–7B annually against $153B in annual taxpayer subsidies it helps eliminate.",
           "IV. Sovereign Retirement Account Employer Sliding Scale — SRA employer contribution decreases 0.5% per decade from age 30: 6.2% at under-30 down to 4.2% at 60+. Employee contribution remains 6.2% regardless. Creates a built-in age discrimination eliminator — older workers are structurally cheaper to employ. Combined with WES age diversity scoring, this creates positive financial incentive to hire experienced workers.",
-          "V. SRA Tier 3 Employer Match Credit — Under the unified retirement architecture (Ch 32), employers may voluntarily match Tier 2 employee SRA contributions up to 6% of salary. WES-qualifying employers (Gold tier or higher) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. This pairs the Employer Raise Credit (raises) with the match credit (retirement contributions) so WES employers can stack both benefits on the same low-wage worker. Maximum 2-year vesting; match contributions are 100% retained by the worker with no solidarity redistribution.",
+          "V. SRA Tier 3 Employer Match Credit — Under the unified retirement architecture (Ch 33), employers may voluntarily match Tier 2 employee SRA contributions up to 6% of salary. WES-qualifying employers (Gold tier or higher) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. This pairs the Employer Raise Credit (raises) with the match credit (retirement contributions) so WES employers can stack both benefits on the same low-wage worker. Maximum 2-year vesting; match contributions are 100% retained by the worker with no solidarity redistribution.",
           "VI. Fiduciary Duty Expansion — Corporate fiduciary duty expanded from shareholders-only to include employees and customers alongside shareholders. Enforcement through WES integration: safe harbor provisions tied to WES scores. Companies meeting WES Silver or above are presumed compliant. Phased activation by company size — starting with 10,000+ employees, expanding to 500+ over 15 years. Permanent small business exemption.",
           "VII. Workforce Responsibility Assessment — When a profitable company scores below 30 on WES and a significant portion of its workforce draws public assistance, a Workforce Responsibility Assessment calculates total public assistance drawn and presents an improvement plan: raise wages to reduce dependency by a defined percentage within 24 months, or face recoupment as a Workforce Responsibility Fee. Does not apply below defined revenue thresholds — targets profitable corporations externalizing labor costs."
         ]
@@ -2754,7 +2955,7 @@ export const CHAPTERS = [
     "isReanchored": true
   },
   {
-    "ch": 31,
+    "ch": 32,
     "oldCh": 30,
     "title": "Unified Retirement Architecture: SRA Absorbs 401(k) and IRA",
     "sections": [
@@ -2776,7 +2977,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "Tier 1 — Mandatory SRA Base. 12.4% payroll contribution (6.2% employer + 6.2% employee) on wages up to the current Social Security wage base ($168,600 in year 0, indexed to the Average Wage Index at ~2.5%/yr). Mirrors today's SS payroll tax structure — no one pays more mandatory retirement tax than they do today. Subject to the Graduated Solidarity Threshold described below. This tier replaces Social Security and is the floor every working American gets.",
           "Tier 2 — Voluntary SRA Boost. On top of Tier 1, workers may defer up to $30,000/year in additional voluntary contributions. This cap combines today's 401(k) employee deferral ($23,000) and IRA contribution ($7,000) into one unified number, indexed annually. Workers choose Traditional (pre-tax) or Roth (post-tax) treatment per contribution, same as today. Age 50+ catch-up: $10,000/year additional. Age 60+ super catch-up: $15,000/year additional. Voluntary contributions are 100% retained by the worker, with no solidarity redistribution, and grow tax-advantaged.",
-          "Tier 3 — Employer Match. Employers may voluntarily match Tier 2 employee contributions up to 6% of salary. Vesting is capped at 2 years — no more 6-year cliff games. WES-qualifying employers (Workforce Excellence Score Gold tier or higher, Ch 31) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. Match contributions are 100% retained by the worker, no solidarity, no vesting once the 2-year window is cleared.",
+          "Tier 3 — Employer Match. Employers may voluntarily match Tier 2 employee contributions up to 6% of salary. Vesting is capped at 2 years — no more 6-year cliff games. WES-qualifying employers (Workforce Excellence Score Gold tier or higher, Ch 32) receive a federal tax credit equal to 100% of the match on workers earning under $40,000 — converting a benefit cost into a deduction-plus-credit stack that makes paying-it-forward cheaper than not. Match contributions are 100% retained by the worker, no solidarity, no vesting once the 2-year window is cleared.",
           "Tier 4 — Self-Directed Sleeve. Workers may self-direct up to 25% of their SRA balance — individual stocks, real estate, alternatives — under prudent-investor rules and disclosure standards. This absorbs the flexibility that IRAs do well, without maintaining a parallel account. The remaining 75% stays in age-appropriate diversified default portfolios (target-date glide path or equivalent).",
           "Tier 5 — SRA-SE (Self-Employed Variant). Covers the 16M+ self-employed Americans currently using SEP-IRA, Solo 401(k), or SIMPLE IRA. Same 12.4% mandatory Tier 1 (self-employed pay both halves, matching today's SECA structure), full Tier 2 voluntary access, plus a quarterly contribution interface designed for variable income. Replaces all three small-business retirement products with one account."
         ]
@@ -2809,15 +3010,15 @@ export const CHAPTERS = [
       {
         "heading": "Sovereign Wealth Fund",
         "paragraphs": [
-          "Government seeds $50–100B/year into a national Sovereign Wealth Fund. By Year 12: $1 trillion. By Year 20: $2.8T generating $196B annually. A permanent institutional buyer that stabilizes markets during downturns and funds government without taxation. Modeled on Norway's Government Pension Fund ($1.7T) and Singapore's GIC/Temasek. SWF disbursements feed the solidarity supplement to low-earner SRAs."
+          "The Sovereign Wealth Fund is seeded from royalties, spectrum, asset sales and audited surplus — about $23B a year, never tariffs or borrowing [estimate]. By Year 20 it holds about $685B (2026 $) and pays about $21B a year at a 3% payout of its 5-year average, with one use and a principal lock. A permanent institutional buyer that stabilizes markets during downturns. Modeled on Norway's Government Pension Fund ($1.7T) and Singapore's GIC/Temasek. SWF disbursements go to one use: the retirement floor (S160/S165)."
         ]
       },
       {
         "heading": "Market Stability Effect",
         "paragraphs": [
-          "In every major market crash — 2000, 2008, 2020 — trillions evaporated because retail investors panic-sold from brokerage accounts with no withdrawal restrictions. Even 401(k)s allow hardship distributions and penalty-based early access. The SRA is structurally different: Tier 1 mandatory contributions cannot be withdrawn before age 59.5 (hardship at 55, loans only before that). This creates 'sticky capital' — $1.42 trillion per year of equity demand that enters the market and stays there for decades.",
+          "In every major market crash — 2000, 2008, 2020 — trillions evaporated because retail investors panic-sold from brokerage accounts with no withdrawal restrictions. Even 401(k)s allow hardship distributions and penalty-based early access. The SRA is structurally different: Tier 1 mandatory contributions cannot be withdrawn before age 59.5 (hardship at 55, loans only before that). This creates 'sticky capital' — at full transition (Year 25+), about $1.42 trillion per year of equity demand that enters the market and stays there for decades.",
           "During the next downturn, 130 million SRA holders keep buying through mandatory payroll contributions while discretionary investors are selling. This creates a structural demand floor that dampens volatility, reduces crash severity, and shortens recovery windows. The mechanism is automatic — it requires no government intervention, no Fed action, and no emergency legislation.",
-          "Combined with the Sovereign Wealth Fund ($2.8T by Year 20) acting as a countercyclical institutional buyer — deploying capital when markets are distressed and harvesting gains during expansions — the platform creates two independent market stabilization mechanisms that no other policy framework offers.",
+          "Combined with the Sovereign Wealth Fund (about $0.7T by Year 20 [estimate]) acting as a countercyclical institutional buyer — deploying capital when markets are distressed and harvesting gains during expansions — the platform creates two independent market stabilization mechanisms that no other policy framework offers.",
           "International precedent: Australia's Superannuation system ($3.5 trillion, mandatory 11.5% contributions) demonstrates this effect. Australian equity markets have historically recovered faster from global downturns than peer nations, in part because mandatory retirement capital continued flowing into markets throughout the 2008 crisis and COVID crash while voluntary investors fled. The SRA replicates this structural advantage at American scale."
         ]
       },
@@ -2826,7 +3027,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "Tier 1 mandatory contributions only are subject to the Graduated Solidarity Threshold. Tier 2 voluntary contributions, Tier 3 employer match, and Tier 4 self-directed balances are 100% retained — no solidarity, no redistribution. The threshold is not a cap. The account keeps growing past $500K, $3M, $10M and beyond, compounding at full market rates on the entire balance indefinitely.",
           "What changes is a graduated share of new mandatory contributions only, starting when an SRA mandatory-bucket balance crosses $500,000. The rate begins at 5% and increases linearly to 60% at $3,000,000. Above $3M the rate stays at 60% of new mandatory contributions — but the account holder keeps 40% of new contributions plus full market returns on the entire balance.",
-          "Redirected mandatory contributions fund three combined revenue streams: (1) the solidarity pool deposited directly into low-earner SRAs, (2) Sovereign Wealth Fund disbursements (~$73–196B/yr at maturity), and (3) a federal 'Survival SRA' supplement for the bottom 40% of earners, funded from FCT and tariff revenue.",
+          "Redirected mandatory contributions fund three combined revenue streams: (1) the solidarity pool deposited directly into low-earner SRAs, (2) Sovereign Wealth Fund disbursements (about $21B/yr by Year 20 [estimate]), which go only to the retirement floor, and (3) a federal 'Survival SRA' supplement for the bottom 40% of earners, funded from FCT inside the spending cap.",
           "At full maturity, a $35K earner receives ~$22,000/yr in combined supplements that compound at market rates — building their SRA to ~$694K by Year 20 (4.1× their Social Security present value) from Tier 1 alone. A $60K earner receives ~$15,000/yr, reaching ~$712K. Even the $85K family receives a modest $3,000/yr supplement. Higher earners use Tier 2 voluntary and Tier 3 employer match — both 100% retained — to stack additional wealth on top of the mandatory bucket. This is not a wealth cap. It is a solidarity mechanism on the public retirement floor only."
         ]
       },
@@ -2837,11 +3038,19 @@ export const CHAPTERS = [
         ]
       },
       {
+        "heading": "Funding the Transition",
+        "paragraphs": [
+          "[DRAFT FOR XANDER'S REVIEW] Funding the Transition. Switching to owned accounts costs money in the early years, because today's retirees must still be paid while workers start filling their own accounts. Reclaim shows that cost up front instead of hiding it. Workers who have already paid into Social Security receive their choice of a recognition bond or a Legacy Annuity pro-rated by covered years, so their past contributions are counted and paid at retirement. A named, two-part Legacy-and-Floor Charge starts in Year 5 at about 3.5% of GDP and falls to about 2% around 2070 [estimate]. It is shown on pay stubs, split between worker and employer the way today's payroll tax is, and goes into a walled-off Legacy Account that no other program can draw on. The Legacy Charge (about 2–2.5% of GDP) ends when the Social Security actuaries certify the legacy bonds retired; the Floor Charge (about 0.3–1.4% of GDP at maturity) is permanent [estimate]. The Social Security actuaries publish each year how much bond debt is outstanding and how fast it is being repaid.",
+          "[DRAFT FOR XANDER'S REVIEW] The charge is new money. It is not borrowing, it is not counted as savings in any other chapter, and it is sized without Sovereign Wealth Fund dividends. The annual legacy gap is about $573B in Year 5 (2026 dollars) [estimate], the gap peaks near 4.9% of GDP in 2049 [estimate], the 20-year transition total is about $31.5T (2026 dollars) [estimate], and under the two-part charge the bond debt peaks at about 19.5–21.6% of GDP at 4% real returns and 29.1–36.8% at 2% real [estimate], against 40–46% at a flat 3% of GDP; if returns are lower, the bonds are repaid later. The floor part of the charge is permanent."
+        ]
+      },
+      {
         "heading": "Transition & Timeline",
         "paragraphs": [
           "Years 0–5: SRA account creation infrastructure, retiree protection, rollover engine, employer match enrollment systems. Voluntary rollover from legacy accounts begins immediately. New 401(k) and IRA accounts may continue to be opened during this phase.",
           "Year 5: New-account cutoff for 401(k), IRA, SEP-IRA, SIMPLE IRA, and Solo 401(k). All new retirement contributions flow into the SRA going forward. Existing accounts are grandfathered forever.",
-          "Years 5–24: Payroll tax redirection from Social Security into individual Tier 1 accounts by age cohort. Workers under 30 enter first; older workers phase in by cohort. Current retirees and those within 10 years of retirement keep every penny of guaranteed benefits — zero changes.",
+          "Years 5–24: Payroll tax redirection from Social Security into individual Tier 1 accounts by age cohort. The study’s cohort model puts the flow at $0 through Year 5, about $280B in Year 6, $855B in Year 10, $1.77T in Year 15 and $2.87T in Year 20 (nominal) [estimate]. Workers under 30 enter first; older workers phase in by cohort. Current retirees and those within 10 years of retirement keep every penny of guaranteed benefits — zero changes.",
+          "[DRAFT FOR XANDER'S REVIEW] • Year 5 onward: Workers who have already paid into Social Security receive their choice of a recognition bond or a Legacy Annuity for their accrued benefits, and the two-part Legacy-and-Floor Charge (about 3.5% of GDP from Year 5, falling to about 2% around 2070 [estimate]) starts, paying legacy benefits first (see Funding the Transition).",
           "Year 25+: Full transition complete. Legacy Social Security obligations fully funded and declining. Voluntary legacy 401(k)/IRA balances continue indefinitely under their original rules. The $1.42 trillion per year redirected into equity markets creates structural demand that lifts asset prices and creates a self-reinforcing wealth effect."
         ]
       },
@@ -2854,19 +3063,21 @@ export const CHAPTERS = [
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "Individual account growth rates versus historical Social Security returns. Tier-by-tier participation rates and balances by age cohort — Year-20 targets: $35K 4.4× SS PV, $60K 3.3×, $85K 3.2×, $150K 3.3×, $500K 3.1× (progressive design: every bracket below 'rich' achieves a higher multiple than the top bracket). Federal unfunded liability reduction trajectory. Retirement readiness indicators. Voluntary rollover volume from legacy accounts. WES employer-match credit uptake. Self-employed (SRA-SE) adoption rates. Transition cost tracking and general revenue burden. Current retiree benefit continuity verification. Favorability 62% Tier 2 — unified architecture with existing-balance firewall, progressive multiples, and preserved Roth/match/self-direction commands cross-partisan support. Modeled participation rates decline with income to reflect typical investor behavior."
+          "Individual account growth rates versus historical Social Security returns. Tier-by-tier participation rates and balances by age cohort — Year-20 targets: $35K 4.4× SS PV, $60K 3.3×, $85K 3.2×, $150K 3.3×, $500K 3.1× (progressive design: every bracket below 'rich' achieves a higher multiple than the top bracket). Federal unfunded liability reduction trajectory. Retirement readiness indicators. Voluntary rollover volume from legacy accounts. WES employer-match credit uptake. Self-employed (SRA-SE) adoption rates. Transition cost tracking and general revenue burden. Current retiree benefit continuity verification. Favorability 62% Tier 2 — unified architecture with existing-balance firewall, progressive multiples, and preserved Roth/match/self-direction commands cross-partisan support. Modeled participation rates decline with income to reflect typical investor behavior.",
+          "[DRAFT FOR XANDER'S REVIEW] • Legacy bond stock as a share of GDP, against the published repayment path",
+          "[DRAFT FOR XANDER'S REVIEW] • Legacy-and-Floor Charge rate and the year it steps down"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Chile 1981, Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
+          "Classification: Genuinely Novel. Individual retirement-account-based Social Security alternatives have precedent (Singapore CPF, Australia Superannuation), and the 2005 Bush proposal floated partial U.S. private accounts. None combined (a) a 24-year cohort-based phase-in that preserves every dollar of guaranteed benefits for current retirees and workers within 10 years of retirement, (b) a unified five-tier architecture absorbing 401(k), IRA, SEP-IRA, Solo 401(k), and SIMPLE IRA functions into a single account with preserved Roth/Traditional choice, employer match, and self-direction, (c) an explicit existing-balance firewall with voluntary tax-free rollover and a Year 5 new-account cutoff that lets the alphabet soup die of natural causes without forced consolidation, (d) a hybrid mandatory/voluntary structure that caps mandatory contributions at the existing SS wage base, (e) a Graduated Solidarity Threshold ($500K–$3M, 5%–60%) combined with Sovereign Wealth Fund disbursements and a federal Survival SRA supplement that lifts low earners to 4.4× their SS present value, and (f) a progressive-multiple design where every bracket below 'rich' ($500K) achieves a higher SS-PV multiple than the top bracket (4.4× → 3.3× → 3.2× → 3.3× → 3.1×) while absolute Year-20 balances still climb monotonically with income ($734K → $877K → $1.15M → $1.49M → $1.61M). This structural progressivity — achieved through realistic participation modeling rather than caps or penalties — has no precedent in any retirement system worldwide. No enacted statute combines unified retirement architecture, solidarity-floor design, progressive-multiple outcomes, and existing-balance preservation."
         ]
       }
     ]
   },
   {
-    "ch": 32,
+    "ch": 33,
     "oldCh": 31,
     "title": "Healthcare Cost Control & Preventive Care",
     "sections": [
@@ -2879,7 +3090,7 @@ export const CHAPTERS = [
       {
         "heading": "Current Problem",
         "paragraphs": [
-          "The United States spends approximately $4.5 trillion annually on healthcare — roughly 17.3% of GDP — more than any other nation by a wide margin, yet ranks last among developed nations in outcomes (Commonwealth Fund). Administrative costs consume 30–34% of spending versus 12–15% in peer nations. Insulin costing $10 to manufacture sells for $300. Hospital chargemasters are deliberately opaque with the same procedure varying 10x in price within the same city. The pharmaceutical industry spends more on marketing ($30B annually) than on research. Insurance companies spend billions on claims denial rather than care delivery."
+          "The United States spends approximately $4.5 trillion annually on healthcare — roughly 17.3% of GDP — more than any other nation by a wide margin, yet ranks last among developed nations in outcomes (Commonwealth Fund). Administrative costs consume 30–34% of spending versus 12–15% in peer nations. Insulin costing $10 to manufacture sells for $300. Hospital chargemasters are deliberately opaque with the same procedure varying 10x in price within the same city. The pharmaceutical industry spends more on marketing ($30B annually) than on research. Insurance companies spend billions on claims denial rather than care delivery. Primary-care wait times now run weeks in most markets and months in rural ones — so a strep test, UTI, or maintenance refill becomes a $200 urgent-care bill or a $2,000 ER visit. Ninety percent of Americans live within five miles of a pharmacy, but most states still treat pharmacists as dispensers only. The cheapest access point in the system is legally barred from treating the conditions it sees every day."
         ]
       },
       {
@@ -2889,32 +3100,33 @@ export const CHAPTERS = [
           "The Invisible Surcharge chapter’s Seller-Blind Doctrine applies here: healthcare priced to cash cost-plus-margin, not financing capacity.",
           "Administrative Simplification Simplify insurance coding through Medicare standards. Cap non-service-related administrative expenses. Target: reduce admin costs from 30–34% to 12–15% at peer-nation levels. McKinsey estimates U.S. admin costs are $265B above benchmarked norms.",
           "Preventive Care Expansion Cover annual mental and physical health checkups. Expand nurse practitioner-led clinics in underserved areas. Preventive care is cheaper than treatment — but the current system profits from disease, not prevention. This flips the incentive.",
-          "Pharmaceutical Competition Import international drugs from EU/Japan/Canada-approved markets. Ban direct-to-consumer pharmaceutical advertising ($30B/year redirected to R&D). Open exploratory treatment pathways for terminal patients. FDA reform (Ch 33) eliminates pay-to-play approval structure.",
+          "Pharmacist Prescribing & Test-and-Treat Federal floor: pharmacists may prescribe from a defined national minor-ailment and preventive formulary — contraceptives, smoking cessation, vaccines, UTI, strep, flu, COVID antivirals, and protocol-based maintenance-medication refills. Test-and-treat: CLIA-waived point-of-care tests (strep, flu, COVID, UTI) with protocol-based prescribing, no separate physician visit. Red-flag symptoms and anything off-list require physician referral. States may go further; they may not block the floor. Pharmacist visits reimbursed below urgent-care, ER, and typical PCP rates — the same incentive flip as preventive-care parity. Most Americans live within five miles of a pharmacy. The access bottleneck is legal, not geographic.",
+          "Pharmaceutical Competition Import international drugs from EU/Japan/Canada-approved markets. Ban direct-to-consumer pharmaceutical advertising ($30B/year redirected to R&D). Open exploratory treatment pathways for terminal patients. FDA reform (Ch 34) eliminates pay-to-play approval structure.",
           "Medicare Reimbursement Reform Reform Medicare rates to reflect actual cost of care and incentivize efficiency over volume. Reduce hospital cost-shifting to private payers. Integrate with lifestyle medicine expansion. Lifestyle & Integrative Medicine Expand coverage for evidence-based lifestyle interventions, integrative medicine, and chronic disease prevention programs. 61% Type 2 diabetes remission through lifestyle intervention alone (Virta Health data). The system currently pays for insulin but not the dietary intervention that eliminates the need for it."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "Phase 1 (0–12 Months): Price transparency mandate enacted for all hospitals and insurers. Profit cap legislation introduced. Admin simplification standards drafted. Pharma advertising ban introduced. International drug reciprocity framework drafted. Phase 2 (1–3 Years): Profit caps operational, admin declining toward 20%, nurse practitioner clinics expanding, drug imports cutting costs 30–50%. Phase 3 (3–10 Years): Admin at peer-nation levels, preventive care normalized, chronic disease burden declining from food sovereignty reforms, healthcare at 13–15% of GDP."
+          "Phase 1 (0–12 Months): Price transparency mandate enacted for all hospitals and insurers. Profit cap legislation introduced. Admin simplification standards drafted. Pharma advertising ban introduced. International drug reciprocity framework drafted. National minor-ailment formulary and pharmacist-prescribing federal floor drafted. Phase 2 (1–3 Years): Profit caps operational, admin declining toward 20%, nurse practitioner clinics and pharmacist test-and-treat operational, drug imports cutting costs 30–50%. Phase 3 (3–10 Years): Admin at peer-nation levels, preventive care and pharmacist/NP access normalized, ER diversion from minor ailments measurable, chronic disease burden declining from food sovereignty reforms, healthcare at 13–15% of GDP (target, conditional on a binding growth cap)."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
-          "Per-capita spending as percentage of GDP (target: 13–15% from 17.3%). Administrative cost ratio (target: 12–15% from 30–34%). Preventive care utilization rates. Drug price convergence toward international norms. ER utilization reduction from lifestyle medicine and nurse practitioner clinics. Chronic disease prevalence trends. Economic Impact Year 1: -2–4% (transparency effect, estimated savings $90–180B). Year 5: -8 to -15% ($1,250–$2,300 per capita saved). Year 10: -18 to -30% ($2,800–$4,600 per capita). Year 20: -25 to -35% (healthcare at 12–14% of GDP, system designed to produce health not revenue). Favorability 80% Tier 1 — 94-95% support transparency. Admin = 30%, double other nations. Universal appeal."
+          "Per-capita spending as percentage of GDP (target: 13–15% from 17.3%, reachable only where states adopt all-payer hospital global budgets with a published growth cap (Maryland model; Ch 33)). Growth cap: any state may adopt Maryland-style all-payer hospital global budgets with a published annual growth cap it sets itself and a Medicare savings guarantee (Idea 25). Until states do, 13–15% is a target: evidence-backed levers alone reach about 19.2–19.8% of GDP by Year 20 [estimate; projections audit P21]. Administrative cost ratio (target: 12–15% from 30–34%). Preventive care utilization rates. Drug price convergence toward international norms. Pharmacist-initiated prescription volume and minor-ailment wait times. ER and urgent-care utilization reduction from lifestyle medicine, nurse practitioner clinics, and pharmacist test-and-treat. Chronic disease prevalence trends. Economic Impact Year 1: -2–4% (transparency effect, estimated savings $90–180B). Year 5: -8 to -15% ($1,250–$2,300 per capita saved). Year 10: -18 to -30% ($2,800–$4,600 per capita). Year 20: -25 to -35% (healthcare at 12–14% of GDP, system designed to produce health not revenue). Favorability 80% Tier 1 — 94-95% support transparency. Admin = 30%, double other nations. Universal appeal."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. Insurance profit caps exist in ACA Medical Loss Ratio rules (80/85%). Hospital price transparency rules exist (CMS 2021). Surprise-billing limits exist (No Surprises Act 2022). What is genuinely new is the unified cost-control framework: insurance profit caps paired with Seller-Blind Doctrine application to healthcare (cash-cost-plus-margin pricing visible to the patient, not financing capacity), preventive-care reimbursement parity with intervention care, administrative simplification mandates, and outcome-tied reimbursement bonuses. Singapore's healthcare cost-control architecture is the closest international analog; no current U.S. platform unifies these mechanisms into a single framework with binding enforcement."
+          "Classification: Rare/Novel combination. Insurance profit caps exist in ACA Medical Loss Ratio rules (80/85%). Hospital price transparency rules exist (CMS 2021). Surprise-billing limits exist (No Surprises Act 2022). Pharmacist minor-ailment prescribing and test-and-treat already operate in Idaho, the UK, Canada, and several U.S. states — the practice is not new. What is genuinely new is the unified cost-control framework: insurance profit caps paired with Seller-Blind Doctrine application to healthcare (cash-cost-plus-margin pricing visible to the patient, not financing capacity), preventive-care reimbursement parity with intervention care, a federal pharmacist-prescribing floor with reimbursement below urgent-care and ER rates, pairing with nurse practitioner clinics, administrative simplification mandates, and outcome-tied reimbursement bonuses. Singapore's healthcare cost-control architecture is the closest international analog; no current U.S. platform unifies these mechanisms into a single framework with binding enforcement."
         ]
       }
     ]
   },
   {
-    "ch": 33,
+    "ch": 34,
     "oldCh": 32,
     "title": "FDA Accountability & Drug Innovation Reform",
     "sections": [
@@ -2962,7 +3174,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 34,
+    "ch": 35,
     "oldCh": 33,
     "title": "Education Reform & School Efficiency",
     "sections": [
@@ -3007,7 +3219,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 35,
+    "ch": 36,
     "oldCh": 34,
     "title": "Student Loan & Higher Education Rationalization",
     "sections": [
@@ -3054,14 +3266,14 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 36,
+    "ch": 37,
     "oldCh": 35,
     "title": "Welfare Exit & Economic Independence",
     "sections": [
       {
         "heading": "Objective",
         "paragraphs": [
-          "Transform welfare from a maintenance system into an exit system. The goal is not to sustain people in poverty — it’s to graduate them out of it. Lump-sum investment model with certified financial advisors, education and job placement pipeline, benefits cliff elimination, and measurable graduation rates. Help fewer people more successfully rather than spreading resources across programs that maintain dependency."
+          "Transform welfare from a maintenance system into an exit system. The goal is not to sustain people in poverty — it’s to graduate them out of it. Lump-sum investment model with certified financial advisors, education and job placement pipeline, benefits cliff elimination, and measurable graduation rates. Help fewer people more successfully rather than spreading resources across programs that maintain dependency. Graduation and poverty are measured with the Census Supplemental Poverty Measure, which counts taxes, benefits and necessary expenses."
         ]
       },
       {
@@ -3075,8 +3287,8 @@ export const CHAPTERS = [
         "paragraphs": [
           "Lump-Sum Investment Model Instead of dripping benefits indefinitely, qualifying welfare recipients receive a lump-sum investment combined with a structured exit plan. The investment goes toward: vocational training, education, housing deposit, transportation, childcare bridge, small business startup, or a combination. Administered with a certified financial advisor — not a government bureaucrat. The advisor helps build a financial plan that transitions the recipient to self-sufficiency within a defined timeline. Education & Job Placement Pipeline Every welfare exit plan includes a credentialed pathway — trade certification, associate degree, professional licensure, or apprenticeship placement. Connected directly to employer demand through the WES framework: employers participating in WES receive hiring incentives for welfare exit graduates. The pipeline doesn’t just train people — it places them.",
           "Benefits Cliff Elimination All benefit phase-outs converted from hard cutoffs to gradual tapers. A worker earning $1 more never loses more than 50 cents in benefits.",
-          "The Benefits Transition Bridge from Ch 30 integrates directly: WES-driven wage increases trigger automatic benefit phase-down over 24 months instead of instant termination.",
-          "Childcare Integration Every parent entering the welfare exit program receives childcare placement as part of their employment pathway (Ch 29 integration). The single largest barrier to welfare exit for parents is childcare. Remove the barrier, remove the excuse, provide the pathway."
+          "The Benefits Transition Bridge from Ch 31 integrates directly: WES-driven wage increases trigger automatic benefit phase-down over 24 months instead of instant termination.",
+          "Childcare Integration Every parent entering the welfare exit program receives childcare placement as part of their employment pathway (Ch 30 integration). The single largest barrier to welfare exit for parents is childcare. Remove the barrier, remove the excuse, provide the pathway."
         ]
       },
       {
@@ -3096,11 +3308,17 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Novel synthesis. Conditional cash transfer programs exist internationally (Mexico Oportunidades/Prospera, Brazil Bolsa Família). Lump-sum housing-voucher exits and Section 8 homeownership conversion exist in narrow U.S. pilots. Benefits cliff elimination is widely studied but rarely enacted comprehensively. The Reclaim framework — lump-sum investment paired with a certified financial advisor (not a caseworker), education/job placement pipeline tied to graduation metrics, automatic benefits cliff smoothing, and outcome-measured exit rates — has no direct precedent in U.S. welfare policy. The closest international analog is Singapore's Workfare Income Supplement, which lacks the lump-sum and advisor components."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 38: Disability Reform & Livable Benefits (the lump-sum and certified-advisor model extended to disability where recovery is plausible, with income for life where it protects — draft for review)"
+        ]
       }
     ]
   },
   {
-    "ch": 37,
+    "ch": 38,
     "oldCh": 36,
     "title": "Disability Reform & Livable Benefits",
     "sections": [
@@ -3148,14 +3366,14 @@ export const CHAPTERS = [
         "paragraphs": [
           "Conservative: Fraud eliminated, accountability enforced, recovery incentivized — no one gets paid to stay broken. Progressive: Benefits raised to livable levels, geographic equity, no punishment for trying to get better. Independent: Both parties have failed disabled Americans for decades. One side wants to cut benefits, the other wants to expand bureaucracy. This raises benefits AND eliminates fraud. Novel concept. Favorability ~62% Tier 2 — Sovereign Disability Income ($62K+), geographic COL, recovery without punishment.",
           "End of Part IV",
-          "Part V: Food, Energy & Physical Reality — Chapters 37–40 The Reclaim Initiative",
+          "Part V: Food, Energy & Physical Reality — Chapters 39–43 The Reclaim Initiative",
           "• Reclaim Our Country. A Government You Own — Not One That Owns You."
         ]
       }
     ]
   },
   {
-    "ch": 38,
+    "ch": 39,
     "oldCh": 37,
     "title": "Food Sovereignty, Farming & Public Health Standards",
     "sections": [
@@ -3264,7 +3482,7 @@ export const CHAPTERS = [
           "• Large-format grocery chains benefiting from consolidated supplier pricing",
           "• Food additive and preservative industry lobbying groups",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 38",
+          "• Chapter 39",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3274,11 +3492,17 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare/Novel combination. Antitrust action against the Big 4 meatpackers has been discussed since the Packers and Stockyards Act (1921) and has rare modern enforcement (Biden 2022 executive order). EU restrictions on glyphosate, neonicotinoids, and synthetic food dyes are established; U.S. lacks comparable federal restrictions. Mandatory country-of-origin labeling existed (repealed 2015) and is proposed for restoration. Seed-saving rights have international precedent (India Plant Variety Act). What is structurally new is the unified food sovereignty framework treating food supply as national security: antitrust + glyphosate phase-down + small-farm capital pipeline + transparent supply chains + seed sovereignty + procurement reform, all in a single integrated framework."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (seeding for snowpack; downwind county consent rule)"
+        ]
       }
     ]
   },
   {
-    "ch": 39,
+    "ch": 40,
     "oldCh": 38,
     "title": "Energy Independence & Pro-Nuclear Infrastructure",
     "sections": [
@@ -3364,7 +3588,7 @@ export const CHAPTERS = [
           "• Environmental organizations ideologically opposed to nuclear despite carbon performance",
           "• Anti-nuclear advocacy groups citing Chernobyl and Fukushima (both outdated design arguments)",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 39",
+          "• Chapter 40",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3378,7 +3602,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 40,
+    "ch": 41,
     "oldCh": 39,
     "title": "Infrastructure That Pays for Itself",
     "sections": [
@@ -3477,7 +3701,7 @@ export const CHAPTERS = [
           "• Environmental groups opposed to NEPA reform (despite it enabling clean energy infrastructure faster)",
           "• Established contractors with current procurement advantage",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 40",
+          "• Chapter 41",
           "THE RECLAIM INITIATIVE",
           "• PART V — FOOD, ENERGY & PHYSICAL REALITY"
         ]
@@ -3491,7 +3715,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 41,
+    "ch": 42,
     "oldCh": 40,
     "title": "Insurance, Natural Disasters & Resilience",
     "sections": [
@@ -3582,7 +3806,7 @@ export const CHAPTERS = [
           "• State and local governments dependent on federal disaster grants rather than loans",
           "• Private insurers lobbying against reserve requirements",
           "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
-          "• Chapter 41"
+          "• Chapter 42"
         ]
       },
       {
@@ -3590,11 +3814,176 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare. Risk-priced flood insurance is the explicit goal of Risk Rating 2.0 (FEMA 2021) but is being phased in slowly with substantial political resistance. Wildfire and hurricane-corridor risk pricing exists in private insurance but is structurally subsidized by NFIP. Resilience incentives (FORTIFIED, IBHS) exist as voluntary programs. State backstops (Florida Citizens, California FAIR Plan) exist as last-resort coverage with no federal cascade. What is structurally new is the unified risk-priced + resilience-incentivized + cascade-funded architecture: NFIP phase-out over 5 years, premium discounts for resilient construction, federal catastrophic-only backstop above state capacity, and elimination of repetitive-loss subsidies. No current U.S. platform integrates these mechanisms into a single reform."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (24-hour log; automatic seeding suspension under NWS watches and warnings)"
+        ]
       }
     ]
   },
   {
-    "ch": 42,
+    "ch": 43,
+    "title": "Weather Modification, Geoengineering & Atmospheric Accountability",
+    "isNew": true,
+    "sections": [
+      {
+        "heading": "Intro",
+        "paragraphs": [
+          "Weather Modification, Geoengineering & Atmospheric Accountability “If something is being put into the sky above your home, you have a right to know what it is, who is doing it, and why — the same day.” 1,084 Weather Modification Reports in the Federal Database More than half likely contain errors (GAO, 2026) 4 of 1,084 Reports describe solar geoengineering, though $75M of private money is chasing it $0 Wyoming’s 2026 cloud-seeding appropriation, after a decade of funding"
+        ]
+      },
+      {
+        "heading": "Objective",
+        "paragraphs": [
+          "This policy makes every deliberate act of changing the sky visible, consented to, and answerable — government and private, local and global — while keeping the cloud-seeding tools western communities rely on and refusing to let anyone run a planetary experiment without the public’s permission."
+        ]
+      },
+      {
+        "heading": "Current Problem",
+        "paragraphs": [
+          "• The federal record is broken. The 1972 Weather Modification Reporting Act has been the only federal law for 54 years. GAO found that more than half of reports filed with NOAA likely contain errors, the earliest report in the database is from 1999, four of ten states with public activity had projects missing from it, and NOAA has no written review guidance and no dedicated budget. The agency records. It cannot regulate. The fine for knowingly skipping a report is $10,000.",
+          "• Government is excused from its own sunshine law. NOAA’s rule exempts anyone acting “solely as an employee, agent, or independent contractor of the Federal government.” Operation Popeye ran 2,602 sorties and 47,409 seeding units over Vietnam from 1967 to 1972, and Congress heard about it in a top-secret session in 1974 that was only made public that May. If it happened again, no record would exist for you to read.",
+          "• The sky is already getting experiments nobody voted on. A company has filed to release aluminum-coated fibers into storms across 398,348 square miles of four states. Another has launched sulfur dioxide balloons in California and filed four years of reports. A for-profit developer of stratospheric injection has raised $75 million and plans outdoor trials. Reports describing solar geoengineering are 4 of 1,084. The reporting form was built for cloud seeding in 1974 and has barely changed.",
+          "• Cloud seeding works, but less than the sales pitch. The best evidence says 5–15% more snow from the right winter storms; Wyoming’s own randomized test found 3%, statistically indistinguishable from zero. Studies range from 0 to 20%. Silver iodide shows no harm at today’s volumes; nobody knows what ten times the volume does. Wyoming stopped funding in 2026.",
+          "• Rumors fill every gap. After the July 2025 Hill Country flood killed at least 134 people, the claim that cloud seeding caused it spread within days. Flight records showed the clouds seeded July 2 had dissipated by 4 p.m. that day, 130 miles away. It took eight days to publish that. In one poll, 44% of likely voters said it was likely that government has secretly released chemicals into the atmosphere; 60% supported state laws banning it. Distrust that wide is a failure of records, not of voters.",
+          "• State bans are blunt. Tennessee, Florida and Louisiana ban any release “for the express purpose of affecting… weather,” which on its face includes ordinary cloud seeding, and Florida and Louisiana repealed their old licensing laws in the same act. Florida makes it a felony. Louisiana’s public portal tells reporters they “will not be contacted.” None reaches federal activity, and none can regulate aircraft emissions, which Congress reserved to Washington."
+        ]
+      },
+      {
+        "heading": "Policy Design & Implementation",
+        "paragraphs": [
+          "Open Sky Registry",
+          "• One federal registry run by NOAA, filed electronically, structured and searchable. The 10-day advance notice stays. New: every dispersal is posted publicly within 24 hours — date, time, location, agent, quantity, aircraft or generator, sponsor, funders, and license number.",
+          "• NOAA must review every report against a written standard, publish a plain-English summary every year (the last was 1989), and carry a dedicated appropriation. The three open GAO recommendations are enacted into law, not left to agency discretion.",
+          "• Penalties follow the Deregulation With Enforcement framework: the greater of $100,000 per unreported dispersal day or 10% of the project’s annual budget, plus personal liability for officers who knowingly file false reports. A $10,000 fine is a cost of doing business.",
+          "No Exemption for Government",
+          "• The federal and contractor exclusion in 15 CFR 908.1(b) is repealed. Every agency, military and civilian, and every contractor reports like everyone else.",
+          "• Operations that must stay classified are reported in full to the Armed Services and Intelligence Committees, and an unclassified annual count (number, region, purpose category) is published. No atmospheric release may be hidden from both the public and Congress.",
+          "• No federal department may fund or conduct a field-scale atmospheric release without 90 days’ notice to Congress.",
+          "Solar Geoengineering: No Experiments Without Consent",
+          "• Outdoor release of aerosols or gases to reflect sunlight — stratospheric injection, marine cloud brightening, cirrus thinning — is prohibited for anyone, public or private. Selling “cooling credits” is prohibited.",
+          "• One narrow exception: licensed, small-scale research, with a published mass, altitude and duration cap, 90 days’ public notice, a local hearing in the affected county, independent scientific review, liability insurance, publication of all data, and no commercial sponsor. Anything larger requires an Act of Congress.",
+          "• Penalty: third-degree-felony-level treatment, up to 5 years and $100,000 per violation for individuals, revenue-based fines for companies, and personal liability for executives who knowingly authorize a release.",
+          "• Clear carve-outs so the law cannot be misread: ordinary contrails, aircraft operation, wildfire retardant, agricultural spraying, fireworks, and cloud seeding under the permit rules below.",
+          "Cloud Seeding, Hail Control and Fog: Permit and Publish",
+          "• Weather modification stays legal under a state permit that follows federal minimums. The target county must approve it by public vote after a hearing, and counties within 100 miles downwind get notice. Any county can opt out as a target. (Texas and North Dakota counties already withdraw from programs on their own.)",
+          "• No seeding while the National Weather Service has a flood, severe-thunderstorm or tornado watch or warning over the target or the area just downwind, or when forecasts call for excessive rainfall. Texas already bars seeding severe storms; this makes it national and automatic.",
+          "• Independent evaluation every five years for any program using public money. A program with no detectable benefit after two evaluation cycles loses public funding. Evaluation is paid by a small operator fee, not the taxpayer.",
+          "• Operators are liable for damage proven to result from a permit violation, a claims channel is funded by the fee, and suspected downwind loss is reviewed by an independent panel. No liability for natural storms the science says seeding cannot create.",
+          "• Agent monitoring: quantities of silver iodide and every other agent are logged, target-watershed sampling is public, and any program that exceeds a set annual quantity must undergo environmental review before it continues.",
+          "Rain Suppression and Event Clearing",
+          "• Operations meant to stop rain over a place or event — the kind used for the 2008 Beijing Olympics and Moscow parades — need a permit, public notice and the 24-hour log. No operator may claim to stop a storm system; the World Meteorological Organization says it cannot be done.",
+          "Military Restraint in the Sky",
+          "• Congress enacts a domestic prohibition on hostile use of weather modification against any population, at any scale and for any duration, closing the gap in the 1977 ENMOD treaty, which only covers effects across several hundred square kilometers, lasting months, against another country.",
+          "• Weather-control as a weapon requires a declaration of war or specific authorization from Congress, and is reported when used.",
+          "Ionosphere Transparency (HAARP and Similar Facilities)",
+          "• No ban. HAARP’s radio waves are not absorbed in the layers of air that make weather, and its 3.6-megawatt beam is about 170 million times weaker than a single hurricane’s energy release.",
+          "• Any facility transmitting above a set power into the ionosphere publishes its campaign calendar, power and frequency logs, FCC license numbers, flight restrictions, and every federal agency that funds an experiment, plus an independent physics review every five years. The goal is not to prove a claim wrong. It is to let anyone check.",
+          "Open Air Sampling",
+          "• NOAA and EPA stand up a public air-and-precipitation sampling network with open data and posted lab results, so claims about what is or is not in the air can be tested instead of argued.",
+          "• Every complaint portal answers. Each credible cluster of reports gets a published determination within 14 days, including flight-record reconciliation.",
+          "Federal Floor, Local Control",
+          "• Federal law sets minimum disclosure and bans outdoor solar geoengineering. States may add stricter rules for ground-based seeding and keep or end their programs. States may not regulate aircraft emissions, which remain federal."
+        ]
+      },
+      {
+        "heading": "Timeline",
+        "paragraphs": [
+          "0–12 Months",
+          "• Weather modification disclosure legislation enacted; GAO’s three open recommendations implemented immediately.",
+          "• Outdoor solar geoengineering prohibition takes effect 90 days after enactment.",
+          "• Federal and contractor exclusion repealed; first congressional notices and unclassified annual count published.",
+          "• Registry specification, 24-hour log, and single electronic filing form published. Sampling network bid issued.",
+          "1–3 Years",
+          "• Registry live with public 24-hour logs. Permit-and-publish rules operating in every program state.",
+          "• County consent votes held for existing programs. Evaluation panel and claims fund staffed and funded by operator fees.",
+          "• Ionosphere facility logs public. First independent audit of NOAA’s database error rate.",
+          "3–10 Years",
+          "• Independent evaluations complete; programs with no detectable benefit lose public funding.",
+          "• Congress reviews the solar-geoengineering research exception. Any extension needs an Act and a public record.",
+          "• Sampling network data used to answer every credible public claim within 14 days."
+        ]
+      },
+      {
+        "heading": "Metrics & Accountability",
+        "paragraphs": [
+          "• Share of dispersals posted within 24 hours (target: 100%)",
+          "• NOAA database error rate (GAO: more than half; target: under 5% by Year 3)",
+          "• Unreported operations found by audit (target: zero)",
+          "• Complaint clusters resolved with a published determination within 14 days (target: 95%)",
+          "• Federal and contractor reports filed, and classified-annex deliveries to Congress",
+          "• Solar geoengineering releases outside the licensed exception (target: zero)",
+          "• Program evaluations completed, measured precipitation or snowpack effect, and cost per acre-foot of added water",
+          "• County consent votes held and counties opting out",
+          "• Public trust: share of voters who say weather modification records are credible [PENDING: commission a poll]"
+        ]
+      },
+      {
+        "heading": "Economic Impact",
+        "paragraphs": [
+          "State and local cloud seeding cost at least $20 million in 2024 across nine states (GAO); Utah alone spends about $5 million a year. Wyoming’s estimate for added water is $27–214 per acre-foot, up to $427 with evaluation, and a seeding effect of 5–15% would raise a basin’s total water by under 4%. Cost of this chapter [estimate, no official score]: registry and NOAA staff about $5–8 million a year (25 staff at about $200,000 loaded cost plus IT), a public sampling network about $5 million a year (50 sites at about $100,000), and evaluations funded by operator fees (Wyoming’s evaluation component was $222,700 per program). Because the evaluation fee scales with programs, it is capped at a share of program budgets. A full federal ban would end programs that cost $20 million or more a year and replace them with nothing. Official scoring needed."
+        ]
+      },
+      {
+        "heading": "Strategic Analysis",
+        "paragraphs": [
+          "Overall Republican Democrat Independent Pending poll Pending poll Pending poll Pending poll",
+          "Sourced anchor, not a score for this package: one May 2025 poll of 1,012 likely voters found 60% support state laws banning the release of chemicals to alter weather, with 44% saying secret releases are likely; party crosstabs not retrieved. The ban itself polls well; the disclosure-plus-consent version has not been polled. The frame that should travel across parties is “know what’s in your sky, the same day, and let your county decide” — local control and transparency for Republicans, scientific consent and no private climate gambles for Democrats, and “no secrets” for Independents. The weakest point is the solar-geoengineering research exception, which both ban advocates and researchers will attack from opposite sides."
+        ]
+      },
+      {
+        "heading": "Key Supporters",
+        "paragraphs": [
+          "• Voters who distrust unreported government and private atmospheric activity",
+          "• Farmers, ranchers and water districts that rely on seeding and want credible evaluation",
+          "• County officials who want a vote",
+          "• Atmospheric scientists who want clean records and field data",
+          "• Transparency and anti-secrecy coalitions"
+        ]
+      },
+      {
+        "heading": "Expected Opposition",
+        "paragraphs": [
+          "• Operators who dislike real-time logs and fees",
+          "• Defense and intelligence agencies, on contractor reporting",
+          "• Solar-geoengineering developers and some climate-research funders",
+          "• Ban-only advocates who see any seeding permit as a loophole",
+          "• State officials who do not want federal minimums",
+          "Reclaim Our Country. A Government You Own — Not One That Owns You. The Reclaim Initiative",
+          "• Chapter 43"
+        ]
+      },
+      {
+        "heading": "How to Sell It",
+        "paragraphs": [
+          "“No ban on rain. No secrets in the sky. Every release posted the same day. Your county votes. The government reports like everyone else. And nobody gets to run a planetary experiment without asking you first.”"
+        ]
+      },
+      {
+        "heading": "Novelty Classification",
+        "paragraphs": [
+          "Classification: Rare. Reporting of weather modification has been federal law since 1972 and three states ban it outright, so disclosure and bans are not new. Permit-based seeding with county consent exists in Texas, North Dakota and other states. Solar-geoengineering bans exist in Florida, Tennessee and Louisiana and in vetoed Arizona and pending federal bills. What is structurally new is the combination: a 24-hour public log, no exemption for government or contractors, a carve-out ban on outdoor solar modification with a licensed research exception, evaluation-or-lose-funding for seeding, a closed ENMOD size gap, and open air sampling to settle disputes. No state or federal proposal I found includes all of these."
+        ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 4: Anti-Corruption & Radical Transparency (registry, no government exemption)",
+          "• Ch 9: Deregulation With Enforcement (revenue-based penalties, personal liability)",
+          "• Ch 8: Media Accountability & Information Integrity (answering rumors with records)",
+          "• Ch 42: Insurance, Natural Disasters & Resilience (flood and storm rumor response; seeding suspension)",
+          "• Ch 46: Military Restraint & National Defense (hostile-use prohibition, congressional notice)",
+          "• Ch 39: Food Sovereignty, Farming & Public Health Standards (water supply and agricultural use)",
+          "• Ch 50: Government Liability (operator and agency accountability)",
+          "• Ch 54: Federal Agency Decentralization (NOAA registry and local consent)"
+        ]
+      }
+    ]
+  },
+  {
+    "ch": 44,
     "oldCh": 41,
     "title": "Immigration & Border Rationalization",
     "sections": [
@@ -3684,17 +4073,18 @@ export const CHAPTERS = [
           "• H-1B-dependent tech companies and outsourcing firms",
           "• Business lobbies profiting from unauthorized labor",
           "• Some humanitarian organizations opposing any restriction How to Sell It to Opponents “Legal: faster. Illegal: stopped. H-1B abuse: taxed. Foreign farmland buying: banned. We’re not restricting immigration — we’re restructuring it. Merit-based systems produce higher GDP per immigrant. Ask Canada and Australia. Rational, not racist.” Cross-References",
-          "• Ch 16: Structural Wage Growth (employer accountability reinforces retention model)",
+          "• Ch 17: Structural Wage Growth (employer accountability reinforces retention model)",
           "• Ch 9: Deregulation With Enforcement (employer violation framework)",
-          "• Ch 44: Military Restraint (reduced foreign interventions reduce displacement)",
-          "• Ch 45: Foreign Aid Reform (emergency humanitarian aid addresses displacement at origin)",
-          "• Ch 5: Population Branch (emergency immigration surges require approval)"
+          "• Ch 46: Military Restraint (reduced foreign interventions reduce displacement)",
+          "• Ch 47: Foreign Aid Reform (emergency humanitarian aid addresses displacement at origin)",
+          "• Ch 5: Population Branch (emergency immigration surges require approval)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (one shared foreign-adversary list for the land ban and this chapter)"
         ]
       }
     ]
   },
   {
-    "ch": 43,
+    "ch": 45,
     "oldCh": 42,
     "title": "Gun Rights With Responsibility",
     "sections": [
@@ -3780,15 +4170,15 @@ export const CHAPTERS = [
           "• Gun ban organizations who view anything short of bans as insufficient",
           "• Some NRA hardliners opposing universal checks and reference systems How to Sell It to Opponents “No weapon bans. Zero. Free background check on every transfer. Two references — same as a job application. Safe storage — responsible owners already do this. Armed security at every school — because we protect banks with armed guards and kids with ‘gun-free zone’ signs. This is what responsibility looks like.” Cross-References",
           "• Ch 10: Digital Privacy (no surveillance-based enforcement)",
-          "• Ch 46: Criminal Justice (victim-based incarceration framework)",
-          "• Ch 34: Education Reform (school infrastructure and safety)",
+          "• Ch 48: Criminal Justice (victim-based incarceration framework)",
+          "• Ch 35: Education Reform (school infrastructure and safety)",
           "• Ch 9: Deregulation With Enforcement (accountability framework)"
         ]
       }
     ]
   },
   {
-    "ch": 44,
+    "ch": 46,
     "oldCh": 43,
     "title": "Military Restraint & National Defense",
     "sections": [
@@ -3826,9 +4216,9 @@ export const CHAPTERS = [
           "• End Permanent Deployments: Reduce permanent troop presence in non-critical regions. Replace with rotational deployments and rapid-response capabilities that project power without occupation costs. War Authorization Reform",
           "• Congressional Authorization Required: Military engagements beyond immediate self-defense require Congressional authorization. No more undeclared wars lasting 20 years under decade-old AUMFs.",
           "• War Bonds or Population Branch: If a war is worth fighting, it’s worth paying for in real time. Fund military engagements through war bonds or require explicit public approval through the Population Branch. If Americans won’t buy bonds for a war, maybe that’s the country telling you it’s not worth fighting. Allied Cost-Sharing",
-          "• Proportional Contribution: Require capable allies to pay proportionally for U.S. protection and basing support. NATO nations meeting their 2% GDP defense spending commitment get full partnership. Those who don’t get a bill, not a free ride. Nuclear Restraint",
+          "• Proportional Contribution: Require capable allies to pay proportionally for U.S. protection and basing support. NATO nations on track to the 3.5% of GDP core-defense commitment they made at The Hague in June 2025 (to be met by 2035) get full partnership. Those who don’t get a bill, not a free ride. Nuclear Restraint",
           "• Stockpile Reduction: Pursue reduction and strict limitation of nuclear stockpiles while maintaining credible deterrence. The U.S. and Russia hold 90% of the world’s nuclear weapons. Credible deterrence doesn’t require the ability to destroy the planet seven times over. Veteran Priority",
-          "• Redirect Savings: Every dollar saved from base closures and strategic retrenchment goes to veteran care: job placement, education, mental and physical healthcare, and housing.",
+          "• Redirect Savings: Savings from base closures and strategic retrenchment go to deficit reduction (Ch 15), booked only after GAO verification and a clean or qualified DoD audit opinion. Veteran care — job placement, education, mental and physical healthcare, and housing — is funded from foreign-aid savings (Ch 47).",
           "• Five-Year Healthcare Guarantee: Comprehensive healthcare coverage for the first five years after service. No veteran navigating the transition to civilian life should have to fight the VA for basic medical care.",
           "• Veteran Homelessness Elimination: Targeted funding for veteran housing with the explicit goal of ending veteran homelessness. 30,000+ homeless veterans in a country spending $800 billion on defense is a moral obscenity."
         ]
@@ -3871,17 +4261,19 @@ export const CHAPTERS = [
           "• Neoconservative hawks favoring global military presence",
           "• Foreign policy establishment invested in current posture",
           "• Allied nations currently getting free security guarantees How to Sell It to Opponents “$800 billion a year and they can’t pass an audit. 750 bases in 80 countries and 30,000 veterans sleeping on the streets. We’re not cutting the military — we’re cutting the waste and spending it on the people who actually serve. Strongest military on earth, plus the discipline to stop wasting it on wars that don’t end.” Cross-References",
-          "• Ch 42: Immigration (reduced foreign interventions reduce displacement)",
-          "• Ch 45: Foreign Aid (military restraint complements surplus-gated aid)",
-          "• Ch 51: Veterans’ Mental Health (direct beneficiary of reinvested savings)",
-          "• Ch 14: Path to Surplus (defense savings contribute to fiscal trajectory)",
-          "• Ch 5: Population Branch (war authorization mechanism)"
+          "• Ch 44: Immigration (reduced foreign interventions reduce displacement)",
+          "• Ch 47: Foreign Aid (military restraint complements surplus-gated aid)",
+          "• Ch 53: Veterans’ Mental Health (direct beneficiary of reinvested savings)",
+          "• Ch 15: Path to Surplus (defense savings contribute to fiscal trajectory)",
+          "• Ch 5: Population Branch (war authorization mechanism)",
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (no federal or contractor exemption; domestic hostile-use prohibition; ionosphere facility log)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (retired officers and foreign-government employment)"
         ]
       }
     ]
   },
   {
-    "ch": 45,
+    "ch": 47,
     "oldCh": 44,
     "title": "Foreign Aid Reform — Americans First, Aid When Earned",
     "sections": [
@@ -3927,7 +4319,7 @@ export const CHAPTERS = [
         "paragraphs": [
           "• 0–12 Months: Comprehensive audit of all foreign aid programs. Non-emergency aid suspension enacted pending surplus. Emergency aid (Tier 1) accountability strengthened immediately. Domestic redirection priorities established.",
           "• 1–3 Years: Domestic redirection operational — funds flowing to infrastructure and veteran care. Accountability requirements enforced for all remaining emergency aid. Outcome benchmarks published for all programs.",
-          "• 3–10 Years: Foreign aid policy normalized: surplus-dependent, accountable, and outcome-based. When the U.S. achieves surplus (per Ch 14 trajectory), aid resumes from a position of fiscal strength with full transparency."
+          "• 3–10 Years: Foreign aid policy normalized: surplus-dependent, accountable, and outcome-based. When the U.S. achieves surplus (per Ch 15 trajectory), aid resumes from a position of fiscal strength with full transparency."
         ]
       },
       {
@@ -3938,7 +4330,7 @@ export const CHAPTERS = [
           "• Aid program audit findings and outcome benchmarks",
           "• Domestic redirection amounts and deployment effectiveness",
           "• Emergency aid response times and effectiveness metrics",
-          "• Recipient-country governance improvement indicators Economic Impact $60–70 billion per year redirected from deficit-funded foreign aid to domestic priorities. At scale, this funds: significant infrastructure investment (Ch 40), veteran care expansion (Ch 44/51), and debt reduction (Ch 27). The surplus trigger creates a virtuous cycle: fiscal discipline produces the surplus that enables generosity from strength. Tier 1 emergency aid (~$5B/year) continues regardless, ensuring America always responds to genuine catastrophes."
+          "• Recipient-country governance improvement indicators Economic Impact $60–70 billion per year redirected from deficit-funded foreign aid to domestic priorities. This money has one job: veteran care (Ch 46/53). The surplus trigger creates a virtuous cycle: fiscal discipline produces the surplus that enables generosity from strength. Tier 1 emergency aid (~$5B/year) continues regardless, ensuring America always responds to genuine catastrophes."
         ]
       },
       {
@@ -3959,12 +4351,13 @@ export const CHAPTERS = [
           "• International development NGOs dependent on U.S. funding",
           "• Allied nations receiving U.S. military aid",
           "• Some humanitarian organizations viewing any reduction as abandonment How to Sell It to Opponents “We’re not ending foreign aid. We’re ending borrowed foreign aid. When there’s an earthquake, we show up — always. But we’re done borrowing from China to give to countries that can’t account for where the money went. Fix our roads, house our veterans, pay down our debt. Then help from strength, not weakness.” Cross-References",
-          "• Ch 14: Path to Surplus (surplus trigger enables Tier 2/3 aid)",
-          "• Ch 44: Military Restraint (reduced interventions reduce displacement)",
-          "• Ch 42: Immigration (emergency aid addresses displacement at origin)",
-          "• Ch 27: National Debt (redirected aid contributes to paydown)",
-          "• Ch 26: Fiscal Accountability (aid transparency and outcome requirements)",
-          "Part VI Summary & Strategic Assessment Part VI covers four chapters addressing the politically hottest topics in American discourse: immigration, guns, military spending, and foreign aid. Every one of these issues is dominated by performative extremes. The Reclaim approach cuts through the theater with data, accountability, and incentive alignment. Combined Favorability Chapter Total GOP DEM IND Ch 42: Immigration 62% 78% 42% 65% Ch 43: Gun Rights 65% 60% 68% 70% Ch 44: Military Restraint 65% 58% 70% 68% Ch 45: Foreign Aid Reform 58% 68% 42% 62% PART VI AVERAGE 62.5% 66.0% 55.5% 66.3% Strategic Notes",
+          "• Ch 15: Path to Surplus (surplus trigger enables Tier 2/3 aid)",
+          "• Ch 46: Military Restraint (reduced interventions reduce displacement)",
+          "• Ch 44: Immigration (emergency aid addresses displacement at origin)",
+          "• Ch 53: Veterans’ Mental Health (redirected aid funds veteran care)",
+          "• Ch 27: Fiscal Accountability (aid transparency and outcome requirements)",
+          "• Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office (foreign governments buying influence)",
+          "Part VI Summary & Strategic Assessment Part VI covers four chapters addressing the politically hottest topics in American discourse: immigration, guns, military spending, and foreign aid. Every one of these issues is dominated by performative extremes. The Reclaim approach cuts through the theater with data, accountability, and incentive alignment. Combined Favorability Chapter Total GOP DEM IND Ch 44: Immigration 62% 78% 42% 65% Ch 45: Gun Rights 65% 60% 68% 70% Ch 46: Military Restraint 65% 58% 70% 68% Ch 47: Foreign Aid Reform 58% 68% 42% 62% PART VI AVERAGE 62.5% 66.0% 55.5% 66.3% Strategic Notes",
           "• Widest Partisan Splits: Part VI has the widest average partisan gap in the platform. Immigration (78% GOP / 42% DEM) and Foreign Aid (68% GOP / 42% DEM) are the two most polarized chapters. Gun Rights (60% GOP / 68% DEM) is the rare chapter that polls higher with Democrats — because no-ban + universal checks is closer to what most Democratic voters actually want than what Democratic politicians offer.",
           "• Independent Goldmine: Part VI averages 66.3% with Independents — higher than either partisan base. These are the voters stuck between two extremes who are looking for exactly this: rational positions that don’t require tribal loyalty to either party.",
           "• Gun Rights Is the Sleeper: At 65% overall and 70% Independent, this chapter breaks the binary. No bans + free universal checks + school security is a position that neither party offers but that most Americans already hold. This is the debate-stage surprise.",
@@ -3976,7 +4369,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 46,
+    "ch": 48,
     "oldCh": 45,
     "title": "Criminal Justice Reform",
     "sections": [
@@ -4088,17 +4481,17 @@ export const CHAPTERS = [
           "• Tough-on-crime traditionalists (\"soft on crime\" framing — countered by life sentences for predators)",
           "• Prosecutors (discretion reduced, mandatory minimums removed)",
           "• Police unions (performance metrics replacing activity metrics) How to Sell It to Opponents “Not soft on crime. MORE punishment for violent criminals — life without parole for child predators. But caging a guy for a plant while rapists plea down to probation? That’s not tough on crime. That’s a business model. 89% of burglaries go unsolved while cops write tickets. We’re reallocating, not defunding.” Cross-References",
-          "• Ch 43: Gun Rights (owner accountability framework)",
-          "• Ch 48: Government Liability (qualified immunity abolition, departmental budget liability)",
+          "• Ch 45: Gun Rights (owner accountability framework)",
+          "• Ch 50: Government Liability (qualified immunity abolition, departmental budget liability)",
           "• Ch 9: Deregulation With Enforcement (outcome-based accountability framework)",
-          "• Ch 36: Welfare Exit (reentry programs as independence pathways)",
-          "• Ch 51: Veterans’ Mental Health (treatment pipeline for veteran addiction/PTSD)"
+          "• Ch 37: Welfare Exit (reentry programs as independence pathways)",
+          "• Ch 53: Veterans’ Mental Health (treatment pipeline for veteran addiction/PTSD)"
         ]
       }
     ]
   },
   {
-    "ch": 47,
+    "ch": 49,
     "oldCh": 46,
     "title": "Reproductive Rights & Bodily Sovereignty",
     "sections": [
@@ -4120,71 +4513,76 @@ export const CHAPTERS = [
         "heading": "Current Problem",
         "paragraphs": [
           "• Post-Dobbs Patchwork: Following the Supreme Court’s decision in Dobbs v. Jackson (2022), reproductive rights vary dramatically by state. Fourteen states have enacted near-total bans. Others have expanded protections. A woman’s access to healthcare depends entirely on her zip code.",
-          "• Neither Extreme Reflects Reality: Roughly 60–65% of Americans support legal access in the first trimester while favoring increasing restrictions as pregnancy progresses. Neither unrestricted access at any stage nor total prohibition reflects actual public opinion.",
-          "• Adoption System Broken: The adoption system is bureaucratically broken: wait times average 2–5 years, costs routinely exceed $40,000–70,000, and an estimated 1–2 million American families are waiting to adopt while only ~135,000 domestic adoptions occur annually. The bottleneck is bureaucratic, not demographic.",
-          "• Economic Disruption: Post-Dobbs patchwork creates $3–5 billion in annual disruption from medical travel, workforce displacement, and inconsistent healthcare access. Philosophical Grounding Bodily sovereignty is a core Reclaim Initiative principle. However, sovereignty is not unlimited. The platform recognizes that as a pregnancy progresses, the state’s interest in potential life increases. The 12-week standard balances individual sovereignty with that emerging interest, grounded in developmental neuroscience rather than religious doctrine or political convenience. The brainstem argument is the strongest foundation available because it takes the conversation out of religion and politics and plants it in biology. At approximately 12 weeks gestation, the brainstem begins functional development and the fetus begins exhibiting reflexive responses to stimulation. This is the point at which the central nervous system comes online. Polling changes. Neuroscience doesn’t."
+          "• Neither Extreme Reflects Reality: Roughly 69% of Americans (Gallup) support legal access in the first trimester while favoring increasing restrictions as pregnancy progresses. Neither unrestricted access at any stage nor total prohibition reflects actual public opinion.",
+          "• Adoption System Broken: The adoption system is bureaucratically broken: wait times average 2–5 years, costs routinely exceed $40,000–70,000, and about 20–26,000 private domestic adoptions and about 47,000 foster-care adoptions occur a year (NCFA/AFCARS), with 34,800 children legally free and waiting.",
+          "• Economic Disruption: Post-Dobbs patchwork creates disruption from medical travel, workforce displacement, and inconsistent healthcare access.",
+          "[DRAFT FOR XANDER'S REVIEW] Philosophical Grounding Bodily sovereignty is a core Reclaim Initiative principle. However, sovereignty is not unlimited. The platform recognizes that as a pregnancy progresses, the state’s interest in potential life increases. The first-trimester standard — elective access protected through 13 weeks 6 days from the last menstrual period — balances individual sovereignty with that emerging interest. It is grounded in convergent practice: 92.8% of U.S. abortions already happen at ≤13 completed weeks (CDC 2022, 41 reporting areas; California, Maryland, New Hampshire and New Jersey don't report), most European countries set on-request limits at 10–14 weeks, and 69% of Americans support first-trimester access (Gallup). The developmental neuroscience — brainstem functional development at about 12 weeks — is consistent with, not determinative of, the line."
         ]
       },
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "I.",
-          "Federal Standard: 12-Week Elective Access Elective abortion is federally protected through the first 12 weeks of pregnancy. No state may prohibit access during this period. This standard is grounded in four converging lines of evidence: medical practice (92% of abortions already occur before 13 weeks per CDC), international precedent (most European nations set elective limits between 10–14 weeks), American public opinion (60–65% support first-trimester access), and developmental neuroscience (brainstem functional development at ~12 weeks). II.",
-          "Medical Necessity After 12 Weeks After 12 weeks, procedures permitted only for medical necessity as determined by treating physicians. States retain authority to define additional protections beyond the federal floor. The federal standard is a floor, not a ceiling. III.",
-          "Adoption Pathway Support A federal adoption matching system connects birth mothers directly with vetted families, cutting through bureaucratic delays and prohibitive costs. Agency fees capped. Federal subsidies eliminate financial barriers on both sides. Birth mothers retain full decision-making authority throughout, including the right to change their mind before legal finalization. Counseling services covered pre- and post-placement. IV.",
-          "State Authority Preserved States retain authority to legislate on reproductive policy beyond the federal minimum. States may expand access beyond 12 weeks but may not restrict below. States may establish frameworks for counseling, waiting periods, and parental notification for minors, provided they don’t create undue barriers to the federally protected 12-week window. V.",
+          "Federal Standard: First-Trimester Elective Access Elective access is protected through 13 weeks 6 days from the last menstrual period (the first trimester). No state may prohibit access during this period. This standard is grounded in four converging lines of evidence: medical practice (92.8% at ≤13 completed weeks (CDC 2022, 41 reporting areas; California, Maryland, New Hampshire and New Jersey don't report)), international precedent (most European countries set on-request limits at 10–14 weeks, often counted from conception, with broader later grounds; the Nordics moved to 18 weeks in 2025), American public opinion (69% support first-trimester access, Gallup), and developmental neuroscience, consistent with but not determinative of the line (brainstem functional development at ~12 weeks). II.",
+          "[DRAFT FOR XANDER'S REVIEW] Medical Necessity After the First Trimester After the first trimester, procedures are permitted for medical necessity: a condition that, in reasonable medical judgment, poses a risk of death or of substantial impairment of a major bodily function. No imminence is required, and the State or plaintiff must prove that no reasonable physician would have so concluded (the Texas SB 31 standard). States retain authority to define additional protections beyond the federal floor. The federal standard is a floor, not a ceiling. III.",
+          "[DRAFT FOR XANDER'S REVIEW] Fetal-Anomaly Ground After the first trimester, termination is permitted (i) at any gestation for a condition likely to cause death before birth or within 28 days, certified in good faith by an obstetrician plus a relevant specialist, and (ii) up to viability for a severe anomaly so certified. Every case is reported. States may go further but may not remove the ground. Perinatal hospice is funded as an equal, counseled option.",
+          "[DRAFT FOR XANDER'S REVIEW] Enforcement of the Floor The floor is enforced through what already exists: federal preemption, plus a statutory cause of action for patients and providers against state officials enforcing a preempted law, with injunctions and attorney's fees and a 90-day cure notice before suit. The Department of Justice may also sue. No new criminal penalties in either direction.",
+          "[DRAFT FOR XANDER'S REVIEW] Telehealth Choice of Law Within the floor, FDA-approved medication abortion by telehealth and mail is lawful in every state, and state telehealth-only bans are preempted. After the floor, the law of the patient's state of residence governs; out-of-state providers must follow it, and state shield statutes do not apply to post-floor conduct. Prescribing stays within the FDA label or the state's off-label rules.",
+          "[DRAFT FOR XANDER'S REVIEW] National Reporting All providers, including telehealth and shield-law prescribers, report to CDC on one standard form: state of residence, completed weeks from the last menstrual period, method, the ground for any post-floor case, and complications. No patient identifiers, small-cell suppression, an annual public report, and a criminal penalty for re-identification. Reporting is a condition of practicing under the federal floor's protection and of Title X / MCH block-grant funds. Cost about $10–25M/yr [estimate; S263], funded from the adoption appropriation.",
+          "[DRAFT FOR XANDER'S REVIEW] Adoption Pathway Support The full adoption credit ($17,280 for 2025) is made refundable for adoptions from foster care, where 34,800 children are legally free and waiting. Every licensed agency publicly reports its fees, birth-parent expenses, disruption rates and post-placement contact, so price discipline comes from transparency rather than fee caps. No new federal matching system is built unless that reporting shows a matching failure. Cost upper bound about $0.58B/yr [calculation; S264]. Birth mothers retain full decision-making authority throughout, including the right to change their mind before legal finalization. Counseling services covered pre- and post-placement. IV.",
+          "State Authority Preserved States retain authority to legislate on reproductive policy beyond the federal minimum. States may expand access beyond the first trimester but may not restrict below. States may establish frameworks for counseling, waiting periods, and parental notification for minors, provided they don’t create undue barriers to the federally protected first-trimester window. V.",
           "No Federal Funding Mandate The federal government does not mandate taxpayer funding of elective procedures. Government creates conditions for individual choice, not outcomes. Federal healthcare programs cover medically necessary procedures as determined by physicians. Adoption support is federally funded as public investment in family formation. VI. Provider & Conscience Protections Individual healthcare providers may decline to perform elective abortions against their conscience. Facilities receiving public funding must ensure referral access within reasonable timeframe and distance. No provider faces retaliation for performing or refusing legal procedures within their scope."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• 0–12 Months: Federal bodily sovereignty legislation introduced. 12-week elective access floor established. Adoption support framework and pilot matching infrastructure in 3–5 states.",
-          "• 1–3 Years: Federal floor enacted and enforced. Access infrastructure operational in underserved areas. Adoption matching system deployed nationally. Agency fee caps and subsidy programs active.",
-          "• 3–10 Years: Bodily sovereignty normalized as settled principle. Access equalized across states. Adoption pathway fully operational with measurable outcomes. Issue depoliticized through consistent framework."
+          "• 0–12 Months: Federal bodily sovereignty legislation introduced. First-trimester elective access floor established. Refundable foster-adoption credit and agency reporting framework introduced.",
+          "• 1–3 Years: Federal floor enacted and enforced. Access infrastructure operational in underserved areas. Agency fee, outcome and disruption reporting active nationally; refundable foster-adoption credit in force; national de-identified reporting to CDC operating.",
+          "• 3–10 Years: Bodily sovereignty normalized as settled principle. Access equalized across states. Adoption pathway measured by published agency reporting and foster-care adoption counts. Issue depoliticized through consistent framework."
         ]
       },
       {
         "heading": "Metrics & Accountability",
         "paragraphs": [
           "• Access to reproductive healthcare by state (distance, availability, cost)",
-          "• State compliance with federal 12-week access standard",
+          "• State compliance with the federal first-trimester access standard",
           "• Maternal mortality and morbidity rates by state",
-          "• Adoption matching wait times and completion rates",
+          "• Foster-care adoptions completed and children legally free and waiting (AFCARS)",
           "• Birth mother support utilization and satisfaction",
-          "• Agency fee compliance and cost trends",
-          "• Public satisfaction with policy framework Economic Impact Post-Dobbs patchwork costs $3–5 billion annually in disruption. A consistent federal floor eliminates those costs, reduces maternal mortality expenses, and creates a functioning adoption market that currently leaves 1–2 million families waiting. The economic argument is secondary to the liberty argument — but it reinforces the same conclusion."
+          "• Agency fee, disruption-rate and post-placement reporting compliance",
+          "• Public satisfaction with policy framework Economic Impact A consistent federal floor reduces disruption from medical travel and inconsistent access and reduces maternal mortality expenses. Making the adoption credit refundable for foster-care adoptions costs at most about $0.58B/yr [calculation; S264]; national de-identified reporting costs about $10–25M/yr [estimate; S263]. The economic argument is secondary to the liberty argument — but it reinforces the same conclusion."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Proven. Bodily sovereignty as a principle is established progressive framework. Federal floor with state flexibility above has precedent in multiple policy areas. The 12-week neuroscience-based standard is the structural innovation — grounding the line in biology rather than religion or politics. The adoption pathway integration is novel as a companion policy rather than an alternative."
+          "Classification: Proven. Bodily sovereignty as a principle is established progressive framework. Federal floor with state flexibility above has precedent in multiple policy areas. The first-trimester standard, grounded in convergent practice (CDC data, European on-request limits, public opinion) with the neuroscience consistent with but not determinative of the line, is the structural innovation. The adoption pathway integration is novel as a companion policy rather than an alternative."
         ]
       },
       {
         "heading": "Opposition & Supporter Analysis",
         "paragraphs": [
           "Who Supports This",
-          "• Pro-choice majority (60–65% support first-trimester legal access)",
+          "• Pro-choice majority (69% support first-trimester legal access, Gallup)",
           "• Bodily autonomy libertarians (consistent with platform principle)",
           "• Women in restrictive states (federal floor guarantees access)",
-          "• Adoptive families (streamlined matching, reduced costs)",
+          "• Adoptive families (refundable foster-adoption credit, transparent agency fees)",
           "• Medical professionals (consistent national standard) Who Opposes This",
           "• Pro-life religious conservatives (any legal access is unacceptable)",
           "• Anti-abortion advocacy organizations",
-          "• Some progressive activists (12-week limit seen as restriction)",
-          "• States-rights advocates opposing federal floor How to Sell It to Opponents “Your body, your choice. Government doesn’t fund it, doesn’t ban it. Same principle as guns: a right, plus responsibility. The 12-week line isn’t religion — it’s neuroscience. The brainstem comes online at 12 weeks. 92% of abortions already happen before then. Every European democracy draws this line. And we’re fixing adoption so women who want that path actually have it.” Cross-References",
+          "• Some progressive activists (first-trimester limit seen as restriction)",
+          "• States-rights advocates opposing federal floor How to Sell It to Opponents “Your body, your choice. Government doesn’t fund it, doesn’t ban it. Same principle as guns: a right, plus responsibility. The first-trimester line isn’t religion. 92.8% of abortions already happen at 13 weeks or earlier (CDC 2022). Most European countries set on-request limits at 10–14 weeks, often counted from conception, with broader later grounds; the Nordics moved to 18 weeks in 2025. The neuroscience is consistent with the line. And we’re fixing adoption so women who want that path actually have it.” Cross-References",
           "• Ch 10: Digital Privacy & Data Sovereignty (bodily sovereignty as parallel principle)",
-          "• Ch 28: Family Sovereignty (family formation support)",
-          "• Ch 29: Childcare & Family Economic Policy (support infrastructure)",
-          "• Ch 32: Healthcare (medical necessity framework)"
+          "• Ch 29: Family Sovereignty (family formation support)",
+          "• Ch 30: Childcare & Family Economic Policy (support infrastructure)",
+          "• Ch 33: Healthcare (medical necessity framework)"
         ]
       }
     ]
   },
   {
-    "ch": 48,
+    "ch": 50,
     "oldCh": 47,
     "title": "Government Liability, Qualified Immunity Abolition & Union Accountability",
     "sections": [
@@ -4206,7 +4604,7 @@ export const CHAPTERS = [
         "heading": "Current Problem",
         "paragraphs": [
           "• Qualified Immunity: The doctrine of qualified immunity, created by judicial precedent rather than statute, shields government officials from civil liability unless the plaintiff can show the official violated a “clearly established” right — meaning virtually identical prior case law. In practice, this means officers can violate your rights in novel ways with complete legal immunity. The standard is so narrow that courts have denied relief for objectively outrageous conduct because no prior case involved the exact same facts.",
-          "• Taxpayer-Funded Misconduct: Police departments paid over $3 billion in misconduct settlements between 2010–2020 — all from taxpayer general funds, not department budgets. When settlements don’t affect the offending department’s budget, leadership has zero financial incentive to prevent misconduct. The people who pay are the citizens the department is supposed to serve.",
+          "[DRAFT FOR XANDER'S REVIEW] • Taxpayer-Funded Misconduct: Twenty-five police departments paid over $3 billion in misconduct settlements between 2010–2020 (the figure covers 25 departments, not the nation). Some jurisdictions already charge departments — about half of agencies studied contribute something — but the charge is backfilled: Chicago budgets settlements in the police department, then covers overruns with transfers and debt. When a settlement is backfilled, leadership has zero financial incentive to prevent misconduct. The people who pay are the citizens the department is supposed to serve.",
           "• Union-Protected Bad Actors: Public-sector union contracts frequently include arbitration provisions that reverse terminations for documented misconduct. Officers fired for excessive force get reinstated through arbitration at rates exceeding 50% in some jurisdictions. The union’s institutional interest in protecting all members overrides the public interest in removing bad actors.",
           "• No Personal Consequence: The average officer involved in a misconduct settlement faces no personal financial consequence, no career impact, and often no disciplinary action. The system is designed to ensure that no one with power over citizens ever pays for abusing that power."
         ]
@@ -4215,20 +4613,21 @@ export const CHAPTERS = [
         "heading": "Policy Design & Implementation",
         "paragraphs": [
           "Qualified Immunity Abolition",
-          "• Same Standard as Everyone Else: Qualified immunity is eliminated for all officials exercising public authority. Government employees are held to the same legal standards as private citizens. If a private security guard did what some officers do, they’d be in prison. A badge shouldn’t change the standard. Departmental Budget Liability",
-          "• Your Budget, Your Problem: Lawsuit settlements for government misconduct are paid from the offending department’s operational budget, not general taxpayer funds. When settlements hit the budget, leadership has direct financial incentive to hire better, train more, and discipline faster. This turns misconduct from an externality into a line item. Professional Liability Insurance",
-          "• Market-Priced Accountability: Law enforcement officers required to carry individual professional liability insurance, similar to medical malpractice coverage. Premiums reflect individual risk history. Officers with clean records pay low premiums. Officers with complaints and settlements see premiums rise. Repeat offenders become uninsurable — and therefore unemployable. The market does what internal affairs won’t.",
-          "• Estimated Market: ~$1–2 billion insurance market created. Clean officers: ~$500–1,000/year. High-risk: $3,000–5,000+. Uninsurable = unemployable. Actuarial science replaces bureaucratic cover. Union Co-Liability",
-          "• Protect Bad Actors, Pay for Bad Actors: When a public-sector union shields a member from accountability for documented misconduct through arbitration or grievance procedures, the union shares financial liability for resulting damages. Unions that protect bad actors pay the price. This aligns union incentives with public safety rather than blanket member protection.",
-          "• Contract Reform: Public-sector union contracts may not prevent termination of employees with documented misconduct. Arbitration provisions that reverse terminations for cause are prohibited in public-sector contracts."
+          "[DRAFT FOR XANDER'S REVIEW] • Same Standard as Everyone Else: 42 U.S.C. §1983 is amended to bar qualified immunity as a defense and to cover persons acting under federal authority, so federal officers face the same civil liability as state and local ones. The employing government is jointly liable, with the officer indemnified except for bad faith; an inflation-indexed damages cap per claim applies to the entity (New Mexico's $2 million base). A capped personal share for bad faith is kept, decided by a neutral state board rather than the employer. Government employees are held to the same legal standards as private citizens. If a private security guard did what some officers do, they’d be in prison. A badge shouldn’t change the standard.",
+          "[DRAFT FOR XANDER'S REVIEW] • Why the Money Lever Comes With It: After Egbert (2022) most federal officers face no damages action at all, and qualified immunity decides only about 4% of eligible §1983 cases. Abolition alone is mostly symbolic unless the money lever comes with it — which is why this chapter pairs it with departmental liability and no backfilling.",
+          "Departmental Budget Liability",
+          "[DRAFT FOR XANDER'S REVIEW] • Your Budget, Your Problem: Settlements and judgments for government misconduct are charged to the offending department’s operating budget, and no reimbursing or backfilling is allowed: mid-year top-ups and settlement bonds are barred, except that a single catastrophic judgment above 2% of the department's budget may be amortized from the department's own budget over 5 years. Every payout is published quarterly with the case, the amount and the officers named, with repeat-officer flags. The federal lever is a condition on Byrne-JAG and COPS grants (an incentive, not a mandate); states adopt the same rule for state agencies. When settlements hit the budget, leadership has direct financial incentive to hire better, train more, and discipline faster. This turns misconduct from an externality into a line item. Professional Liability Insurance",
+          "• Market-Priced Accountability: Every law-enforcement agency must hold liability insurance or an actuarially certified reserve, with premiums or contributions experience-rated and published. Insurers may condition coverage on removing specific high-risk officers, and that removal counts as for cause. Individual officer insurance is not mandated; a state may pilot it voluntarily. The market does what internal affairs won’t.",
+          "• Published Pricing: Each agency’s premiums or reserve contributions, and the record behind them, are published every year. Arbitration Reform",
+          "• Model State Act: Federal grant eligibility is tied to a model state act — an incentive, not a mandate: a state-run arbitrator roster with rotation; for terminations sustained for documented excessive force, dishonesty or a crime, an arbitrator may overturn only if the department's finding was arbitrary or the process violated due process; all awards published; and a decertification registry so an officer fired for cause can't be rehired elsewhere without disclosure. Unions keep their bargaining rights; there is no union co-liability."
         ]
       },
       {
         "heading": "Timeline",
         "paragraphs": [
-          "• 0–12 Months: Qualified immunity abolition legislation introduced. Departmental budget liability framework drafted. Union accountability standards published for upcoming contract negotiations. Liability insurance program design initiated.",
-          "• 1–3 Years: Qualified immunity abolished at federal level. Departmental liability operational. First union contracts renegotiated under new accountability standards. Liability insurance programs launched.",
-          "• 3–10 Years: Full accountability framework normalized. Misconduct rates declining as financial consequences take effect. Settlement costs shifted from taxpayers to responsible institutions. Union accountability improving officer conduct measurably."
+          "• 0–12 Months: Qualified immunity abolition legislation introduced. Departmental budget liability and no-backfill framework drafted. Model state arbitration act published. Agency insurance and reserve rules drafted.",
+          "• 1–3 Years: Qualified immunity barred as a §1983 defense, including for federal officers. Departmental liability with no backfilling operational. First states adopt the model arbitration act. Agency insurance or certified reserves in force.",
+          "• 3–10 Years: Full accountability framework normalized. Misconduct rates declining as financial consequences take effect. Settlement costs shifted from taxpayers to responsible institutions. Decertification registry stopping the rehiring of officers fired for cause."
         ]
       },
       {
@@ -4239,14 +4638,14 @@ export const CHAPTERS = [
           "• Officer termination rates for documented misconduct",
           "• Arbitration reversal rates under new union contracts",
           "• Citizen complaint resolution rates and outcomes",
-          "• Liability insurance premium trends (conduct proxy)",
-          "• Repeat-offender identification and removal rates Economic Impact Police departments: $3B+ in misconduct settlements 2010–2020, all taxpayer-funded. Departmental liability creates prevention incentives that could reduce settlement volume by 30–50% within a decade. Liability insurance creates a $1–2B market with actuarial accountability. The fiscal savings are real, but the primary value is systemic: government employees who know they’ll be held accountable behave differently than those who know they won’t."
+          "• Agency premium and reserve trends (conduct proxy)",
+          "• Repeat-offender identification and removal rates Economic Impact Police departments: $3B+ in misconduct settlements 2010–2020 across 25 departments, taxpayer-funded or backfilled. Federal payouts rise once federal officers are covered; the scale is unknown and no estimate is given. Departmental liability creates prevention incentives; a 30–50% reduction in settlement volume within a decade is the target, measured by the published payout data (no enacted design has measured such a drop; Colorado and New Mexico show no change in suits or payouts either way). Experience-rated agency insurance puts a published price on each department’s record. The fiscal savings are real, but the primary value is systemic: government employees who know they’ll be held accountable behave differently than those who know they won’t."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare. Qualified immunity abolition is trending (multiple Congressional bills, Cato Institute and ACLU both support). Budget liability for misconduct settlements is structurally novel — no major jurisdiction currently requires departmental budget payment. Union co-liability for shielding misconduct is novel. Professional liability insurance modeled on medical malpractice is partially attempted at municipal level. The combination creates a unique accountability architecture."
+          "Classification: Rare. Qualified immunity abolition is trending (multiple Congressional bills, Cato Institute and ACLU both support). Some jurisdictions already charge misconduct settlements to the department; what is structurally novel is the no-backfill rule — no mid-year top-ups and no settlement bonds — with every payout published. Experience-rated agency insurance and a decertification registry tied to grant eligibility are the new parts; Minnesota already runs a state arbitrator roster. The combination creates a unique accountability architecture."
         ]
       },
       {
@@ -4258,20 +4657,21 @@ export const CHAPTERS = [
           "• Fiscal hawks (taxpayers stop funding misconduct settlements)",
           "• Good officers (accountability removes bad actors who tarnish the profession)",
           "• Victims of government misconduct Who Opposes This",
-          "• Police unions (arbitration power reduced, co-liability exposure)",
+          "• Police unions (narrower arbitration review)",
           "• Government employee unions broadly (accountability standard applies universally)",
           "• Some law enforcement leadership (budget exposure from settlements)",
-          "• Officers with misconduct histories (insurance costs, accountability exposure) How to Sell It to Opponents “Cop violates your rights? Right now, YOU pay the settlement from YOUR taxes. The cop keeps their job. The department keeps their budget. Under this framework, the department pays from ITS budget. Suddenly leadership has a financial reason to hire better and train more. Good cops benefit. Bad cops get priced out. Same system doctors have used for decades.” Cross-References",
-          "• Ch 46: Criminal Justice (outcome-based policing, clearance rate accountability)",
+          "• Officers with misconduct histories (removal as a condition of agency coverage) How to Sell It to Opponents “Cop violates your rights? Right now, YOU pay the settlement from YOUR taxes. The cop keeps their job. The department keeps their budget. Under this framework, the department pays from ITS budget. Suddenly leadership has a financial reason to hire better and train more. Good cops benefit. Bad cops become a cost the department's insurer won't carry.” Cross-References",
+          "• Ch 48: Criminal Justice (outcome-based policing, clearance rate accountability)",
           "• Ch 9: Deregulation With Enforcement (personal liability for executives)",
           "• Ch 4: Anti-Corruption & Transparency (government accountability framework)",
-          "• Ch 11: Government Efficiency (budget accountability mechanisms)"
+          "• Ch 11: Government Efficiency (budget accountability mechanisms)",
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (operator and agency accountability)"
         ]
       }
     ]
   },
   {
-    "ch": 49,
+    "ch": 51,
     "oldCh": 48,
     "title": "Consumer Protection & Product Accountability",
     "sections": [
@@ -4354,14 +4754,14 @@ export const CHAPTERS = [
           "• Corporate defense attorneys and arbitration industry",
           "• Trade associations representing planned obsolescence-dependent sectors How to Sell It to Opponents “You bought it. You own it. You fix it. No company gets to bury your right to sue in fine print. No product should be designed to break on purpose. No warranty should disappear because you used an independent mechanic. This is what a free market with real rules looks like.” Cross-References",
           "• Ch 9: Deregulation With Enforcement (personal liability framework for executives)",
-          "• Ch 24: Anti-Monopoly (manufacturer market power constraints)",
-          "• Ch 48: Government Liability (accountability principle applied to private sector)",
-          "• Ch 38: Food Sovereignty (product transparency parallels)",
-          "• Ch 50: AI & Automation (algorithmic accountability as parallel consumer protection)",
-          "Part VII Summary & Strategic Assessment Part VII is the platform’s accountability gauntlet. Every chapter demands the same thing from a different power center: if you have authority over people, you answer for how you use it. Prisons answer for outcomes, not occupancy. Government answers for misconduct from its own budget. Corporations answer for defective products in court, not secret arbitration. And individual sovereignty over your own body is established as a constitutional floor. Combined Favorability Chapter Total GOP DEM IND Ch 46: Criminal Justice 68% 55% 80% 72% Ch 47: Reproductive Rights 58% 35% 80% 62% Ch 48: Govt Liability / QI 62% 52% 72% 65% Ch 49: Consumer Protection 72% 65% 78% 75% PART VII AVERAGE 65.0% 51.8% 77.5% 68.5% Strategic Notes",
-          "• Consumer Protection Is the Anchor: At 72% overall and 75% Independent, Chapter 49 is Part VII’s strongest card. “You bought it, you own it, you fix it” resonates universally. Lead campaign messaging with this chapter when discussing Part VII.",
+          "• Ch 25: Anti-Monopoly (manufacturer market power constraints)",
+          "• Ch 50: Government Liability (accountability principle applied to private sector)",
+          "• Ch 39: Food Sovereignty (product transparency parallels)",
+          "• Ch 52: AI & Automation (algorithmic accountability as parallel consumer protection)",
+          "Part VII Summary & Strategic Assessment Part VII is the platform’s accountability gauntlet. Every chapter demands the same thing from a different power center: if you have authority over people, you answer for how you use it. Prisons answer for outcomes, not occupancy. Government answers for misconduct from its own budget. Corporations answer for defective products in court, not secret arbitration. And individual sovereignty over your own body is established as a constitutional floor. Combined Favorability Chapter Total GOP DEM IND Ch 48: Criminal Justice 68% 55% 80% 72% Ch 49: Reproductive Rights 58% 35% 80% 62% Ch 50: Govt Liability / QI 62% 52% 72% 65% Ch 51: Consumer Protection 72% 65% 78% 75% PART VII AVERAGE 65.0% 51.8% 77.5% 68.5% Strategic Notes",
+          "• Consumer Protection Is the Anchor: At 72% overall and 75% Independent, Chapter 51 is Part VII’s strongest card. “You bought it, you own it, you fix it” resonates universally. Lead campaign messaging with this chapter when discussing Part VII.",
           "• Criminal Justice Bridges the Gap: 68% overall with a 55% GOP / 80% DEM split. The “life without parole for child predators” anchor is essential — it neutralizes every “soft on crime” attack and gives conservative voters permission to support the reform elements. Without that anchor, this chapter drops 10+ points with Republicans.",
-          "• Reproductive Rights Is the Lightning Rod: 58% total, but the 35% GOP / 80% DEM split is the widest partisan gap in the entire platform (45 percentage points). This chapter will generate the most primary-season friction. The neuroscience framing and adoption pathway are the mitigation tools — but there is no way to make a 12-week federal floor popular with religious conservatives. Own the position and defend it from biology, not politics.",
+          "• Reproductive Rights Is the Lightning Rod: 58% total, but the 35% GOP / 80% DEM split is the widest partisan gap in the entire platform (45 percentage points). This chapter will generate the most primary-season friction. The neuroscience framing and adoption pathway are the mitigation tools — but there is no way to make a first-trimester federal floor popular with religious conservatives. Own the position and defend it from biology, not politics.",
           "• Government Liability Is Quietly Powerful: 62% total, but the coalition is unusual: ACLU + Cato Institute + fiscal hawks + police reform advocates. The “cop violates rights, YOUR taxes pay” framing converts skeptics. Budget liability is the mechanism that makes all other police reform credible.",
           "• Part VII Leans Left: At 77.5% DEM vs 51.8% GOP, this is the most Democratic-leaning part of the platform. That’s not an accident — it’s strategic balance. Parts II and VI lean Republican. Part VII leans Democratic. The platform’s overall balance (66.4% GOP / 62.6% DEM across all chapters) requires these shifts.",
           "• Independent Numbers Tell the Story: 68.5% average with Independents. Criminal Justice at 72% IND and Consumer Protection at 75% IND are the strongest Independent numbers in any section focused on social policy. These chapters give persuadable voters reasons to engage with the platform beyond economics."
@@ -4370,7 +4770,7 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 50,
+    "ch": 52,
     "oldCh": 49,
     "title": "AI, Automation & Innovation Accountability",
     "sections": [
@@ -4486,8 +4886,7 @@ export const CHAPTERS = [
           "• International AI accountability benchmark comparisons",
           "RECLAMATION ALIGNMENT Reclaim Power",
           "• Reclaim Truth",
-          "• Reclaim Your Voice",
-          "THE RECLAIM INITIATIVE CHAPTER 51 — NEW CHAPTER Veterans’ Mental Health & Suicide Prevention"
+          "• Reclaim Your Voice"
         ]
       },
       {
@@ -4499,14 +4898,14 @@ export const CHAPTERS = [
     ]
   },
   {
-    "ch": 51,
+    "ch": 53,
     "oldCh": 50,
     "title": "Veterans’ Mental Health & Suicide Prevention",
     "sections": [
       {
         "heading": "Intro",
         "paragraphs": [
-          "Veterans’ Mental Health & Suicide Prevention [NEW CHAPTER]"
+          "Veterans’ Mental Health & Suicide Prevention"
         ]
       },
       {
@@ -4526,8 +4925,8 @@ export const CHAPTERS = [
       {
         "heading": "Policy Design & Implementation",
         "paragraphs": [
-          "I — Funding Reallocation from Defense Savings Chapter 44 (Military Restraint & National Defense) identifies $100–200B in annual savings through strategic retrenchment: overseas base consolidation, allied cost-sharing renegotiation, and force restructuring. A defined allocation from those savings — minimum 5% of documented annual defense savings — is mandated to veteran mental health and transition services. This is not a new line item. It is a reallocation from the same budget that created the need.",
-          "• Mandatory 5% minimum allocation from annual documented defense savings to veteran mental health infrastructure",
+          "I — Funding from Foreign-Aid Savings Chapter 47 (Foreign Aid Reform) redirects $60–70 billion a year of deficit-funded foreign aid, and that money has one job: veteran care. A defined, published allocation from it is mandated to veteran mental health and transition services. Defense savings from Chapter 46 go to deficit reduction (Ch 15) once GAO verifies them. This is not a new line item. It is a reallocation of money the country was borrowing to give away.",
+          "• Mandatory, published allocation from foreign-aid savings (Ch 47) to veteran mental health infrastructure",
           "• Additional $3B/year in VA mental health staffing funded from existing VA administrative overhead reduction (see Chapter 11: Government Efficiency)",
           "• No cap on emergency mental health intervention funding — crisis response is not discretionary II — Access Reform: Eliminating the Wait The VA wait time problem is a death sentence for veterans in acute crisis. The current average of 20–30 days for a mental health appointment is clinically unacceptable. For veterans experiencing suicidal ideation, the window for intervention is hours, not weeks.",
           "• Emergency Access Mandate: Any veteran presenting with acute mental health crisis receives same-day evaluation — VA facility or contracted private provider at VA cost",
@@ -4543,7 +4942,7 @@ export const CHAPTERS = [
           "• Equine & Nature Therapy: Community-based equine therapy programs formally integrated into VA Community Care network; evidence-based outcomes tracked",
           "• Acupuncture & Pain Management: Non-opioid pain management alternatives fully covered; opioid prescription rates tracked as a primary accountability metric",
           "• Hyperbaric Oxygen Therapy: VA to fund expanded clinical trials for TBI and PTSD; promising preliminary data from veteran-specific studies warrants investment V — Housing-First for Homeless Veterans Thirty thousand homeless veterans are not going to access mental health treatment while sleeping under a bridge. Housing is the precondition for care, not the reward for it.",
-          "• HUD-VASH Expansion: Housing and Urban Development–VA Supportive Housing vouchers expanded by 25,000 units over 3 years, funded from defense savings allocation",
+          "• HUD-VASH Expansion: Housing and Urban Development–VA Supportive Housing vouchers expanded by 25,000 units over 3 years, funded from the foreign-aid savings allocation",
           "• Veteran Tiny Home Communities: Federal land grants to municipalities establishing veteran-specific supportive housing communities; wraparound services included",
           "• No Veteran Left on the Street: Any veteran confirmed homeless receives housing voucher within 30 days of identification — no waitlist for veterans",
           "• Exit Pathway Requirement: Supportive housing programs must demonstrate 70% transition-to-permanent-housing rate within 24 months to maintain funding VI — Crisis Line Accountability The Veterans Crisis Line (988, Press 1) is chronically under-resourced. Calls going to voicemail during active crisis is not an acceptable outcome. This is not a cost problem — it is a priority problem.",
@@ -4557,7 +4956,7 @@ export const CHAPTERS = [
         "heading": "Timeline",
         "paragraphs": [
           "0–12 Months",
-          "• Veteran mental health funding mandate enacted; defense savings allocation formula published",
+          "• Veteran mental health funding mandate enacted; foreign-aid savings allocation formula published",
           "• Emergency same-day access requirement implemented at all VA facilities",
           "• Veterans Crisis Line 100% answer rate funded and mandated",
           "• Peer Specialist Corps program launched; 2,500 positions funded in Year 1",
@@ -4589,19 +4988,19 @@ export const CHAPTERS = [
           "RECLAMATION ALIGNMENT Reclaim Veterans",
           "• Reclaim Health",
           "• Reclaim Our Country",
-          "THE RECLAIM INITIATIVE CHAPTER 52 Federal Agency Decentralization — Deconstructing DC"
+          "THE RECLAIM INITIATIVE CHAPTER 54 Federal Agency Decentralization — Deconstructing DC"
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Rare/Novel combination. VA mental health funding exists and has been expanded under the PACT Act (2022) and the MISSION Act (2018). Outcome-measured mental health care exists in academic literature (measurement-based care, collaborative care models) but is not a binding federal mandate. Automatic suicide-intervention protocols exist in narrow contexts (988 Crisis Lifeline, Veterans Crisis Line). What is structurally new is the unified framework: a binding 5% minimum allocation from documented annual defense savings to veteran mental health and transition services, outcome-tied reimbursement, peer-led recovery infrastructure, and automatic post-deployment screening with mandatory follow-up. The funding-from-restraint architecture — tying mental-health care to defense savings rather than competing for new appropriations — is novel."
+          "Classification: Rare/Novel combination. VA mental health funding exists and has been expanded under the PACT Act (2022) and the MISSION Act (2018). Outcome-measured mental health care exists in academic literature (measurement-based care, collaborative care models) but is not a binding federal mandate. Automatic suicide-intervention protocols exist in narrow contexts (988 Crisis Lifeline, Veterans Crisis Line). What is structurally new is the unified framework: a binding, published allocation from foreign-aid savings to veteran mental health and transition services, outcome-tied reimbursement, peer-led recovery infrastructure, and automatic post-deployment screening with mandatory follow-up. The funding-from-restraint architecture — tying mental-health care to money no longer borrowed for foreign aid rather than competing for new appropriations — is novel."
         ]
       }
     ]
   },
   {
-    "ch": 52,
+    "ch": 54,
     "oldCh": 51,
     "title": "Federal Agency Decentralization",
     "sections": [
@@ -4705,11 +5104,17 @@ export const CHAPTERS = [
         "paragraphs": [
           "Classification: Rare. Federal agency relocation has narrow U.S. precedent (USDA ERS and NIFA to Kansas City 2019, BLM HQ to Grand Junction 2019 — both partially reversed). UK precedent is more substantial (BBC to Salford, multiple agency relocations under the 2004 Lyons Review). Germany kept federal ministries in Bonn after reunification. What is structurally new is the mission-aligned, comprehensive framework: USDA to the agricultural heartland, Energy to TX/WY/OK, Interior to the West, EPA regional offices to highest-impact zones, BIA near tribal nations, Labor to the industrial Midwest — as a single binding statute paired with mandatory in-region employment guarantees, sale of the freed D.C. real estate, and the Capitol-region economic decongestion objective. No prior U.S. platform has proposed agency relocation at this scale and with this structural integration."
         ]
+      },
+      {
+        "heading": "Cross-References",
+        "paragraphs": [
+          "• Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability (NOAA registry and local consent)"
+        ]
       }
     ]
   },
   {
-    "ch": 53,
+    "ch": 55,
     "oldCh": 52,
     "title": "Who This Helps, Who It Threatens — and Why",
     "sections": [
@@ -4718,41 +5123,50 @@ export const CHAPTERS = [
         "paragraphs": [
           "If nobody in power opposes a reform platform, the platform isn’t reforming anything.",
           "This chapter does two things no major political party in America has ever done. First, it names—by category, not in vague terms—every group of Americans this platform is built to serve. Second, it names every institution, industry, and power center that stands to lose under it. Then it tells you exactly why they’ll fight, how they’ll attack, and why the math still favors the people.",
-          "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 54-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
-          "Who This Helps Workers Stable employment through retention incentives (Ch 16, 30), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 31), protection during downturns through corporate stabilization without bailouts (Ch 21), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
-          "Key Chapters: Ch 16, 21, 30, 31 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 24). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 16). Access to capital through housing and credit reform (Ch 23). Tax-free necessities reducing employee cost-of-living pressure (Ch 25). No more competing against corporations getting bailouts you’ll never see (Ch 21).",
-          "Key Chapters: Ch 9, 16, 21, 23, 24, 25 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Interest-to-principal caps ending the front-loaded interest scam. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 24).",
-          "The Invisible Surcharge chapter (Ch 22) exposing how hidden debt costs every household $1,382/year before they buy anything.",
-          "Key Chapters: Ch 22, 23, 24 Patients Transparent healthcare pricing—94% of Americans support this (Ch 32). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 33). Preventive care expansion. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
-          "Key Chapters: Ch 32, 33 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through tariff-backed reinvestment (Ch 20). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 38). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
-          "Key Chapters: Ch 20, 38 Veterans Expanded healthcare and mental health services including the first dedicated Veterans’ Mental Health & Suicide Prevention chapter in any party platform (Ch 51). Housing support. Job placement. A military that no longer sends them to wars nobody voted for (Ch 44). Pentagon audit accountability so their sacrifice isn’t funding contractor waste.",
-          "Key Chapters: Ch 44, 51 Parents Safe food without banned chemicals (Ch 38). School meals made from scratch, not reheated industrial product (Ch 34). Digital privacy protections for children (Ch 10). Education spending directed to classrooms—not admin—65 cents of every dollar never reaches a student (Ch 34). Childcare economic policy that doesn’t punish families for having kids (Ch 29). Family Sovereignty doctrine protecting parental authority (Ch 28).",
-          "Key Chapters: Ch 10, 28, 29, 34, 38 Students & Young Workers Student loan reform requiring schools to share the loss when degrees don’t lead to jobs (Ch 35). Education that ties funding to outcomes, not enrollment (Ch 34). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 31). Tax-free necessities reducing cost of living while building careers (Ch 25).",
-          "Key Chapters: Ch 25, 31, 34, 35 Disabled Americans Livable benefits—$62K Sovereign Disability Income calibrated to geographic cost of living, not a poverty-level national flat rate (Ch 37). Recovery pathways with nutritionists, financial coaches, and treatment plans. A system that doesn’t punish you for trying to work by yanking benefits the moment you earn $1 over the cliff. Zero tolerance for fraud. Dignity as the baseline.",
-          "Key Chapters: Ch 37 Every Taxpayer Government that delivers more for less. Spending cut from 24% to 15% of GDP—not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). Path to surplus within a two-term presidency (Ch 14). National debt paydown strategy that’s honest about tradeoffs (Ch 27).",
-          "Key Chapters: Ch 11, 13, 14, 27",
+          "The Reclaim Initiative exists because something was taken from working Americans—not by foreign invasion, but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. Every policy in this 56-chapter platform is an act of reclamation. Not nostalgia. Not ideology. Structural restoration of the principles that were supposed to be non-negotiable: sovereignty, transparency, accountability, and results.",
+          "Who This Helps Workers Stable employment through retention incentives (Ch 17, 31), rising wages through the Wage Elevation System and employer raise credits, individually owned retirement accounts replacing Social Security’s 1–2% return with 7%+ market growth (Ch 32; transition funding in Ch 32), protection during downturns through corporate stabilization without bailouts (Ch 22), portable benefits that follow you between jobs, and compensation transparency that ends pay secrecy.",
+          "Key Chapters: Ch 17, 22, 31, 32 Small & Mid-Sized Businesses Level playing field against subsidized incumbents through anti-monopoly enforcement (Ch 25). Reduced regulatory burden through outcome-based deregulation (Ch 9). Retention incentives that make raises cheaper than turnover (Ch 17). Access to capital through housing and credit reform (Ch 24). Tax-free necessities reducing employee cost-of-living pressure (Ch 26). No more competing against corporations getting bailouts you’ll never see (Ch 22).",
+          "Key Chapters: Ch 9, 17, 22, 24, 25, 26 Homeowners & Borrowers Missed payment stabilization preventing foreclosure spirals. Portable mortgages that follow you when you move. Mortgages you can buy back when rates rise, no prepayment penalties, and total-interest disclosure. Anti-monopoly protections against institutional investors buying up neighborhoods (Ch 25).",
+          "The Invisible Surcharge chapter (Ch 23) exposing how hidden debt costs every household $1,382/year before they buy anything.",
+          "Key Chapters: Ch 23, 24, 25 Patients Transparent healthcare pricing—94% of Americans support this (Ch 33). Administrative cost caps cutting the 30% overhead that doubles peer nations. International drug reciprocity ending the practice of paying 3x what Canadians pay for the same pill (Ch 34). Preventive care expansion. Pharmacist test-and-treat and minor-ailment prescribing — strep, UTI, contraception, vaccines, and maintenance refills without a doctor visit or an ER bill. Insurance-as-reimbursement transition ending the insurance-industrial complex’s toll-booth model.",
+          "Key Chapters: Ch 33, 34 Farmers & Ranchers Protection from monopolistic processors who pay pennies on the retail dollar. Domestic production incentives through a capped annual appropriation (Ch 21). Reduced chemical dependency as 3,000+ additives legal here but banned in Europe get reviewed (Ch 39). Small farm carve-outs in every regulatory framework. Food sovereignty as national security.",
+          "Key Chapters: Ch 21, 39 Veterans Expanded healthcare and mental health services including the first dedicated Veterans’ Mental Health & Suicide Prevention chapter in any party platform (Ch 53). Housing support. Job placement. A military that no longer sends them to wars nobody voted for (Ch 46). Pentagon audit accountability so their sacrifice isn’t funding contractor waste.",
+          "Key Chapters: Ch 46, 53 Parents Safe food without banned chemicals (Ch 39). School meals made from scratch, not reheated industrial product (Ch 35). Digital privacy protections for children (Ch 10). Education spending directed to classrooms—not admin—65 cents of every dollar never reaches a student (Ch 35). Childcare economic policy that doesn’t punish families for having kids (Ch 30), and a per-child Survival Deduction that raises a household's non-taxable income for every child (Ch 16). Family Sovereignty doctrine protecting parental authority (Ch 29).",
+          "Key Chapters: Ch 10, 16, 29, 30, 35, 39 Students & Young Workers Student loan reform requiring schools to share the loss when degrees don’t lead to jobs (Ch 36). Education that ties funding to outcomes, not enrollment (Ch 35). Retirement accounts that start compounding at 18 instead of being drained into a system returning 1–2% (Ch 32). Tax-free necessities reducing cost of living while building careers (Ch 26).",
+          "Key Chapters: Ch 26, 32, 35, 36 Disabled Americans Livable benefits—$62K Sovereign Disability Income calibrated to geographic cost of living, not a poverty-level national flat rate (Ch 38). Recovery pathways with nutritionists, financial coaches, and treatment plans. A system that doesn’t punish you for trying to work by yanking benefits the moment you earn $1 over the cliff. Zero tolerance for fraud. Dignity as the baseline.",
+          "Key Chapters: Ch 38 Every Taxpayer Government that delivers more for less. Spending cut from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP)—not by gutting services, but by eliminating the $400–700B in annual waste, fraud, and administrative bloat (Ch 11). Every dollar audited. Every program sunset-tested. Every politician financially locked down (Ch 13). A path to surplus whose timing will be published only from a scored model (Ch 15) [PENDING: scored fiscal model]. National debt paydown strategy that’s honest about tradeoffs (Ch 28).",
+          "Key Chapters: Ch 11, 13, 15, 28",
+          "Voters, Veterans & Communities Targeted by Foreign Influence Everyone who writes, enforces, or judges American law answers to one country (Ch 14). Sworn allegiance disclosure for candidates, nominees, appointees and clearance holders. A lifetime ban on post-office foreign paychecks. Foreign-agent law with penalties scaled to the money. No test based on birthplace, ancestry, religion, or how you became a citizen.",
+          "Key Chapters: Ch 14",
+          "Farmers, Water Districts & Anyone Under a Seeded Sky If something is being put into the sky above your home, you have a right to know what it is, who is doing it, and why — the same day (Ch 43). A 24-hour public log, no exemption for government or contractors, county consent votes for cloud seeding, and an open air-sampling network so claims can be tested instead of argued.",
+          "Key Chapters: Ch 43",
           "Who This Threatens The following institutions and industries extract an estimated $1–2 trillion annually through corruption, regulatory capture, opacity, and dependency-based business models. Their resistance to this platform is not a flaw in the design—it is evidence of structural accuracy. They’re fighting to keep what they took from you.",
           "Career Politicians Who have never held a real job, depend on donor networks to maintain power, and treat public office as a career path rather than public service. Term limits (Ch 7), donation bans, trading prohibitions (Ch 4), and the Population Branch’s oversight authority (Ch 5) end the self-perpetuating political class.",
           "The National Vote of No Confidence (Ch 6) gives citizens the emergency brake politicians will never install themselves.",
           "Threatened By: Ch 4, 5, 6, 7, 13 Lobbyists & Super PAC Operators Whose entire industry—$4.1 billion annually in disclosed lobbying alone—is abolished under this platform. Campaign finance reform, mandatory cooling-off periods, and radical transparency make influence-peddling unprofitable. The platform doesn’t just regulate lobbying—it structurally eliminates the business model.",
-          "Threatened By: Ch 4, 7, 26 Federal Reserve Officials Operating without public scrutiny, trading stocks while setting monetary policy, and distributing $16.1 trillion in secret lending during crises while American savers earn near-zero.",
-          "Federal Reserve Reform (Ch 19) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
-          "Threatened By: Ch 18, 19 Corporate Executives & Too-Big-to-Fail Banks Accustomed to bailouts without consequences, planned obsolescence without liability, and regulatory capture as a business strategy. Corporate Stabilization (Ch 21) replaces blank-check bailouts with conditional frameworks. Consumer Protection (Ch 49) enforces right-to-repair and anti-planned-obsolescence.",
-          "The Invisible Surcharge (Ch 22) exposes how corporate debt costs get passed to every household.",
-          "Threatened By: Ch 21, 22, 24, 49 Pharmaceutical Companies Profiting from FDA pay-to-play where the regulator is funded by the companies it regulates, blocking international competition so Americans pay 3x Canadian prices, and spending more on marketing than research. FDA reform (Ch 33) ends industry funding of regulators, enables international drug reciprocity, and creates competition that hasn’t existed in the American pharmaceutical market.",
-          "Threatened By: Ch 32, 33 Private Prison Operators Whose revenue model literally depends on putting Americans in cages.",
-          "The No-Victim, No-Cage Doctrine (Ch 46) eliminates incarceration for victimless offenses, converts private facilities to treatment centers, and removes the financial incentive to lobby for harsher sentencing. An industry that profits from human captivity has no place in a free country.",
-          "Threatened By: Ch 46 Defense Contractors Dependent on $800+ billion in annual spending that can’t pass an audit, and wars that serve shareholders rather than national security.",
-          "Military Restraint (Ch 44) mandates Pentagon audit compliance, ends blank-check spending, and requires congressional war authorization for every conflict.",
-          "Foreign Aid Reform (Ch 45) stops the money pipeline that funds geopolitical adventures nobody voted for.",
-          "Threatened By: Ch 44, 45 Media Conglomerates Operating without disclosure requirements, ownership transparency, or algorithmic accountability. Media Accountability (Ch 8) distinguishes news from commentary, requires ownership disclosure, and creates consequences for deliberate misinformation presented as journalism. Say whatever you want—but call it news, follow rules.",
+          "Threatened By: Ch 4, 7, 27 Federal Reserve Officials Operating without public scrutiny, trading stocks while setting monetary policy, and distributing emergency lending that peaked at about $1.2 trillion outstanding ($16 trillion in cumulative transactions) in secret during crises while American savers earn near-zero.",
+          "Federal Reserve Reform (Ch 20) ends congressional stock trading, mandates public-facing audit transparency, and constrains the discretionary power that enables monetary policy to serve Wall Street over Main Street.",
+          "Threatened By: Ch 19, 20 Corporate Executives & Too-Big-to-Fail Banks Accustomed to bailouts without consequences, planned obsolescence without liability, and regulatory capture as a business strategy. Corporate Stabilization (Ch 22) replaces blank-check bailouts with conditional frameworks. Consumer Protection (Ch 51) enforces right-to-repair and anti-planned-obsolescence.",
+          "The Invisible Surcharge (Ch 23) exposes how corporate debt costs get passed to every household.",
+          "Threatened By: Ch 22, 23, 25, 51 Pharmaceutical Companies Profiting from FDA pay-to-play where the regulator is funded by the companies it regulates, blocking international competition so Americans pay 3x Canadian prices, and spending more on marketing than research. FDA reform (Ch 34) ends industry funding of regulators, enables international drug reciprocity, and creates competition that hasn’t existed in the American pharmaceutical market.",
+          "Threatened By: Ch 33, 34 Physician & Scope-of-Practice Lobbies That treat pharmacies and nurse practitioners as a competitive threat rather than an access network. A federal pharmacist-prescribing floor and NP clinic expansion divert strep, UTI, contraception, and maintenance refills from $200 urgent-care and $2,000 ER visits. Idaho, the UK, and Canada already do this. The lobby is defending a monopoly, not a safety standard.",
+          "Threatened By: Ch 33 Private Prison Operators Whose revenue model literally depends on putting Americans in cages.",
+          "The No-Victim, No-Cage Doctrine (Ch 48) eliminates incarceration for victimless offenses, converts private facilities to treatment centers, and removes the financial incentive to lobby for harsher sentencing. An industry that profits from human captivity has no place in a free country.",
+          "Threatened By: Ch 48 Defense Contractors Dependent on $800+ billion in annual spending that can’t pass an audit, and wars that serve shareholders rather than national security.",
+          "Military Restraint (Ch 46) mandates Pentagon audit compliance, ends blank-check spending, and requires congressional war authorization for every conflict.",
+          "Foreign Aid Reform (Ch 47) stops the money pipeline that funds geopolitical adventures nobody voted for.",
+          "Threatened By: Ch 46, 47 Media Conglomerates Operating without disclosure requirements, ownership transparency, or algorithmic accountability. Media Accountability (Ch 8) distinguishes news from commentary, requires ownership disclosure, and creates consequences for deliberate misinformation presented as journalism. Say whatever you want—but call it news, follow rules.",
           "Threatened By: Ch 8 Big Tech & Data Brokers Your data built trillion-dollar companies. You got $0.",
-          "Digital Privacy & Data Sovereignty (Ch 10) treats personal data as property, requires compensation for its use, and creates enforcement mechanisms that the EU has but America has never implemented. AI Accountability (Ch 50) adds algorithmic transparency and outcome liability.",
-          "Threatened By: Ch 10, 50 Government Employee Unions Shielding misconduct from accountability, resisting performance-based evaluation, and operating as political entities under the protection of collective bargaining. Government Liability (Ch 48) abolishes qualified immunity, ties departmental budgets to misconduct costs, and reforms union accountability so protection serves the public interest—not institutional self-preservation.",
-          "Threatened By: Ch 48 Any Institution That Profits from Complexity, Opacity, or Dependency The insurance companies denying claims through administrative attrition (Ch 41). The universities charging $80K/year for degrees that don’t lead to jobs (Ch 35). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 36). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
-          "Threatened By: Ch 9, 11, 35, 36, 41",
-          "Why They’ll Fight — and Why the Math Still Favors the People The combined lobbying, campaign finance, and institutional advocacy budget of the groups threatened by this platform exceeds $15 billion annually. They control media narratives, fund opposition research, and have structural advantages in every branch of government. This is not a hypothetical—it’s a description of the current operating environment. But here’s the math that matters: the platform’s top five chapters by favorability—Anti-Corruption (85%), Democratic Reform (82%), Veterans’ Mental Health (82%), Healthcare Cost Control (80%), and Fiscal Accountability (78%)—each command supermajority support across every partisan segment. You don’t need to convince people these are good ideas. You need to show them someone is finally willing to do it. Every chapter is published in full, with timelines and tradeoffs disclosed. Nothing is hidden, watered down, or held in reserve. But not every chapter starts at the same support level. Some are easy to pass — supermajority backing across every partisan segment (Chapters 4, 7, 31, 50). Some are politically harder — structurally transformative reforms with the heaviest lift (Chapters 5, 6, 17). We don’t hide that. We say it out loud.",
-          "Complete Platform Favorability Matrix 54 Chapters",
+          "Digital Privacy & Data Sovereignty (Ch 10) treats personal data as property, requires compensation for its use, and creates enforcement mechanisms that the EU has but America has never implemented. AI Accountability (Ch 52) adds algorithmic transparency and outcome liability.",
+          "Threatened By: Ch 10, 52 Government Employee Unions Shielding misconduct from accountability, resisting performance-based evaluation, and operating as political entities under the protection of collective bargaining. Government Liability (Ch 50) abolishes qualified immunity, ties departmental budgets to misconduct costs, and reforms union accountability so protection serves the public interest—not institutional self-preservation.",
+          "Threatened By: Ch 50 Any Institution That Profits from Complexity, Opacity, or Dependency The insurance companies denying claims through administrative attrition (Ch 42). The universities charging $80K/year for degrees that don’t lead to jobs (Ch 36). The welfare bureaucracy measuring success by enrollment instead of exits (Ch 37). The regulatory apparatus that exists to perpetuate itself rather than protect anyone (Ch 9, 11). If your business model depends on people not understanding the system, this platform is coming for you.",
+          "Threatened By: Ch 9, 11, 36, 37, 42",
+          "Foreign Governments & the Former Officials They Pay Former officials and lobbying firms paid by foreign governments and foreign state companies, foreign governments that buy access in Washington, and Members of Congress who prefer self-policing ethics committees. Undivided Allegiance (Ch 14) closes the door on foreign paychecks before, during, and after office and publishes every pardon and declination in a foreign-agent case.",
+          "Threatened By: Ch 14",
+          "Unreported Atmospheric Operators & Solar-Geoengineering Developers Operators who dislike real-time logs and fees, defense and intelligence agencies on contractor reporting, and solar-geoengineering developers who want outdoor trials without public consent (Ch 43).",
+          "Threatened By: Ch 43",
+          "Why They’ll Fight — and Why the Math Still Favors the People The combined lobbying, campaign finance, and institutional advocacy budget of the groups threatened by this platform exceeds $15 billion annually. They control media narratives, fund opposition research, and have structural advantages in every branch of government. This is not a hypothetical—it’s a description of the current operating environment. But here’s the math that matters: the platform’s top five chapters by favorability—Anti-Corruption (85%), Democratic Reform (82%), Veterans’ Mental Health (82%), Healthcare Cost Control (80%), and Fiscal Accountability (78%)—each command supermajority support across every partisan segment. You don’t need to convince people these are good ideas. You need to show them someone is finally willing to do it. Every chapter is published in full, with timelines and tradeoffs disclosed. Nothing is hidden, watered down, or held in reserve. But not every chapter starts at the same support level. Some are easy to pass — supermajority backing across every partisan segment (Chapters 4, 7, 32, 52). Some are politically harder — structurally transformative reforms with the heaviest lift (Chapters 5, 6, 18). We don’t hide that. We say it out loud.",
+          "Complete Platform Favorability Matrix 56 Chapters (54 scored, 2 pending poll)",
           "• V4 Numbering",
           "• Estimated Favorability by Party",
           "Estimates based on Gallup, Pew, Marist, KFF, BSG/FWD.us, Bisconti, Consumer Reports, and YouGov polling on comparable policies, 2023–2025. Novelty discount of 10–15% applied for unfamiliar proposals. Polling-to-ballot gap of 5–15% where ballot data exists. All estimates assume neutral framing—real-world favorability will be lower for policies drawing heavy opposition spending.",
@@ -4760,56 +5174,56 @@ export const CHAPTERS = [
           "Part I — First Principles Part Average: 68.3% Total | 71.3% R | 61.7% D | 74% I",
           "Chapter Tag Total GOP DEM IND Tier Ch 1: The Reclaim Doctrine Framework 72% 82% 58% 78% Tier 1 Ch 2: Core Principles & Consistency Framework Rare 68% 72% 62% 72% Tier 2 Ch 3: What Is New, What Is Proven Framework 65% 60% 65% 72% Tier 2",
           "Part II — Reclaiming Power Part Average: 67.2% Total | 68.0% R | 64.4% D | 71.2% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 4: Anti-Corruption & Radical Transparency Proven 85% 82% 86% 88% Tier 1 Ch 5: The Population Branch Novel 55% 48% 58% 62% Tier 3 Ch 6: National Vote of No Confidence Novel 48% 42% 50% 55% Tier 4 Ch 7: Democratic Reform & Political Accountability Proven 82% 86% 80% 84% Tier 1 Ch 8: Media Accountability & Information Integrity Rare 52% 45% 58% 55% Tier 3 Ch 9: Deregulation With Enforcement Rare 68% 78% 55% 72% Tier 2 Ch 10: Digital Privacy & Data Sovereignty Rare 76% 77% 78% 80% Tier 1 Ch 11: Government Efficiency — The Obligation Doctrine Rare 66% 82% 45% 68% Tier 2 Ch 12: The Five-Pillar Law Test Proven 78% 82% 72% 80% Tier 1 Ch 13: Politician Pay & Financial Isolation Rare 62% 58% 62% 68% Tier 2",
+          "Chapter Tag Total GOP DEM IND Tier Ch 4: Anti-Corruption & Radical Transparency Proven 85% 82% 86% 88% Tier 1 Ch 5: The Population Branch Novel 55% 48% 58% 62% Tier 3 Ch 6: National Vote of No Confidence Novel 48% 42% 50% 55% Tier 4 Ch 7: Democratic Reform & Political Accountability Proven 82% 86% 80% 84% Tier 1 Ch 8: Media Accountability & Information Integrity Rare 52% 45% 58% 55% Tier 3 Ch 9: Deregulation With Enforcement Rare 68% 78% 55% 72% Tier 2 Ch 10: Digital Privacy & Data Sovereignty Rare 76% 77% 78% 80% Tier 1 Ch 11: Government Efficiency — The Obligation Doctrine Rare 66% 82% 45% 68% Tier 2 Ch 12: The Five-Pillar Law Test Proven 78% 82% 72% 80% Tier 1 Ch 13: Politician Pay & Financial Isolation Rare 62% 58% 62% 68% Tier 2 Ch 14: Undivided Allegiance — Foreign Influence, Dual Loyalty & Public Office Rare Pending poll Pending poll Pending poll Pending poll Tier TBD",
           "Part III — The Economic Engine Part Average: 65.1% Total | 68.3% R | 59.1% D | 68.1% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 14: Path to Surplus Proven 72% 80% 60% 75% Tier 1 Ch 15: The Sovereignty Revenue Model Novel 65% 68% 58% 68% Tier 2 Ch 16: Structural Wage Growth & WES Novel 64% 70% 55% 68% Tier 2 Ch 17: Inflation Suppression & Fiscal Discipline Proven 53% 62% 42% 55% Tier 3 Ch 18: Currency Stability & Inflation Reversal Rare 50% 55% 42% 52% Tier 3 Ch 19: Federal Reserve Reform Rare 57% 62% 48% 60% Tier 3 Ch 20: Tariff-Backed Domestic Reinvestment Proven 58% 72% 42% 58% Tier 3 Ch 21: Corporate Stabilization Without Bailouts Novel 72% 70% 72% 75% Tier 1 Ch 22: The Invisible Surcharge Novel 70% 68% 70% 74% Tier 1 Ch 23: Housing, Credit & Loan Market Stabilization Novel 70% 65% 72% 72% Tier 1 Ch 24: Anti-Monopoly & Homeownership Protection Novel 66% 62% 68% 70% Tier 2 Ch 25: Tax-Free Necessities & Federal Consumption Tax Novel 65% 62% 64% 70% Tier 2 Ch 26: Fiscal Accountability & Results-Based Budgeting Proven 78% 82% 72% 80% Tier 1 Ch 27: National Debt & Fiscal Honesty Proven 72% 78% 62% 76% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 15: Path to Surplus Proven 72% 80% 60% 75% Tier 1 Ch 16: The Sovereignty Revenue Model Novel 65% 68% 58% 68% Tier 2 Ch 17: Structural Wage Growth & WES Novel 64% 70% 55% 68% Tier 2 Ch 18: Inflation Suppression & Fiscal Discipline Proven 53% 62% 42% 55% Tier 3 Ch 19: Currency Stability & the 1% Price Path Rare 50% 55% 42% 52% Tier 3 Ch 20: Federal Reserve Reform Rare 57% 62% 48% 60% Tier 3 Ch 21: Tariff-Backed Domestic Reinvestment Proven 58% 72% 42% 58% Tier 3 Ch 22: Corporate Stabilization Without Bailouts Novel 72% 70% 72% 75% Tier 1 Ch 23: The Invisible Surcharge Novel 70% 68% 70% 74% Tier 1 Ch 24: Housing, Credit & Loan Market Stabilization Novel 70% 65% 72% 72% Tier 1 Ch 25: Anti-Monopoly & Homeownership Protection Novel 66% 62% 68% 70% Tier 2 Ch 26: Tax-Free Necessities & Federal Consumption Tax Novel 65% 62% 64% 70% Tier 2 Ch 27: Fiscal Accountability & Results-Based Budgeting Proven 78% 82% 72% 80% Tier 1 Ch 28: National Debt & Fiscal Honesty Proven 72% 78% 62% 76% Tier 1",
           "Part IV — Work, Health & Human Capital Part Average: 65.5% Total | 67.2% R | 62.4% D | 68.3% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 28: Family Sovereignty Novel 66% 72% 58% 68% Tier 2 Ch 29: Childcare & Family Economic Policy Rare 68% 62% 74% 70% Tier 2 Ch 30: Labor, Wages & Workforce Utilization Novel 62% 70% 52% 65% Tier 2 Ch 31: Unified Retirement Architecture (SRA) Novel 62% 65% 58% 66% Tier 2 Ch 32: Healthcare Cost Control & Preventive Care Proven 80% 78% 82% 82% Tier 1 Ch 33: FDA Accountability & Drug Innovation Rare 65% 68% 62% 68% Tier 2 Ch 34: Education Reform & School Efficiency Rare 68% 72% 62% 70% Tier 2 Ch 35: Student Loan & Higher Ed Rationalization Rare 66% 62% 68% 70% Tier 2 Ch 36: Welfare Exit & Economic Independence Rare 60% 68% 48% 64% Tier 2 Ch 37: Disability Reform & Livable Benefits Novel 58% 55% 60% 60% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 29: Family Sovereignty Novel 66% 72% 58% 68% Tier 2 Ch 30: Childcare & Family Economic Policy Rare 68% 62% 74% 70% Tier 2 Ch 31: Labor, Wages & Workforce Utilization Novel 62% 70% 52% 65% Tier 2 Ch 32: Unified Retirement Architecture (SRA) Novel 62% 65% 58% 66% Tier 2 Ch 33: Healthcare Cost Control & Preventive Care Proven 80% 78% 82% 82% Tier 1 Ch 34: FDA Accountability & Drug Innovation Rare 65% 68% 62% 68% Tier 2 Ch 35: Education Reform & School Efficiency Rare 68% 72% 62% 70% Tier 2 Ch 36: Student Loan & Higher Ed Rationalization Rare 66% 62% 68% 70% Tier 2 Ch 37: Welfare Exit & Economic Independence Rare 60% 68% 48% 64% Tier 2 Ch 38: Disability Reform & Livable Benefits Novel 58% 55% 60% 60% Tier 3",
           "Part V — Food, Energy & Physical Reality Part Average: 65.3% Total | 68.3% R | 61% D | 67.5% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 38: Food Sovereignty, Farming & Public Health Rare 70% 62% 78% 72% Tier 1 Ch 39: Energy Independence & Pro-Nuclear Proven 61% 74% 46% 64% Tier 2 Ch 40: Infrastructure That Pays for Itself Proven 72% 75% 68% 74% Tier 1 Ch 41: Insurance, Natural Disasters & Resilience Proven 58% 62% 52% 60% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 39: Food Sovereignty, Farming & Public Health Rare 70% 62% 78% 72% Tier 1 Ch 40: Energy Independence & Pro-Nuclear Proven 61% 74% 46% 64% Tier 2 Ch 41: Infrastructure That Pays for Itself Proven 72% 75% 68% 74% Tier 1 Ch 42: Insurance, Natural Disasters & Resilience Proven 58% 62% 52% 60% Tier 3 Ch 43: Weather Modification, Geoengineering & Atmospheric Accountability Rare Pending poll Pending poll Pending poll Pending poll Tier TBD",
           "Part VI — Borders, Rights & Security Part Average: 65.5% Total | 69.5% R | 58% D | 68.8% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 42: Immigration & Border Rationalization Proven 62% 78% 42% 65% Tier 2 Ch 43: Gun Rights With Responsibility Proven 65% 60% 68% 70% Tier 2 Ch 44: Military Restraint & National Defense Proven 65% 58% 70% 68% Tier 2 Ch 45: Foreign Aid Reform — Americans First Proven 70% 82% 52% 72% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 44: Immigration & Border Rationalization Proven 62% 78% 42% 65% Tier 2 Ch 45: Gun Rights With Responsibility Proven 65% 60% 68% 70% Tier 2 Ch 46: Military Restraint & National Defense Proven 65% 58% 70% 68% Tier 2 Ch 47: Foreign Aid Reform — Americans First Proven 70% 82% 52% 72% Tier 1",
           "Part VII — Justice, Rights & Accountability Part Average: 65% Total | 51.8% R | 77.5% D | 68.5% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 46: Criminal Justice & No-Victim, No-Cage Rare 68% 55% 80% 72% Tier 2 Ch 47: Reproductive Rights & Bodily Sovereignty Proven 58% 35% 80% 62% Tier 3 Ch 48: Government Liability & QI Abolition Rare 62% 52% 72% 65% Tier 2 Ch 49: Consumer Protection & Product Accountability Rare 72% 65% 78% 75% Tier 1",
+          "Chapter Tag Total GOP DEM IND Tier Ch 48: Criminal Justice & No-Victim, No-Cage Rare 68% 55% 80% 72% Tier 2 Ch 49: Reproductive Rights & Bodily Sovereignty Proven 58% 35% 80% 62% Tier 3 Ch 50: Government Liability & QI Abolition Rare 62% 52% 72% 65% Tier 2 Ch 51: Consumer Protection & Product Accountability Rare 72% 65% 78% 75% Tier 1",
           "Part VIII — Technology & The Future Part Average: 65.7% Total | 67.3% R | 62% D | 67.3% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 50: AI, Automation & Innovation Accountability Rare 60% 52% 66% 62% Tier 2 Ch 51: Veterans’ Mental Health & Suicide Prevention Proven 82% 85% 80% 82% Tier 1 Ch 52: Federal Agency Decentralization Rare 55% 65% 40% 58% Tier 3",
+          "Chapter Tag Total GOP DEM IND Tier Ch 52: AI, Automation & Innovation Accountability Rare 60% 52% 66% 62% Tier 2 Ch 53: Veterans’ Mental Health & Suicide Prevention Proven 82% 85% 80% 82% Tier 1 Ch 54: Federal Agency Decentralization Rare 55% 65% 40% 58% Tier 3",
           "Part IX — Implementation & Reality Part Average: 69% Total | 67% R | 65% D | 75% I",
-          "Chapter Tag Total GOP DEM IND Tier Ch 53: Who This Helps, Who It Threatens — and Why Novel 68% 66% 65% 74% Tier 2 Ch 54: A Government You Own — Not One That Owns You Framework 70% 68% 65% 76% Tier 1",
-          "Platform-Wide Favorability Summary Metric Total Republican Democrat Independent Average Across All 54 Chapters 65.7% 66.8% 62.3% 69.0% Part I: First Principles 68.3% 71.3% 61.7% 74% Part II: Reclaiming Power 66% 66.4% 63.6% 70.2% Part III: The Economic Engine 65.1% 68.3% 59.1% 68.1% Part IV: Work, Health & Human Capital 64.1% 66.5% 60.4% 66.9% Part V: Food, Energy & Physical Reality 65.3% 68.3% 61% 67.5% Part VI: Borders, Rights & Security 65.5% 69.5% 58% 68.8% Part VII: Justice, Rights & Accountability 65% 51.8% 77.5% 68.5% Part VIII: Technology & The Future 65.7% 67.3% 62% 67.3% Part IX: Implementation & Reality 69% 67% 65% 75%",
+          "Chapter Tag Total GOP DEM IND Tier Ch 55: Who This Helps, Who It Threatens — and Why Novel 68% 66% 65% 74% Tier 2 Ch 56: A Government You Own — Not One That Owns You Framework 70% 68% 65% 76% Tier 1",
+          "Platform-Wide Favorability Summary Metric Total Republican Democrat Independent Average Across All 54 Scored Chapters (2 pending poll) 65.7% 66.8% 62.3% 69.0% Part I: First Principles 68.3% 71.3% 61.7% 74% Part II: Reclaiming Power 66% 66.4% 63.6% 70.2% Part III: The Economic Engine 65.1% 68.3% 59.1% 68.1% Part IV: Work, Health & Human Capital 64.1% 66.5% 60.4% 66.9% Part V: Food, Energy & Physical Reality 65.3% 68.3% 61% 67.5% Part VI: Borders, Rights & Security 65.5% 69.5% 58% 68.8% Part VII: Justice, Rights & Accountability 65% 51.8% 77.5% 68.5% Part VIII: Technology & The Future 65.7% 67.3% 62% 67.3% Part IX: Implementation & Reality 69% 67% 65% 75%",
           "Tier Distribution Tier 1 (70%+) Tier 2 (60-69%) Tier 3 (50-59%) Tier 4 (<50%) 18 chapters (33%) 25 chapters (46%) 10 chapters (19%) 1 chapter (2%)",
-          "Top 10 Chapters by Total Favorability Rank Chapter Total GOP DEM IND Tier #1 Ch 4: Anti-Corruption & Radical Transparency 85% 82% 86% 88% Tier 1 #2 Ch 7: Democratic Reform & Political Accountability 82% 86% 80% 84% Tier 1 #3 Ch 51: Veterans’ Mental Health & Suicide Prevention 82% 85% 80% 82% Tier 1 #4 Ch 32: Healthcare Cost Control & Preventive Care 80% 78% 82% 82% Tier 1 #5 Ch 12: The Five-Pillar Law Test 78% 82% 72% 80% Tier 1 #5 Ch 26: Fiscal Accountability & Results-Based Budgeting 78% 82% 72% 80% Tier 1 #7 Ch 10: Digital Privacy & Data Sovereignty 76% 77% 78% 80% Tier 1 #8 Ch 1: The Reclaim Doctrine 72% 82% 58% 78% Tier 1 #9 Ch 14: Path to Surplus 72% 80% 60% 75% Tier 1 #9 Ch 21: Corporate Stabilization Without Bailouts 72% 70% 72% 75% Tier 1 #9 Ch 27: National Debt & Fiscal Honesty 72% 78% 62% 76% Tier 1",
-          "Bottom 10 Chapters by Total Favorability (Hardest Sells) Rank Chapter Total GOP DEM IND Tier #54 Ch 6: National Vote of No Confidence 48% 42% 50% 55% Tier 4 #53 Ch 18: Currency Stability & Inflation Reversal 50% 55% 42% 52% Tier 3 #52 Ch 8: Media Accountability & Information Integrity 52% 45% 58% 55% Tier 3 #51 Ch 17: Inflation Suppression & Fiscal Discipline 53% 62% 42% 55% Tier 3 #50 Ch 52: Federal Agency Decentralization 55% 65% 40% 58% Tier 3 #49 Ch 5: The Population Branch 55% 48% 58% 62% Tier 3 #48 Ch 19: Federal Reserve Reform 57% 62% 48% 60% Tier 3 #47 Ch 47: Reproductive Rights & Bodily Sovereignty 58% 35% 80% 62% Tier 3 #46 Ch 41: Insurance, Natural Disasters & Resilience 58% 62% 52% 60% Tier 3 #45 Ch 37: Disability Reform & Livable Benefits 58% 55% 60% 60% Tier 3",
-          "Biggest Partisan Gaps (Republican vs. Democrat) Chapter GOP DEM Gap Leans Total Ch 47: Reproductive Rights & Bodily Sovereignty 35% 80% D+45pp Democrat 58% Ch 11: Government Efficiency — The Obligation Doctrine 82% 45% R+37pp Republican 66% Ch 42: Immigration & Border Rationalization 78% 42% R+36pp Republican 62% Ch 20: Tariff-Backed Domestic Reinvestment 72% 42% R+30pp Republican 58% Ch 45: Foreign Aid Reform — Americans First 82% 52% R+30pp Republican 70% Ch 39: Energy Independence & Pro-Nuclear 74% 46% R+28pp Republican 61% Ch 46: Criminal Justice & No-Victim, No-Cage 55% 80% D+25pp Democrat 68% Ch 52: Federal Agency Decentralization 65% 40% R+25pp Republican 55% Ch 1: The Reclaim Doctrine 82% 58% R+24pp Republican 72% Ch 9: Deregulation With Enforcement 78% 55% R+23pp Republican 68% Ch 14: Path to Surplus 80% 60% R+20pp Republican 72% Ch 17: Inflation Suppression & Fiscal Discipline 62% 42% R+20pp Republican 53%",
-          "Strategic Messaging Sequencing Lead With These (70%+ Support): Anti-Corruption Ch 4 (85%), Democratic Reform Ch 7 (82%), Veterans’ Mental Health Ch 51 (82%), Healthcare Cost Control Ch 32 (80%), Fiscal Accountability Ch 26 (78%), Digital Privacy Ch 10 (76%), Five-Pillar Law Test Ch 12 (78%), Path to Surplus Ch 14 (72%), Infrastructure Ch 40 (72%), Consumer Protection Ch 49 (72%), Corporate Accountability Ch 21 (72%).",
-          "Hardest to Pass (Below 55%): Vote of No Confidence Ch 6 (48%), Currency Stability Ch 18 (50%), Media Licensing Ch 8 (52%), Inflation Suppression Ch 17 (53%), Population Branch Ch 5 (55%), Agency Decentralization Ch 52 (55%).",
-          "Republican Red Meat (75%+ GOP): Democratic Reform Ch 7 (86%), Veterans Ch 51 (85%), Anti-Corruption Ch 4 (82%), Govt Efficiency Ch 11 (82%), Fiscal Accountability Ch 26 (82%), Five-Pillar Law Test Ch 12 (82%), Foreign Aid Ch 45 (82%), Path to Surplus Ch 14 (80%), Immigration Ch 42 (78%), Deregulation Ch 9 (78%), National Debt Ch 27 (78%).",
-          "Democrat Blue Meat (75%+ DEM): Anti-Corruption Ch 4 (86%), Healthcare Ch 32 (82%), Criminal Justice Ch 46 (80%), Reproductive Rights Ch 47 (80%), Veterans Ch 51 (80%), Digital Privacy Ch 10 (78%), Food Safety Ch 38 (78%), Consumer Protection Ch 49 (78%), Childcare Ch 29 (74%), Housing Ch 23 (72%).",
-          "Independent Capture (75%+ IND): Anti-Corruption Ch 4 (88%), Democratic Reform Ch 7 (84%), Veterans Ch 51 (82%), Healthcare Ch 32 (82%), Fiscal Accountability Ch 26 (80%), Digital Privacy Ch 10 (80%), Five-Pillar Law Test Ch 12 (80%), Reclaim Doctrine Ch 1 (78%), National Debt Ch 27 (76%), A Government You Own Ch 54 (76%), Timelines Ch 53 (76%)."
+          "Top 10 Chapters by Total Favorability Rank Chapter Total GOP DEM IND Tier #1 Ch 4: Anti-Corruption & Radical Transparency 85% 82% 86% 88% Tier 1 #2 Ch 7: Democratic Reform & Political Accountability 82% 86% 80% 84% Tier 1 #3 Ch 53: Veterans’ Mental Health & Suicide Prevention 82% 85% 80% 82% Tier 1 #4 Ch 33: Healthcare Cost Control & Preventive Care 80% 78% 82% 82% Tier 1 #5 Ch 12: The Five-Pillar Law Test 78% 82% 72% 80% Tier 1 #5 Ch 27: Fiscal Accountability & Results-Based Budgeting 78% 82% 72% 80% Tier 1 #7 Ch 10: Digital Privacy & Data Sovereignty 76% 77% 78% 80% Tier 1 #8 Ch 1: The Reclaim Doctrine 72% 82% 58% 78% Tier 1 #9 Ch 15: Path to Surplus 72% 80% 60% 75% Tier 1 #9 Ch 22: Corporate Stabilization Without Bailouts 72% 70% 72% 75% Tier 1 #9 Ch 28: National Debt & Fiscal Honesty 72% 78% 62% 76% Tier 1",
+          "Bottom 10 Chapters by Total Favorability (Hardest Sells) Rank Chapter Total GOP DEM IND Tier #54 Ch 6: National Vote of No Confidence 48% 42% 50% 55% Tier 4 #53 Ch 19: Currency Stability & the 1% Price Path 50% 55% 42% 52% Tier 3 #52 Ch 8: Media Accountability & Information Integrity 52% 45% 58% 55% Tier 3 #51 Ch 18: Inflation Suppression & Fiscal Discipline 53% 62% 42% 55% Tier 3 #50 Ch 54: Federal Agency Decentralization 55% 65% 40% 58% Tier 3 #49 Ch 5: The Population Branch 55% 48% 58% 62% Tier 3 #48 Ch 20: Federal Reserve Reform 57% 62% 48% 60% Tier 3 #47 Ch 49: Reproductive Rights & Bodily Sovereignty 58% 35% 80% 62% Tier 3 #46 Ch 42: Insurance, Natural Disasters & Resilience 58% 62% 52% 60% Tier 3 #45 Ch 38: Disability Reform & Livable Benefits 58% 55% 60% 60% Tier 3",
+          "Biggest Partisan Gaps (Republican vs. Democrat) Chapter GOP DEM Gap Leans Total Ch 49: Reproductive Rights & Bodily Sovereignty 35% 80% D+45pp Democrat 58% Ch 11: Government Efficiency — The Obligation Doctrine 82% 45% R+37pp Republican 66% Ch 44: Immigration & Border Rationalization 78% 42% R+36pp Republican 62% Ch 21: Tariff-Backed Domestic Reinvestment 72% 42% R+30pp Republican 58% Ch 47: Foreign Aid Reform — Americans First 82% 52% R+30pp Republican 70% Ch 40: Energy Independence & Pro-Nuclear 74% 46% R+28pp Republican 61% Ch 48: Criminal Justice & No-Victim, No-Cage 55% 80% D+25pp Democrat 68% Ch 54: Federal Agency Decentralization 65% 40% R+25pp Republican 55% Ch 1: The Reclaim Doctrine 82% 58% R+24pp Republican 72% Ch 9: Deregulation With Enforcement 78% 55% R+23pp Republican 68% Ch 15: Path to Surplus 80% 60% R+20pp Republican 72% Ch 18: Inflation Suppression & Fiscal Discipline 62% 42% R+20pp Republican 53%",
+          "Strategic Messaging Sequencing Lead With These (70%+ Support): Anti-Corruption Ch 4 (85%), Democratic Reform Ch 7 (82%), Veterans’ Mental Health Ch 53 (82%), Healthcare Cost Control Ch 33 (80%), Fiscal Accountability Ch 27 (78%), Digital Privacy Ch 10 (76%), Five-Pillar Law Test Ch 12 (78%), Path to Surplus Ch 15 (72%), Infrastructure Ch 41 (72%), Consumer Protection Ch 51 (72%), Corporate Accountability Ch 22 (72%).",
+          "Hardest to Pass (Below 55%): Vote of No Confidence Ch 6 (48%), Currency Stability Ch 19 (50%), Media Licensing Ch 8 (52%), Inflation Suppression Ch 18 (53%), Population Branch Ch 5 (55%), Agency Decentralization Ch 54 (55%).",
+          "Republican Red Meat (75%+ GOP): Democratic Reform Ch 7 (86%), Veterans Ch 53 (85%), Anti-Corruption Ch 4 (82%), Govt Efficiency Ch 11 (82%), Fiscal Accountability Ch 27 (82%), Five-Pillar Law Test Ch 12 (82%), Foreign Aid Ch 47 (82%), Path to Surplus Ch 15 (80%), Immigration Ch 44 (78%), Deregulation Ch 9 (78%), National Debt Ch 28 (78%).",
+          "Democrat Blue Meat (75%+ DEM): Anti-Corruption Ch 4 (86%), Healthcare Ch 33 (82%), Criminal Justice Ch 48 (80%), Reproductive Rights Ch 49 (80%), Veterans Ch 53 (80%), Digital Privacy Ch 10 (78%), Food Safety Ch 39 (78%), Consumer Protection Ch 51 (78%), Childcare Ch 30 (74%), Housing Ch 24 (72%).",
+          "Independent Capture (75%+ IND): Anti-Corruption Ch 4 (88%), Democratic Reform Ch 7 (84%), Veterans Ch 53 (82%), Healthcare Ch 33 (82%), Fiscal Accountability Ch 27 (80%), Digital Privacy Ch 10 (80%), Five-Pillar Law Test Ch 12 (80%), Reclaim Doctrine Ch 1 (78%), National Debt Ch 28 (76%), A Government You Own Ch 56 (76%), Timelines Ch 55 (76%)."
         ]
       },
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Framework. Chapter 54 is not a policy proposal — it is the platform's targeting audit. Every major political party publishes a platform; none have published, in a single chapter, the named constituencies the platform is built to serve and the named institutions that stand to lose under it, alongside the why. The transparency standard — declaring up front who fights this and why — is structurally novel in U.S. political documents. The chapter classifies, it does not propose; the policies it references live in Chapters 1–52."
+          "Classification: Framework. Chapter 55 is not a policy proposal — it is the platform's targeting audit. Every major political party publishes a platform; none have published, in a single chapter, the named constituencies the platform is built to serve and the named institutions that stand to lose under it, alongside the why. The transparency standard — declaring up front who fights this and why — is structurally novel in U.S. political documents. The chapter classifies, it does not propose; the policies it references live in Chapters 1–54."
         ]
       }
     ]
   },
   {
-    "ch": 54,
+    "ch": 56,
     "oldCh": 53,
     "title": "A Government You Own — Not One That Owns You",
     "sections": [
       {
         "heading": "Intro",
         "paragraphs": [
-          "The Reclaim Initiative exists because something was taken. Not by foreign armies or natural disasters—but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. The purchasing power of your dollar. The ownership of your retirement. The safety of your food. The privacy of your data. The accountability of your representatives. The efficiency of your infrastructure. The strength of your borders. The future your kids were supposed to inherit. Every policy in this platform is an act of reclamation. Not nostalgia—not a return to some imagined golden age—but the forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results. What 54 Chapters Deliver At full 20-year implementation, this platform projects spending from 24% to 15% of GDP—$2.2–2.5 trillion in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment. Healthcare costs cut 30–40% through transparency and competition. $22.4 trillion in unfunded liabilities eliminated through retirement ownership transition and fiscal discipline. A path from $1.9 trillion annual deficit to structural surplus within a two-term presidency. These aren’t campaign promises. They’re engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one.",
+          "The Reclaim Initiative exists because something was taken. Not by foreign armies or natural disasters—but by the slow, deliberate erosion of citizen power through opacity, dependency, and institutional self-interest. The purchasing power of your dollar. The ownership of your retirement. The safety of your food. The privacy of your data. The accountability of your representatives. The efficiency of your infrastructure. The strength of your borders. The future your kids were supposed to inherit. Every policy in this platform is an act of reclamation. Not nostalgia—not a return to some imagined golden age—but the forward-looking restoration of principles that were always supposed to be non-negotiable: sovereignty, transparency, accountability, and results. What 56 Chapters Deliver At full 20-year implementation, this platform projects spending from 24% of GDP to the staged ceiling (at most 20% of GDP by Year 10, a ceiling of 20% and a target of 18% by Year 20, and 15% only once legacy Social Security outlays fall below 1% of GDP)—about $1.07 trillion a year at the 20% ceiling and $1.71 trillion at the 18% target (2026 dollars, measured from CBO's FY2026 outlays of 23.35% of GDP) [estimate] in annual federal spending reallocated from waste, redundancy, and institutional self-preservation to productive investment. Healthcare costs cut 30–40% through transparency, competition, and pharmacist/NP access — a target reachable only where states adopt all-payer hospital global budgets with a published growth cap (Maryland model; Ch 33). $22.4 trillion in unfunded liabilities addressed through retirement ownership transition and fiscal discipline, with recognition-bond debt still outstanding past Year 20. A path from a $1.85 trillion annual deficit toward structural surplus, timed only by a scored model [PENDING: scored fiscal model]. These aren’t campaign promises. They’re engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every single one.",
           "The Governing Logic Every policy traces back to seven principles—the Executive Spine: 1.",
           "The Problem: Structural decay through opacity, misaligned incentives, and institutional immunity. 2.",
           "The Principle: Sovereignty in governance, not government in people. Compassion measured by results, not intentions. 3.",
           "The Power Shift: A fourth Population Branch restores citizen ownership. Term limits, donation bans, trading prohibitions, and enforcement end institutional immunity. 4.",
-          "The Economic Engine: Inflation reverses through spending discipline, retirement ownership, tariff-funded domestic investment, and productive capacity expansion. 5.",
-          "The Human Investment: Healthcare costs collapse through transparency. Education redirects to classrooms. Welfare graduates recipients. Disability benefits reach livable levels. 6.",
+          "The Economic Engine: Prices held to a published 1%-a-year path through spending discipline, retirement ownership, a capped appropriation for domestic production, and productive capacity expansion; tariff revenue goes to deficit reduction. [DRAFT FOR XANDER'S REVIEW] 5.",
+          "The Human Investment: Healthcare costs collapse through transparency, competition, and pharmacist/NP access. Education redirects to classrooms. Welfare graduates recipients. Disability benefits reach livable levels. 6.",
           "The Physical Foundation: Infrastructure that pays for itself. Nuclear energy as carbon-free baseload. Clean water through source control. Food sovereignty as national security. 7. The Outcome: A durable republic where opportunity replaces welfare, ownership replaces dependency, freedom is preserved through consequence, and every institution answers to the people it serves.",
           "The Test This platform succeeds when: Capable people can build without permission. Markets reward value creation over extraction. Institutions serve the public rather than themselves. Abuse is impossible to hide. Freedom is real—not rhetorical. Government earns its authority every single day.",
           "No platform in modern American political history has combined this level of structural reform across governance, economics, healthcare, education, infrastructure, defense, justice, and technology into a single, internally consistent framework with implementation timelines and accountability metrics for every chapter.",
@@ -4819,7 +5233,7 @@ export const CHAPTERS = [
       {
         "heading": "Novelty Classification",
         "paragraphs": [
-          "Classification: Framework. Chapter 55 is the platform's closing manifesto and engineering-target summary. It is not a policy proposal — it is the operating-system thesis statement and the public commitment ledger: 24% to 15% of GDP, 30–40% healthcare cost reduction, $22.4T in unfunded liabilities eliminated, surplus within a single two-term presidency. The novelty is meta: publishing engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every chapter is structurally new for a U.S. political platform. The policies that deliver these targets are scored individually in their respective chapters."
+          "Classification: Framework. Chapter 56 is the platform's closing manifesto and engineering-target summary. It is not a policy proposal — it is the operating-system thesis statement and the public commitment ledger: 24% of GDP to a 20% ceiling by Year 10 and an 18% target by Year 20 (15% only once legacy Social Security is under 1% of GDP), a 30–40% healthcare cost target conditional on a growth cap, $22.4T in unfunded liabilities addressed, and a path to surplus timed by the scored model. [DRAFT FOR XANDER'S REVIEW] The novelty is meta: publishing engineering targets with implementation timelines, accountability metrics, and honest tradeoff disclosures attached to every chapter is structurally new for a U.S. political platform. The policies that deliver these targets are scored individually in their respective chapters."
         ]
       }
     ]

@@ -1,17 +1,19 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { T, TRI } from "../styles/theme.js";
+import { T, TRI, textTone, PILLAR_COLORS } from "../styles/theme.js";
 import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../components/Reclamations.jsx";
 import { RECLAMATIONS } from "../data/reclamations.js";
 import TriBand from "../components/TriBand.jsx";
+import { chapterPath } from "../data/chapter-slugs.js";
+import { CONTACT_MAILTO } from "../data/founder.js";
 
 const PILLARS = [
   { n: "01", name: "Freedom", accent: T.red, question: "Does this expand or contract individual liberty?" },
   { n: "02", name: "Household Finances", accent: T.yellow, question: "Does this raise or lower after-tax disposable income?" },
   { n: "03", name: "Public Health", accent: T.blue, question: "Does this measurably improve population-level health?" },
   { n: "04", name: "Transparency", accent: T.gold, question: "Does this expand or contract public visibility into government?" },
-  { n: "05", name: "Government Spending", accent: T.green, question: "Does this increase or decrease federal spending as % of GDP?" },
+  { n: "05", name: "Government Spending", accent: PILLAR_COLORS["Smaller Government"], question: "Does this increase or decrease federal spending as % of GDP?" },
 ];
 
 const TIERS = [
@@ -128,7 +130,7 @@ function HeroSection() {
             fontWeight: 500,
           }}
         >
-          The Reclaim Initiative gives candidates a policy framework backed by 54
+          The Reclaim Initiative gives candidates a policy framework backed by 56
           chapters of analysis, 22 fiscal projections, and cross-partisan
           favorability data. Adopt what works. Win on substance.
         </p>
@@ -222,7 +224,7 @@ function ScorecardSection() {
                   fontFamily: T.fontMono,
                   fontSize: 14,
                   fontWeight: 800,
-                  color: p.accent,
+                  color: textTone(p.accent),
                   letterSpacing: "0.12em",
                 }}
               >
@@ -287,7 +289,7 @@ function ScorecardSection() {
 
 function ScoreBar({ accent }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 10, color: T.muted, fontWeight: 700 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>
       <span>−5</span>
       <span
         style={{
@@ -297,7 +299,7 @@ function ScoreBar({ accent }) {
           background: `linear-gradient(90deg, ${T.crimson}, ${T.muted}, ${accent})`,
         }}
       />
-      <span style={{ color: accent, fontWeight: 800 }}>+5</span>
+      <span style={{ color: textTone(accent), fontWeight: 800 }}>+5</span>
     </div>
   );
 }
@@ -354,7 +356,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   What You Commit To
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -363,7 +365,7 @@ function AdoptionSection() {
               </div>
 
               <div style={{ paddingBottom: 20, alignSelf: "start" }}>
-                <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 8 }}>
                   What You Get
                 </div>
                 <p style={{ margin: 0, fontSize: 14, color: T.textDim, lineHeight: 1.6 }}>
@@ -375,7 +377,7 @@ function AdoptionSection() {
 
               <div style={{ paddingTop: 20, alignSelf: "end" }}>
                 <a
-                  href="mailto:candidates@thereclaiminitiative.org"
+                  href={CONTACT_MAILTO}
                   style={{
                     display: "block",
                     textAlign: "center",
@@ -422,7 +424,7 @@ function BriefsSection() {
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
         <SectionHeader
           eyebrow="Policy Briefs · 12 Reclamations"
-          title="Each Reclamation is a campaign message with 54 chapters of evidence behind it."
+          title="Each Reclamation is a campaign message with 56 chapters of evidence behind it."
           intro="Download the brief for any Reclamation. Each one includes the core message, the driving chapters, key fiscal projections, and favorability data across all voter segments. Use them in debates, town halls, mailers, and policy statements."
         />
 
@@ -463,10 +465,10 @@ function BriefsSection() {
                     alignSelf: "start",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", color: accent }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 700, letterSpacing: "0.14em", color: textTone(accent) }}>
                     Reclamation {r.n}
                   </div>
-                  <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.08em" }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
                     {chapterNums.length} chapters
                   </div>
                 </div>
@@ -492,7 +494,7 @@ function BriefsSection() {
 
                 <div style={{ display: "flex", gap: 8, alignSelf: "end", flexWrap: "wrap" }}>
                   <Link
-                    to={`/chapter/${chapterNums[0] || 1}`}
+                    to={chapterPath(chapterNums[0] || 1)}
                     style={{
                       flex: 1,
                       textAlign: "center",
@@ -502,7 +504,7 @@ function BriefsSection() {
                       color: T.textDim,
                       borderRadius: 4,
                       fontWeight: 700,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontFamily: T.fontMono,
                       letterSpacing: "0.04em",
                       textTransform: "uppercase",
@@ -511,7 +513,7 @@ function BriefsSection() {
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.borderColor = accent;
-                      e.currentTarget.style.color = accent;
+                      e.currentTarget.style.color = textTone(accent);
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.borderColor = T.border;
@@ -532,7 +534,7 @@ function BriefsSection() {
 
 function EndorsementTracker() {
   const placeholders = [
-    { name: "Your Name Here", district: "Your District", adopted: 54 },
+    { name: "Your Name Here", district: "Your District", adopted: 56 },
     { name: "Your Name Here", district: "Your District", adopted: 32 },
     { name: "Your Name Here", district: "Your District", adopted: 12 },
   ];
@@ -560,12 +562,13 @@ function EndorsementTracker() {
               key={i}
               style={{
                 background: T.surface,
-                border: `1px solid ${T.border}`,
+                // Placeholder cards read as "empty slot" via the dashed border
+                // (was opacity 0.5, which pushed the text under 4.5:1).
+                border: `1px dashed ${T.borderStrong}`,
                 borderTop: `3px solid ${T.borderStrong}`,
                 borderRadius: 8,
                 padding: "32px 24px",
                 textAlign: "center",
-                opacity: 0.5,
               }}
             >
               <div
@@ -604,8 +607,8 @@ function EndorsementTracker() {
                   />
                 ))}
               </div>
-              <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
-                {p.adopted} / 54 CHAPTERS
+              <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, letterSpacing: "0.1em" }}>
+                {p.adopted} / 56 CHAPTERS
               </div>
             </div>
           ))}
@@ -614,7 +617,7 @@ function EndorsementTracker() {
         <div style={{ marginTop: 40, textAlign: "center" }}>
           <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
             <a
-              href="mailto:candidates@thereclaiminitiative.org"
+              href={CONTACT_MAILTO}
               style={{
                 display: "inline-block",
                 padding: "16px 28px",

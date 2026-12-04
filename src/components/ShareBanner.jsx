@@ -35,7 +35,7 @@ export default function ShareBanner() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.gold,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
@@ -56,57 +56,18 @@ export default function ShareBanner() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <button
             onClick={handleCopy}
-            style={{
-              padding: "10px 18px",
-              background: "transparent",
-              border: `1px solid ${T.borderStrong}`,
-              color: copied ? T.gold : T.text,
-              borderRadius: 4,
-              fontWeight: 700,
-              fontSize: 12,
-              fontFamily: T.fontMono,
-              letterSpacing: "0.04em",
-              cursor: "pointer",
-              transition: "all 0.2s",
-              textTransform: "uppercase",
-            }}
+            className="btn btn-outline btn-sm"
+            style={{ color: copied ? T.gold : undefined }}
           >
             {copied ? "Copied ✓" : "Copy Link"}
           </button>
           <a
             href={`mailto:?subject=The%20Reclaim%20Initiative%20%E2%80%94%20Policy%20Framework&body=Check%20out%20the%20Reclaim%20Initiative%3A%20${encodeURIComponent(window?.location?.origin || "https://thereclaiminitiative.org")}/candidates`}
-            style={{
-              padding: "10px 18px",
-              background: T.gold,
-              color: T.bg,
-              borderRadius: 4,
-              fontWeight: 700,
-              fontSize: 12,
-              fontFamily: T.fontMono,
-              letterSpacing: "0.04em",
-              textDecoration: "none",
-              textTransform: "uppercase",
-              transition: "all 0.2s",
-            }}
+            className="btn btn-primary btn-sm"
           >
             Email to Rep →
           </a>
-          <Link
-            to="/candidates"
-            style={{
-              padding: "10px 18px",
-              background: "transparent",
-              border: `1px solid ${T.borderStrong}`,
-              color: T.textDim,
-              borderRadius: 4,
-              fontWeight: 700,
-              fontSize: 12,
-              fontFamily: T.fontMono,
-              letterSpacing: "0.04em",
-              textDecoration: "none",
-              textTransform: "uppercase",
-            }}
-          >
+          <Link to="/candidates" className="btn btn-outline btn-sm">
             For Candidates →
           </Link>
         </div>

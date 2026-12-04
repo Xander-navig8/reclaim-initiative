@@ -1,0 +1,173 @@
+/* Issue search (December 2026). Scoped to .is-* classes so it does not touch
+   globals.css. Inline styles carry the colors; this file carries the things
+   inline styles cannot: focus rings, media queries, line clamps, motion. */
+
+.is-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible 2 px focus ring on every interactive element in the feature. */
+.is-focusable:focus-visible,
+.is-root a:focus-visible,
+.is-root button:focus-visible,
+.is-root input:focus-visible,
+.is-root [tabindex]:focus-visible {
+  outline: 2px solid #f4c430;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.is-tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.is-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.is-link {
+  color: #f4c430;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 196, 48, 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+.is-link:hover {
+  text-decoration-color: #f4c430;
+}
+
+/* Combobox option hover (keyboard highlight is applied inline). */
+.is-option:hover {
+  background: #1a2540;
+}
+
+/* Placeholder rotation / sheet animation respect reduced motion. */
+@keyframes is-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.is-animate-in {
+  animation: is-fade-in 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-animate-in {
+    animation: none;
+  }
+  .is-root * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Comparison table ------------------------------------------------ */
+.is-compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.is-compare-table th,
+.is-compare-table td {
+  vertical-align: top;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.is-compare-table th[scope="col"] {
+  width: 33.333%;
+}
+.is-compare-table th[scope="row"] {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8b96ab;
+  font-weight: 700;
+  padding: 18px 0 6px;
+}
+
+.is-desktop-only {
+  display: block;
+}
+.is-mobile-only {
+  display: none;
+}
+@media (max-width: 767px) {
+  .is-desktop-only {
+    display: none;
+  }
+  .is-mobile-only {
+    display: block;
+  }
+}
+
+/* Mobile "side by side": one column per screen, snap scrolling. */
+.is-swipe {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+.is-swipe > * {
+  flex: 0 0 88%;
+  scroll-snap-align: center;
+}
+
+.is-sticky-head {
+  position: sticky;
+  top: 80px;
+  z-index: 2;
+}
+
+/* Home-hero search sits inside a centered column; on narrow screens the
+   chips wrap and the input goes full width. */
+.is-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Nav inline search expands on desktop; the sheet is used below 768px. */
+.is-nav-inline {
+  display: flex;
+}
+@media (max-width: 767px) {
+  .is-nav-inline {
+    display: none;
+  }
+}
+.is-nav-sheet-btn {
+  display: none;
+}
+@media (max-width: 767px) {
+  .is-nav-sheet-btn {
+    display: inline-flex;
+  }
+}
+
+.is-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}

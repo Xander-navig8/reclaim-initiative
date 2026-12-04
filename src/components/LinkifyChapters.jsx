@@ -1,23 +1,29 @@
 import React from "react";
+import MarkerText from "../ui/MarkerText.jsx";
 import { Link } from "react-router-dom";
 import { T } from "../styles/theme.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 /**
  * LinkifyChapters
  *
  * Scans a body of text (or array of strings/nodes) for chapter references and
- * converts them into clickable <Link>s pointing to /chapter/:n.
+ * converts them into clickable <Link>s pointing to the chapter's canonical
+ * slug URL (/chapter/<slug>, via chapterPath() in data/chapter-slugs.js).
+ * The number in the text is always the CURRENT chapter number.
  *
  * Patterns recognized:
- *   "Ch 4"                    →  link to /chapter/4
- *   "Chapter 31"              →  link to /chapter/31
- *   "Chapters 4, 7, 31, 50"   →  each number after the keyword becomes its own link
+ *   "Ch 4"                    →  link to chapterPath(4)
+ *   "Chapter 32"              →  link to chapterPath(32)
+ *   "Chapters 4, 7, 32, 52"   →  each number after the keyword becomes its own link
  *   "Ch 9, 11"                →  ditto
  *   "Ch 4–9" or "Ch 4-9"      →  link displayed as the range, points to first chapter
- *   "(Ch 21)"                 →  parens preserved, "Ch 21" inside becomes a link
+ *   "(Ch 22)"                 →  parens preserved, "Ch 22" inside becomes a link
  *
- * V4.0 → V4.1 numbering: an optional `remap` function can be passed to translate
- * legacy chapter numbers (e.g. old SS Transition = Ch 30 → new Ch 31).
+ * An optional `remap` function can be passed to translate legacy chapter
+ * numbers. It is NOT used for the December 2026 renumbering: all source text
+ * was rewritten to the new numbers in Task 0 (do not route the renumbering
+ * through this hook).
  *
  * Usage:
  *   <LinkifyChapters text={someString} accent={T.gold} />
@@ -45,7 +51,7 @@ function ChapterLink({ n, label, accent }) {
   const [hover, setHover] = React.useState(false);
   return (
     <Link
-      to={`/chapter/${n}`}
+      to={chapterPath(n)}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
@@ -76,7 +82,7 @@ function linkifyString(str, accent, remap) {
     const numbers = parseNumberGroup(m[2]);
 
     if (matchStart > lastIndex) {
-      out.push(str.slice(lastIndex, matchStart));
+      out.push(<MarkerText key={`t${lastIndex}`} text={str.slice(lastIndex, matchStart)} />);
     }
 
     if (numbers.length === 1) {
@@ -135,7 +141,7 @@ function linkifyString(str, accent, remap) {
     lastIndex = matchEnd;
   }
   if (lastIndex < str.length) {
-    out.push(str.slice(lastIndex));
+    out.push(<MarkerText key={`t${lastIndex}`} text={str.slice(lastIndex)} />);
   }
   return out;
 }

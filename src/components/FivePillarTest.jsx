@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { T } from "../styles/theme.js";
+import { T, PILLAR_COLORS } from "../styles/theme.js";
+import { chapterPath } from "../data/chapter-slugs.js";
 
 // Five-Pillar Law Test — derived verbatim from Chapter 12.
 // Every federal law, rule, executive order, or regulation must score positive
@@ -10,63 +11,65 @@ import { T } from "../styles/theme.js";
 //
 // `chapters` lists the platform chapters that directly drive each pillar.
 // Chapters appear under multiple pillars when they advance more than one
-// (Ch 28, Ch 31, etc.). Order: most-load-bearing first within each pillar.
+// (Ch 29, Ch 32, etc.). Order: most-load-bearing first within each pillar.
 const PILLARS = [
   {
     n: "01",
     name: "Freedom",
-    accent: T.red,
+    accent: PILLAR_COLORS.Freedom,
+    accentText: T.redText,
     sub: "Liberty · Bodily Autonomy · Speech · Property · Contract · Due Process",
     body:
       "Does this expand or contract individual liberty — speech, due process, property rights, freedom from surveillance? Restrictions allowed only with a demonstrable harm prevented and an automatic sunset.",
     chapters: [
       { n: 10, label: "Digital Privacy & Surveillance" },
-      { n: 47, label: "Bodily Sovereignty" },
-      { n: 43, label: "Gun Rights with Responsibility" },
-      { n: 46, label: "Criminal Justice Reform" },
-      { n: 31, label: "Unified Retirement Architecture" },
-      { n: 28, label: "Family Sovereignty" },
-      { n: 50, label: "AI & Automation Accountability" },
+      { n: 49, label: "Bodily Sovereignty" },
+      { n: 45, label: "Gun Rights with Responsibility" },
+      { n: 48, label: "Criminal Justice Reform" },
+      { n: 32, label: "Unified Retirement Architecture" },
+      { n: 29, label: "Family Sovereignty" },
+      { n: 52, label: "AI & Automation Accountability" },
     ],
   },
   {
     n: "02",
     name: "Household Finances",
-    accent: T.yellow,
+    accent: PILLAR_COLORS["Household Finances"],
     sub: "Average American · After-Tax · After-Cost-of-Living · Disposable Income",
     body:
       "Does this raise or lower the after-tax, after-cost-of-living disposable income of the median household? Modeled across five household brackets — low-income, average, family-of-four, professional, top-1–2%.",
     chapters: [
-      { n: 16, label: "Structural Wage Growth" },
-      { n: 25, label: "Tax-Free Necessities & FCT" },
-      { n: 15, label: "Sovereignty Revenue Model" },
-      { n: 22, label: "Seller-Blind Financing" },
-      { n: 23, label: "Housing & Credit Stabilization" },
-      { n: 31, label: "Unified Retirement Architecture" },
-      { n: 28, label: "Single-Income Viability" },
-      { n: 17, label: "Inflation Suppression" },
+      { n: 17, label: "Structural Wage Growth" },
+      { n: 26, label: "Tax-Free Necessities & FCT" },
+      { n: 16, label: "Sovereignty Revenue Model" },
+      { n: 23, label: "Seller-Blind Financing" },
+      { n: 24, label: "Housing & Credit Stabilization" },
+      { n: 32, label: "Unified Retirement Architecture" },
+      { n: 29, label: "Single-Income Viability" },
+      { n: 18, label: "Inflation Suppression" },
     ],
   },
   {
     n: "03",
     name: "Public Health",
-    accent: T.blue,
+    accent: PILLAR_COLORS["Public Health"],
+    accentText: T.blueText,
     sub: "Life Expectancy · Mortality · Chronic Disease · Mental Health · Access",
     body:
       "Does this measurably improve or harm population-level health outcomes? Scored against peer-nation comparators — life expectancy, all-cause mortality, chronic disease incidence, mental-health prevalence, environmental exposure.",
     chapters: [
-      { n: 32, label: "Healthcare Cost Control" },
-      { n: 33, label: "FDA Accountability" },
-      { n: 38, label: "Food Sovereignty & Standards" },
-      { n: 39, label: "Energy & Clean Air" },
-      { n: 49, label: "Consumer Protection" },
-      { n: 51, label: "Veterans' Mental Health" },
+      { n: 33, label: "Healthcare Cost Control" },
+      { n: 34, label: "FDA Accountability" },
+      { n: 39, label: "Food Sovereignty & Standards" },
+      { n: 40, label: "Energy & Clean Air" },
+      { n: 51, label: "Consumer Protection" },
+      { n: 53, label: "Veterans' Mental Health" },
     ],
   },
   {
     n: "04",
     name: "Transparency",
-    accent: T.gold,
+    accent: PILLAR_COLORS.Transparency,
     sub: "Spending · Decisions · Conduct · Algorithms · Donor Activity",
     body:
       "Does this expand or contract public visibility into government? Adds points for sunshine. Subtracts points for new exemptions, classification expansions, or non-disclosure requirements.",
@@ -76,27 +79,27 @@ const PILLARS = [
       { n: 7, label: "Democratic Reform" },
       { n: 8, label: "Media Accountability" },
       { n: 13, label: "Politician Pay & Isolation" },
-      { n: 19, label: "Federal Reserve Reform" },
-      { n: 26, label: "Legislative Impact Standards" },
-      { n: 48, label: "Qualified Immunity Abolition" },
+      { n: 20, label: "Federal Reserve Reform" },
+      { n: 27, label: "Legislative Impact Standards" },
+      { n: 50, label: "Qualified Immunity Abolition" },
     ],
   },
   {
     n: "05",
     name: "Smaller Government",
-    accent: T.green,
+    accent: PILLAR_COLORS["Smaller Government"],
     sub: "Federal Spending · Headcount · Programs · Footprint · Duplication",
     body:
       "Does this measurably reduce federal spending, agency headcount, program count, or government's footprint? Adds points for cuts, sunsets, consolidation, and elimination of redundancy. Subtracts points for new permanent appropriations, agency expansion, or duplicative bureaucracy.",
     chapters: [
       { n: 11, label: "Government Efficiency Doctrine" },
-      { n: 14, label: "Path to Surplus" },
-      { n: 27, label: "National Debt & Fiscal Honesty" },
-      { n: 52, label: "Agency Decentralization" },
-      { n: 44, label: "Military Restraint" },
-      { n: 45, label: "Foreign Aid Reform" },
-      { n: 40, label: "Infrastructure That Pays for Itself" },
-      { n: 26, label: "Mandatory Spending Offsets" },
+      { n: 15, label: "Path to Surplus" },
+      { n: 28, label: "National Debt & Fiscal Honesty" },
+      { n: 54, label: "Agency Decentralization" },
+      { n: 46, label: "Military Restraint" },
+      { n: 47, label: "Foreign Aid Reform" },
+      { n: 41, label: "Infrastructure That Pays for Itself" },
+      { n: 27, label: "Mandatory Spending Offsets" },
     ],
   },
 ];
@@ -154,26 +157,16 @@ function Header() {
       >
         — The Standard For Every Law
       </div>
-      <h2
-        className="section-title"
-        style={{
-          margin: 0,
-          fontSize: "clamp(36px, 5vw, 64px)",
-          fontWeight: 900,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.02,
-          color: T.text,
-        }}
-      >
+      <h1 className="section-title serif">
         Every law, rule, and executive order must advance at least one of
         five pillars —{" "}
-        <span style={{ color: T.red }}>freedom</span>,{" "}
-        <span style={{ color: T.yellow }}>household finances</span>,{" "}
-        <span style={{ color: T.blue }}>public health</span>,{" "}
-        <span style={{ color: T.gold }}>transparency</span>, or{" "}
-        <span style={{ color: T.green }}>smaller government</span> — without
+        <span style={{ color: T.redText }}>freedom</span>,{" "}
+        <span style={{ color: PILLAR_COLORS["Household Finances"] }}>household finances</span>,{" "}
+        <span style={{ color: T.blueText }}>public health</span>,{" "}
+        <span style={{ color: PILLAR_COLORS.Transparency, fontStyle: "italic" }}>transparency</span>, or{" "}
+        <span style={{ color: PILLAR_COLORS["Smaller Government"] }}>smaller government</span> — without
         regressing the others.
-      </h2>
+      </h1>
       <p
         style={{
           margin: "24px auto 0",
@@ -212,7 +205,7 @@ function Standard() {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 800,
           letterSpacing: "0.2em",
           color: T.gold,
@@ -340,7 +333,7 @@ function PillarCard({ pillar }) {
         <div
           style={{
             fontFamily: T.fontMono,
-            color: pillar.accent,
+            color: pillar.accentText || pillar.accent,
             fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.14em",
@@ -348,7 +341,7 @@ function PillarCard({ pillar }) {
         >
           — Pillar {pillar.n}
         </div>
-        <Score accent={pillar.accent} />
+        <Score accent={pillar.accent} accentText={pillar.accentText || pillar.accent} />
       </div>
       <h3
         style={{
@@ -365,7 +358,7 @@ function PillarCard({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           letterSpacing: "0.08em",
           textTransform: "uppercase",
@@ -407,10 +400,10 @@ function ChapterList({ pillar }) {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.16em",
           textTransform: "uppercase",
-          color: pillar.accent,
+          color: pillar.accentText || pillar.accent,
           fontWeight: 800,
           marginBottom: 12,
         }}
@@ -430,7 +423,7 @@ function ChapterList({ pillar }) {
         {pillar.chapters.map((c) => (
           <li key={`${pillar.n}-${c.n}`}>
             <Link
-              to={`/chapter/${c.n}`}
+              to={chapterPath(c.n)}
               style={{
                 display: "flex",
                 alignItems: "baseline",
@@ -446,24 +439,24 @@ function ChapterList({ pillar }) {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                e.currentTarget.style.color = pillar.accent;
+                e.currentTarget.style.color = pillar.accentText || pillar.accent;
                 const num = e.currentTarget.querySelector("[data-num]");
-                if (num) num.style.color = pillar.accent;
+                if (num) num.style.color = pillar.accentText || pillar.accent;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
                 e.currentTarget.style.color = T.text;
                 const num = e.currentTarget.querySelector("[data-num]");
-                if (num) num.style.color = pillar.accent;
+                if (num) num.style.color = pillar.accentText || pillar.accent;
               }}
             >
               <span
                 data-num
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 800,
-                  color: pillar.accent,
+                  color: pillar.accentText || pillar.accent,
                   minWidth: 32,
                   letterSpacing: "0.04em",
                 }}
@@ -489,12 +482,12 @@ function ChapterList({ pillar }) {
   );
 }
 
-function Score({ accent }) {
+function Score({ accent, accentText }) {
   return (
     <div
       style={{
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 700,
         letterSpacing: "0.1em",
         color: T.muted,
@@ -513,7 +506,7 @@ function Score({ accent }) {
           background: `linear-gradient(90deg, ${T.crimson}, ${T.muted}, ${accent})`,
         }}
       />
-      <span style={{ color: accent, fontWeight: 800 }}>+5</span>
+      <span style={{ color: accentText || accent, fontWeight: 800 }}>+5</span>
     </div>
   );
 }
@@ -528,7 +521,7 @@ function Test() {
     },
     {
       tag: "Fail Condition",
-      color: T.crimson,
+      color: T.redText,
       body:
         "Negative on any pillar without an offsetting positive. Returned to committee with a written deficiency report identifying the failed pillar, the negative delta, and the regression.",
     },
@@ -566,7 +559,7 @@ function Test() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 800,
               letterSpacing: "0.18em",
               color: it.color,
@@ -613,7 +606,7 @@ function Footer() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 800,
             letterSpacing: "0.2em",
             color: T.gold,
@@ -638,7 +631,7 @@ function Footer() {
         </div>
       </div>
       <Link
-        to="/chapter/12"
+        to={chapterPath(12)}
         style={{
           padding: "14px 24px",
           background: T.gold,

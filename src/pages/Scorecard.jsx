@@ -1,9 +1,17 @@
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo, useRef, useEffect, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import { T, TRI } from "../styles/theme.js";
 import PageBreadcrumb from "../components/PageBreadcrumb.jsx";
 import { SectionHeader } from "../components/Reclamations.jsx";
 import TriBand from "../components/TriBand.jsx";
+import ZipLookupBox from "../components/accountability/ZipLookupBox.jsx";
+import { useMediaQuery } from "../components/accountability/ui.jsx";
+import { SCORE_NAME } from "../data/accountability/config.js";
+// The Corruption Score tab (Dec 4, 2026) is lazy: its code and data load only
+// when the tab is shown, so the main bundle does not grow with it.
+const CorruptionScoreTab = lazy(() => import("./scorecard/CorruptionScoreTab.jsx"));
+
+const TABLE_PAGE = 50; // rows rendered before "Show more" (keeps first paint ≤ ~60 photos)
 import {
   MEMBERS,
   CONGRESS_META,
@@ -27,24 +35,35 @@ const US_STATES = [
 
 const PHOTO_BASE = "https://theunitedstates.io/images/congress/225x275/";
 
+// Platform Alignment is "in progress" until enough bills are mapped; its zero
+// averages are hidden below this threshold.
+const ALIGNMENT_READY = CONGRESS_META.billsMapped >= 10;
+
 export default function Scorecard() {
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedCandidate, setSelectedCandidate] = useState(null);
-  const [view, setView] = useState("members"); // "members" | "candidates"
+  const [view, setView] = useState("corruption"); // "corruption" | "members" | "candidates"
 
   const hasCandidates = CANDIDATES.length > 0;
 
   return (
     <main style={{ background: T.bg, minHeight: "100vh", paddingTop: 96 }}>
       <PageBreadcrumb label="Congressional Scorecard" />
-      <HeroSection hasCandidates={hasCandidates} />
-      <SummaryStats />
+      <HeroSection hasCandidates={hasCandidates} view={view} />
+
+      {/* Find your representatives (ZIP) — the lookup runs in the browser; see /scorecard/my-reps */}
+      <section style={{ padding: "0 24px 40px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
+          <ZipLookupBox compact />
+        </div>
+      </section>
+
+      {view === "members" && <SummaryStats />}
 
       {/* View toggle */}
       <section style={{ padding: "0 24px 8px" }}>
         <div
           style={{
-            maxWidth: 1280,
             margin: "0 auto",
             display: "flex",
             gap: 4,
@@ -53,10 +72,13 @@ export default function Scorecard() {
             borderRadius: 8,
             padding: 4,
             width: "fit-content",
+            maxWidth: "100%",
+            flexWrap: "wrap",
           }}
         >
           {[
-            { id: "members", label: "Sitting Members", count: MEMBERS.length },
+            { id: "corruption", label: SCORE_NAME, count: null },
+            { id: "members", label: "Platform Alignment (in progress)", count: MEMBERS.length },
             { id: "candidates", label: "2026 Candidates", count: CANDIDATES.length },
           ].map((tab) => {
             const active = view === tab.id;
@@ -81,27 +103,40 @@ export default function Scorecard() {
                 }}
               >
                 {tab.label}
-                <span
-                  style={{
-                    fontFamily: T.fontMono,
-                    fontSize: 11,
-                    fontWeight: 800,
-                    background: active ? "rgba(0,0,0,0.2)" : T.bg2,
-                    padding: "2px 8px",
-                    borderRadius: 999,
-                    color: active ? "rgba(255,255,255,0.85)" : T.muted,
-                  }}
-                >
-                  {tab.count}
-                </span>
+                {tab.count != null && (
+                  <span
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 12,
+                      fontWeight: 800,
+                      background: active ? "rgba(0,0,0,0.2)" : T.bg2,
+                      padding: "2px 8px",
+                      borderRadius: 999,
+                      color: active ? "rgba(255,255,255,0.85)" : T.muted,
+                    }}
+                  >
+                    {tab.count}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
       </section>
 
-      {view === "members" ? (
+      {view === "corruption" ? (
+        <Suspense
+          fallback={
+            <div style={{ padding: "64px 24px", textAlign: "center", color: T.muted, fontFamily: T.fontMono, fontSize: 12, letterSpacing: "0.12em" }}>
+              LOADING THE {SCORE_NAME.toUpperCase()} VIEW…
+            </div>
+          }
+        >
+          <CorruptionScoreTab />
+        </Suspense>
+      ) : view === "members" ? (
         <>
+          <AlignmentNotice />
           <MemberTable onSelect={setSelectedMember} />
           {selectedMember && (
             <MemberDetail
@@ -123,14 +158,45 @@ export default function Scorecard() {
         </>
       )}
 
-      <Methodology />
+      {view !== "corruption" && <Methodology />}
     </main>
+  );
+}
+
+/* ─── Platform Alignment notice (bill mapping in progress) ─────────── */
+
+function AlignmentNotice() {
+  return (
+    <section style={{ padding: "16px 24px 0" }}>
+      <div
+        role="status"
+        style={{
+          maxWidth: 1280,
+          margin: "0 auto",
+          padding: "14px 18px",
+          background: T.surface,
+          border: `1px solid ${T.border}`,
+          borderLeft: `3px solid ${T.gold}`,
+          borderRadius: 6,
+          fontSize: 13,
+          lineHeight: 1.6,
+          color: T.textDim,
+        }}
+      >
+        <strong style={{ color: T.gold }}>Bill mapping is not finished yet.</strong>{" "}
+        This view grades votes against the Five Pillars. {CONGRESS_META.billsMapped} of the 119th Congress's bills
+        {CONGRESS_META.billsMapped === 1 ? " has" : " have"} been mapped so far, so the alignment scores and averages
+        are placeholders until the mapping is complete. For documented money and conduct records, use the{" "}
+        <strong style={{ color: T.text }}>{SCORE_NAME}</strong> tab.
+      </div>
+    </section>
   );
 }
 
 /* ─── Hero ─────────────────────────────────────────────────────────── */
 
-function HeroSection({ hasCandidates }) {
+function HeroSection({ hasCandidates, view }) {
+  const corruption = view === "corruption";
   return (
     <section
       style={{
@@ -158,16 +224,17 @@ function HeroSection({ hasCandidates }) {
             background: "rgba(244,196,48,0.06)",
           }}
         >
-          119th Congress · {MEMBERS.length} Members Scored
+          {corruption ? "119th Congress · 539 current members · 978 since 2015" : `119th Congress · ${MEMBERS.length} Members Scored`}
         </div>
 
         <h1
+          className="serif"
           style={{
             margin: 0,
             fontSize: "clamp(40px, 7vw, 84px)",
             lineHeight: 0.95,
-            fontWeight: 900,
-            letterSpacing: "-0.035em",
+            fontWeight: 600,
+            letterSpacing: "-0.03em",
             color: T.text,
           }}
         >
@@ -185,14 +252,15 @@ function HeroSection({ hasCandidates }) {
             fontWeight: 500,
           }}
         >
-          Every sitting member of Congress{hasCandidates ? " and 2026 candidates" : ""}, scored against the Five Pillars and
-          Twelve Reclamations. Members graded on voting records. Candidates scored
-          on stated platforms and prior records — not party affiliation or rhetoric.
+          Two views of Congress{hasCandidates ? ", plus 2026 candidates" : ""}. The {SCORE_NAME} adds up documented money and
+          conduct records (FEC, court, DOJ, Ethics, STOCK Act, GAO), with every point linked to its source. Platform Alignment
+          grades votes against the Five Pillars and Twelve Reclamations{hasCandidates ? "; candidates are scored on stated platforms and prior records" : ""} —
+          never on party affiliation or rhetoric.
         </p>
 
         <div style={{ marginTop: 40, display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
           <a
-            href="#members"
+            href={corruption ? "#corruption-score" : "#members"}
             style={{
               padding: "14px 24px",
               background: T.gold,
@@ -208,7 +276,7 @@ function HeroSection({ hasCandidates }) {
             Search Members
           </a>
           <a
-            href="#methodology"
+            href={corruption ? "/scorecard/methodology" : "#methodology"}
             style={{
               padding: "14px 24px",
               background: "transparent",
@@ -256,13 +324,22 @@ function SummaryStats() {
     };
   }, []);
 
-  const stats = [
-    { value: MEMBERS.length, label: "Members Scored", color: T.gold },
-    { value: scoreToGrade(Number(avgScore)).grade, label: "Average Grade", sub: `Score: ${avgScore}`, color: T.text },
-    { value: byParty.R, label: "Avg Republican", color: T.red },
-    { value: byParty.D, label: "Avg Democrat", color: T.blue },
-    { value: gradeDistro.A + gradeDistro.B, label: "A or B Grade", sub: `${gradeDistro.D + gradeDistro.F} D or F`, color: T.green },
-  ];
+  // While bill mapping is unfinished (billsMapped < 10) the averages are all
+  // zero and would mislead; show the mapping progress instead of "0.0".
+  const stats = ALIGNMENT_READY
+    ? [
+        { value: MEMBERS.length, label: "Members Scored", color: T.gold },
+        { value: scoreToGrade(Number(avgScore)).grade, label: "Average Grade", sub: `Score: ${avgScore}`, color: T.text },
+        { value: byParty.R, label: "Avg Republican", color: T.redText },
+        { value: byParty.D, label: "Avg Democrat", color: T.blueText },
+        { value: gradeDistro.A + gradeDistro.B, label: "A or B Grade", sub: `${gradeDistro.D + gradeDistro.F} D or F`, color: T.green },
+      ]
+    : [
+        { value: MEMBERS.length, label: "Members Listed", color: T.gold },
+        { value: CONGRESS_META.billsMapped, label: "Bills Mapped", sub: "mapping in progress", color: T.text },
+        { value: "—", label: "Avg Republican", sub: "available once mapping is complete", color: T.redText },
+        { value: "—", label: "Avg Democrat", sub: "available once mapping is complete", color: T.blueText },
+      ];
 
   return (
     <section
@@ -305,7 +382,7 @@ function SummaryStats() {
             </div>
             <div
               style={{
-                fontSize: 11,
+                fontSize: 12,
                 fontFamily: T.fontMono,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
@@ -316,7 +393,7 @@ function SummaryStats() {
               {s.label}
             </div>
             {s.sub && (
-              <div style={{ fontSize: 11, color: T.muted, marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: T.muted, marginTop: 4 }}>
                 {s.sub}
               </div>
             )}
@@ -337,6 +414,9 @@ function MemberTable({ onSelect }) {
   const [filterGrade, setFilterGrade] = useState("ALL");
   const [sortKey, setSortKey] = useState("score");
   const [sortDir, setSortDir] = useState("desc");
+  const [shown, setShown] = useState(TABLE_PAGE);
+
+  useEffect(() => setShown(TABLE_PAGE), [search, filterParty, filterChamber, filterState, filterGrade, sortKey, sortDir]);
 
   const filtered = useMemo(() => {
     let list = [...MEMBERS];
@@ -520,10 +600,14 @@ function MemberTable({ onSelect }) {
               No members match your filters.
             </div>
           )}
-          {filtered.map((m) => (
+          {filtered.slice(0, shown).map((m) => (
             <MemberRow key={m.bioguide} member={m} onClick={() => onSelect(m)} />
           ))}
         </div>
+
+        {shown < filtered.length && (
+          <ShowMore shown={shown} total={filtered.length} onMore={() => setShown((n) => n + TABLE_PAGE)} onAll={() => setShown(filtered.length)} />
+        )}
 
         <style>{`
           @media (max-width: 900px) {
@@ -545,7 +629,7 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
         border: "none",
         color: active ? T.gold : T.muted,
         fontFamily: T.fontMono,
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 800,
         letterSpacing: "0.16em",
         textTransform: "uppercase",
@@ -558,19 +642,21 @@ function SortHeader({ label, sortKey: sk, current, dir, onClick }) {
       }}
     >
       {label}
-      {active && <span style={{ fontSize: 8 }}>{dir === "asc" ? "▲" : "▼"}</span>}
+      {active && <span style={{ fontSize: 12 }}>{dir === "asc" ? "▲" : "▼"}</span>}
     </button>
   );
 }
 
 function MemberRow({ member: m, onClick }) {
   const grade = scoreToGrade(m.score);
-  const partyColor = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+  const partyColor = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
+  // Render one variant per viewport so each row carries exactly one photo.
+  const mobile = useMediaQuery("(max-width: 900px)");
 
   return (
     <>
       {/* Desktop row */}
-      <div
+      {!mobile && <div
         onClick={onClick}
         style={{
           display: "grid",
@@ -588,12 +674,12 @@ function MemberRow({ member: m, onClick }) {
         onMouseLeave={(e) => (e.currentTarget.style.background = T.surface)}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <MemberPhoto bioguide={m.bioguide} size={36} />
+          <MemberPhoto bioguide={m.bioguide} size={36} name={`${m.first} ${m.last}`} />
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>
               {m.first} {m.last}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {m.state}{m.district ? `-${m.district}` : ""} · {m.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -651,7 +737,7 @@ function MemberRow({ member: m, onClick }) {
               <span
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   color: pillarGrade.color,
                   fontWeight: 700,
                 }}
@@ -661,13 +747,13 @@ function MemberRow({ member: m, onClick }) {
             </div>
           );
         })}
-      </div>
+      </div>}
 
       {/* Mobile card */}
-      <div
+      {mobile && <div
         onClick={onClick}
         style={{
-          display: "none",
+          display: "block",
           background: T.surface,
           padding: "16px 20px",
           borderBottom: `1px solid ${T.border}`,
@@ -676,12 +762,12 @@ function MemberRow({ member: m, onClick }) {
         className="score-table-card"
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-          <MemberPhoto bioguide={m.bioguide} size={40} />
+          <MemberPhoto bioguide={m.bioguide} size={40} name={`${m.first} ${m.last}`} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>
               {m.first} {m.last}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {m.party} · {m.state}{m.district ? `-${m.district}` : ""} · {m.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -709,7 +795,7 @@ function MemberRow({ member: m, onClick }) {
               key={pk}
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 padding: "4px 8px",
                 borderRadius: 4,
                 border: `1px solid ${T.border}`,
@@ -721,14 +807,7 @@ function MemberRow({ member: m, onClick }) {
             </span>
           ))}
         </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .score-table-row { display: none !important; }
-          .score-table-card { display: block !important; }
-        }
-      `}</style>
+      </div>}
     </>
   );
 }
@@ -763,11 +842,46 @@ function PillarBar({ value, color }) {
   );
 }
 
-function MemberPhoto({ bioguide, size }) {
+function ShowMore({ shown, total, onMore, onAll }) {
+  const btn = {
+    padding: "11px 18px",
+    background: "transparent",
+    color: T.text,
+    border: `1px solid ${T.borderStrong}`,
+    borderRadius: 4,
+    fontWeight: 800,
+    fontSize: 12,
+    textTransform: "uppercase",
+    letterSpacing: "0.06em",
+    cursor: "pointer",
+  };
+  return (
+    <div style={{ marginTop: 16, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
+      <button type="button" onClick={onMore} style={btn}>
+        Show {Math.min(TABLE_PAGE, total - shown)} more
+      </button>
+      <button type="button" onClick={onAll} style={btn}>
+        Show all {total}
+      </button>
+    </div>
+  );
+}
+
+// Lazy photo with an initials placeholder. Rows are paginated (TABLE_PAGE) so
+// first paint renders ≤ ~60 images; the browser defers the rest until scroll.
+function MemberPhoto({ bioguide, size, name }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
+    const initials = String(name || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((p) => p[0])
+      .filter((c, i, a) => i === 0 || i === a.length - 1)
+      .join("")
+      .toUpperCase();
     return (
       <div
+        aria-hidden
         style={{
           width: size,
           height: size,
@@ -777,12 +891,14 @@ function MemberPhoto({ bioguide, size }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: size * 0.4,
+          fontSize: Math.max(10, size * 0.34),
+          fontFamily: T.fontMono,
+          fontWeight: 800,
           color: T.muted,
           flexShrink: 0,
         }}
       >
-        ?
+        {initials || "?"}
       </div>
     );
   }
@@ -790,13 +906,19 @@ function MemberPhoto({ bioguide, size }) {
     <img
       src={`${PHOTO_BASE}${bioguide}.jpg`}
       alt=""
+      loading="lazy"
+      decoding="async"
       width={size}
       height={size}
       style={{
+        width: size,
+        height: size,
         borderRadius: "50%",
         objectFit: "cover",
+        objectPosition: "top",
         border: `2px solid ${T.border}`,
         flexShrink: 0,
+        background: T.surface2,
       }}
       onError={() => setFailed(true)}
     />
@@ -807,7 +929,7 @@ function MemberPhoto({ bioguide, size }) {
 
 function MemberDetail({ member: m, onClose }) {
   const grade = scoreToGrade(m.score);
-  const partyColor = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+  const partyColor = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
 
   return (
     <div
@@ -841,7 +963,7 @@ function MemberDetail({ member: m, onClose }) {
 
         {/* Header */}
         <div style={{ padding: "32px 32px 24px", display: "flex", gap: 20, alignItems: "flex-start" }}>
-          <MemberPhoto bioguide={m.bioguide} size={80} />
+          <MemberPhoto bioguide={m.bioguide} size={80} name={`${m.first} ${m.last}`} />
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
               <h2 style={{ margin: 0, fontSize: 28, fontWeight: 900, color: T.text, letterSpacing: "-0.02em" }}>
@@ -919,7 +1041,7 @@ function MemberDetail({ member: m, onClose }) {
             {grade.grade}
           </div>
           <div>
-            <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted, marginBottom: 4 }}>
+            <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.14em", textTransform: "uppercase", color: T.muted, marginBottom: 4 }}>
               Overall Reclaim Score
             </div>
             <div style={{ fontSize: 32, fontWeight: 900, fontFamily: T.fontMono, color: T.text }}>
@@ -930,7 +1052,7 @@ function MemberDetail({ member: m, onClose }) {
 
         {/* Pillar Breakdown */}
         <div style={{ padding: "28px 32px 0" }}>
-          <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
             Five-Pillar Breakdown
           </div>
           <div style={{ display: "grid", gap: 1, background: T.border, borderRadius: 6, overflow: "hidden" }}>
@@ -968,7 +1090,7 @@ function MemberDetail({ member: m, onClose }) {
                         background: pg.color,
                         color: T.bg,
                         fontWeight: 800,
-                        fontSize: 11,
+                        fontSize: 12,
                         fontFamily: T.fontMono,
                       }}
                     >
@@ -983,7 +1105,7 @@ function MemberDetail({ member: m, onClose }) {
 
         {/* Reclamation Alignment */}
         <div style={{ padding: "28px 32px 32px" }}>
-          <div style={{ fontSize: 11, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ fontSize: 12, fontFamily: T.fontMono, letterSpacing: "0.16em", textTransform: "uppercase", color: T.gold, fontWeight: 700, marginBottom: 16 }}>
             Reclamation Alignment (% agreement)
           </div>
           <div
@@ -1006,7 +1128,7 @@ function MemberDetail({ member: m, onClose }) {
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.12em", marginBottom: 6 }}>
+                  <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.12em", marginBottom: 6 }}>
                     R-{key}
                   </div>
                   <div style={{ fontSize: 22, fontWeight: 900, fontFamily: T.fontMono, color }}>
@@ -1139,14 +1261,14 @@ function StateView({ onSelect }) {
               <div style={{ fontFamily: T.fontMono, fontSize: 13, fontWeight: 700, color: T.text, letterSpacing: "0.08em" }}>
                 {selectedState} DELEGATION
               </div>
-              <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.muted }}>
+              <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted }}>
                 {stateMap[selectedState].length} member{stateMap[selectedState].length !== 1 ? "s" : ""}
               </div>
             </div>
 
             {stateMap[selectedState].map((m) => {
               const g = scoreToGrade(m.score);
-              const pc = m.party === "R" ? T.red : m.party === "D" ? T.blue : T.muted;
+              const pc = m.party === "R" ? T.redText : m.party === "D" ? T.blueText : T.muted;
               return (
                 <div
                   key={m.bioguide}
@@ -1164,12 +1286,12 @@ function StateView({ onSelect }) {
                   onMouseEnter={(e) => (e.currentTarget.style.background = T.surface2)}
                   onMouseLeave={(e) => (e.currentTarget.style.background = T.surface)}
                 >
-                  <MemberPhoto bioguide={m.bioguide} size={40} />
+                  <MemberPhoto bioguide={m.bioguide} size={40} name={`${m.first} ${m.last}`} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>
                       {m.first} {m.last}
                     </div>
-                    <div style={{ fontSize: 11, fontFamily: T.fontMono, color: T.muted }}>
+                    <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted }}>
                       {m.chamber === "senate" ? "Senator" : `District ${m.district}`} · <span style={{ color: pc }}>{m.party}</span>
                     </div>
                   </div>
@@ -1214,6 +1336,9 @@ function CandidateTable({ onSelect }) {
   const [filterState, setFilterState] = useState("ALL");
   const [sortKey, setSortKey] = useState("score");
   const [sortDir, setSortDir] = useState("desc");
+  const [shown, setShown] = useState(TABLE_PAGE);
+
+  useEffect(() => setShown(TABLE_PAGE), [search, filterParty, filterChamber, filterState, sortKey, sortDir]);
 
   const filtered = useMemo(() => {
     let list = [...CANDIDATES];
@@ -1326,7 +1451,7 @@ function CandidateTable({ onSelect }) {
               <div key={step.icon} style={{ background: T.surface, padding: "24px 20px" }}>
                 <div style={{ fontSize: 24, fontWeight: 900, fontFamily: T.fontMono, color: T.gold, marginBottom: 8 }}>{step.icon}</div>
                 <div style={{ fontSize: 13, fontWeight: 700, color: T.text, marginBottom: 4 }}>{step.label}</div>
-                <div style={{ fontSize: 11, color: T.muted, lineHeight: 1.4 }}>{step.desc}</div>
+                <div style={{ fontSize: 12, color: T.muted, lineHeight: 1.4 }}>{step.desc}</div>
               </div>
             ))}
           </div>
@@ -1417,7 +1542,7 @@ function CandidateTable({ onSelect }) {
             <SortHeader label="Party" sortKey="party" current={sortKey} dir={sortDir} onClick={toggleSort} />
             <SortHeader label="Grade" sortKey="score" current={sortKey} dir={sortDir} onClick={toggleSort} />
             <SortHeader label="Score" sortKey="score" current={sortKey} dir={sortDir} onClick={toggleSort} />
-            <div style={{ fontFamily: T.fontMono, fontSize: 10, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase", color: T.muted }}>
               Basis
             </div>
             {PILLAR_KEYS.map((pk) => (
@@ -1430,10 +1555,14 @@ function CandidateTable({ onSelect }) {
               No candidates match your filters.
             </div>
           )}
-          {filtered.map((c) => (
+          {filtered.slice(0, shown).map((c) => (
             <CandidateRow key={c.id} candidate={c} onClick={() => onSelect(c)} />
           ))}
         </div>
+
+        {shown < filtered.length && (
+          <ShowMore shown={shown} total={filtered.length} onMore={() => setShown((n) => n + TABLE_PAGE)} onAll={() => setShown(filtered.length)} />
+        )}
 
         <style>{`
           @media (max-width: 900px) {
@@ -1447,13 +1576,14 @@ function CandidateTable({ onSelect }) {
 
 function CandidateRow({ candidate: c, onClick }) {
   const grade = scoreToGrade(c.score);
-  const partyColor = c.party === "R" ? T.red : c.party === "D" ? T.blue : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
+  const partyColor = c.party === "R" ? T.redText : c.party === "D" ? T.blueText : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
   const basisLabel = SCORING_BASIS_LABELS[c.scoringBasis] || c.scoringBasis;
+  const mobile = useMediaQuery("(max-width: 900px)");
 
   return (
     <>
       {/* Desktop row */}
-      <div
+      {!mobile && <div
         onClick={onClick}
         style={{
           display: "grid",
@@ -1471,17 +1601,17 @@ function CandidateRow({ candidate: c, onClick }) {
         onMouseLeave={(e) => (e.currentTarget.style.background = T.surface)}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <CandidatePhoto photo={c.photo} size={36} />
+          <CandidatePhoto photo={c.photo} size={36} name={`${c.first} ${c.last}`} />
           <div>
             <div style={{ fontSize: 14, fontWeight: 700, color: T.text }}>
               {c.first} {c.last}
               {c.incumbent && (
-                <span style={{ fontFamily: T.fontMono, fontSize: 9, color: T.gold, marginLeft: 8, letterSpacing: "0.1em", fontWeight: 800, background: "rgba(244,196,48,0.1)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, marginLeft: 8, letterSpacing: "0.1em", fontWeight: 800, background: "rgba(244,196,48,0.1)", padding: "2px 6px", borderRadius: 3, verticalAlign: "middle" }}>
                   INCUMBENT
                 </span>
               )}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {c.state}{c.district ? `-${c.district}` : ""} · {c.chamber === "senate" ? "Senate" : "House"}
             </div>
           </div>
@@ -1503,7 +1633,7 @@ function CandidateRow({ candidate: c, onClick }) {
           {c.score > 0 ? "+" : ""}{c.score.toFixed(1)}
         </div>
 
-        <div style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.08em" }}>
+        <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
           {basisLabel}
         </div>
 
@@ -1513,25 +1643,25 @@ function CandidateRow({ candidate: c, onClick }) {
           return (
             <div key={pk} style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <PillarBar value={val} color={PILLAR_META[pk].color} />
-              <span style={{ fontFamily: T.fontMono, fontSize: 11, color: pillarGrade.color, fontWeight: 700 }}>
+              <span style={{ fontFamily: T.fontMono, fontSize: 12, color: pillarGrade.color, fontWeight: 700 }}>
                 {val > 0 ? "+" : ""}{val.toFixed(1)}
               </span>
             </div>
           );
         })}
-      </div>
+      </div>}
 
       {/* Mobile card */}
-      <div
+      {mobile && <div
         onClick={onClick}
-        style={{ display: "none", background: T.surface, padding: "16px 20px", borderBottom: `1px solid ${T.border}`, cursor: "pointer" }}
+        style={{ display: "block", background: T.surface, padding: "16px 20px", borderBottom: `1px solid ${T.border}`, cursor: "pointer" }}
         className="cand-table-card"
       >
         <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-          <CandidatePhoto photo={c.photo} size={40} />
+          <CandidatePhoto photo={c.photo} size={40} name={`${c.first} ${c.last}`} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 15, fontWeight: 700, color: T.text }}>{c.first} {c.last}</div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono }}>
               {c.party} · {c.state}{c.district ? `-${c.district}` : ""} · {basisLabel}
             </div>
           </div>
@@ -1541,28 +1671,29 @@ function CandidateRow({ candidate: c, onClick }) {
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           {PILLAR_KEYS.map((pk) => (
-            <span key={pk} style={{ fontFamily: T.fontMono, fontSize: 10, padding: "4px 8px", borderRadius: 4, border: `1px solid ${T.border}`, color: PILLAR_META[pk].color, fontWeight: 700 }}>
+            <span key={pk} style={{ fontFamily: T.fontMono, fontSize: 12, padding: "4px 8px", borderRadius: 4, border: `1px solid ${T.border}`, color: PILLAR_META[pk].color, fontWeight: 700 }}>
               {PILLAR_META[pk].short} {c.pillars[pk] > 0 ? "+" : ""}{c.pillars[pk].toFixed(1)}
             </span>
           ))}
         </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .cand-table-row { display: none !important; }
-          .cand-table-card { display: block !important; }
-        }
-      `}</style>
+      </div>}
     </>
   );
 }
 
-function CandidatePhoto({ photo, size }) {
+function CandidatePhoto({ photo, size, name }) {
   const [failed, setFailed] = useState(false);
   if (!photo || failed) {
+    const initials = String(name || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((p) => p[0])
+      .filter((c, i, a) => i === 0 || i === a.length - 1)
+      .join("")
+      .toUpperCase();
     return (
       <div
+        aria-hidden
         style={{
           width: size,
           height: size,
@@ -1572,12 +1703,14 @@ function CandidatePhoto({ photo, size }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: size * 0.4,
+          fontSize: Math.max(10, size * 0.34),
+          fontFamily: T.fontMono,
+          fontWeight: 800,
           color: T.muted,
           flexShrink: 0,
         }}
       >
-        ?
+        {initials || "?"}
       </div>
     );
   }
@@ -1585,9 +1718,11 @@ function CandidatePhoto({ photo, size }) {
     <img
       src={photo}
       alt=""
+      loading="lazy"
+      decoding="async"
       width={size}
       height={size}
-      style={{ borderRadius: "50%", objectFit: "cover", border: `2px solid ${T.border}`, flexShrink: 0 }}
+      style={{ width: size, height: size, borderRadius: "50%", objectFit: "cover", border: `2px solid ${T.border}`, flexShrink: 0, background: T.surface2 }}
       onError={() => setFailed(true)}
     />
   );
@@ -1597,7 +1732,7 @@ function CandidatePhoto({ photo, size }) {
 
 function CandidateDetail({ candidate: c, onClose }) {
   const grade = scoreToGrade(c.score);
-  const partyColor = c.party === "R" ? T.red : c.party === "D" ? T.blue : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
+  const partyColor = c.party === "R" ? T.redText : c.party === "D" ? T.blueText : c.party === "L" ? "#A78BFA" : c.party === "G" ? T.green : T.muted;
 
   return (
     <div
@@ -1636,12 +1771,12 @@ function CandidateDetail({ candidate: c, onClose }) {
             gap: 20,
           }}
         >
-          <CandidatePhoto photo={c.photo} size={72} />
+          <CandidatePhoto photo={c.photo} size={72} name={`${c.first} ${c.last}`} />
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 22, fontWeight: 900, color: T.text }}>
               {c.first} {c.last}
               {c.incumbent && (
-                <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.gold, marginLeft: 10, letterSpacing: "0.1em", fontWeight: 800 }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, marginLeft: 10, letterSpacing: "0.1em", fontWeight: 800 }}>
                   INCUMBENT
                 </span>
               )}
@@ -1650,7 +1785,7 @@ function CandidateDetail({ candidate: c, onClose }) {
               <span style={{ color: partyColor, fontWeight: 800 }}>{c.party}</span>
               · {c.state}{c.district ? `-${c.district}` : ""} · {c.chamber === "senate" ? "Senate" : "House"}
             </div>
-            <div style={{ fontSize: 11, color: T.muted, fontFamily: T.fontMono, marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: T.muted, fontFamily: T.fontMono, marginTop: 4 }}>
               Scored via: {SCORING_BASIS_LABELS[c.scoringBasis] || c.scoringBasis}
             </div>
           </div>
@@ -1688,7 +1823,7 @@ function CandidateDetail({ candidate: c, onClose }) {
 
         {/* Pillar breakdown */}
         <div style={{ padding: "24px 28px" }}>
-          <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>
+          <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 16 }}>
             Five-Pillar Breakdown
           </div>
           {PILLAR_KEYS.map((pk) => {
@@ -1724,7 +1859,7 @@ function CandidateDetail({ candidate: c, onClose }) {
         {/* Key positions */}
         {c.keyPositions && c.keyPositions.length > 0 && (
           <div style={{ padding: "0 28px 24px" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
               Key Positions
             </div>
             {c.keyPositions.map((kp, i) => (
@@ -1745,7 +1880,7 @@ function CandidateDetail({ candidate: c, onClose }) {
               >
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 13, color: T.text, fontWeight: 600, lineHeight: 1.4 }}>{kp.position}</div>
-                  <div style={{ fontSize: 10, fontFamily: T.fontMono, color: T.muted, marginTop: 4, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: 12, fontFamily: T.fontMono, color: T.muted, marginTop: 4, letterSpacing: "0.1em", textTransform: "uppercase" }}>
                     {PILLAR_META[kp.pillar]?.label || kp.pillar}
                   </div>
                 </div>
@@ -1760,7 +1895,7 @@ function CandidateDetail({ candidate: c, onClose }) {
         {/* Reclamation alignment */}
         {c.reclamations && (
           <div style={{ padding: "0 28px 24px" }}>
-            <div style={{ fontFamily: T.fontMono, fontSize: 11, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.gold, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 12 }}>
               Reclamation Alignment
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6 }}>
@@ -1770,8 +1905,8 @@ function CandidateDetail({ candidate: c, onClose }) {
                 return (
                   <div key={key} style={{ background: T.surface, borderRadius: 4, padding: "10px 12px", border: `1px solid ${T.border}` }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                      <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, fontWeight: 700 }}>R-{key}</span>
-                      <span style={{ fontFamily: T.fontMono, fontSize: 11, color: pct >= 50 ? T.green : T.muted, fontWeight: 800 }}>{pct}%</span>
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, fontWeight: 700 }}>R-{key}</span>
+                      <span style={{ fontFamily: T.fontMono, fontSize: 12, color: pct >= 50 ? T.green : T.muted, fontWeight: 800 }}>{pct}%</span>
                     </div>
                     <div style={{ height: 4, borderRadius: 2, background: T.bg2 }}>
                       <div style={{ width: `${pct}%`, height: "100%", borderRadius: 2, background: pct >= 50 ? T.green : T.muted, transition: "width 0.3s" }} />
@@ -1855,7 +1990,7 @@ function Methodology() {
         <SectionHeader
           eyebrow="How We Score"
           title="Transparent. Nonpartisan. Math-based."
-          intro="The scorecard is calculated from public voting records and bill text — not editorial judgment, donor relationships, or party loyalty. Every score is reproducible."
+          intro={`The Platform Alignment view uses votes only; the ${SCORE_NAME} view uses documented money and conduct records. Alignment scores are calculated from public voting records and bill text — not editorial judgment or party loyalty — and every score is reproducible.`}
         />
 
         <div
@@ -1885,7 +2020,7 @@ function Methodology() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.14em",
                   color: T.gold,
@@ -1917,7 +2052,7 @@ function Methodology() {
         <div style={{ marginTop: 48 }}>
           <div
             style={{
-              fontSize: 11,
+              fontSize: 12,
               fontFamily: T.fontMono,
               letterSpacing: "0.16em",
               textTransform: "uppercase",
@@ -1954,13 +2089,13 @@ function Methodology() {
                     background: g.color,
                     color: T.bg,
                     fontWeight: 900,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontFamily: T.fontMono,
                   }}
                 >
                   {g.grade}
                 </span>
-                <span style={{ fontFamily: T.fontMono, fontSize: 10, color: T.muted, letterSpacing: "0.06em" }}>
+                <span style={{ fontFamily: T.fontMono, fontSize: 12, color: T.muted, letterSpacing: "0.06em" }}>
                   ≥ {g.min}
                 </span>
               </div>
