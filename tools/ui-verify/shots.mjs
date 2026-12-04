@@ -28,5 +28,16 @@ for (const width of [1440, 390]) {
   }
   await page.close();
 }
+// Paper reading mode, chapter 4 only (dark is the default elsewhere).
+{
+  const page = await newPage(browser, { width: 1440, height: 900, allowOrigin: origin, reducedMotion: true, colorScheme: "light" });
+  await gotoRoute(page, origin, "/chapter/4");
+  await page.evaluate(() => document.fonts && document.fonts.ready);
+  const file = path.join(out, `${label}-chapter-4-paper-1440.png`);
+  const height = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), 6000);
+  await page.screenshot({ path: file, clip: { x: 0, y: 0, width: 1440, height }, captureBeyondViewport: true });
+  console.log(file);
+  await page.close();
+}
 await browser.close();
 close();

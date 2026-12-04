@@ -88,7 +88,7 @@ export async function buildAllowances({ copyOption = false } = {}) {
       "GOP",
       "DEM",
       "IND",
-      ...(part ? [part.range, `Chapter ${ch.ch}`] : []),
+      ...(part ? [part.range] : []),
     ];
     if (f && f.total != null) {
       list.push(`${f.total}%`, `${f.gop}%`, `${f.dem}%`, `${f.ind}%`, `Tier ${f.tier}`);

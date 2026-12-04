@@ -115,19 +115,18 @@ export default function Nav() {
   return (
     <>
       <header
+        className={`site-header${scrolled || open ? " is-solid" : ""}`}
         style={{
           position: "fixed",
           top: 0,
           left: 0,
           right: 0,
           zIndex: 60,
-          background: scrolled || open
-            ? "rgba(11,18,32,0.92)"
-            : "rgba(11,18,32,0.0)",
+          background: scrolled || open ? "var(--header-bg)" : "transparent",
           backdropFilter: scrolled || open ? "blur(14px)" : "none",
           borderBottom:
             scrolled || open
-              ? `1px solid ${T.border}`
+              ? "1px solid var(--border)"
               : "1px solid transparent",
           transition: "background 0.3s ease, border-color 0.3s ease",
         }}
@@ -158,9 +157,9 @@ export default function Nav() {
             }}
           >
             <Mark />
-            <span style={{ color: T.text }}>The</span>
-            <span style={{ color: T.gold }}>Reclaim</span>
-            <span style={{ color: T.text }}>Initiative</span>
+            <span style={{ color: "var(--fg)" }}>The</span>
+            <span style={{ color: "var(--accent)" }}>Reclaim</span>
+            <span style={{ color: "var(--fg)" }}>Initiative</span>
           </Link>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -174,9 +173,9 @@ export default function Nav() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 10,
-                background: open ? T.surface2 : "transparent",
-                border: `1px solid ${open ? T.borderStrong : T.border}`,
-                color: T.text,
+                background: open ? "var(--surface-2)" : "transparent",
+                border: `1px solid ${open ? "var(--border-strong)" : "var(--border)"}`,
+                color: "var(--fg)",
                 padding: "10px 14px 10px 12px",
                 borderRadius: 4,
                 cursor: "pointer",
@@ -188,15 +187,15 @@ export default function Nav() {
                 transition: "all 0.2s",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = T.borderStrong;
-                e.currentTarget.style.background = T.surface2;
+                e.currentTarget.style.borderColor = "var(--border-strong)";
+                e.currentTarget.style.background = "var(--surface-2)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = open
-                  ? T.borderStrong
-                  : T.border;
+                  ? "var(--border-strong)"
+                  : "var(--border)";
                 e.currentTarget.style.background = open
-                  ? T.surface2
+                  ? "var(--surface-2)"
                   : "transparent";
               }}
             >
@@ -421,7 +420,7 @@ function BurgerIcon({ open }) {
         y1={open ? "7" : "2"}
         x2="17"
         y2={open ? "7" : "2"}
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         transform={open ? "rotate(45 9 7)" : undefined}
@@ -432,7 +431,7 @@ function BurgerIcon({ open }) {
         y1="7"
         x2="17"
         y2="7"
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         opacity={open ? 0 : 1}
@@ -443,7 +442,7 @@ function BurgerIcon({ open }) {
         y1={open ? "7" : "12"}
         x2="17"
         y2={open ? "7" : "12"}
-        stroke={T.text}
+        stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"
         transform={open ? "rotate(-45 9 7)" : undefined}
@@ -459,14 +458,14 @@ function Mark() {
       <path
         d="M16 16 L32 12 L48 16 L48 30 C48 42 40 50 32 53 C24 50 16 42 16 30 Z"
         fill="none"
-        stroke={T.gold}
+        stroke="var(--accent)"
         strokeWidth="3"
         strokeLinejoin="round"
       />
       <path
         d="M24 30 L30 36 L42 22"
         fill="none"
-        stroke={T.gold}
+        stroke="var(--accent)"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"

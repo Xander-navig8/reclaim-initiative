@@ -77,9 +77,12 @@ export async function launch() {
 
 // Block every request that does not go to the local server so third-party
 // hosts (member photos, analytics) cannot stall network-idle.
-export async function newPage(browser, { width = 1440, height = 900, allowOrigin, reducedMotion = false } = {}) {
+export async function newPage(browser, { width = 1440, height = 900, allowOrigin, reducedMotion = false, colorScheme = "dark" } = {}) {
   const page = await browser.newPage();
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
+  // Headless Chrome defaults to a light colour scheme; the site follows
+  // prefers-color-scheme on chapter pages, so pin it (dark unless asked).
+  await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: colorScheme }]);
   await page.setRequestInterception(true);
   page.on("request", (req) => {
     const u = req.url();
@@ -87,7 +90,10 @@ export async function newPage(browser, { width = 1440, height = 900, allowOrigin
     return req.continue();
   });
   if (reducedMotion) {
-    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.emulateMediaFeatures([
+      { name: "prefers-reduced-motion", value: "reduce" },
+      { name: "prefers-color-scheme", value: colorScheme },
+    ]);
   }
   return page;
 }

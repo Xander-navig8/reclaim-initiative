@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { T, TRI } from "../styles/theme.js";
 import {
@@ -11,8 +11,12 @@ import {
   resolveChapterParam,
   TOTAL_CHAPTERS,
 } from "../data/chapter-slugs.js";
-import TriBand from "../components/TriBand.jsx";
 import { BUILD_CONFIG, splitDraftMarker } from "../data/build-config.js";
+import ChapterGlance from "../ui/ChapterGlance.jsx";
+import ChapterToc, { ChapterPosition, sectionId } from "../ui/ChapterToc.jsx";
+import { useReadingMode, ReadingModeToggle } from "../ui/ReadingMode.jsx";
+import SourceNote from "../ui/SourceNote.jsx";
+import MarkerText from "../ui/MarkerText.jsx";
 
 // Map a chapter number to its parent Part for breadcrumb display.
 function findPart(chNum) {
@@ -31,6 +35,11 @@ function findSummary(chNum) {
   return null;
 }
 
+// Per-chapter accent: fill colour (TriBand rotation, unchanged) plus the
+// theme-aware text-safe tone used for small text.
+const ACCENT_TEXT_VAR = ["var(--red-fg)", "var(--accent)", "var(--blue-fg)"];
+const ACCENT_FILL_VAR = ["var(--red)", "var(--gold)", "var(--blue)"];
+
 export default function Chapter() {
   const { ch } = useParams();
   // Canonical URL is /chapter/<slug>. Legacy numeric URLs (/chapter/N, N = 1..54)
@@ -46,6 +55,13 @@ export default function Chapter() {
   );
   const part = useMemo(() => findPart(chNum), [chNum]);
   const summary = useMemo(() => findSummary(chNum), [chNum]);
+  const [mode, setMode] = useReadingMode();
+
+  useEffect(() => {
+    if (chapter) {
+      document.title = `${chapter.title} — Chapter ${chNum} — The Reclaim Initiative`;
+    }
+  }, [chapter, chNum]);
 
   if (resolved.kind === "redirect") return <Navigate to={resolved.to} replace />;
   if (resolved.kind === "index") return <Navigate to="/platform" replace />;
@@ -61,35 +77,17 @@ export default function Chapter() {
             textAlign: "center",
           }}
         >
-          <div
-            style={{
-              color: T.muted,
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              marginBottom: 16,
-            }}
-          >
+          <div className="label" style={{ marginBottom: 16 }}>
             Not Found
           </div>
-          <h1 style={{ fontSize: 36, fontWeight: 900, marginBottom: 16 }}>
+          <h1 className="serif" style={{ fontSize: 36, fontWeight: 600, marginBottom: 16 }}>
             Chapter {ch} doesn't exist.
           </h1>
           <p style={{ color: T.textDim, marginBottom: 32 }}>
             The platform has {TOTAL_CHAPTERS} chapters, numbered 1 through{" "}
             {TOTAL_CHAPTERS}. Try the platform index instead.
           </p>
-          <Link
-            to="/platform"
-            style={{
-              color: T.yellow,
-              fontWeight: 700,
-              textDecoration: "none",
-              borderBottom: `1px solid ${T.yellow}`,
-              paddingBottom: 2,
-            }}
-          >
+          <Link to="/platform" className="btn btn-outline">
             ← Back to the Platform
           </Link>
         </div>
@@ -97,101 +95,77 @@ export default function Chapter() {
     );
   }
 
-  const accent = TRI[(chNum - 1) % TRI.length];
+  const accentIdx = (chNum - 1) % TRI.length;
+  const accentText = ACCENT_TEXT_VAR[accentIdx];
+  const accentFill = ACCENT_FILL_VAR[accentIdx];
   const isNew = chapter.isNew === true;
   const isReanchored = chapter.isReanchored === true;
   const isPendingPoll = summary?.pendingPoll === true || chapter.pending === true;
 
   return (
-    <main style={{ background: T.bg, color: T.text, paddingTop: 80 }}>
-      <TriBand height={3} />
+    <main
+      className="chapter-page"
+      style={{ "--ch-accent": accentFill, "--ch-accent-text": accentText }}
+    >
+      <div className="chapter-layout">
+        <aside className="chapter-rail">
+          <ReadingModeToggle mode={mode} onChange={setMode} />
+          <ChapterToc sections={chapter.sections}>
+            <ChapterPosition
+              chNum={chNum}
+              total={TOTAL_CHAPTERS}
+              prev={prev}
+              next={next}
+              chapterPath={chapterPath}
+            />
+          </ChapterToc>
+        </aside>
 
-      <article style={{ maxWidth: 880, margin: "0 auto", padding: "48px 24px 96px" }}>
-        <Breadcrumb part={part} />
+        <article className="chapter-col">
+          <Breadcrumb part={part} />
 
-        <ChapterHeader
-          chNum={chNum}
-          title={chapter.title}
-          tag={summary?.tag}
-          accent={accent}
-          isNew={isNew}
-          isReanchored={isReanchored}
-          isPendingPoll={isPendingPoll}
-        />
+          <ChapterHeader
+            chNum={chNum}
+            title={chapter.title}
+            tag={summary?.tag}
+            isNew={isNew}
+            isReanchored={isReanchored}
+            isPendingPoll={isPendingPoll}
+          />
 
-        {summary?.body && (
-          <p
-            style={{
-              fontSize: 19,
-              lineHeight: 1.6,
-              color: T.textDim,
-              fontStyle: "italic",
-              borderLeft: `3px solid ${accent}`,
-              paddingLeft: 20,
-              margin: "32px 0 56px",
-            }}
-          >
-            {summary.body}
-          </p>
-        )}
+          {summary?.body && (
+            <p className="chapter-deck serif">
+              <MarkerText text={summary.body} />
+            </p>
+          )}
 
-        <div>
-          {chapter.sections.map((s, i) => (
-            <Section key={i} section={s} accent={accent} />
-          ))}
-        </div>
+          <ChapterGlance chapter={chapter} chNum={chNum} accentVar={accentFill} />
 
-        <Pagination prev={prev} next={next} accent={accent} />
-      </article>
+          <div className="chapter-sections prose">
+            {chapter.sections.map((s, i) => (
+              <Section key={i} section={s} index={i} />
+            ))}
+          </div>
 
-      <style>{`
-        @media (max-width: 720px) {
-          .chapter-header h1 { font-size: 32px !important; }
-          .chapter-section h2 { font-size: 17px !important; }
-          .chapter-prose p, .chapter-prose li { font-size: 16px !important; }
-        }
-      `}</style>
+          <SourceNote sources={chapter.sources} />
+
+          <Pagination prev={prev} next={next} />
+        </article>
+      </div>
     </main>
   );
 }
 
 function Breadcrumb({ part }) {
   return (
-    <nav
-      style={{
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        letterSpacing: "0.16em",
-        textTransform: "uppercase",
-        color: T.muted,
-        marginBottom: 32,
-        display: "flex",
-        gap: 12,
-        flexWrap: "wrap",
-        alignItems: "center",
-      }}
-    >
-      <Link
-        to="/"
-        style={{ color: T.muted, textDecoration: "none" }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = T.text)}
-        onMouseLeave={(e) => (e.currentTarget.style.color = T.muted)}
-      >
-        Home
-      </Link>
-      <span style={{ opacity: 0.4 }}>/</span>
-      <Link
-        to="/platform"
-        style={{ color: T.muted, textDecoration: "none" }}
-        onMouseEnter={(e) => (e.currentTarget.style.color = T.text)}
-        onMouseLeave={(e) => (e.currentTarget.style.color = T.muted)}
-      >
-        Platform
-      </Link>
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <Link to="/">Home</Link>
+      <span className="crumbs-sep" aria-hidden="true">/</span>
+      <Link to="/platform">Platform</Link>
       {part && (
         <>
-          <span style={{ opacity: 0.4 }}>/</span>
-          <span style={{ color: T.textDim }}>
+          <span className="crumbs-sep" aria-hidden="true">/</span>
+          <span className="crumbs-current">
             Part {part.n} · {part.label}
           </span>
         </>
@@ -200,140 +174,113 @@ function Breadcrumb({ part }) {
   );
 }
 
-function ChapterHeader({ chNum, title, tag, accent, isNew, isReanchored, isPendingPoll }) {
+function ChapterHeader({ chNum, title, tag, isNew, isReanchored, isPendingPoll }) {
   return (
-    <header className="chapter-header" style={{ marginBottom: 24 }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 16,
-          marginBottom: 24,
-          flexWrap: "wrap",
-        }}
-      >
-        <div
-          style={{
-            fontFamily: T.fontMono,
-            fontSize: 13,
-            letterSpacing: "0.18em",
-            textTransform: "uppercase",
-            fontWeight: 800,
-            color: accent,
-            padding: "6px 12px",
-            border: `1px solid ${accent}`,
-            borderRadius: 4,
-          }}
-        >
-          Chapter {chNum}
-        </div>
-        {tag && (
-          <div
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              color: T.muted,
-              letterSpacing: "0.08em",
-            }}
-          >
-            {tag}
-          </div>
-        )}
-        {isNew && (
-          <span
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              fontWeight: 800,
-              padding: "4px 10px",
-              borderRadius: 999,
-              background: T.yellow,
-              color: T.bg,
-            }}
-          >
-            New Chapter
-          </span>
-        )}
-        {isReanchored && (
-          <span
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              fontWeight: 800,
-              padding: "4px 10px",
-              borderRadius: 999,
-              background: T.red,
-              color: T.text,
-            }}
-          >
-            Re-Anchored
-          </span>
-        )}
+    <header className="chapter-header">
+      <div className="chapter-meta">
+        <span className="chapter-kicker">Chapter {chNum}</span>
+        {tag && <span className="chapter-tag data">{tag}</span>}
+        {isNew && <span className="badge badge-gold">New Chapter</span>}
+        {isReanchored && <span className="badge badge-red">Re-Anchored</span>}
         {isPendingPoll && (
           <span
+            className="marker"
             title="Favorability has not been polled for this chapter. It is excluded from every average, ranking and tier count."
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 12,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              fontWeight: 800,
-              padding: "4px 10px",
-              borderRadius: 999,
-              border: `1px solid ${T.muted}`,
-              color: T.muted,
-            }}
           >
             Pending poll
           </span>
         )}
       </div>
-
-      <h1
-        style={{
-          margin: 0,
-          fontSize: 48,
-          fontWeight: 900,
-          letterSpacing: "-0.03em",
-          lineHeight: 1.05,
-          color: T.text,
-          fontFamily: T.fontDisplay,
-        }}
-      >
-        {title}
-      </h1>
+      <div className={`chapter-numeral serif${chNum < 10 ? " is-padded" : ""}`} aria-hidden="true">
+        {chNum}
+      </div>
+      <h1 className="chapter-title serif">{title}</h1>
     </header>
   );
 }
 
-function Section({ section, accent }) {
+// Cross-Partisan Appeal → three cards when the paragraph follows the
+// "Republicans: … Democrats: … Independents: …" pattern. Card labels are the
+// words already in the text; the body of each card is the captured text.
+const CROSS_RE = /^Republicans:\s*(.*?)\s*Democrats:\s*(.*?)\s*Independents:\s*(.*)$/s;
+
+function CrossPartisanCards({ match }) {
+  const groups = [
+    ["Republicans", match[1], "red"],
+    ["Democrats", match[2], "blue"],
+    ["Independents", match[3], "gold"],
+  ];
   return (
-    <section
-      className="chapter-section"
-      style={{ marginBottom: 56, scrollMarginTop: 100 }}
-    >
-      <h2
-        style={{
-          fontFamily: T.fontMono,
-          fontSize: 13,
-          fontWeight: 800,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: accent,
-          margin: "0 0 20px 0",
-          paddingBottom: 12,
-          borderBottom: `1px solid ${T.border}`,
-        }}
-      >
-        {section.heading}
-      </h2>
+    <div className="xp-cards">
+      {groups.map(([label, body, tone]) => (
+        <div key={label} className={`xp-card xp-${tone}`}>
+          <div className="xp-label label">{label}</div>
+          <p className="xp-body">
+            <MarkerText text={body} />
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Favorability Assessment → table when the flattened paragraph carries the
+// "Component Total GOP DEM IND Tier …" header. Tokens are rendered in the same
+// order; anything that does not parse falls back to the plain paragraph.
+const FAV_HEADER = ["Component", "Total", "GOP", "DEM", "IND", "Tier"];
+const FAV_ROW_RE = /^(.+?)\s+(\d+%)\s+(\d+%)\s+(\d+%)\s+(\d+%)\s+(Tier\s+\d+\s*\([^)]*\))\s*/;
+
+function parseFavorabilityTable(text) {
+  const header = FAV_HEADER.join(" ") + " ";
+  if (!text.startsWith(header)) return null;
+  let rest = text.slice(header.length);
+  const rows = [];
+  while (rest.length) {
+    const m = FAV_ROW_RE.exec(rest);
+    if (!m) return null;
+    rows.push(m.slice(1, 7));
+    rest = rest.slice(m[0].length);
+  }
+  return rows.length ? rows : null;
+}
+
+function FavorabilityTable({ rows }) {
+  return (
+    <div className="fav-table-wrap">
+      <table className="fav-table data">
+        <thead>
+          <tr>
+            {FAV_HEADER.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((cell, j) => (
+                <td key={j} className={j === 0 ? "fav-component" : undefined}>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Section({ section, index }) {
+  const id = sectionId(section.heading, index);
+  return (
+    <section className="chapter-section" id={id} tabIndex={-1}>
+      <h2 className="section-heading serif">{section.heading}</h2>
       <div className="chapter-prose">
         {section.paragraphs.map((p, i) => (
-          <Paragraph key={i} text={p} accent={accent} />
+          <Paragraph key={i} text={p} heading={section.heading} />
         ))}
       </div>
     </section>
@@ -343,7 +290,7 @@ function Section({ section, accent }) {
 // Render a single paragraph. Bullet lines (start with •/·) get a hanging
 // indent + colored marker. Numbered "I.", "II.", "1." subheadings get
 // emphasised.
-function Paragraph({ text: rawText, accent }) {
+function Paragraph({ text: rawText, heading }) {
   // Paragraphs stitched from study text carry a DRAFT prefix (see data/build-config.js).
   const { draft, body: text } = splitDraftMarker(rawText);
   const draftBadge =
@@ -351,40 +298,23 @@ function Paragraph({ text: rawText, accent }) {
   const isBullet = /^[•·]\s/.test(text);
   const isRomanSubhead = /^[IVX]+\.\s+[A-Z]/.test(text);
 
+  if (!draft && heading === "Cross-Partisan Appeal") {
+    const m = CROSS_RE.exec(text);
+    if (m) return <CrossPartisanCards match={m} />;
+  }
+  if (!draft && heading === "Favorability Assessment") {
+    const rows = parseFavorabilityTable(text);
+    if (rows) return <FavorabilityTable rows={rows} />;
+  }
+
   if (isBullet) {
     const body = text.replace(/^[•·]\s*/, "");
     return (
-      <div
-        style={{
-          display: "flex",
-          gap: 14,
-          marginBottom: 14,
-          alignItems: "baseline",
-        }}
-      >
-        <span
-          aria-hidden="true"
-          style={{
-            display: "inline-block",
-            width: 6,
-            height: 6,
-            borderRadius: "50%",
-            background: accent,
-            flexShrink: 0,
-            transform: "translateY(-3px)",
-          }}
-        />
-        <p
-          style={{
-            margin: 0,
-            color: T.textDim,
-            fontSize: 17,
-            lineHeight: 1.7,
-            flex: 1,
-          }}
-        >
+      <div className="bullet">
+        <span aria-hidden="true" className="bullet-dot" />
+        <p className="bullet-text">
           {draftBadge}
-          {body}
+          <MarkerText text={body} />
         </p>
       </div>
     );
@@ -392,32 +322,17 @@ function Paragraph({ text: rawText, accent }) {
 
   if (isRomanSubhead) {
     return (
-      <p
-        style={{
-          margin: "28px 0 14px",
-          color: T.text,
-          fontSize: 17,
-          lineHeight: 1.6,
-          fontWeight: 700,
-        }}
-      >
+      <p className="subhead">
         {draftBadge}
-        {text}
+        <MarkerText text={text} />
       </p>
     );
   }
 
   return (
-    <p
-      style={{
-        margin: "0 0 18px 0",
-        color: T.textDim,
-        fontSize: 17,
-        lineHeight: 1.75,
-      }}
-    >
+    <p>
       {draftBadge}
-      {text}
+      <MarkerText text={text} />
     </p>
   );
 }
@@ -425,47 +340,23 @@ function Paragraph({ text: rawText, accent }) {
 function DraftBadge() {
   return (
     <span
+      className="badge badge-draft"
       title="Stitched from the study text for Xander's review. Not final copy."
-      style={{
-        display: "inline-block",
-        marginRight: 10,
-        padding: "2px 8px",
-        borderRadius: 3,
-        border: `1px solid ${T.red}`,
-        color: T.red,
-        fontFamily: T.fontMono,
-        fontSize: 12,
-        fontWeight: 800,
-        letterSpacing: "0.12em",
-        textTransform: "uppercase",
-        verticalAlign: "middle",
-      }}
     >
       Draft for Xander’s review
     </span>
   );
 }
 
-function Pagination({ prev, next, accent }) {
+function Pagination({ prev, next }) {
   return (
-    <nav
-      style={{
-        marginTop: 80,
-        paddingTop: 32,
-        borderTop: `1px solid ${T.border}`,
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 16,
-      }}
-      aria-label="Chapter navigation"
-    >
+    <nav className="chapter-pagination" aria-label="Chapter navigation">
       {prev ? (
         <ChapterLink
           to={chapterPath(prev.ch)}
           eyebrow="← Previous"
           ch={prev.ch}
           title={prev.title}
-          accent={accent}
         />
       ) : (
         <div />
@@ -476,101 +367,24 @@ function Pagination({ prev, next, accent }) {
           eyebrow="Next →"
           ch={next.ch}
           title={next.title}
-          accent={accent}
           align="right"
         />
       ) : (
         <div />
       )}
-      <Link
-        to="/platform"
-        style={{
-          gridColumn: "1 / -1",
-          marginTop: 16,
-          textAlign: "center",
-          color: T.muted,
-          textDecoration: "none",
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          letterSpacing: "0.16em",
-          textTransform: "uppercase",
-          padding: "12px 20px",
-          border: `1px solid ${T.border}`,
-          borderRadius: 4,
-          fontWeight: 700,
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.color = T.text;
-          e.currentTarget.style.borderColor = T.yellow;
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.color = T.muted;
-          e.currentTarget.style.borderColor = T.border;
-        }}
-      >
+      <Link to="/platform" className="chapter-back btn-link">
         ← Back to the {TOTAL_CHAPTERS}-Chapter Platform
       </Link>
     </nav>
   );
 }
 
-function ChapterLink({ to, eyebrow, ch, title, accent, align = "left" }) {
+function ChapterLink({ to, eyebrow, ch, title, align = "left" }) {
   return (
-    <Link
-      to={to}
-      style={{
-        display: "block",
-        padding: 20,
-        background: T.surface,
-        border: `1px solid ${T.border}`,
-        borderRadius: 6,
-        textDecoration: "none",
-        color: T.text,
-        textAlign: align,
-        transition: "all 0.2s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = accent;
-        e.currentTarget.style.background = T.surface2;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = T.border;
-        e.currentTarget.style.background = T.surface;
-      }}
-    >
-      <div
-        style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          letterSpacing: "0.18em",
-          textTransform: "uppercase",
-          color: accent,
-          fontWeight: 800,
-          marginBottom: 8,
-        }}
-      >
-        {eyebrow}
-      </div>
-      <div
-        style={{
-          fontFamily: T.fontMono,
-          fontSize: 12,
-          color: T.muted,
-          marginBottom: 4,
-        }}
-      >
-        Chapter {ch}
-      </div>
-      <div
-        style={{
-          fontSize: 17,
-          fontWeight: 700,
-          lineHeight: 1.3,
-          color: T.text,
-        }}
-      >
-        {title}
-      </div>
+    <Link to={to} className={`card card-link pn-card pn-${align}`}>
+      <div className="pn-eyebrow">{eyebrow}</div>
+      <div className="pn-ch data">Chapter {ch}</div>
+      <div className="pn-title serif">{title}</div>
     </Link>
   );
 }

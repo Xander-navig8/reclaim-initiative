@@ -57,19 +57,20 @@ function bagMinus(a, b) {
 // Remove allowed additions from an "extra" bag; returns what is left over.
 function coverExtras(extraBag, allowed, tokenize) {
   const left = new Map(extraBag);
-  for (const s of allowed) {
+  // Longest strings first so a bare "43" cannot starve "Chapters 39–43". Each
+  // allowance entry covers exactly one rendered copy; strings that legitimately
+  // render twice are listed twice in allow.mjs.
+  const ordered = [...allowed].sort((a, b) => tokenize(b).length - tokenize(a).length);
+  for (const s of ordered) {
     const toks = tokenize(s);
     if (!toks.length) continue;
-    // Remove as many whole copies of this allowed string as the bag can cover.
-    for (;;) {
-      const need = multiset(toks);
-      let ok = true;
-      for (const [k, v] of need) if ((left.get(k) || 0) < v) { ok = false; break; }
-      if (!ok) break;
-      for (const [k, v] of need) {
-        const d = left.get(k) - v;
-        if (d <= 0) left.delete(k); else left.set(k, d);
-      }
+    const need = multiset(toks);
+    let ok = true;
+    for (const [k, v] of need) if ((left.get(k) || 0) < v) { ok = false; break; }
+    if (!ok) continue;
+    for (const [k, v] of need) {
+      const d = left.get(k) - v;
+      if (d <= 0) left.delete(k); else left.set(k, d);
     }
   }
   return left;
