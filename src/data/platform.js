@@ -38,7 +38,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "4",
         title: "Anti-Corruption & Radical Transparency",
-        body: "Real-time donation ledgers, total congressional trading bans, mandatory audits of every agency including the Fed and Pentagon, propaganda criminalized, civil asset forfeiture abolished.",
+        body: "Real-time donation ledgers, a public ledger that follows every government dollar, federal to city, to its final payee, total congressional trading bans, mandatory audits of every agency including the Fed and Pentagon, propaganda criminalized, civil asset forfeiture abolished.",
         tag: "85% • Tier 1",
       },
       {
