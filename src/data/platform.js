@@ -138,7 +138,7 @@ export const PLATFORM_PARTS = [
       },
       {
         ch: "19",
-        title: "Currency Stability & Inflation Reversal",
+        title: "Currency Stability & the 1% Price Path",
         body: "Five simultaneous channels — retirement ownership, productivity-tied wage growth, money-supply discipline, supply-chain resilience, and confidence restoration — with a published 1%-a-year price-level path in place of an inflation-reversal promise.",
         tag: "50% • Tier 3",
       },

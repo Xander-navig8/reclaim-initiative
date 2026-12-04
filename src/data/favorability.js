@@ -258,7 +258,7 @@ export const BOTTOM_10 = [
     "rank": 51,
     "oldN": 17,
     "ch": 19,
-    "title": "Currency Stability & Inflation Reversal",
+    "title": "Currency Stability & the 1% Price Path",
     "total": 50,
     "gop": 55,
     "dem": 42,
@@ -1060,7 +1060,7 @@ export const FAVORABILITY = [
   {
     "oldN": 17,
     "ch": 19,
-    "title": "Currency Stability & Inflation Reversal",
+    "title": "Currency Stability & the 1% Price Path",
     "tag": "Rare",
     "total": 50,
     "gop": 55,
