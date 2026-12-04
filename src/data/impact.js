@@ -100,7 +100,7 @@ export const TICKER_FACTS = [
   "82% on Democratic Reform • 82% on Veterans' Mental Health • 80% on Healthcare Cost Control",
   "Insurance reimburses you, not the provider — Seller-Blind Financing Doctrine",
   "Necessary expenses are write-offs — just like businesses. Zero tax on groceries, medicine, childcare, utilities.",
-  "Term limits: 12-year cap in House and Senate. 18-year SCOTUS terms.",
+  "Term limits: 12-year cap in House and Senate. 18-year SCOTUS terms on a fixed nine-seat Court. No new federal term at 70 or older.",
   "Free universal background checks. Zero weapon bans. Armed security at every school.",
   "Personal data is your property. Mandatory compensation when it generates commercial value.",
   "Your Sovereign Retirement Account: 12.4% payroll tax — invested in markets, owned by you",

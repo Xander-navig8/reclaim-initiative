@@ -5166,7 +5166,10 @@
     "term limits",
     "career politicians",
     "supreme court term limits",
-    "lifetime appointments"
+    "lifetime appointments",
+    "age limits",
+    "maximum age",
+    "presidential age"
    ],
    "intents": [
     "career politicians never leave",
@@ -5186,11 +5189,13 @@
    "rank": 39,
    "reclaim": {
     "hasPosition": true,
-    "summary": "Reclaim would limit House members to six terms (12 years) and senators to two terms (12 years), set staggered 18-year Supreme Court terms and end lifetime appointments. The chapter's timeline includes a Supreme Court term-limit amendment ratification effort.",
+    "summary": "Reclaim would limit House members to six terms (12 years) and senators to two terms (12 years), give Supreme Court justices one 18-year term on a Court fixed at nine seats, and bar anyone from beginning a term as President, Vice President, Senator or Representative at 70 or older (those who turn 70 in office serve out the term). It would also lower the presidential minimum age from 35 to 30. Each is a separate constitutional amendment.",
     "keyPoints": [
      "House: six terms (12 years) (Ch 7)",
      "Senate: two terms (12 years) (Ch 7)",
-     "Supreme Court: 18-year staggered terms, no lifetime appointments (Ch 7)"
+     "Supreme Court: one 18-year term, nine seats fixed, no lifetime appointments (Ch 7)",
+     "Age of office: no new federal term at 70 or older; justices must finish before 70; federal judges leave active service at 70 (Ch 7)",
+     "Presidential minimum age lowered from 35 to 30; House 25 and Senate 30 unchanged (Ch 7)"
     ]
    },
    "reclaimImpactNote": "Ch 7 gives no quantified impact for term limits; its metrics are listed without projections.",
@@ -8381,10 +8386,13 @@
    "rank": 70,
    "reclaim": {
     "hasPosition": true,
-    "summary": "Reclaim would replace lifetime appointments with staggered 18-year terms (Ch 7). Its text proposes no change to the size of the Court.",
+    "summary": "Reclaim would replace lifetime appointments with one 18-year term per justice and fix the Court at nine seats in the Constitution (Ch 7). A seat opens every odd-numbered year, so each president appoints two per term. The Senate must vote within 120 days or the nominee is seated. A binding ethics and recusal code applies, and sitting justices rotate off one every two years, longest-serving first, with full pay.",
     "keyPoints": [
-     "18-year staggered terms (Ch 7)",
-     "No lifetime appointments (Ch 7)"
+     "One 18-year term; a seat every odd-numbered year (Ch 7)",
+     "Nine seats fixed in the Constitution (Ch 7)",
+     "Senate recorded vote within 120 days or the nominee is seated (Ch 7)",
+     "Binding ethics code; recusal refusals reviewed by others (Ch 7)",
+     "No lifetime appointments; retired justices keep pay, with lifetime lobbying and office bans (Ch 7)"
     ]
    },
    "reclaimImpactNote": "Ch 7 gives no quantified impact for Court reform.",
@@ -8426,11 +8434,16 @@
    },
    "sharedRecord": [
     {
-     "text": "As of Dec 4, 2026, a constitutional amendment for 18-year terms (H.J.Res. 174) and a Supreme Court ethics bill (S. 5121) are in committee with no vote.",
+     "text": "As of Dec 4, 2026, a constitutional amendment for 18-year terms (H.J.Res. 174), a statutory 18-year-terms bill (H.R. 1074) and a Supreme Court ethics bill (S. 5121) are in committee with no vote.",
      "sources": [
       {
        "label": "H.J.Res. 174 (18-year Supreme Court term limits amendment): referred to House Judiciary; no vote",
        "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/174/all-actions",
+       "type": "vote"
+      },
+      {
+       "label": "H.R. 1074 (Supreme Court Term Limits and Regular Appointments Act of 2025): referred to House Judiciary Feb 6, 2025; no further action",
+       "url": "https://www.congress.gov/bill/119th-congress/house-bill/1074/all-info",
        "type": "vote"
       },
       {
@@ -8441,7 +8454,7 @@
      ]
     }
    ],
-   "comparisonNotes": "Reclaim's 18-year terms are in neither platform. Reclaim agrees with the Republican platform's silence on Court size and with neither platform on term limits.",
+   "comparisonNotes": "Reclaim's 18-year terms are in neither platform. Reclaim agrees with the Republican platform on keeping nine justices and would write it into the Constitution; neither platform proposes term limits, a Senate vote deadline or an enforceable ethics code.",
    "reclaimImpact": [],
    "lastVerified": "2026-12-04"
   },

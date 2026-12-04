@@ -56,7 +56,7 @@ export const PLATFORM_PARTS = [
       {
         ch: "7",
         title: "Democratic Reform & Political Accountability",
-        body: "Constitutional amendment to overturn Citizens United — money is not speech, corporations are not people. 90-day campaign window: no fundraising or campaigning until 3 months before election day. 12-year term limits, 18-year SCOTUS terms, Super PACs abolished, corporate political spending prohibited, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
+        body: "Constitutional amendment to overturn Citizens United — money is not speech, corporations are not people. 90-day campaign window: no fundraising or campaigning until 3 months before election day. 12-year term limits, 18-year SCOTUS terms on a fixed nine-seat Court, no new term in federal office at 70 or older, Super PACs abolished, corporate political spending prohibited, real-time donation disclosure, gerrymandering eliminated through independent redistricting.",
         tag: "82% • Tier 1",
       },
       {
