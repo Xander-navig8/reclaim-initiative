@@ -345,7 +345,7 @@ function TrendAtlas() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.18em",
               color: T.muted,
@@ -363,7 +363,7 @@ function TrendAtlas() {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               fontStyle: "italic",
             }}
@@ -396,7 +396,7 @@ function TrendAtlas() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 color: T.gold,
                 letterSpacing: "0.18em",
@@ -427,7 +427,7 @@ function TrendAtlas() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: T.muted,
@@ -522,7 +522,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: 800,
               color: T.gold,
               letterSpacing: "0.18em",
@@ -535,7 +535,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
             style={{
               color: T.muted,
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: "0.06em",
             }}
           >
@@ -546,7 +546,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 9,
+              fontSize: 12,
               color: T.muted,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -567,7 +567,7 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 10,
+              fontSize: 12,
               color: T.muted,
             }}
           >
@@ -639,7 +639,7 @@ function AtlasLegend() {
       <div
         style={{
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
           color: T.muted,
@@ -657,7 +657,7 @@ function AtlasLegend() {
               alignItems: "center",
               gap: 10,
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: p.key === "rcl" ? T.gold : T.textDim,
               fontWeight: p.key === "rcl" ? 800 : 600,
             }}
@@ -754,7 +754,7 @@ function PlatformShowdown() {
                   style={{
                     fontFamily: T.fontMono,
                     color: T.gold,
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 700,
                     letterSpacing: "0.2em",
                     textTransform: "uppercase",
@@ -837,29 +837,39 @@ function YearTabs({ active, onChange }) {
 }
 
 function MetricTabs({ metrics, active, onChange }) {
+  const refs = React.useRef([]);
+  const onKeyDown = (e, idx) => {
+    let next = null;
+    if (e.key === "ArrowRight") next = (idx + 1) % metrics.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + metrics.length) % metrics.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = metrics.length - 1;
+    if (next == null) return;
+    e.preventDefault();
+    onChange(metrics[next].key);
+    const el = refs.current[next];
+    if (el) el.focus();
+  };
   return (
-    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-      {metrics.map((m) => (
-        <button
-          key={m.key}
-          onClick={() => onChange(m.key)}
-          style={{
-            padding: "8px 14px",
-            background: active === m.key ? T.surface2 : "transparent",
-            color: active === m.key ? T.gold : T.muted,
-            border: `1px solid ${
-              active === m.key ? T.gold : T.border
-            }`,
-            borderRadius: 4,
-            fontSize: 12,
-            fontWeight: 700,
-            cursor: "pointer",
-            transition: "all 0.2s",
-          }}
-        >
-          {m.label}
-        </button>
-      ))}
+    <div role="tablist" aria-label="Metric" className="seg-tabs">
+      {metrics.map((m, i) => {
+        const selected = active === m.key;
+        return (
+          <button
+            key={m.key}
+            ref={(el) => (refs.current[i] = el)}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
+            className={`seg-tab${selected ? " is-selected" : ""}`}
+            onClick={() => onChange(m.key)}
+            onKeyDown={(e) => onKeyDown(e, i)}
+          >
+            {m.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -885,14 +895,14 @@ function ReclaimDelta({ metric }) {
         fontFamily: T.fontMono,
       }}
     >
-      <div style={{ fontSize: 11, color: T.muted, letterSpacing: "0.08em" }}>
+      <div style={{ fontSize: 12, color: T.muted, letterSpacing: "0.08em" }}>
         RECLAIM vs CBO
       </div>
       <div
         style={{
           fontSize: 22,
           fontWeight: 900,
-          color: positive ? T.sage : T.crimsonHi,
+          color: positive ? T.gold : T.redText,
         }}
       >
         {delta > 0 ? "+" : ""}
@@ -905,138 +915,105 @@ function ReclaimDelta({ metric }) {
 // Tie-aware: every platform sharing the best value is highlighted, and a
 // shared contest counts for no one (see projections/winners.js).
 function ShowdownTable({ block }) {
+  // Winner cells: green (the section intro says "GREEN = WINNER"); the Reclaim
+  // column is always gold, winner or not.
+  const WIN = T.tierGreen;
   return (
-    <div
-      style={{
-        background: T.surface,
-        border: `1px solid ${T.border}`,
-        borderRadius: 8,
-        overflow: "hidden",
-        overflowX: "auto",
-      }}
-    >
-      <div style={{ minWidth: 840 }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1.6fr repeat(6, 1fr)",
-            background: T.bg2,
-            borderBottom: `1px solid ${T.border}`,
-          }}
-        >
-          {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
-            <div
-              key={i}
-              style={{
-                padding: "14px 16px",
-                fontFamily: T.fontMono,
-                fontSize: 11,
-                fontWeight: 800,
-                color: i === 6 ? T.gold : T.muted,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                textAlign: i === 0 ? "left" : "right",
-              }}
-            >
-              {h}
-            </div>
-          ))}
-        </div>
-        {block.metrics.map((m, ri) => {
-          const { winners } = findWinners(m.values, m.invert);
-          const shared = winners.length > 1;
-          return (
-            <div
-              key={ri}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1.6fr repeat(6, 1fr)",
-                borderBottom:
-                  ri < block.metrics.length - 1
-                    ? `1px solid ${T.border}`
-                    : "none",
-              }}
-            >
+    <div className="showdown">
+      <div className="showdown-scroll" tabIndex={0} role="region" aria-label="Six-platform comparison table">
+        <div className="showdown-table" role="table" aria-label={block.title || "Six-platform comparison"}>
+          <div className="showdown-row showdown-head" role="row">
+            {["Metric", ...PLATFORMS.map((p) => p.label)].map((h, i) => (
               <div
+                key={i}
+                role="columnheader"
+                className={`showdown-cell${i === 0 ? " is-metric" : ""}${i === 6 ? " is-reclaim" : ""}`}
                 style={{
-                  padding: "12px 16px",
-                  fontSize: 13,
-                  color: T.text,
-                  fontWeight: 700,
+                  fontFamily: T.fontMono,
+                  fontSize: 12,
+                  fontWeight: 800,
+                  color: i === 6 ? T.gold : T.muted,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  textAlign: i === 0 ? "left" : "right",
                 }}
               >
-                {m.label}
-                {m.unit && (
-                  <span
-                    style={{
-                      marginLeft: 8,
-                      color: T.muted,
-                      fontFamily: T.fontMono,
-                      fontSize: 11,
-                      fontWeight: 600,
-                    }}
-                  >
-                    ({m.unit})
-                  </span>
-                )}
-                {shared && (
-                  <span
-                    style={{
-                      marginLeft: 8,
-                      color: T.muted,
-                      fontFamily: T.fontMono,
-                      fontSize: 10,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    shared
-                  </span>
-                )}
+                {h}
               </div>
-              {m.values.map((v, ci) => {
-                const isWinner = winners.includes(ci);
-                const isReclaim = ci === 5;
-                const pending = v == null;
-                return (
-                  <div
-                    key={ci}
-                    title={pending ? m.pending[ci] : m.tags[ci] || undefined}
-                    style={{
-                      padding: "12px 16px",
-                      fontFamily: T.fontMono,
-                      fontSize: pending ? 10 : 13,
-                      fontWeight: isReclaim || isWinner ? 900 : 600,
-                      color: pending
-                        ? T.muted
-                        : isWinner
-                        ? T.sage
-                        : isReclaim
-                        ? T.gold
-                        : T.textDim,
-                      textAlign: "right",
-                      background: isWinner
-                        ? shared
-                          ? "rgba(137,166,115,0.04)"
-                          : "rgba(137,166,115,0.08)"
-                        : "transparent",
-                    }}
-                  >
-                    {pending ? "[TO FILL]" : formatMetric(m.key, v)}
-                    {!pending && m.tags[ci] && <span style={{ color: T.muted }}> †</span>}
-                  </div>
-                );
-              })}
-            </div>
-          );
-        })}
+            ))}
+          </div>
+          {block.metrics.map((m, ri) => {
+            const { winners } = findWinners(m.values, m.invert);
+            const shared = winners.length > 1;
+            return (
+              <div key={ri} className="showdown-row" role="row">
+                <div
+                  role="rowheader"
+                  className="showdown-cell is-metric"
+                  style={{ fontSize: 13, color: T.text, fontWeight: 700 }}
+                >
+                  {m.label}
+                  {m.unit && (
+                    <span
+                      style={{
+                        marginLeft: 8,
+                        color: T.muted,
+                        fontFamily: T.fontMono,
+                        fontSize: 12,
+                        fontWeight: 600,
+                      }}
+                    >
+                      ({m.unit})
+                    </span>
+                  )}
+                  {shared && (
+                    <span
+                      style={{
+                        marginLeft: 8,
+                        color: T.muted,
+                        fontFamily: T.fontMono,
+                        fontSize: 12,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      shared
+                    </span>
+                  )}
+                </div>
+                {m.values.map((v, ci) => {
+                  const isWinner = winners.includes(ci);
+                  const isReclaim = ci === 5;
+                  const pending = v == null;
+                  return (
+                    <div
+                      key={ci}
+                      role="cell"
+                      title={pending ? m.pending[ci] : m.tags[ci] || undefined}
+                      className={`showdown-cell data${isReclaim ? " is-reclaim" : ""}${isWinner ? " is-winner" : ""}${shared && isWinner ? " is-shared" : ""}`}
+                      style={{
+                        fontSize: pending ? 12 : 13,
+                        fontWeight: isReclaim || isWinner ? 900 : 600,
+                        color: pending ? T.muted : isReclaim ? T.gold : isWinner ? WIN : T.textDim,
+                        textAlign: "right",
+                      }}
+                    >
+                      {pending ? "[TO FILL]" : formatMetric(m.key, v)}
+                      {!pending && m.tags[ci] && <span style={{ color: T.muted }}> †</span>}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div
         style={{
           padding: "14px 16px",
           borderTop: `1px solid ${T.border}`,
           fontFamily: T.fontMono,
-          fontSize: 10,
+          fontSize: 12,
           color: T.muted,
           lineHeight: 1.6,
         }}
@@ -1106,7 +1083,7 @@ function ShowdownHeadlines() {
               <div
                 style={{
                   fontFamily: T.fontMono,
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: "0.16em",
                   textTransform: "uppercase",
                   color: T.gold,
@@ -1198,7 +1175,7 @@ function FiscalTeaser() {
           style={{
             fontFamily: T.fontMono,
             color: T.gold,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -1298,7 +1275,7 @@ export function FiscalSection() {
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -1394,7 +1371,7 @@ export function FiscalSection() {
                 style={{
                   fontFamily: T.fontMono,
                   color: T.gold,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
@@ -1531,7 +1508,7 @@ function FiscalMetricToggle({ active, onChange }) {
             <span
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 color: isActive ? T.bg : T.muted,
                 letterSpacing: "0.06em",
                 opacity: isActive ? 0.85 : 1,
@@ -1584,7 +1561,7 @@ export function SurplusBars() {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.06em",
               }}
@@ -1674,7 +1651,7 @@ function SRASection() {
               style={{
                 fontFamily: T.fontMono,
                 color: T.gold,
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.18em",
                 textTransform: "uppercase",
@@ -1755,7 +1732,7 @@ function SRASection() {
                   <div
                     style={{
                       fontFamily: T.fontMono,
-                      fontSize: 10,
+                      fontSize: 12,
                       color: T.muted,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
@@ -1796,7 +1773,7 @@ function SRASection() {
                 style={{
                   fontFamily: T.fontMono,
                   color: T.gold,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
@@ -1857,7 +1834,7 @@ function SRASection() {
                   borderBottom: `1px solid ${T.border}`,
                   padding: "10px 12px",
                   fontFamily: T.fontMono,
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: 800,
                   color: T.muted,
                   letterSpacing: "0.12em",
@@ -2038,7 +2015,7 @@ function HouseholdView({ h }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               color: T.gold,
               letterSpacing: "0.18em",
@@ -2067,7 +2044,7 @@ function HouseholdView({ h }) {
           <div
             style={{
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
@@ -2183,7 +2160,7 @@ function HouseholdView({ h }) {
               },
               {
                 label: "RECLAIM",
-                color: T.sage,
+                color: T.gold,
                 values: h.discretionary.rcl,
                 highlight: true,
               },
@@ -2195,7 +2172,7 @@ function HouseholdView({ h }) {
           <ChartLegend
             series={[
               { label: "Status Quo", color: T.muted, dashed: true },
-              { label: "RECLAIM", color: T.sage, highlight: true },
+              { label: "RECLAIM", color: T.gold, highlight: true },
             ]}
           />
         </ChartCard>
@@ -2260,7 +2237,7 @@ function HouseholdView({ h }) {
             style={{
               marginTop: 14,
               fontFamily: T.fontMono,
-              fontSize: 11,
+              fontSize: 12,
               color: T.muted,
               lineHeight: 1.6,
             }}
@@ -2319,7 +2296,7 @@ function AdvantageBars({ values }) {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 11,
+                fontSize: 12,
                 color: i === values.length - 1 ? T.gold : T.textDim,
                 fontWeight: i === values.length - 1 ? 800 : 600,
               }}
@@ -2345,7 +2322,7 @@ function AdvantageBars({ values }) {
             <div
               style={{
                 fontFamily: T.fontMono,
-                fontSize: 10,
+                fontSize: 12,
                 color: T.muted,
                 letterSpacing: "0.06em",
                 textTransform: "uppercase",
@@ -2378,7 +2355,7 @@ function ChartCard({ title, subtitle, children }) {
           style={{
             fontFamily: T.fontMono,
             color: T.gold,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             letterSpacing: "0.18em",
             textTransform: "uppercase",
@@ -2510,7 +2487,7 @@ function Methodology() {
         <div
           style={{
             fontFamily: T.fontMono,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
             color: T.gold,
             letterSpacing: "0.18em",
@@ -2597,7 +2574,7 @@ function SectionHead({ eyebrow, title, intro }) {
         style={{
           fontFamily: T.fontMono,
           color: T.gold,
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: 700,
           letterSpacing: "0.2em",
           textTransform: "uppercase",

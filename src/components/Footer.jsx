@@ -124,15 +124,19 @@ export default function Footer() {
             affiliated with any political party.
           </div>
           <div style={{ display: "flex", gap: 20 }}>
-            <a href="#" style={{ color: T.muted }}>
-              Privacy
-            </a>
-            <a href="#" style={{ color: T.muted }}>
-              Terms
-            </a>
-            <a href="#" style={{ color: T.muted }}>
-              Accessibility
-            </a>
+            {/* Placeholder targets — see PR notes; disabled until pages exist. */}
+            {["Privacy", "Terms", "Accessibility"].map((label) => (
+              <a
+                key={label}
+                href="#"
+                aria-disabled="true"
+                tabIndex={-1}
+                onClick={(e) => e.preventDefault()}
+                style={{ color: T.muted }}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </div>
@@ -186,24 +190,23 @@ function FooterCol({ title, links }) {
           // navigation stays SPA-fast and the scroll manager fires properly.
           const isRoute =
             href.startsWith("/") && !href.startsWith("/#");
-          const linkStyle = {
-            color: T.textDim,
-            fontSize: 14,
-            transition: "color 0.2s",
-            textDecoration: "none",
-          };
-          const handlers = {
-            onMouseEnter: (e) => (e.currentTarget.style.color = T.gold),
-            onMouseLeave: (e) => (e.currentTarget.style.color = T.textDim),
-          };
+          // Bare "#" targets are placeholders (no page exists yet): keep the
+          // target, mark the link disabled so it does not read as live.
+          const isDead = href === "#";
           return (
             <li key={i}>
               {isRoute ? (
-                <Link to={href} style={linkStyle} {...handlers}>
+                <Link to={href} className="footer-link">
                   {label}
                 </Link>
               ) : (
-                <a href={href} style={linkStyle} {...handlers}>
+                <a
+                  href={href}
+                  className="footer-link"
+                  aria-disabled={isDead ? "true" : undefined}
+                  tabIndex={isDead ? -1 : undefined}
+                  onClick={isDead ? (e) => e.preventDefault() : undefined}
+                >
                   {label}
                 </a>
               )}

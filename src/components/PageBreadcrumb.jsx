@@ -18,7 +18,7 @@ export default function PageBreadcrumb({ label }) {
         alignItems: "center",
         flexWrap: "wrap",
         fontFamily: T.fontMono,
-        fontSize: 11,
+        fontSize: 12,
         letterSpacing: "0.16em",
         textTransform: "uppercase",
         color: T.muted,
@@ -26,6 +26,7 @@ export default function PageBreadcrumb({ label }) {
     >
       <Link
         to="/"
+        className="tap"
         style={{
           color: T.muted,
           textDecoration: "none",

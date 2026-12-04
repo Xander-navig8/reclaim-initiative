@@ -1,36 +1,43 @@
-import React, { useEffect, Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Nav from "./components/Nav.jsx";
+import SkipLink from "./ui/SkipLink.jsx";
+import TitleManager from "./ui/TitleManager.jsx";
 import Hero from "./components/Hero.jsx";
 import DoctrineCallout from "./components/DoctrineCallout.jsx";
 import Reclamations from "./components/Reclamations.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import ShareBanner from "./components/ShareBanner.jsx";
-import Analysis from "./pages/Analysis.jsx";
-import Favorability from "./pages/Favorability.jsx";
-import Implementation from "./pages/Implementation.jsx";
-import Novelty from "./pages/Novelty.jsx";
-import Chapter from "./pages/Chapter.jsx";
-import PlatformPage from "./pages/PlatformPage.jsx";
-import ReclamationsPage from "./pages/ReclamationsPage.jsx";
-import FivePillarTestPage from "./pages/FivePillarTestPage.jsx";
-import ImpactPage from "./pages/ImpactPage.jsx";
-import Fiscal from "./pages/Fiscal.jsx";
-import Healthcare from "./pages/Healthcare.jsx";
-import Housing from "./pages/Housing.jsx";
-import Wages from "./pages/Wages.jsx";
+
+// Route-level code splitting (Dec 2026): every non-Home page is its own
+// chunk, so the chapter text (chapter-content.js) and the scorecard data only
+// download when their routes are visited.
+const Analysis = lazy(() => import("./pages/Analysis.jsx"));
+const Favorability = lazy(() => import("./pages/Favorability.jsx"));
+const Implementation = lazy(() => import("./pages/Implementation.jsx"));
+const Novelty = lazy(() => import("./pages/Novelty.jsx"));
+const Chapter = lazy(() => import("./pages/Chapter.jsx"));
+const PlatformPage = lazy(() => import("./pages/PlatformPage.jsx"));
+const ReclamationsPage = lazy(() => import("./pages/ReclamationsPage.jsx"));
+const FivePillarTestPage = lazy(() => import("./pages/FivePillarTestPage.jsx"));
+const ImpactPage = lazy(() => import("./pages/ImpactPage.jsx"));
+const Fiscal = lazy(() => import("./pages/Fiscal.jsx"));
+const Healthcare = lazy(() => import("./pages/Healthcare.jsx"));
+const Housing = lazy(() => import("./pages/Housing.jsx"));
+const Wages = lazy(() => import("./pages/Wages.jsx"));
 // Inflation page merged into Fiscal — /inflation redirects to /fiscal
-import Candidates from "./pages/Candidates.jsx";
-import Scorecard from "./pages/Scorecard.jsx";
-import Economy from "./pages/Economy.jsx";
-import Employment from "./pages/Employment.jsx";
-import GovernmentTrust from "./pages/GovernmentTrust.jsx";
-import Taxation from "./pages/Taxation.jsx";
-// Issue search (Dec 2026): /search, /issues, /issues/:id. Data is lazy-loaded.
-import SearchPage from "./pages/SearchPage.jsx";
-import IssuesIndex from "./pages/IssuesIndex.jsx";
-import IssuePage from "./pages/IssuePage.jsx";
+const Candidates = lazy(() => import("./pages/Candidates.jsx"));
+const Scorecard = lazy(() => import("./pages/Scorecard.jsx"));
+const Economy = lazy(() => import("./pages/Economy.jsx"));
+const Employment = lazy(() => import("./pages/Employment.jsx"));
+const GovernmentTrust = lazy(() => import("./pages/GovernmentTrust.jsx"));
+const Taxation = lazy(() => import("./pages/Taxation.jsx"));
+// Issue search (Dec 2026): /search, /issues, /issues/:id. The dataset itself
+// is lazy-loaded by issuesStore; the pages are route chunks like the rest.
+const SearchPage = lazy(() => import("./pages/SearchPage.jsx"));
+const IssuesIndex = lazy(() => import("./pages/IssuesIndex.jsx"));
+const IssuePage = lazy(() => import("./pages/IssuePage.jsx"));
 // Accountability pages (Corruption Score profile/methodology, Money Map, ZIP
 // lookup) are lazy so they do not grow the main bundle; their data is fetched
 // from /data/accountability at runtime.
@@ -39,27 +46,32 @@ const MemberProfile = lazy(() => import("./pages/scorecard/MemberProfile.jsx"));
 const ScoreMethodology = lazy(() => import("./pages/scorecard/Methodology.jsx"));
 const MyReps = lazy(() => import("./pages/scorecard/MyReps.jsx"));
 
-const lazyFallback = (
-  <main style={{ minHeight: "100vh", paddingTop: 140, textAlign: "center", color: "#8B96AB", fontFamily: "monospace", fontSize: 12, letterSpacing: "0.12em" }}>
-    LOADING…
-  </main>
-);
-const withSuspense = (el) => <Suspense fallback={lazyFallback}>{el}</Suspense>;
+// Non-textual fallback while a route chunk loads (keeps page text identical).
+function RouteFallback() {
+  return <div className="route-fallback" role="status" aria-busy="true" />;
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        setTimeout(() => {
+      // Lazy route chunks may still be loading: retry briefly for the target.
+      let tries = 0;
+      let timer = 0;
+      const attempt = () => {
+        const el = document.querySelector(hash);
+        if (el) {
           el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 50);
-        return;
-      }
+          return;
+        }
+        if (tries++ < 20) timer = window.setTimeout(attempt, 50);
+      };
+      timer = window.setTimeout(attempt, 50);
+      return () => window.clearTimeout(timer);
     }
     window.scrollTo({ top: 0, behavior: "instant" });
+    return undefined;
   }, [pathname, hash]);
 
   return null;
@@ -68,8 +80,13 @@ function ScrollManager() {
 export default function App() {
   return (
     <>
+      <SkipLink />
       <ScrollManager />
+      <TitleManager />
       <Nav />
+      {/* Skip-link target; pages keep their own <main>. */}
+      <div id="main" tabIndex={-1}>
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/five-pillar-test" element={<FivePillarTestPage />} />
@@ -87,10 +104,10 @@ export default function App() {
         <Route path="/implementation" element={<Implementation />} />
         <Route path="/candidates" element={<Candidates />} />
         <Route path="/scorecard" element={<Scorecard />} />
-        <Route path="/scorecard/member/:bioguide" element={withSuspense(<MemberProfile />)} />
-        <Route path="/scorecard/methodology" element={withSuspense(<ScoreMethodology />)} />
-        <Route path="/scorecard/my-reps" element={withSuspense(<MyReps />)} />
-        <Route path="/money-map" element={withSuspense(<MoneyMap />)} />
+        <Route path="/scorecard/member/:bioguide" element={<MemberProfile />} />
+        <Route path="/scorecard/methodology" element={<ScoreMethodology />} />
+        <Route path="/scorecard/my-reps" element={<MyReps />} />
+        <Route path="/money-map" element={<MoneyMap />} />
         <Route path="/economy" element={<Economy />} />
         <Route path="/employment" element={<Employment />} />
         <Route path="/government-trust" element={<GovernmentTrust />} />
@@ -100,6 +117,8 @@ export default function App() {
         <Route path="/issues" element={<IssuesIndex />} />
         <Route path="/issues/:id" element={<IssuePage />} />
       </Routes>
+      </Suspense>
+      </div>
       <Footer />
     </>
   );

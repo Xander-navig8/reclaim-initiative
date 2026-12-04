@@ -49,13 +49,85 @@ export const T = {
   shadow: "0 24px 48px -16px rgba(0,0,0,0.5)",
   shadowSm: "0 4px 16px rgba(0,0,0,0.35)",
 
+  // Self-hosted variable fonts (src/styles/fonts.css). Names mirror tokens.css.
   fontSans:
-    "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+    "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
   fontDisplay:
-    "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
   fontMono:
-    "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+
+  // ── December 2026 "Public Ledger" tokens (additive; mirrors tokens.css) ──
+  fontSerif: "'Fraunces Variable', Georgia, 'Times New Roman', serif",
+
+  ink950: "#070B15",
+  ink900: "#0B1220",
+  ink800: "#0F1830",
+  ink700: "#131C2E",
+  ink600: "#1A2540",
+  paper: "#F6F1E7",
+  paper2: "#EDE6D6",
+  rule: "#D8CFBB",
+
+  // Text-safe party tones: use these (not red/blue fills) for text under 24px.
+  redText: "#F25762",
+  redInk: "#B3202C",
+  blueText: "#5A9BFB",
+  blueInk: "#1F4FB5",
+  goldInk: "#7A5C00",
+
+  // Favorability tier ramp — tiles/bars only.
+  tier1: "#F4C430",
+  tier2: "#C79B22",
+  tier3: "#8A6D1E",
+  tier4: "#52451F",
+  tierGreen: "#4FC18B",
+
+  // Five distinct pillar hues (Home chips, /five-pillar-test).
+  pillarFreedom: "#E63946",
+  pillarFinances: "#F4C430",
+  pillarHealth: "#3B82F6",
+  pillarTransparency: "#F5F1E8",
+  pillarSmallerGov: "#9FB0CC",
+
+  // Theme-aware CSS variables for components that must follow paper mode.
+  vBg: "var(--bg)",
+  vBg2: "var(--bg-2)",
+  vSurface: "var(--surface)",
+  vSurface2: "var(--surface-2)",
+  vBorder: "var(--border)",
+  vBorderStrong: "var(--border-strong)",
+  vText: "var(--fg)",
+  vTextDim: "var(--fg-dim)",
+  vMuted: "var(--fg-muted)",
+  vAccent: "var(--accent)",
+  vAccentFg: "var(--accent-fg)",
+  vRedText: "var(--red-fg)",
+  vBlueText: "var(--blue-fg)",
 };
+
+// Pillar hue lookup by pillar name (names as they appear in the data/UI).
+export const PILLAR_COLORS = {
+  Freedom: T.pillarFreedom,
+  "Household Finances": T.pillarFinances,
+  "Public Health": T.pillarHealth,
+  Transparency: T.pillarTransparency,
+  "Smaller Government": T.pillarSmallerGov,
+};
+
+// Text-safe tone for a tri-colour fill (use for text under 24px on dark).
+export const TRI_TEXT = [T.redText, T.gold, T.blueText];
+export function textTone(color) {
+  if (color === T.red) return T.redText;
+  if (color === T.blue) return T.blueText;
+  return color;
+}
+
+// Tier number → ramp colour (favorability tiles/bars only; "TBD" → null).
+export function tierColor(tier) {
+  const n = parseInt(tier, 10);
+  return [null, T.tier1, T.tier2, T.tier3, T.tier4][n] || null;
+}
 
 // Tri-color rotation — used to assign R / Y / B accents in equal weight
 // across the 12 Reclamations and other repeating elements.
