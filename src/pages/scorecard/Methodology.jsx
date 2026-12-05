@@ -23,10 +23,11 @@ const KNOWN_PROBLEMS = [
   "Pending referrals can outscore actual Ethics findings, and cleared members still get 1–2 points. Cuellar's indicted-then-pardoned-then-dismissed case scores 25 on the existing ladder (32.6 total).",
   "The graded family check still includes some reimbursements and non-family payments.",
   "Late stock-report points rise with trading volume.",
+  "Industry codes were recovered from SEC EDGAR for 2,304 tickers. A few delisted tickers are still unmatched, so the committee-conflict half of the stock part can be low for some members.",
   "No-bid and committee overlap are legal, and they rise with tenure.",
   "The wealth method isn't conservative yet, so it is off.",
   "Donor scores use recipients' scores, which is partly circular. The map labels them “derived”.",
-  "Missing data can look like “clean”. We show “insufficient data” where coverage or gaps say a check is missing, not a 0.",
+  "Checks that could not be run show a dash with the reason, never a 0. The official-record check is marked as partly checked (state courts are not swept), so a 0 there means none found, not none exist.",
 ];
 
 const RESOLVED_DEC4 = [
@@ -34,6 +35,9 @@ const RESOLVED_DEC4 = [
   "Two members' misattributed records were fixed: Derek Schmidt (S001228; Jean Schmidt's 2011 case removed, 9.0 → 3.0) and Rob Menendez (M001226; his father's family label removed, 11.0 → 3.0).",
   "Three missing criminal cases were added from primary records: TJ Cox (40.0), Jeff Fortenberry (20.5), Aaron Schock (16.0).",
   "Surname-only and grade-C family points were dropped. Family points now need a documented A/B relationship where the payee is the named relative, or the graded family-tie check (A/B).",
+  "Part H (money and contract overlap) is now in the default score, and the family check was re-run for every member with self-payments and duplicate payee rows excluded.",
+  "The stock part is now “Stock trades and committee conflicts” (max 20). It adds stocks a member owned or traded while sitting on a committee that oversees the company; see “How the stock part works”.",
+  "A check that could not be run is shown as a dash with the reason, not as 0.",
 ];
 
 const CHANGE_CODE_LABEL = {
@@ -43,6 +47,9 @@ const CHANGE_CODE_LABEL = {
   FAMILY_LABEL_WRONG_PERSON_REMOVED: "Family label belonged to another person — removed",
   ROW_REMOVED_WRONG_PERSON: "Record belonged to another person — removed",
   ROW_FOLDED_SAME_MATTER: "Duplicate referral folded into the same matter",
+  H_CONTRACT_OVERLAP_ADDED: "Money and contract overlap (H) added",
+  STOCK_PART_REBUILT: "Stock part rebuilt (late reports + committee conflicts)",
+  FAMILY_RESCORED: "Family part re-run with corrected rules",
 };
 
 export default function Methodology() {
@@ -73,6 +80,7 @@ export default function Methodology() {
         <div style={{ marginTop: 20, display: "flex", gap: 14, flexWrap: "wrap", ...mono }}>
           {[
             ["#components", "Parts"],
+            ["#stock", "How the stock part works"],
             ["#grades", "Evidence grades"],
             ["#fairness", "Fairness"],
             ["#changelog", "Changelog"],
@@ -109,10 +117,12 @@ export default function Methodology() {
                 ))}
               </div>
               <p style={{ fontSize: 13, color: T.muted, lineHeight: 1.6, marginTop: 14 }}>
-                The published total is the sum of the five default parts (O + F + Fam + S + C), floored at 0. Switching parts on or off in the table recomputes the total client-side; the published number is the one shown when the default set is on.
+                The published total adds the six default parts (O + F + H + Fam + S + C), floored at 0; the stock part's committee-conflict half is weighted by recency (see below). Switching parts on or off in the table recomputes the total client-side; the published number is the one shown when the default set is on.
                 {SHOW_PROPOSED_METHOD ? " A proposed alternative method from the audit is available behind a switch; it is not adopted." : " The audit's proposed alternative method is in the data but not shown; it is not part of the Dec 4 decisions."}
               </p>
             </Block>
+
+            {methodology.stock_method && <StockMethod sm={methodology.stock_method} />}
 
             <Block id="grades" title="Evidence grades" intro="Every item behind a score carries a grade. Grade C is never shown as fact and never scored.">
               <div style={{ display: "grid", gap: 8 }}>
@@ -170,6 +180,9 @@ export default function Methodology() {
                 <li>190 members have no readable wealth filing (part W is off anyway).</li>
                 <li>The graded family check covered 560 of 978 members.</li>
                 <li>Lobbying data covers the 4th quarter only.</li>
+                <li>Part H (contract overlap) uses a 2022-26 window, so it is not checked (dash) for former members.</li>
+                <li>Members with no readable annual financial disclosure show a dash for the committee-conflict half of the stock part.</li>
+                <li>The committee part is a dash for members with no committee roster snapshot during their service.</li>
                 <li>Senate paper stock reports before 2012 are OCR estimates.</li>
                 <li>2026 is a partial cycle.</li>
                 <li>The FEC layer keeps only the committees studied. Small donors under $200 are not in it, so totals are floors.</li>
@@ -242,6 +255,31 @@ export default function Methodology() {
   );
 }
 
+function StockMethod({ sm }) {
+  return (
+    <Block id="stock" title={sm.title} intro={sm.summary}>
+      <div style={{ ...card, padding: 16, fontSize: 13, color: T.textDim, lineHeight: 1.65 }}>
+        <p style={{ margin: 0 }}>{sm.late}</p>
+        <p style={{ margin: "10px 0 0" }}>{sm.conflicts}</p>
+        <div style={{ display: "grid", gap: 8, marginTop: 10 }}>
+          {sm.paths.map((p, i) => (
+            <div key={i} style={{ borderLeft: `3px solid ${COMPONENT_COLOR.S}`, paddingLeft: 12 }}>
+              <strong style={{ color: T.text }}>Test {i + 1}: {p.name}.</strong> {p.text}
+            </div>
+          ))}
+        </div>
+        <div style={{ ...mono, color: T.gold, fontWeight: 800, margin: "14px 0 6px" }}>The formula, in plain words</div>
+        <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6 }}>
+          {sm.formula.map((f, i) => <li key={i}>{f}</li>)}
+        </ul>
+        <p style={{ margin: "12px 0 0" }}>{sm.excluded}</p>
+        <p style={{ margin: "8px 0 0" }}>{sm.not_checked}</p>
+        <p style={{ margin: "8px 0 0", color: T.muted }}>{sm.limits}</p>
+      </div>
+    </Block>
+  );
+}
+
 function Block({ id, title, intro, children }) {
   return (
     <section id={id} style={{ marginTop: 40, scrollMarginTop: 100 }}>
@@ -265,7 +303,7 @@ function Changelog({ changes, partyCompare, meta }) {
   const added = Object.entries(changes?.added_cases || {});
 
   return (
-    <Block id="changelog" title="Changelog: what changed since the Nov 27 audit" intro={`Revised ${changes?.revised_on || "2026-12-04"}. Every changed member keeps the old number on their profile ("was X on Nov 27") and lists the change codes with their text and source. The recency and 2024–26 numbers from Nov 27 were not recomputed and are not shown; only the lifetime score is.`}>
+    <Block id="changelog" title="Changelog: what changed since the Nov 27 audit" intro={`Updated ${changes?.revised_on || "2026-12-04"}. Every member whose score changed keeps the old number on their profile ("was X on Nov 27") and lists the change codes with their text and source. The recency and 2024–26 numbers from Nov 27 were not recomputed and are not shown; only the lifetime score is.`}>
       <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
         <Notice color={T.yellow} title="Resolved on Dec 4, 2026">
           <ul style={{ margin: 0, paddingLeft: 18 }}>
@@ -276,7 +314,7 @@ function Changelog({ changes, partyCompare, meta }) {
         {changes && (
           <div style={{ ...card, padding: 16, fontSize: 13, color: T.textDim, lineHeight: 1.7 }}>
             <div>
-              <strong style={{ color: T.text }}>{changes.summary?.members_changed ?? "—"}</strong> members are marked revised ({changes.summary?.members_unchanged ?? "—"} unchanged). 238 have a different displayed score; 2 changed by 0.2 points that rounds to the same number.
+              <strong style={{ color: T.text }}>{changes.summary?.members_changed ?? "—"}</strong> members have a changed score or a change code ({changes.summary?.members_unchanged ?? "—"} unchanged). {changes.summary?.different_displayed_score ?? "—"} show a different number than on Nov 27.
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
               {codes.map(([code, n]) => (

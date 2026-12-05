@@ -458,7 +458,7 @@ function StockAndWealth({ p, enabled }) {
   const w = p.wealth;
   const showW = enabled.includes("W");
   return (
-    <SectionBlock title="Stock-report lateness and wealth">
+    <SectionBlock title="Stock trades, committee conflicts and wealth">
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 12 }}>
         <div style={{ ...card, padding: 14, fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
           <div style={{ ...mono, color: T.muted, marginBottom: 8 }}>STOCK Act periodic transaction reports</div>
@@ -468,12 +468,18 @@ function StockAndWealth({ p, enabled }) {
               {s.late_years?.length ? `; late in ${s.late_years.join(", ")}` : ""}.
               {s.late_ocr > 0 && ` ${s.late_ocr} of the late counts are OCR estimates from scanned paper reports.`}
               {s.doc && <> <ExternalLink href={s.doc}>Example report</ExternalLink></>}
-              <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>Measures lateness of paperwork, not insider trading.</div>
+              <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
+                Measures lateness of paperwork, not insider trading.
+                {p.components?.S_parts?.late_weighted != null && (
+                  <> The Stock column counts {fmtScore(p.components.S_parts.late_weighted)} for this half after recency weighting.</>
+                )}
+              </div>
             </>
           ) : (
             <span style={{ color: T.muted }}>No reported trades found in the parsed reports — insufficient data, not a clean record.</span>
           )}
         </div>
+        <ConflictCard p={p} />
         <div style={{ ...card, padding: 14, fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
           <div style={{ ...mono, color: T.muted, marginBottom: 8 }}>Wealth growth in office (part W, off by default)</div>
           {!showW ? (
@@ -495,11 +501,68 @@ function StockAndWealth({ p, enabled }) {
   );
 }
 
+const PATH_WORDS = { sic: "industry code", contract: "$10M+ federal contract", regulator: "primary regulator" };
+
+// Committee-conflict half of the stock part: stocks owned or traded in a year the
+// member sat on a committee that oversees the company (three tests: industry
+// code, $10M+ federal contract, primary regulator). Top matches only.
+function ConflictCard({ p }) {
+  const sc = p.stock_conflict;
+  const parts = p.components?.S_parts;
+  const nc = p.not_checked?.S;
+  return (
+    <div style={{ ...card, padding: 14, fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
+      <div style={{ ...mono, color: T.muted, marginBottom: 8 }}>Stocks tied to the member's committees (part S, second half)</div>
+      {!sc ? (
+        <span style={{ color: T.muted }}>{nc || "Not checked for this member."} Shown as a dash, not 0.</span>
+      ) : (parts?.committee_conflicts || 0) <= 0 ? (
+        <span>No owned or traded stock matched a committee the member sat on (0 of 10). Checked against annual financial disclosures and trade reports, 2015-26.</span>
+      ) : (
+        <>
+          <div>
+            <strong style={{ color: T.text }}>{fmtScore(parts.committee_conflicts)}</strong> of 10 points: holdings {fmtScore(sc.hold_pts)} of 7, trades {fmtScore(sc.trade_pts)} of 3 ({sc.conflict_trades} trade{sc.conflict_trades === 1 ? "" : "s"} of matching stocks while on the committee).
+          </div>
+          {(sc.top || []).length > 0 && (
+            <ul style={{ margin: "8px 0 0", paddingLeft: 18, display: "grid", gap: 6 }}>
+              {sc.top.map((t, i) => (
+                <li key={i}>
+                  <strong style={{ color: T.text }}>{t.ticker}</strong> · held {Math.min(...t.years)}–{Math.max(...t.years)} · disclosed up to {t.max_range} · {(t.committee_keys || []).join(", ").replace(/_/g, " ")} via {PATH_WORDS[t.path] || t.path} ({t.why}){" "}
+                  {t.url && <ExternalLink href={t.url}>Filing</ExternalLink>}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
+            Top matches shown; the points count all matches. Owning a stock in a regulated industry is legal and common; this shows exposure, not wrongdoing.
+            {p.components?.S_parts?.conflict_weighted != null && (
+              <> The Stock column counts {fmtScore(p.components.S_parts.conflict_weighted)} for this half after recency weighting, for a recency-weighted stock total of {fmtScore(p.components?.S)}.</>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Coverage({ p }) {
+  const cells = p.coverage_cells ? Object.entries(p.coverage_cells).filter(([, c]) => c.status !== "off") : [];
+  const STATUS = { value: "checked, points found", true_zero: "checked, none found", partial: "checked, sources incomplete", not_run: "NOT CHECKED" };
   return (
     <SectionBlock title="Coverage and gaps" intro="Which checks were run for this member. Where a check is missing, the right reading is “insufficient data”, not 0.">
       <div style={{ ...card, padding: 14, fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
         <div><span style={{ ...mono, color: T.muted }}>Coverage</span><div style={{ marginTop: 4 }}>{p.coverage || "—"}</div></div>
+        {cells.length > 0 && (
+          <div style={{ marginTop: 10 }}>
+            <span style={{ ...mono, color: T.muted }}>Check by check{p.coverage_pct != null ? ` · ${p.coverage_pct}% of the scored parts checked` : ""}</span>
+            <ul style={{ margin: "4px 0 0", paddingLeft: 18, display: "grid", gap: 4 }}>
+              {cells.map(([k, c]) => (
+                <li key={k} style={{ color: c.status === "not_run" ? T.yellow : T.textDim }}>
+                  <strong style={{ color: T.text }}>{k === "S_conflict" ? "S (committee half)" : k}</strong>: {STATUS[c.status] || c.status}. {c.source}{c.date ? ` (${c.date})` : ""}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div style={{ marginTop: 10 }}>
           <span style={{ ...mono, color: T.muted }}>Gaps</span>
           <div style={{ marginTop: 4, color: p.gaps ? T.yellow : T.muted }}>{p.gaps || "No gaps recorded for this member."}</div>

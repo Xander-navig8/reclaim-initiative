@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { T } from "../../styles/theme.js";
-import { SCORE_NAME, COMPONENT_SHORT, COMPONENT_HEADER } from "../../data/accountability/config.js";
+import { SCORE_NAME, COMPONENT_SHORT, COMPONENT_HEADER, NOT_CHECKED_TIP, PARTIAL_TIP } from "../../data/accountability/config.js";
 import { useComponentToggles } from "../../data/accountability/prefs.js";
 import { computeScore, fmtScore, orderedComponents } from "../../data/accountability/score.js";
 import { DEFAULT_FILTERS, filterMembers, sortMembers, rankMap, defaultSortDir, isFiltered } from "../../data/accountability/table.js";
@@ -36,7 +36,7 @@ const COL = {
   compNarrow: 96,
   evidence: 136,
 };
-const compWidth = (k, narrow) => (narrow ? COL.compNarrow : k === "C" ? COL.compWide : COL.comp);
+const compWidth = (k, narrow) => (narrow ? COL.compNarrow : k === "C" || k === "S" ? COL.compWide : COL.comp);
 
 const SCORE_TIP = "The published total (score_default) when the default parts are on; otherwise the published total plus the extra parts you switched on, or the sum of the parts if a default part is off.";
 const EVIDENCE_TIP = "Counts of graded items behind the score: A = primary record, B = credible reporting citing records, C = allegation (never shown as fact; not scored).";
@@ -438,11 +438,18 @@ function Row({ m, rank, compKeys, navigate }) {
       <td style={{ fontFamily: T.fontSans, fontSize: 14 }}>{m.state}</td>
       <td style={{ fontFamily: T.fontSans, fontSize: 14, color: T.textDim }}>{m.chamber}</td>
       <td className="cst-num" style={{ fontSize: 17, fontWeight: 800 }}>{fmtScore(m._score)}</td>
-      {compKeys.map((k) => (
-        <td key={k} className="cst-num" style={{ fontSize: 14, color: Number(m.components?.[k]) > 0 ? T.text : T.muted }}>
-          {fmtScore(m.components?.[k])}
-        </td>
-      ))}
+      {compKeys.map((k) => {
+        const v = m.components?.[k];
+        const unchecked = v == null; // not checked: a dash with the reason, never 0
+        const half = k === "S" && m.not_checked?.S; // late-report half checked, committee half not
+        const partial = !unchecked && (m.partial || []).includes(k);
+        const tip = unchecked ? m.not_checked?.[k] || NOT_CHECKED_TIP : half ? m.not_checked.S : partial ? PARTIAL_TIP : undefined;
+        return (
+          <td key={k} className="cst-num" title={tip} style={{ fontSize: 14, color: Number(v) > 0 ? T.text : T.muted, cursor: tip ? "help" : undefined }}>
+            {unchecked ? "—" : fmtScore(v)}
+          </td>
+        );
+      })}
       <td className="cst-num" style={{ fontSize: 13, color: T.muted }}>
         <span title="A: primary record" style={{ color: T.blueText }}>A{ev.A ?? 0}</span>{" "}
         <span title="B: credible reporting" style={{ color: T.yellow }}>B{ev.B ?? 0}</span>{" "}
@@ -479,7 +486,7 @@ function MobileCard({ m, rank, compKeys }) {
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
         {compKeys.map((k) => (
           <span key={k} style={{ fontFamily: T.fontMono, fontSize: 13, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_TEXT_COLOR[k], fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
-            {COMPONENT_SHORT[k]} {fmtScore(m.components?.[k])}
+            {COMPONENT_SHORT[k]} {m.components?.[k] == null ? "—" : fmtScore(m.components?.[k])}
           </span>
         ))}
         {flags.map((f) => (

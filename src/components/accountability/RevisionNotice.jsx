@@ -7,7 +7,7 @@ import { Notice } from "./ui.jsx";
 /** Shown on the Corruption Score tab and on every profile; links to the changelog. */
 export default function RevisionNotice({ style }) {
   return (
-    <Notice color={T.yellow} title="Revised Dec 4, 2026" style={style}>
+    <Notice color={T.yellow} title="Updated Dec 4, 2026" style={style}>
       {REVISION_NOTICE}{" "}
       <Link
         to="/scorecard/methodology#changelog"

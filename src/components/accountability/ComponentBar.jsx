@@ -8,6 +8,7 @@ import { orderedComponents, fmtScore } from "../../data/accountability/score.js"
 export const COMPONENT_COLOR = {
   O: T.redText,
   F: T.yellow,
+  H: "#E879B9",
   Fam: "#F08A4B",
   S: T.blueText,
   C: "#5FB3C9",
