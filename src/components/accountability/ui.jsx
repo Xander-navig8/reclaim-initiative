@@ -131,13 +131,10 @@ export function PartyPill({ party, style }) {
   );
 }
 
-export function RevisedTag({ status, style }) {
-  if (!status || status === "unchanged") return null;
-  return (
-    <Pill color={T.yellow} bg="rgba(244,196,48,0.08)" title="Score changed in the Dec 4, 2026 revision" style={style}>
-      {status}
-    </Pill>
-  );
+// No "revised" badge is shown anywhere (Xander, Dec 4). The component is kept
+// so existing imports keep working; what changed is in the changelog instead.
+export function RevisedTag() {
+  return null;
 }
 
 /** A/B/C evidence grade badge. C is never shown as fact. */

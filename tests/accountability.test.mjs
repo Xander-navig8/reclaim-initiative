@@ -20,7 +20,7 @@ const rj = (p) => JSON.parse(fs.readFileSync(path.join(DATA, p), "utf8"));
 test("config: Dec 4 decisions are encoded", () => {
   assert.equal(CONFIG.SCORE_NAME, "Corruption Score");
   assert.equal(CONFIG.SHOW_PROPOSED_METHOD, false);
-  assert.deepEqual(CONFIG.DEFAULT_COMPONENTS, ["O", "F", "Fam", "S", "C"]);
+  assert.deepEqual(CONFIG.DEFAULT_COMPONENTS, ["O", "F", "H", "Fam", "S", "C"]);
   assert.equal(CONFIG.SHOW_UNVERIFIED_LEADS_DEFAULT, false);
   assert.equal(CONFIG.DEFAULT_SCOPE, "current");
   assert.equal(CONFIG.DONOR_SIZE_BY, "dollars");
@@ -30,7 +30,7 @@ test("config: Dec 4 decisions are encoded", () => {
 
 test("score: default set shows score_default; toggles recompute as a sum", () => {
   const row = { score_default: 26.5, components: { O: 0, F: 9.3, Fam: 0.5, S: 15, C: 1.4, V: 10, L: 9, W: 4.9 } };
-  assert.equal(isDefaultSet(["C", "S", "Fam", "F", "O"]), true);
+  assert.equal(isDefaultSet(["C", "S", "Fam", "H", "F", "O"]), true);
   assert.equal(computeScore(row, CONFIG.DEFAULT_COMPONENTS), 26.5);
   assert.equal(computeScore(row, [...CONFIG.DEFAULT_COMPONENTS, "V"]), 36.5); // published 26.5 + V 10
   assert.equal(computeScore(row, ["O"]), 0);
@@ -177,10 +177,16 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   assert.ok(fort.official_rows.some((r) => /reversed/i.test(r.text) && r.source_url));
   const sch = rj(`members/${schock.bioguide}.json`);
   assert.ok(sch.official_rows.some((r) => /deferred prosecution/i.test(r.text) && r.source_url));
-  // Default components sum to within 0.7 of score_default.
+  // Default components sum to within 3 points of score_default. The stock part's
+  // committee-conflict half and the late-report rescale are weighted by recency in
+  // the published total, so the visible parts no longer add up exactly (max gap 2.7).
   for (const m of members) {
-    const s = ["O", "F", "Fam", "S", "C"].reduce((a, k) => a + (m.components[k] || 0), 0);
-    assert.ok(Math.abs(Math.max(0, s) - m.score_default) <= 0.7, `${m.bioguide} ${s} vs ${m.score_default}`);
+    const s = ["O", "F", "H", "Fam", "S", "C"].reduce((a, k) => a + (m.components[k] || 0), 0);
+    assert.ok(Math.abs(Math.max(0, s) - m.score_default) <= 3, `${m.bioguide} ${s} vs ${m.score_default}`);
+  }
+  // A check that was not run is null (a dash), never 0.
+  for (const m of members) {
+    for (const k of Object.keys(m.not_checked || {})) if (k !== "S") assert.equal(m.components[k], null, `${m.bioguide} ${k}`);
   }
   // No surname-only family driver counts in the default score.
   for (const m of members) {

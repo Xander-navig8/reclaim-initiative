@@ -8,7 +8,7 @@ const fmt2 = (n) => (n == null || Number.isNaN(Number(n)) ? "—" : Number(n).to
 import { mono, card } from "../../components/accountability/ui.jsx";
 
 const SCENARIO_LABEL = {
-  revised_default: "What the site shows (revised Dec 4, 2026)",
+  revised_default: "What the site shows (updated Dec 4, 2026)",
   revised_plus_votes_on: "With the old vote component switched on",
   nov27_published: "Nov 27 published (before the revision)",
   proposed_under_review: "Proposed method (under review, not adopted)",

@@ -3,7 +3,7 @@
 
 export const SCORE_NAME = "Corruption Score"; // decided by Xander, Dec 4
 export const SHOW_PROPOSED_METHOD = false; // audit's alternative method; not part of the Dec 4 decisions
-export const DEFAULT_COMPONENTS = ["O", "F", "Fam", "S", "C"]; // V, W and L are OFF (decided)
+export const DEFAULT_COMPONENTS = ["O", "F", "H", "Fam", "S", "C"]; // V, W and L are OFF (decided)
 export const SHOW_UNVERIFIED_LEADS_DEFAULT = false; // grade C / unconfirmed behind a switch (decided)
 export const DEFAULT_SCOPE = "current"; // decided; switch for "all since 2015"
 export const DONOR_SIZE_BY = "dollars"; // decided by Xander, Dec 4: dollars by default, switch for derived score
@@ -15,7 +15,11 @@ export const REVISION_DATE = "2026-12-04";
 export const REVISION_LABEL = "revised 2026-12-04";
 
 export const REVISION_NOTICE =
-  "Scores were revised on Dec 4, 2026 after an independent audit: the votes-toward-donors part is off, family points need a verified relationship, two members' records were corrected, and three criminal cases were added. Some audit items are still under review.";
+  "Scores were updated on Dec 4, 2026 after an independent audit: the votes-toward-donors part is off, family points need a verified relationship, two members' records were corrected, three criminal cases were added, the stock part now includes committee conflicts, and a check that could not be run shows a dash instead of 0. Some audit items are still under review.";
+
+// Tooltip for a dash cell when no member-specific reason is on file.
+export const NOT_CHECKED_TIP = "Not checked: this check could not be run for this member, so it is shown as a dash, not as 0.";
+export const PARTIAL_TIP = "Checked, but the sources are incomplete (official record: House OCE/OCC referrals, Senate Ethics letters and DOJ press releases; state courts are not swept). A 0 here means none found, not none exist.";
 
 export const LEGAL_NOTE =
   "Scores measure documented money and conduct patterns from public records (FEC, court, DOJ, House/Senate Ethics, STOCK Act reports, GAO). They are not accusations of crimes. A referral is not a finding; an indictment is an allegation; a gift to a PAC is not a vote on how the PAC later spends it. Found an error? Tell us and we will check the record and correct it.";
@@ -31,12 +35,13 @@ export const ZIP_BANNER =
 export const ZIP_PRIVACY_NOTE =
   "Your ZIP code is looked up in files loaded into your browser. It is not sent to us or to any other service, and it is not saved. If you choose the optional street-address lookup, that address goes to the U.S. Census Bureau's geocoder, not to us.";
 
-export const COMPONENT_ORDER = ["O", "F", "Fam", "S", "C", "V", "L", "W"];
+export const COMPONENT_ORDER = ["O", "F", "H", "Fam", "S", "C", "V", "L", "W"];
 
 // Short labels used in table headers and component bars.
 export const COMPONENT_SHORT = {
   O: "Official",
   F: "Favors",
+  H: "Contracts",
   Fam: "Family",
   S: "Stock",
   C: "Committee",
@@ -49,8 +54,9 @@ export const COMPONENT_SHORT = {
 export const COMPONENT_HEADER = {
   O: "Official record",
   F: "Favors",
+  H: "Contract overlap",
   Fam: "Family",
-  S: "Stock reports",
+  S: "Stock & committee",
   C: "Committee",
   V: "Votes",
   L: "Donors",
