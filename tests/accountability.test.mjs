@@ -169,20 +169,19 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   assert.equal(members.length, 978);
   assert.equal(members.filter((m) => m.status === "current").length, 539);
   const byId = Object.fromEntries(members.map((m) => [m.bioguide, m]));
-  assert.equal(byId.C001124.score_default, 40.0);
-  assert.equal(members.find((m) => m.name === "Jeff Fortenberry").score_default, 20.5);
+  assert.equal(byId.C001124.score_default, 40.2);
+  assert.equal(members.find((m) => m.name === "Jeff Fortenberry").score_default, 20.9);
   const schock = members.find((m) => m.name === "Aaron Schock");
-  assert.equal(schock.score_default, 16.0);
+  assert.equal(schock.score_default, 16.2);
   const fort = rj(`members/${members.find((m) => m.name === "Jeff Fortenberry").bioguide}.json`);
   assert.ok(fort.official_rows.some((r) => /reversed/i.test(r.text) && r.source_url));
   const sch = rj(`members/${schock.bioguide}.json`);
   assert.ok(sch.official_rows.some((r) => /deferred prosecution/i.test(r.text) && r.source_url));
-  // Default components sum to within 3 points of score_default. The stock part's
-  // committee-conflict half and the late-report rescale are weighted by recency in
-  // the published total, so the visible parts no longer add up exactly (max gap 2.7).
+  // Default components sum to the published total within rounding (0.1).
+  // The Stock column is the recency-weighted amount that counts in the total.
   for (const m of members) {
     const s = ["O", "F", "H", "Fam", "S", "C"].reduce((a, k) => a + (m.components[k] || 0), 0);
-    assert.ok(Math.abs(Math.max(0, s) - m.score_default) <= 3, `${m.bioguide} ${s} vs ${m.score_default}`);
+    assert.ok(Math.abs(Math.max(0, Math.round(s * 10) / 10) - m.score_default) <= 0.1, `${m.bioguide} ${s} vs ${m.score_default}`);
   }
   // A check that was not run is null (a dash), never 0.
   for (const m of members) {

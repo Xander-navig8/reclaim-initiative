@@ -468,7 +468,12 @@ function StockAndWealth({ p, enabled }) {
               {s.late_years?.length ? `; late in ${s.late_years.join(", ")}` : ""}.
               {s.late_ocr > 0 && ` ${s.late_ocr} of the late counts are OCR estimates from scanned paper reports.`}
               {s.doc && <> <ExternalLink href={s.doc}>Example report</ExternalLink></>}
-              <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>Measures lateness of paperwork, not insider trading.</div>
+              <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
+                Measures lateness of paperwork, not insider trading.
+                {p.components?.S_parts?.late_weighted != null && (
+                  <> The Stock column counts {fmtScore(p.components.S_parts.late_weighted)} for this half after recency weighting.</>
+                )}
+              </div>
             </>
           ) : (
             <span style={{ color: T.muted }}>No reported trades found in the parsed reports — insufficient data, not a clean record.</span>
@@ -527,7 +532,12 @@ function ConflictCard({ p }) {
               ))}
             </ul>
           )}
-          <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>Top matches shown; the points count all matches. Owning a stock in a regulated industry is legal and common; this shows exposure, not wrongdoing.</div>
+          <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
+            Top matches shown; the points count all matches. Owning a stock in a regulated industry is legal and common; this shows exposure, not wrongdoing.
+            {p.components?.S_parts?.conflict_weighted != null && (
+              <> The Stock column counts {fmtScore(p.components.S_parts.conflict_weighted)} for this half after recency weighting, for a recency-weighted stock total of {fmtScore(p.components?.S)}.</>
+            )}
+          </div>
         </>
       )}
     </div>
