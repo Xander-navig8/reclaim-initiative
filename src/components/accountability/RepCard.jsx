@@ -63,7 +63,7 @@ export default function RepCard({ holder, roleLabel, note, methodology, partyMea
 
       <div style={{ padding: "0 18px 14px" }}>
         {profile ? (
-          <ComponentBar components={profile.components} enabled={enabled} showLegend methodology={methodology} />
+          <ComponentBar components={profile.components} enabled={enabled} showLegend methodology={methodology} row={profile} />
         ) : loading ? (
           <div style={{ fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>Loading profile…</div>
         ) : (

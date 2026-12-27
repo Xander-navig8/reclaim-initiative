@@ -85,7 +85,7 @@ export default function MemberProfile() {
             {p.revision && p.revision.status !== "unchanged" && (
               <div style={{ marginTop: 16 }}>
                 <Collapsible
-                  title={`What changed on Dec 4, 2026 — was ${fmtScore(p.revision.nov27_published_score)}, now ${fmtScore(p.revision.revised_score)} (${p.revision.delta > 0 ? "+" : ""}${fmtScore(p.revision.delta)})`}
+                  title={`What changed on Dec 4, 2026 — was ${fmtScore(p.revision.nov27_published_score)}, ${laterFill(p) ? `${fmtScore(p.revision.revised_score)} after Dec 4` : `now ${fmtScore(p.revision.revised_score)}`} (${p.revision.delta > 0 ? "+" : ""}${fmtScore(p.revision.delta)})`}
                   count={p.revision.changes?.length}
                 >
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 10, fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
@@ -107,6 +107,8 @@ export default function MemberProfile() {
                 </Collapsible>
               </div>
             )}
+
+            {laterFill(p) && <CoverageFillBlock fill={p.coverage_fill_2026_12_26} />}
 
             <div style={{ marginTop: 28, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: 16, alignItems: "start" }}>
               <ComponentToggles methodology={methodology} compact />
@@ -155,7 +157,7 @@ function Header({ p, enabled, methodology }) {
           {p.chamber === "Senate" ? "U.S. Senator" : "U.S. Representative"} · {p.state} · {years} · {p.finding_status}
         </div>
         <div style={{ marginTop: 18 }}>
-          <ComponentBar components={p.components} enabled={enabled} showLegend methodology={methodology} height={12} />
+          <ComponentBar components={p.components} enabled={enabled} showLegend methodology={methodology} height={12} row={p} />
         </div>
       </div>
       <div style={{ textAlign: "right", minWidth: 160 }}>
@@ -172,6 +174,49 @@ function Header({ p, enabled, methodology }) {
         </div>
       </div>
     </header>
+  );
+}
+
+// The Dec 26, 2026 coverage fill changed this member's published score or one
+// of its parts after the Dec 4 revision (see coverage_fill_2026_12_26).
+function laterFill(p) {
+  const f = p?.coverage_fill_2026_12_26;
+  return Boolean(f && f.components_before_after && Object.keys(f.components_before_after).length > 0);
+}
+
+const FILL_LABEL = {
+  H: "Contract overlap scored for former members (former-member scale, joint no-bid cap).",
+  C: "Committee capture filled from Clerk lists, roster history and press reports.",
+  S: "Stock committee-conflict half filled from electronic annual reports.",
+  V: "Votes toward donors (off by default) replaced by the balanced cross-party test set.",
+};
+
+function CoverageFillBlock({ fill }) {
+  const before = fill.score_default_before ?? 0;
+  const after = fill.score_default_after ?? 0;
+  const delta = Math.round((after - before) * 10) / 10;
+  const rows = Object.entries(fill.components_before_after || {});
+  return (
+    <div style={{ marginTop: 10 }}>
+      <Collapsible
+        title={`What changed on Dec 26, 2026 (coverage fill) — was ${fmtScore(before)}, now ${fmtScore(after)} (${delta > 0 ? "+" : ""}${fmtScore(delta)})`}
+        count={rows.length}
+      >
+        <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 10, fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
+          {rows.map(([k, [from, to]]) => (
+            <li key={k}>
+              <span style={{ fontFamily: T.fontMono, fontSize: 13, color: COMPONENT_COLOR[k] || T.yellow }}>{COMPONENT_SHORT[k] || k}</span>{" "}
+              <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.text }}>
+                {from == null ? "not checked" : fmtScore(from)} → {fmtScore(to)}
+              </span>{" "}
+              — {FILL_LABEL[k] || "Updated in the Dec 26, 2026 coverage fill."}
+              {k === "V" && <span style={{ color: T.muted }}> Not in the default score.</span>}
+            </li>
+          ))}
+        </ul>
+        {fill.note && <div style={{ marginTop: 12, fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>{fill.note}</div>}
+      </Collapsible>
+    </div>
   );
 }
 
@@ -526,7 +571,7 @@ function ConflictCard({ p }) {
             <ul style={{ margin: "8px 0 0", paddingLeft: 18, display: "grid", gap: 6 }}>
               {sc.top.map((t, i) => (
                 <li key={i}>
-                  <strong style={{ color: T.text }}>{t.ticker}</strong> · held {Math.min(...t.years)}–{Math.max(...t.years)} · disclosed up to {t.max_range} · {(t.committee_keys || []).join(", ").replace(/_/g, " ")} via {PATH_WORDS[t.path] || t.path} ({t.why}){" "}
+                  <strong style={{ color: T.text }}>{t.ticker}</strong> · held {Math.min(...t.years)}–{Math.max(...t.years)}{t.max_range ? ` · disclosed up to ${t.max_range}` : t.dollar_years != null ? ` · about ${fmtUsd(t.dollar_years)} in disclosed dollar-years` : ""} · {(t.committee_keys || []).join(", ").replace(/_/g, " ")} via {PATH_WORDS[t.path] || t.path} ({t.why}){" "}
                   {t.url && <ExternalLink href={t.url}>Filing</ExternalLink>}
                 </li>
               ))}
