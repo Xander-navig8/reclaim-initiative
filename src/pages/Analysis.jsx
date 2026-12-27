@@ -28,15 +28,17 @@ import {
   ALL_SOURCES,
   TYPICAL_FAMILY_LINE,
   PARTY_NUMERIC_SHOWN,
+  PARTY_SOURCE_LINE,
 } from "../data/analysis.js";
 import { SHOWDOWN_METRICS } from "../data/projections/scoreboard.js";
-import { findWinners, cellOutcome, OUTCOME_LABEL } from "../data/projections/winners.js";
+import { findWinners, cellOutcome, OUTCOME_LABEL, OPPONENT_LONG } from "../data/projections/winners.js";
 import { gradeFor, GRADE_SOURCE } from "../data/projections/party-direction.js";
 import {
   QUINTILE_TAX,
   QUINTILE_NET,
   QUINTILE_LABELS,
   QUINTILE_SHORT,
+  NET_WORTH_FINAL,
   ROLLUP_SOURCE,
   ROLLUP_HONEST,
   quintileTaxDelta,
@@ -61,6 +63,11 @@ import ShareBanner from "../components/ShareBanner.jsx";
 
 const METRIC_COUNT = SHOWDOWN_METRICS.length;
 const platformOf = (key) => PLATFORMS.find((p) => p.key === key);
+// The party source line in numeric mode; the grading note if the switch is off.
+const PARTY_NOTE = PARTY_NUMERIC_SHOWN ? PARTY_SOURCE_LINE : GRADE_SOURCE;
+const PARTY_COPY = PARTY_NUMERIC_SHOWN
+  ? "Republican, Democratic, Libertarian and Socialist/DSA as modeled trajectories (auditor party-platform model, middle case, with their cautious–as-designed range)"
+  : "Republican, Democrat, Libertarian and Socialist/DSA as direction grades";
 
 export default function Analysis() {
   return (
@@ -151,10 +158,9 @@ function Hero() {
           }}
         >
           With Full Economic Scoreboards, Household Projections &amp; Chapter
-          References Across the Full Platform. Baseline vs Reclaim on {METRIC_COUNT}{" "}
-          Metrics · 4 Time Horizons, with each party's official-platform
-          direction alongside. CBO Baseline vs Reclaim; Republican, Democrat,
-          Libertarian and Socialist/DSA as direction grades.
+          References Across the Full Platform. Six platforms on {METRIC_COUNT}{" "}
+          Metrics · 4 Time Horizons: CBO Baseline, Reclaim (PAAT-42 final run), and{" "}
+          {PARTY_COPY}. Where a model gives no number, the cell says so.
         </p>
         <p
           style={{
@@ -316,7 +322,7 @@ function TrendAtlas() {
         <SectionHead
           eyebrow="How Reclaim Delivers · Trend Atlas"
           title="Wages, Earnings & Spending Power. Savings, Poverty & Dependency. Housing, Small Business & Growth. Fiscal Health, Trust & Freedom."
-          intro={`Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for the named baseline (CBO Feb 2026; CMS, KFF, Census, Pew, JCHS and TPC where CBO has no series) and for Reclaim. Baseline series are solid; Reclaim estimates are dashed with a shaded range where a Dec 2026 model gives one; metrics with no model yet say "Model pending". Each party appears as a direction grade from its official platform, not as a trajectory. Toggle the horizon to compare snapshots. ${UNSCORED_SUBTITLE}`}
+          intro={`Every chart shows the same 20-year arc — Today, Year 1, Year 5, Year 10, Year 20 — for the named baseline (CBO Feb 2026; CMS, KFF, Census, Pew, JCHS and TPC where CBO has no series), for Reclaim, and for the four party platforms. Baseline series are solid; Reclaim estimates are thick dashed with a shaded range where a Dec 2026 model gives one; party lines are thin dashed in each party's colour with their own marker and range (${PARTY_NUMERIC_SHOWN ? "auditor party-platform model, middle case; Years 1 and 5 are not modeled for non-fiscal party metrics, so those lines join Today to Year 10 directly" : "direction grades from their official platforms"}); metrics with no model yet say "Model pending". Toggle the horizon to compare snapshots. ${UNSCORED_SUBTITLE}`}
         />
 
         <div
@@ -519,6 +525,11 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
   const cbo = metric.byPlatform[0];
   const reclaimAt = reclaim[horizonIdx];
   const cboAt = cbo[horizonIdx];
+  // Party values at the selected horizon ("—" where the party model gives none);
+  // only for metrics the party model covers at all.
+  const partyAt = PLATFORMS.map((p, i) => ({ p, i }))
+    .filter(({ p, i }) => !["cbo", "rcl"].includes(p.key) && metric.byPlatform[i].slice(1).some((v) => v != null))
+    .map(({ p, i }) => ({ p, v: metric.byPlatform[i][horizonIdx] }));
   const rclTag = metric.tag ? (metric.tag.startsWith("[") ? metric.tag : `[${metric.tag}]`) : MARK.unscored;
   const outcome = (() => {
     if (reclaimAt == null) return "untested";
@@ -605,6 +616,16 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
           >
             {metric.baselineLabel} {cboAt == null ? "pending" : metric.format(cboAt)}
           </div>
+          {PARTY_NUMERIC_SHOWN && partyAt.length > 0 && (
+            <div style={{ fontFamily: T.fontMono, fontSize: 12, color: T.textDim, marginTop: 4, display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
+              {partyAt.map(({ p, v }) => (
+                <span key={p.key} title={`${p.label.replace(".", "")}: auditor party-platform model, middle case`}>
+                  <span aria-hidden="true" style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: p.color, marginRight: 4, verticalAlign: "middle" }} />
+                  {p.label.replace(".", "")} {v == null ? "—" : metric.format(v)}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -645,18 +666,25 @@ function TrendCard({ metric, horizonIdx = 4, horizonShort = "Yr 20" }) {
 // Visible labels under every small-multiple: the Reclaim series tag (or the
 // "unscored" label), any pending cells, and the metric's source notes.
 function MetricFootnote({ metric, rclTag }) {
-  const pend = [];
+  // Platforms with the same pending horizons and reason share one entry
+  // (the four parties, usually), so the note stays short.
+  const groups = new Map();
   (metric.pending || []).forEach((row, pi) => {
     if (metric.withheld[pi].some(Boolean)) return;
     const hs = row.map((r, hi) => (r && hi > 0 ? TREND_HORIZONS[hi] : null)).filter(Boolean);
-    if (hs.length) pend.push(`${PLATFORMS[pi].label} ${hs.join("/")}: ${MARK.toFill(row.find(Boolean))}`);
+    if (!hs.length) return;
+    const text = `${hs.join("/")}: ${MARK.toFill(row.find(Boolean))}`;
+    if (!groups.has(text)) groups.set(text, []);
+    groups.get(text).push(PLATFORMS[pi].label);
   });
+  const pend = [...groups.entries()].map(([text, ps]) => `${ps.join("/")} ${text}`);
+  const anyParty = metric.byPlatform.some((vals, pi) => !["cbo", "rcl"].includes(PLATFORMS[pi].key) && vals.slice(1).some((v) => v != null));
   return (
     <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, lineHeight: 1.5 }}>
       Reclaim series: <MarkerText text={rclTag} />.
       {pend.length > 0 && <> Pending: <MarkerText text={pend.join("; ")} />.</>}
       {metric.notes.length > 0 && <> <MarkerText text={metric.notes.join(" ")} /></>}
-      {!PARTY_NUMERIC_SHOWN && <> {GRADE_SOURCE}</>}
+      {(!PARTY_NUMERIC_SHOWN || anyParty) && <> {PARTY_NOTE}</>}
     </div>
   );
 }
@@ -704,12 +732,40 @@ function AtlasLegend() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, color: T.gold, fontWeight: 800 }}>
           <svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12"><line x1="0" y1="6" x2="28" y2="6" stroke={rcl.color} strokeWidth="3" strokeDasharray="7 5" /><polygon points="14,1 19,6 14,11 9,6" fill={rcl.color} stroke={T.bg} /></svg>
-          Reclaim estimate — dashed, diamond markers, shaded range
+          Reclaim estimate — thick dashed, diamond markers, shaded range
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-          <DirectionChip grade="better" party="GOP" partyColor={platformOf("gop").color} />
-          <span style={{ color: T.muted }}>Parties: direction grades from their official platforms (better / same / worse than baseline / no position); "not graded" until the grading page is attached</span>
-        </div>
+        {PARTY_NUMERIC_SHOWN ? (
+          <>
+            {[
+              ["gop", "Republican", "square"],
+              ["dem", "Democratic", "triangle"],
+              ["lib", "Libertarian", "cross"],
+              ["soc", "Socialist/DSA", "ring (dotted line)"],
+            ].map(([key, name, shape]) => {
+              const pl = platformOf(key);
+              return (
+                <div key={key} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12">
+                    <line x1="0" y1="6" x2="28" y2="6" stroke={pl.color} strokeWidth="1.6" strokeDasharray={key === "soc" ? "2 3" : "5 4"} />
+                    {key === "gop" && <rect x="10.5" y="2.5" width="7" height="7" fill={pl.color} stroke={T.bg} />}
+                    {key === "dem" && <polygon points="14,2 18.5,10 9.5,10" fill={pl.color} stroke={T.bg} />}
+                    {key === "lib" && <path d="M10 2 L18 10 M18 2 L10 10" stroke={pl.color} strokeWidth="2" />}
+                    {key === "soc" && <circle cx="14" cy="6" r="3.5" fill="none" stroke={pl.color} strokeWidth="2" />}
+                  </svg>
+                  {name} — thin dashed, {shape} markers, lighter range
+                </div>
+              );
+            })}
+            <div style={{ color: T.muted }}>
+              Party lines: auditor party-platform model, middle case, same chains and three cases as the Reclaim model [estimate]. Non-fiscal party metrics exist only at Year 10 and Year 20, so those lines join Today to Year 10 directly; Year 1 and Year 5 party cells are blank, never interpolated. Socialist/DSA debt, deficit and spending run off the top of their axes and are labelled off scale.
+            </div>
+          </>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <DirectionChip grade="better" party="GOP" partyColor={platformOf("gop").color} />
+            <span style={{ color: T.muted }}>Parties: direction grades from their official platforms (better / same / worse than baseline / no position); "not graded" until the grading page is attached</span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -753,29 +809,62 @@ function PlatformShowdown() {
   );
 }
 
-// Win-count bar over all 84 cells: wins / ties / worse / no baseline /
-// untested, with the counts as text. Computed from winners.js, never typed.
+// Win-count bars over all 84 cells: Reclaim vs the baseline, then Reclaim
+// vs each party platform (wins / ties / worse / no opponent value /
+// untested), with the counts as text. Computed from winners.js, never typed.
 function WinCountBar() {
   const o = WIN_COUNTS.outcomes;
-  const segs = [
-    { key: "win", label: "Reclaim better than baseline", value: o.total.win, color: T.gold },
-    { key: "tie", label: "ties (shared, credited to no one)", value: o.total.tie, color: T.textDim },
-    { key: "worse", label: "Reclaim worse than baseline", value: o.total.worse, color: T.red },
-    { key: "no_baseline", label: "no baseline position", value: o.total.no_baseline, color: T.muted, hatched: true },
-    { key: "untested", label: "untested (model pending)", value: o.total.untested, color: T.textDim, hatched: true },
+  const segsFor = (t, who) => [
+    { key: "win", label: `Reclaim better than ${who}`, value: t.win, color: T.gold },
+    { key: "tie", label: "ties (shared, credited to no one)", value: t.tie, color: T.textDim },
+    { key: "worse", label: `Reclaim worse than ${who}`, value: t.worse, color: T.red },
+    { key: "no_baseline", label: `no ${who} number`, value: t.no_baseline, color: T.muted, hatched: true },
+    { key: "untested", label: "untested (Reclaim model pending)", value: t.untested, color: T.textDim, hatched: true },
   ];
+  const segs = segsFor(o.total, "baseline");
+  const partyRows = PARTY_NUMERIC_SHOWN ? ["gop", "dem", "lib", "soc"].map((p) => ({ p, t: WIN_COUNTS.opponents[p] })) : [];
   return (
-    <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "20px clamp(14px, 3vw, 28px)" }}>
+    <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, padding: "20px clamp(14px, 3vw, 28px)", display: "grid", gap: 22 }}>
       <ChartFigure
-        title={`Win count · ${o.cells} cells (${o.metrics} metrics × ${o.horizons} horizons)`}
+        title={`Win count vs the CBO baseline · ${o.cells} cells (${o.metrics} metrics × ${o.horizons} horizons)`}
         subtitle={WIN_COUNTS.outcomeSentence}
-        source="computed from src/data/projections/scoreboard.js by winners.js (tie-aware); party columns are direction grades and do not score"
+        source={`computed from src/data/projections/scoreboard.js by winners.js (tie-aware); ${PARTY_NUMERIC_SHOWN ? "the party bars below score the same cells against each party's modeled value" : "party columns are direction grades and do not score"}`}
         compact
         table={{ columns: ["Outcome", "Cells"], rows: segs.map((s) => [s.label, String(s.value)]) }}
-        tableCaption="Win count by outcome"
+        tableCaption="Win count by outcome, Reclaim vs the baseline"
       >
         <SegmentBar segments={segs} total={o.cells} ariaLabel={WIN_COUNTS.outcomeSentence} />
       </ChartFigure>
+      {partyRows.length > 0 && (
+        <ChartFigure
+          title="Win count vs each party platform · same 84 cells"
+          subtitle={WIN_COUNTS.partySentence}
+          source={PARTY_SOURCE_LINE}
+          compact
+          table={{
+            columns: ["Opponent", "Reclaim better", "Tie", "Reclaim worse", "No party number", "Untested"],
+            rows: partyRows.map(({ p, t }) => [OPPONENT_LONG[p], String(t.total.win), String(t.total.tie), String(t.total.worse), String(t.total.no_baseline), String(t.total.untested)]),
+          }}
+          tableCaption="Win count by outcome, Reclaim vs each party"
+        >
+          <div style={{ display: "grid", gap: 14 }}>
+            {partyRows.map(({ p, t }) => {
+              const pl = platformOf(p);
+              const s = segsFor(t.total, OPPONENT_LONG[p]);
+              const label = `Reclaim vs ${OPPONENT_LONG[p]}: better in ${t.total.win}, tied in ${t.total.tie}, worse in ${t.total.worse}; ${t.total.no_baseline} cells have no party number and ${t.total.untested} are untested`;
+              return (
+                <div key={p}>
+                  <div style={{ fontFamily: T.fontSans, fontSize: 13, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase", color: T.textDim, marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
+                    <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 2, background: pl.color, display: "inline-block" }} />
+                    vs {OPPONENT_LONG[p]}
+                  </div>
+                  <SegmentBar segments={s} total={t.cells} ariaLabel={label} />
+                </div>
+              );
+            })}
+          </div>
+        </ChartFigure>
+      )}
     </div>
   );
 }
@@ -814,17 +903,20 @@ function YearTabs({ active, onChange }) {
 }
 
 // One row per metric, columns Baseline / Reclaim / GOP / DEM / Lib / Soc.
-// Cells show a sourced value or a direction chip; the winner is marked with a
-// check and the word "best", never colour alone. Sticky first column on
-// mobile; the scroll region stays focusable.
+// Cells show a sourced value (party cells: the party-platform model's middle
+// case, with the cautious–as-designed range on hover) or say "not modeled";
+// the best value across all six columns is marked with a check and the word
+// "best", never colour alone (the existing tie rule: a shared best counts for
+// no one). Sticky first column on mobile; the scroll region stays focusable.
 function ShowdownGrid({ block }) {
   const WIN = T.tierGreen;
   const columns = ["Metric", "Baseline", "Reclaim", ...PLATFORMS.filter((p) => !["cbo", "rcl"].includes(p.key)).map((p) => p.label)];
   const order = ["cbo", "rcl", "gop", "dem", "lib", "soc"];
   const idxOf = Object.fromEntries(PLATFORMS.map((p, i) => [p.key, i]));
+  const rangeText = (key, b) => (b ? `range ${formatMetric(key, b.low)}–${formatMetric(key, b.high)}` : "");
   return (
     <div className="showdown">
-      <div className="showdown-scroll" tabIndex={0} role="region" aria-label={`Scoreboard grid, ${block.label}: baseline, Reclaim and party direction by metric`}>
+      <div className="showdown-scroll" tabIndex={0} role="region" aria-label={`Scoreboard grid, ${block.label}: baseline, Reclaim and the four party platforms by metric`}>
         <div className="showdown-table showdown-grid" role="table" aria-label={`${block.label} scoreboard grid`}>
           <div className="showdown-row showdown-head" role="row">
             {columns.map((h, i) => (
@@ -872,6 +964,7 @@ function ShowdownGrid({ block }) {
                   const v = m.values[ci];
                   const isWinner = winners.includes(ci);
                   const isReclaim = pKey === "rcl";
+                  const isPartyCol = !["cbo", "rcl"].includes(pKey);
                   const withheld = m.withheld[ci];
                   const pending = v == null;
                   if (withheld) {
@@ -882,11 +975,12 @@ function ShowdownGrid({ block }) {
                       </div>
                     );
                   }
+                  const partyTitle = isPartyCol && !pending ? ["auditor party-platform model, middle case [estimate]", rangeText(m.key, m.bands[ci])].filter(Boolean).join("; ") : null;
                   return (
                     <div
                       key={pKey}
                       role="cell"
-                      title={pending ? m.pending[ci] : m.tags[ci] || undefined}
+                      title={pending ? m.pending[ci] : partyTitle || m.tags[ci] || undefined}
                       className={`showdown-cell data${isReclaim ? " is-reclaim" : ""}${isWinner ? " is-winner" : ""}${shared && isWinner ? " is-shared" : ""}`}
                       style={{
                         fontSize: 13,
@@ -896,8 +990,9 @@ function ShowdownGrid({ block }) {
                         lineHeight: 1.3,
                       }}
                     >
-                      {pending ? (isReclaim ? "Model pending" : "pending") : formatMetric(m.key, v)}
+                      {pending ? (isReclaim ? "Model pending" : isPartyCol ? "not modeled" : "pending") : formatMetric(m.key, v)}
                       {!pending && isReclaim && m.tags[ci] && /estimate/i.test(m.tags[ci]) && <span style={{ color: T.textDim, fontWeight: 600 }}> est.</span>}
+                      {!pending && isPartyCol && <span style={{ color: T.muted, fontWeight: 600 }}> est.</span>}
                       {!pending && isWinner && (
                         <div style={{ fontFamily: T.fontSans, fontSize: 13, fontWeight: 700, color: shared ? T.muted : WIN, letterSpacing: "0.06em", textTransform: "uppercase" }}>
                           {shared ? "● shared best" : "✓ best"}
@@ -922,7 +1017,7 @@ function ShowdownGrid({ block }) {
         }}
       >
         <div>
-          "✓ best" marks the best value; "shared best" marks a tie, credited to no one. "est." = a Dec 2026 model estimate (hover the cell for the label); "Model pending" = no scored Reclaim value; party cells are direction grades. {UNSCORED_SUBTITLE} {GRADE_SOURCE}
+          "✓ best" marks the best value across all six columns; "shared best" marks a tie, credited to no one. "est." = a Dec 2026 model estimate (hover the cell for the label and, on party cells, the cautious–as-designed range); "Model pending" = no scored Reclaim value; {PARTY_NUMERIC_SHOWN ? '"not modeled" = the party model gives no number for that party at that horizon (Year 1 and Year 5 for every non-fiscal metric, and every horizon for the 8 metrics it does not cover)' : "party cells are direction grades"}. {UNSCORED_SUBTITLE} {PARTY_NOTE}
         </div>
         {block.metrics
           .filter((m) => m.notes.length || m.tags.some(Boolean))
@@ -940,7 +1035,7 @@ function ShowdownGrid({ block }) {
             );
           })}
         <div style={{ marginTop: 6 }}>
-          Sources: {ALL_SOURCES.cbo} {ALL_SOURCES.cms} {ALL_SOURCES.kff} {ALL_SOURCES.census} {ALL_SOURCES.pew} {ALL_SOURCES.bea} {ALL_SOURCES.tpc} {ALL_SOURCES.levers} {ALL_SOURCES.deck}
+          Sources: {ALL_SOURCES.cbo} {ALL_SOURCES.cms} {ALL_SOURCES.kff} {ALL_SOURCES.census} {ALL_SOURCES.pew} {ALL_SOURCES.bea} {ALL_SOURCES.tpc} {ALL_SOURCES.levers} {ALL_SOURCES.deck} {PARTY_NUMERIC_SHOWN ? ALL_SOURCES.parties : ""}
         </div>
       </div>
     </div>
@@ -1099,7 +1194,7 @@ function FiscalTeaser() {
             lineHeight: 1.6,
           }}
         >
-          National Debt and Inflation toggles against the CBO Feb 2026 baseline. Reclaim's debt and deficit lines are the auditor lever model's two paths — spending cap enforced, and identified savings alone — labelled [estimate] with their range.
+          National Debt and Inflation toggles against the CBO Feb 2026 baseline{PARTY_NUMERIC_SHOWN ? ", with the four party platforms' modeled debt paths alongside" : ""}. Reclaim's debt and deficit lines are the integrated fiscal model's middle case (PAAT-42 final run), labelled [estimate] with their cautious–as-designed range.
         </p>
         <span
           style={{
@@ -1727,7 +1822,7 @@ function HouseholdSection() {
         <SectionHead
           eyebrow="What Real Families Actually Save · Household P&amp;L Analysis"
           title="Every dollar traced to policy. Five income brackets. Twenty-year arc."
-          intro={<MarkerText text="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 integrated audit, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family ahead by about $4,200 a year at Year 10 and $8,200 at Year 20 (final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design; cautious–as-designed +$1,800 to +$7,400 and +$6,100 to +$12,600); the middle and upper fifths pay more federal tax at Year 10 [estimate]. Essential costs and discretionary income show Model pending until a cost-of-living model exists; the tax-rate and bottom-line charts below use the rollup's income fifths." />}
+          intro={<MarkerText text="Pick a bracket. Every metric compared: Reclaim trajectory vs. normal career path under status quo. Earnings, essentials, discretionary, effective tax rate, and net worth. These tables are Reclaim projections from Feb 2026 [unscored]; the Dec 2026 integrated audit, which counts the FCT and the Legacy-and-Floor Charge, finds the typical family ahead by about $4,200 a year at Year 10 and $8,200 at Year 20 (final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design; cautious–as-designed +$1,800 to +$7,400 and +$6,100 to +$12,600); the middle and upper fifths pay more federal tax at Year 10 [estimate]. Essential costs and discretionary income show Model pending until a cost-of-living model exists; the tax-rate, bottom-line and SRA net-worth charts below use the rollup's income fifths, and the net-worth figure on each card is the modeled SRA balance net of Social Security given up (net_worth_final.json), not the deck's multiple." />}
         />
 
         <div
@@ -1825,46 +1920,12 @@ function HouseholdView({ h }) {
           </div>
           <div style={{ color: T.textDim, fontSize: 14, lineHeight: 1.55 }}>
             Feb 2026 deck (unscored): {h.summary}
+            {!h.multiplePending && (
+              <> · Yr 20 net worth {h.multiple} (deck: <MarkerText text={h.netWorthYr20.rcl} /> vs <MarkerText text={h.netWorthYr20.sq} /> SQ; unscored, superseded by the modeled SRA figure at right)</>
+            )}
           </div>
         </div>
-        <div style={{ textAlign: "right" }}>
-          <div
-            style={{
-              fontFamily: T.fontSans,
-              fontSize: 13,
-              color: T.muted,
-              letterSpacing: "0.08em",
-              fontWeight: 600,
-              textTransform: "uppercase",
-            }}
-          >
-            Yr 20 Net Worth Multiple
-          </div>
-          <div
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: h.multiplePending ? 14 : 44,
-              fontWeight: 900,
-              color: h.multiplePending ? T.muted : T.gold,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.2,
-              marginTop: 4,
-            }}
-          >
-            <MarkerText text={h.multiple} />
-          </div>
-          <div
-            style={{
-              fontFamily: T.fontMono,
-              fontSize: 13,
-              color: T.textDim,
-              marginTop: 6,
-            }}
-          >
-            <span style={{ color: T.gold }}><MarkerText text={h.netWorthYr20.rcl} /></span>
-            <span style={{ color: T.muted }}> vs <MarkerText text={h.netWorthYr20.sq} /> SQ</span>
-          </div>
-        </div>
+        <NetWorthSlot h={h} />
       </div>
 
       <div
@@ -1875,7 +1936,7 @@ function HouseholdView({ h }) {
           gap: 20,
         }}
       >
-        <ChartCard title="Earnings ($K)" subtitle="Reclaim vs Status Quo — Feb 2026 deck, unscored">
+        <ChartCard title="Earnings ($K)" subtitle={`Reclaim vs Status Quo — Feb 2026 deck, unscored. The modeled figure is average earnings for all workers, not by bracket: $62K today → ${formatMetric("earn", SHOWDOWN.yr10.metrics.find((m) => m.key === "earn").values[5])} at Year 10 and ${formatMetric("earn", SHOWDOWN.yr20.metrics.find((m) => m.key === "earn").values[5])} at Year 20 (PAAT-42 final run, middle case; see the Avg Earnings row of the scoreboard) [estimate].`}>
           <ChartFigure
             source={`${ALL_SOURCES.deck}`}
             legend={earnSeries}
@@ -1953,10 +2014,12 @@ function HouseholdView({ h }) {
               lineHeight: 1.6,
             }}
           >
-            Red = pays more · Blue = pays less. The $85K P&L table above still omits the Legacy-and-Floor Charge <MarkerText text={h.yr20Tax.breakdown.find((r) => typeof r.value !== "number")?.pending || ""} />.
+            Red = pays more · Blue = pays less. These rates count the Legacy-and-Floor Charge; its dollar amount per household is not yet published <MarkerText text={h.yr20Tax.breakdown.find((r) => typeof r.value !== "number")?.pending || ""} />.
           </div>
         </ChartCard>
       </div>
+
+      <NetWorthByFifth />
 
       <style>{`
         @media (max-width: 900px) {
@@ -1966,6 +2029,94 @@ function HouseholdView({ h }) {
         }
       `}</style>
     </div>
+  );
+}
+
+// Modeled net worth for the bracket card (net_worth_final.json, PAAT-42 final
+// run). The file gives SRA balances by income fifth and for the young $84K
+// family, not by deck bracket, so only the $85K family of four has a modeled
+// counterpart; the other cards point to the table by fifth below. The deck's
+// per-bracket net-worth multiples are unscored and no longer headline the
+// card (they stay in the summary line, labelled).
+function NetWorthSlot({ h }) {
+  const yf = h.id === "h85" ? NET_WORTH_FINAL.middle.youngFamily84k : null;
+  const yfLo = NET_WORTH_FINAL.cautious.youngFamily84k;
+  const yfHi = NET_WORTH_FINAL.design.youngFamily84k;
+  return (
+    <div style={{ textAlign: "right", maxWidth: 360 }}>
+      <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.muted, letterSpacing: "0.08em", fontWeight: 600, textTransform: "uppercase" }}>
+        Yr 20 Net Worth Added — SRA, net of Social Security given up
+      </div>
+      {yf ? (
+        <>
+          <div style={{ fontFamily: T.fontMono, fontSize: 40, fontWeight: 900, color: T.gold, letterSpacing: "-0.03em", lineHeight: 1.2, marginTop: 4 }}>
+            {fmtUsd(yf.yr20.net)}
+          </div>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.textDim, marginTop: 6, lineHeight: 1.5 }}>
+            Young $84K family, middle case: balance {fmtUsd(yf.yr20.gross, { sign: false })} less {fmtUsd(yf.yr20.givenUp, { sign: false })} of Social Security given up (range {fmtUsd(yfLo.yr20)} to {fmtUsd(yfHi.yr20)}); {fmtUsd(yf.yr10.net)} at Year 10; {fmtUsd(yf.retirementAge65.net)} at 65 (range {fmtUsd(yfLo.retirementAge65)} to {fmtUsd(yfHi.retirementAge65)}) [estimate].
+          </div>
+        </>
+      ) : (
+        <>
+          <div style={{ fontFamily: T.fontSans, fontSize: 14, fontWeight: 800, color: T.muted, marginTop: 6 }}>No modeled figure for this bracket</div>
+          <div style={{ fontFamily: T.fontSans, fontSize: 13, color: T.textDim, marginTop: 6, lineHeight: 1.5 }}>
+            The PAAT-42 run gives SRA net worth by income fifth and for a young $84K family, not by deck bracket — see the table by fifth below. The deck's multiple is unscored.
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// Net worth added through the SRA by income fifth (net_worth_final.json):
+// net = gross balance − present value of Social Security benefits given up,
+// Year 10 and Year 20, middle case with the cautious–as-designed range.
+function NetWorthByFifth() {
+  const nw = NET_WORTH_FINAL;
+  const rows = QUINTILE_LABELS.map((l, i) => ({
+    label: l,
+    bars: [
+      { key: "yr10", label: "Yr 10 net", value: nw.middle.yr10[i].net, color: T.textDim, estimate: true },
+      { key: "yr20", label: "Yr 20 net", value: nw.middle.yr20[i].net, color: T.gold, estimate: true },
+    ],
+  }));
+  const f = (v) => fmtUsd(v, { sign: false });
+  const table = {
+    columns: ["Household", "Yr 10 balance", "Yr 10 SS given up", "Yr 10 net (cautious–as designed)", "Yr 20 balance", "Yr 20 SS given up", "Yr 20 net (cautious–as designed)"],
+    rows: [
+      ...QUINTILE_LABELS.map((l, i) => [
+        l,
+        f(nw.middle.yr10[i].gross), f(nw.middle.yr10[i].givenUp), `${fmtUsd(nw.middle.yr10[i].net)} (${fmtUsd(nw.cautious.yr10[i])} to ${fmtUsd(nw.design.yr10[i])})`,
+        f(nw.middle.yr20[i].gross), f(nw.middle.yr20[i].givenUp), `${fmtUsd(nw.middle.yr20[i].net)} (${fmtUsd(nw.cautious.yr20[i])} to ${fmtUsd(nw.design.yr20[i])})`,
+      ]),
+      [
+        "Young family, $84K",
+        f(nw.middle.youngFamily84k.yr10.gross), f(nw.middle.youngFamily84k.yr10.givenUp), `${fmtUsd(nw.middle.youngFamily84k.yr10.net)} (${fmtUsd(nw.cautious.youngFamily84k.yr10)} to ${fmtUsd(nw.design.youngFamily84k.yr10)})`,
+        f(nw.middle.youngFamily84k.yr20.gross), f(nw.middle.youngFamily84k.yr20.givenUp), `${fmtUsd(nw.middle.youngFamily84k.yr20.net)} (${fmtUsd(nw.cautious.youngFamily84k.yr20)} to ${fmtUsd(nw.design.youngFamily84k.yr20)})`,
+      ],
+    ],
+  };
+  const mid = nw.middle.yr20[2];
+  const takeaway = `Net worth added through the SRA, net of Social Security given up, middle case: Year 20 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(nw.middle.yr20[i].net)}`).join(", ")}; Year 10 ${QUINTILE_SHORT.map((s, i) => `${s} ${fmtUsd(nw.middle.yr10[i].net)}`).join(", ")} [estimate]`;
+  return (
+    <ChartCard
+      title="Net Worth Added Through the SRA — by Income Fifth"
+      subtitle={`Gross SRA balance less the present value of Social Security benefits given up, 2026 dollars, middle case (bars) with the cautious–as-designed range (table). The middle fifth adds about ${f(mid.gross)} gross and ${fmtUsd(mid.net)} net by Year 20; the young $84K family ${fmtUsd(nw.middle.youngFamily84k.yr20.net)} net by Year 20 and ${fmtUsd(nw.middle.youngFamily84k.retirementAge65.net)} at 65 (range ${fmtUsd(nw.cautious.youngFamily84k.retirementAge65)} to ${fmtUsd(nw.design.youngFamily84k.retirementAge65)}). This is the modeled replacement for the deck's net-worth multiples, which had no model behind them [estimate].`}
+    >
+      <ChartFigure
+        source={nw.source}
+        estimate
+        compact
+        legend={[
+          { label: "Year 10 net", color: T.textDim, bar: true, estimate: true },
+          { label: "Year 20 net", color: T.gold, bar: true, estimate: true, highlight: true },
+        ]}
+        table={table}
+        tableCaption="Net worth added through the SRA by income fifth (2026 $)"
+      >
+        <GroupedDivergingBars rows={rows} format={fmtUsd} ariaLabel={takeaway} />
+      </ChartFigure>
+    </ChartCard>
   );
 }
 
@@ -2206,14 +2357,18 @@ function Methodology() {
             Status quo uses the CBO Feb 2026 baseline (real wages about +0.7%/yr
             = ECI wages ÷ CPI-U; CPI-U 2.3% over 2031–36). The Dec 2026 household rollup counts
             all federal taxes (TPC method) including the FCT and the Legacy-and-Floor Charge with the
-            revenue-neutral $13,500 wage exemption; the $85K P&L table does not yet include the charge.{" "}
+            revenue-neutral $13,500 wage exemption; the quintile tax rates on this page include the charge, and its
+            dollar amount per household is not yet published.{" "}
             <MarkerText text={SRA.returnsNote} />
           </p>
           <p style={{ margin: 0 }}>
             Every baseline value on this page cites CBO (Feb 2026), CMS, KFF,
-            Census, Pew, JCHS or TPC under its chart. Reclaim series are Dec 2026 lever-model estimates
-            (dashed, labelled [estimate], with their range) where a model exists and Reclaim projections, unscored, where it does not;
-            party columns are direction grades from each party's official platform, never the deck's numbers. Every count, total and headline is
+            Census, Pew, JCHS or TPC under its chart. Reclaim series are the PAAT-42 final run and the Dec 2026 lever-model estimates
+            (dashed, labelled [estimate], with their cautious–as-designed range) where a model exists and Reclaim projections, unscored, where it does not.{" "}
+            {PARTY_NUMERIC_SHOWN
+              ? "Party columns are the auditor party-platform model (Dec 2026): each platform's official planks run through the same chains and three cases as the Reclaim integrated model, middle case shown, never the Feb 2026 deck's numbers; where that model gives no number (Years 1 and 5 for non-fiscal metrics, and eight metrics it does not cover) the cell says so."
+              : "Party columns are direction grades from each party's official platform, never the deck's numbers."}{" "}
+            Every count, total and headline is
             computed from one data table (src/data/projections), never typed
             twice. Where a value has no source yet, the page shows [TO FILL] or Model pending.
           </p>

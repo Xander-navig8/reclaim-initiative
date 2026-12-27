@@ -16,11 +16,11 @@ export default function Wages() {
       breadcrumb="Wages"
       eyebrow="Wages · Real Growth · Worker Security"
       title="How Reclaim Aims to Beat CBO on Real Wages"
-      subtitle="A recurring Employer Raise Credit, labor-market competition, and lower health costs aim to beat CBO's real-wage baseline (about +7.2% over 10 years). Integrated audit, middle case: about +19% over 10 years (range +15% to +28%) and +30% over 20 years (+26.5% to +41%) [estimate]."
+      subtitle="A recurring Employer Raise Credit, labor-market competition, and lower health costs aim to beat CBO's real-wage baseline (about +7.2% over 10 years). PAAT-42 final run, middle case: about +19% over 10 years (range +13.7% to +26.8%) and +29% over 20 years (+24.5% to +40.9%) [estimate]."
       metricKey="wages"
       stats={[
-        { value: "+19% vs +7.2%", label: "Real wages over 10 years — Reclaim integrated middle case (range +15% to +28%) vs CBO", estimate: true, source: "CBO Feb 2026 (ECI wages ÷ CPI-U); Reclaim integrated audit (Dec 2026)" },
-        { value: "+30% vs +14.6%", label: "Real wages over 20 years — Reclaim integrated middle case (range +26.5% to +41%) vs CBO", estimate: true, source: "CBO Feb 2026; Reclaim integrated audit (Dec 2026)" },
+        { value: "+19% vs +7.2%", label: "Real wages over 10 years — Reclaim PAAT-42 final run, middle case (range +13.7% to +26.8%) vs CBO", estimate: true, source: "CBO Feb 2026 (ECI wages ÷ CPI-U); Reclaim PAAT-42 final run (Dec 2026)" },
+        { value: "+29% vs +14.6%", label: "Real wages over 20 years — Reclaim PAAT-42 final run, middle case (range +24.5% to +40.9%) vs CBO", estimate: true, source: "CBO Feb 2026; Reclaim PAAT-42 final run (Dec 2026)" },
       ]}
       chapters={CHAPTERS}
       chaptersEyebrow="Driving Chapters · The Wage Architecture"

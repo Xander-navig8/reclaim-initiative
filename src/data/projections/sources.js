@@ -26,7 +26,9 @@ export const SOURCES = {
   levers:
     "Reclaim Impact deep-dive lever models, Dec 2026 (impact/<topic>/model_out.json: healthcare, housing, wages, government trust, economy, AI and jobs, fiscal) [estimate].",
   deck:
-    "Reclaim columns without a Dec 2026 model: Reclaim projection, unscored — hand-typed from \"How Reclaim Delivers\" (Feb 2026) / Reclaim_Visual_V14.pdf. Party columns: direction grades from each party's official platform; the deck's numeric party trajectories are withheld (not party or CBO projections).",
+    "Reclaim columns without a Dec 2026 model: Reclaim projection, unscored — hand-typed from \"How Reclaim Delivers\" (Feb 2026) / Reclaim_Visual_V14.pdf. The deck's hand-typed party trajectories are not used anywhere.",
+  parties:
+    "Party trajectories: auditor party-platform model, Dec 2026, same chains and three cases as the Reclaim integrated model (impact/parties/party_raw.json); Reclaim: PAAT-42 final run (survival-deduction/results_final.json). Middle case shown, cautious–as-designed range as the band; Yr 1 / Yr 5 not modeled for non-fiscal party metrics [estimate].",
 };
 
 // CBO nominal GDP ($T) at each page horizon [CBO]. Used to turn deficit-% paths
@@ -50,4 +52,4 @@ export const MARK = {
 };
 
 export const UNSCORED_SUBTITLE =
-  "Reclaim series: labelled [estimate] where a Dec 2026 model exists, otherwise Reclaim projection, unscored. Party columns: direction grades, not scores.";
+  "Reclaim series: labelled [estimate] where a Dec 2026 model exists, otherwise Reclaim projection, unscored. Party columns: auditor party-platform model, middle case [estimate], blank where that model gives no number.";

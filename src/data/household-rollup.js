@@ -49,7 +49,10 @@ export const HOUSEHOLD_MODEL = {
 // Credit final design. Typical family +$4,220 at Year 10 (cautious–as-designed
 // $1,836 to $7,394) and +$8,208 at Year 20 ($6,054 to $12,571); supersedes the
 // integrated +$3,260 / +$7,317 (INTEGRATED_PRE_SD) and the option-A / design-D
-// interim cells. The run gives nets only, so no component breakdown is shown.
+// interim cells. Year 10 components come from the run's household_parts_yr10
+// (PAAT-42 final, household_parts_final.json): taxes −673, after-tax wages
+// +3,993, premium +718, out-of-pocket +182, CDCTC 0 (sums to the +4,220 net).
+// The run stores no Year 20 components, so those stay null.
 export const INTEGRATED_PRE_SD = { yr10: 3260, yr20: 7317 };
 export const TYPICAL_FAMILY = {
   label: "Typical family",
@@ -60,14 +63,19 @@ export const TYPICAL_FAMILY = {
     yr1: null,
     yr5: null,
     yr10: {
-      taxes: null,
-      wages: null,
-      health: null,
-      oop: null,
+      taxes: -673,
+      wages: 3993,
+      health: 718,
+      oop: 182,
       net: 4220,
       range: [1836, 7394],
       sraSavings: 2389,
       homebuyer: null,
+      // Cautious / as-designed components (household_parts_final.json), same order.
+      partsByCase: {
+        cautious: { taxes: -946, wages: 2198, health: 464, oop: 121, net: 1836 },
+        design: { taxes: -446, wages: 6612, health: 981, oop: 247, net: 7394 },
+      },
     },
     yr20: {
       taxes: null,
@@ -80,11 +88,54 @@ export const TYPICAL_FAMILY = {
       sraBalance: 78000,
       sraBalanceNetOfSS: 9000,
       homebuyer: null,
+      componentsPending: "Year 20 components (taxes, wages, health) are not stored by the model; only the net and its range are",
     },
   },
   pendingReason: {
     yr1: "The FCT, Survival Deduction and per-child deduction start in Year 2 and the Legacy-and-Floor Charge in Year 5; Year 1 is not modeled yet",
     yr5: "Year 5 is when the Legacy-and-Floor Charge starts; the household model covers Years 10 and 20",
+  },
+};
+
+// Net worth added through the SRA by income fifth (net_worth_final.json, PAAT-42
+// final run): gross balance, the present value of Social Security benefits
+// given up, and the net, 2026 dollars, at Year 10 and Year 20, middle case with
+// the cautious and as-designed cases. Plus the young $84K family and its
+// balance at retirement (age 65). This is the modeled net-worth figure; the
+// Feb 2026 deck's per-bracket "net worth multiples" have no modeled counterpart.
+export const NET_WORTH_FINAL = {
+  source: "net_worth_final.json (PAAT-42 final run): Tier 1 SRA balances by income fifth (QUINTILE_LABELS order), 2026 dollars, net of the Social Security benefits given up [estimate]",
+  middle: {
+    yr10: [
+      { gross: 1619, givenUp: 1562, net: 57 },
+      { gross: 5395, givenUp: 5204, net: 190 },
+      { gross: 10178, givenUp: 9819, net: 359 },
+      { gross: 17905, givenUp: 17273, net: 632 },
+      { gross: 39274, givenUp: 37888, net: 1386 },
+    ],
+    yr20: [
+      { gross: 12386, givenUp: 10955, net: 1431 },
+      { gross: 41273, givenUp: 36505, net: 4768 },
+      { gross: 77865, givenUp: 68870, net: 8995 },
+      { gross: 136976, givenUp: 121152, net: 15824 },
+      { gross: 300458, givenUp: 265748, net: 34710 },
+    ],
+    youngFamily84k: {
+      yr10: { gross: 64845, givenUp: 61917, net: 2928 },
+      yr20: { gross: 254958, givenUp: 215947, net: 39010 },
+      retirementAge65: { gross: 1213236, givenUp: 762343, net: 450894 },
+    },
+  },
+  // Net only for the other two cases (same fifths order).
+  cautious: {
+    yr10: [8, 27, 51, 89, 196],
+    yr20: [189, 629, 1186, 2086, 4576],
+    youngFamily84k: { yr10: 414, yr20: 5089, retirementAge65: 48560 },
+  },
+  design: {
+    yr10: [113, 376, 709, 1248, 2737],
+    yr20: [3061, 10201, 19245, 33855, 74260],
+    youngFamily84k: { yr10: 5786, yr20: 84144, retirementAge65: 1214321 },
   },
 };
 
