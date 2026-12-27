@@ -10,6 +10,19 @@ Snapshot in this folder: generated `2026-12-04T11:07:23-06:00`,
 `method_status = revised_2026-12-04`, FEC bulk of 2026-11-18, scores verified
 byte-identical to the live Money Tree Page data of 2026-11-27.
 
+Coverage fill of 2026-12-26 (`method_status = updated_2026-12-26_coverage_fills`,
+before/after counts in `meta.json → coverage_fill_2026_12_26`): the 20 unchecked
+committee-capture cells (C) and 16 of the 41 unchecked stock committee-conflict
+halves (S) were filled from readable sources; all 439 former members got a
+contract-overlap score (H, former-member percentile scale, same joint no-bid cap);
+the votes part (V, still off by default) is the balanced cross-party test set with
+pro-Israel roll calls removed. `members.json`, every `members/<bioguide>.json`
+(plus a `coverage_fill_2026_12_26` before/after block where something changed),
+`moneymap/nodes.json` member scores, `party_compare.json`, `methodology.json` and
+`meta.json` were regenerated together; `moneymap/curated_graded.json` was not
+touched. 25 current and 105 former members still show a dash for the conflict half
+(handwritten paper scans).
+
 ## Layout
 
 ```
