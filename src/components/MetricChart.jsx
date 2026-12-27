@@ -26,7 +26,8 @@ function partySeries(pKey, values, bands) {
   const st = PLATFORM_STYLE[pKey];
   return {
     key: pKey,
-    label: `${PARTY_LONG[pKey]} (party-platform model, middle case)`,
+    label: `${PARTY_LONG[pKey]} (party model)`,
+    tooltipLabel: PARTY_LONG[pKey],
     endLabel: platform.label.replace(".", ""),
     color: platform.color,
     values,
@@ -53,6 +54,9 @@ export function metricLineSeries(metric) {
     const values = metric.series.map((d) => d[pKey]);
     if (values.every((v) => v == null)) continue;
     if (isParty(pKey)) {
+      // Today is shared by every platform; a party with nothing after it
+      // (inflation: no party channel) has no line.
+      if (values.slice(1).every((v) => v == null)) continue;
       out.push(partySeries(pKey, values, metric.bands?.[pKey]));
       continue;
     }

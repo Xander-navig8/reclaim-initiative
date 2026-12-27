@@ -134,7 +134,7 @@ const FORMATS = {
   unemployment: (v) => `${v.toFixed(1)}%`,
   debt: (v) => `${Math.round(v * 10) / 10}%`,
   deficit: (v) => `${v >= 0 ? "" : "+"}${Math.abs(v).toFixed(1)}%${v < 0 ? " surplus" : ""}`,
-  col: (v) => `${Math.round(v)}`,
+  col: (v) => `${Number.isInteger(v) ? v : v.toFixed(1)}`,
   trust: (v) => `${Math.round(v)}%`,
   freedom: (v) => `${Math.round(v)}`,
   sp500: (v) => `${v.toFixed(1)}%`,
@@ -608,7 +608,7 @@ const ATLAS_AXES = {
   wage: [0, 3], earn: [50, 145], purchasing: [-25, 50], disc: [12, 50],
   savings: [-5500, 22000], savings_rate: [3, 17], poverty: [0, 14], assistance: [40, 92],
   housing: [-12, 32], smallbiz: [-25, 40], gdp: [0, 4.5], healthcare: [13, 22],
-  debt: [50, 200], deficit: [-2, 14], trust: [10, 50], freedom: [35, 95],
+  debt: [50, 200], deficit: [0, 14], trust: [10, 50], freedom: [35, 95],
   col: [80, 110], taxrate: [0, 30], spending: [14, 34],
 };
 function atlasMetric(key, labelOverride) {
@@ -711,8 +711,8 @@ export const ANALYSIS_HEADLINE_STATS = [
   },
   {
     v: formatMetric("col", cellValue(metricByKey("col"), "rcl", "yr20")),
-    l: `Cost-of-living burden at Year 20 — essential costs over after-tax income, CBO path = 100 (range ${Math.round(colBand20.low)}–${Math.round(colBand20.high)}) [estimate]`,
-    s: `PAAT-42 final run, middle case: ${formatMetric("col", colRcl10)} at Year 10 (range ${Math.round(colBand10.low)}–${Math.round(colBand10.high)}) and ${formatMetric("col", colRcl20)} at Year 20 (${Math.round(colBand20.low)}–${Math.round(colBand20.high)}). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.9–9.4%) vs 10.2% today, SPM 11.4% at Year 10 (10.4–12.5%) vs 13.1% — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
+    l: `Cost-of-living burden at Year 20 — essential costs over after-tax income, CBO path = 100 (range ${formatMetric("col", colBand20.low)}–${formatMetric("col", colBand20.high)}) [estimate]`,
+    s: `PAAT-42 final run, middle case: ${formatMetric("col", colRcl10)} at Year 10 (range ${formatMetric("col", colBand10.low)}–${formatMetric("col", colBand10.high)}) and ${formatMetric("col", colRcl20)} at Year 20 (${formatMetric("col", colBand20.low)}–${formatMetric("col", colBand20.high)}). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.9–9.4%) vs 10.2% today, SPM 11.4% at Year 10 (10.4–12.5%) vs 13.1% — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
   },
   {
     v: "$1.42T/yr",

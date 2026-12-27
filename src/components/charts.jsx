@@ -480,11 +480,13 @@ export function LineSeries({
   const n = xLabels.length;
 
   const x = (i) => padL + (i / (n - 1)) * innerW;
-  // Values beyond a fixed axis are pinned to its edge and flagged "off
-  // scale" (Socialist/DSA debt passes 200% of GDP on a 200% axis); the
-  // table and tooltip keep the real number.
-  const clampV = (v) => Math.min(Math.max(v, _yMin), _yMax);
-  const offScale = (v) => (isNum(v) ? (v > _yMax ? "above" : v < _yMin ? "below" : null) : null);
+  // Values well beyond a fixed axis (more than 2% of its range) are pinned
+  // to its edge and flagged "off scale" (Socialist/DSA debt passes 200% of
+  // GDP on a 200% axis); the table and tooltip keep the real number. A hair
+  // outside the axis still draws where it falls.
+  const offTol = range * 0.02;
+  const offScale = (v) => (isNum(v) ? (v > _yMax + offTol ? "above" : v < _yMin - offTol ? "below" : null) : null);
+  const clampV = (v) => (offScale(v) ? Math.min(Math.max(v, _yMin), _yMax) : v);
   const y = (v) => padT + innerH - ((clampV(v) - _yMin) / range) * innerH;
 
   const tickVals = [];
@@ -705,7 +707,7 @@ export function LineSeries({
             pointerEvents: "none",
             zIndex: 10,
             minWidth: 160,
-            maxWidth: "min(300px, 92vw)",
+            maxWidth: "min(340px, 92vw)",
             boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
           }}
         >
@@ -716,8 +718,8 @@ export function LineSeries({
             <div key={s._si} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0" }}>
               <Swatch series={s} />
               <span style={{ fontFamily: T.fontSans, fontSize: 13, color: s.highlight ? T.gold : T.textDim, fontWeight: s.highlight ? 800 : 600, flex: 1 }}>
-                {s.label}
-                {s.estimate ? " [estimate]" : ""}
+                {s.tooltipLabel || s.label}
+                {s.estimate ? " [est.]" : ""}
               </span>
               <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: s.highlight ? T.gold : T.text, fontWeight: 800 }}>
                 {isNum(s.values[activeIdx]) ? fmtVal(s.values[activeIdx]) : "pending"}

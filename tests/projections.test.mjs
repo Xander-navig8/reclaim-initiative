@@ -292,10 +292,11 @@ test("5. household advantage = discretionary gap; Yr-20 tax label = sum of bars;
   assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$8,208 a year at Year 20 (range +$6,054 to +$12,571)"));
   // Year 10 components from household_parts_final.json; Year 20 components not stored.
   assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("Year 10: taxes −$673, after-tax wages +$3,993, premium +$718, out-of-pocket +$182; Year 20 components are not stored by the model"), A.ANALYSIS_HEADLINE_STATS[1].s);
-  // Cost-of-living headline = the PAAT-42 final run (92.65 → 93; Year 10 96.94 → 97).
-  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "93");
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].l.includes("(range 89–94)"), A.ANALYSIS_HEADLINE_STATS[2].l);
-  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].s.startsWith("PAAT-42 final run, middle case: 97 at Year 10 (range 94–99) and 93 at Year 20 (89–94)."), A.ANALYSIS_HEADLINE_STATS[2].s);
+  // Cost-of-living headline = the PAAT-42 final run (96.94 / 92.65, shown to one decimal).
+  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "92.6");
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].l.includes("(range 88.9–94.3)"), A.ANALYSIS_HEADLINE_STATS[2].l);
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].s.startsWith("PAAT-42 final run, middle case: 96.9 at Year 10 (range 94.4–99.1) and 92.6 at Year 20 (88.9–94.3)."), A.ANALYSIS_HEADLINE_STATS[2].s);
+  assert.equal(A.formatMetric("col", 100), "100");
   // The Yr-20 range cards quote the final band, never a typed one.
   const wagesCard = A.SHOWDOWN_HEADLINES[0].items.find((i) => i.key === "wages_cum");
   assert.equal(wagesCard.stat, "+24.5–40.9%");

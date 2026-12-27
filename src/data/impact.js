@@ -63,8 +63,8 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Architecture beginning. Survival Deduction + CDCTC hit immediately." },
       yr5:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Healthcare admin reforms cutting costs. Energy / housing trajectories compounding." },
-      yr10: { v: "98 (95–101)", s: "vs CBO path = 100 (essential costs over after-tax income, middle fifth). Health spending 19.7% (19.2–20.1%) of GDP vs 21.1% on the CMS path [estimate]." },
-      yr20: { v: "94 (90–96)", s: "vs CBO path = 100. Health spending 7.0% (4.6–9.4%) below the CMS path; mortgage payment share 28.9% (28.9–30.0%) vs 33.0% [estimate]." },
+      yr10: { v: "96.9 (94.4–99.1)", s: "vs CBO path = 100 (essential costs over after-tax income, middle fifth), PAAT-42 final run, middle case. Health spending 19.7% (19.2–20.1%) of GDP vs 21.1% on the CMS path [estimate]." },
+      yr20: { v: "92.6 (88.9–94.3)", s: "vs CBO path = 100, PAAT-42 final run, middle case. Health spending 7.0% (4.6–9.4%) below the CMS path; mortgage payment share 28.7% (28.7–30.4%) vs 33.0% [estimate]." },
     },
   },
   {

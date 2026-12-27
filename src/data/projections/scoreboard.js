@@ -289,12 +289,11 @@ export const SCOREBOARD = [
     key: "housing", label: "Housing Affordability", unit: "Δ", showdown: true,
     today: 0, source: "deck",
     values: {
-      cbo: h4(0, null, null, null), gop: h4(0, null, null, null), dem: h4(0, null, null, null),
-      lib: h4(0, null, null, null), soc: h4(0, null, null, null), rcl: h4(0, null, null, null),
+      cbo: h4(0, null, null, null), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(), rcl: h4(0, null, null, null),
     },
     pending: {
       ...Object.fromEntries(["cbo", "rcl"].flatMap((p) => ["yr5", "yr10", "yr20"].map((h) => [`${p}.${h}`, "undefined index; see Housing price-to-income and payment share"]))),
-      ...noModelPending("housing", ["yr5", "yr10", "yr20"]),
+      ...noModelPending("housing"),
     },
   },
   {
@@ -304,13 +303,12 @@ export const SCOREBOARD = [
     key: "smallbiz", label: "Small Business Growth", unit: "%", showdown: true,
     today: 0, source: "deck",
     values: {
-      cbo: h4(0, null, null, null), gop: h4(0, null, null, null), dem: h4(0, null, null, null),
-      lib: h4(0, null, null, null), soc: h4(0, null, null, null), rcl: h4(0, null, null, null),
+      cbo: h4(0, null, null, null), gop: nullRow(), dem: nullRow(), lib: nullRow(), soc: nullRow(), rcl: h4(0, null, null, null),
     },
     pending: {
       "cbo.yr5": "CBO publishes no small-business projection", "cbo.yr10": "CBO publishes no small-business projection", "cbo.yr20": "CBO publishes no small-business projection",
       "rcl.yr5": "model pending", "rcl.yr10": "model pending", "rcl.yr20": "model pending",
-      ...noModelPending("smallbiz", ["yr5", "yr10", "yr20"]),
+      ...noModelPending("smallbiz"),
     },
     notes: ["CBO does not project small-business growth, so there is no official baseline; the size of Reclaim's effect (Ch 9 compliance costs, Ch 22 emergency credit, simpler taxes) is not yet modeled [model pending]. The party model gives no number for anyone either."],
   },
@@ -416,7 +414,7 @@ export const SCOREBOARD = [
     // (burdenIndex) is kept in households.js for the recompute.
     key: "col", label: "Cost of Living (burden)", unit: "idx", invert: true, showdown: true,
     today: 100, source: "integrated",
-    baselineLabel: "CBO path = 100",
+    baselineLabel: "CBO path",
     values: {
       cbo: h4(100, 100, 100, 100), ...partyCols("col"),
       rcl: h4(null, null, 96.9, 92.6),
