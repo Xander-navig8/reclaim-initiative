@@ -70,7 +70,7 @@ export const IMPACT_STATS = [
   {
     v: "$65–160B/yr",
     l: "Waste and improper payments recovered [estimate]",
-    s: "Waste and improper-payment savings the fiscal model credits (0.2–0.5% of GDP). Federal outlays fall from 23.4% of GDP today to about 20.7% (18.9–22.5%) by Year 20, not 15% [estimate].",
+    s: "Waste and improper-payment savings the fiscal model credits (0.2–0.5% of GDP). Federal outlays fall from 23.4% of GDP today to about 21.2% (19.3–23.1%) by Year 20, not 15% [estimate].",
   },
   {
     l: "Poverty rate — Reclaim trajectory (Supplemental Poverty Measure)",
@@ -87,7 +87,7 @@ export const IMPACT_STATS = [
       yr1:  { v: "60–68", s: "vs CBO 50. Trust in Govt (Pew measure): 17–21% (17% today). Anti-corruption + transparency landing." },
       yr5:  { v: "68–76", s: "vs CBO 50. Trust in Govt (Pew measure): 17–24% vs 17–18% status quo. Privacy, licensing, and structural reforms compounding." },
       yr10: { v: "Not scored", s: "No measurable freedom index. Trust in government 31% (22–43%) vs 18% status quo. Population Branch + VoNC + jury reforms operative [estimate]." },
-      yr20: { v: "Not scored", s: "Trust in government 29% (23–39%) vs 18%. Prime-age employment 83.6% (83.0–84.2%) vs 83.0% CBO. Real wages 29.5% (26.5–41.3%) cumulative vs +14.6% CBO [estimate]." },
+      yr20: { v: "Not scored", s: "Trust in government 29% (23–39%) vs 18%. Prime-age employment 83.6% (83.0–84.2%) vs 83.0% CBO. Real wages +29.2% (24.5–40.9%) cumulative vs +14.6% CBO [estimate]." },
     },
   },
 ];

@@ -18,11 +18,10 @@
 // deficit series × CBO GDP (./projections/fiscal.js), so they cannot be
 // revived with stale numbers.
 //
-// Household rollup (4 Dec 2026, decision 2): the deck's numeric party
-// trajectories are withheld from every chart (scoreboard.js
-// PARTY_NUMERIC_SHOWN) and the pages show direction grades instead. Series
-// below therefore carry numbers for the baseline and Reclaim only; party
-// entries are null with a pending reason.
+// Party columns (PAAT-43, Dec 26 2026): the auditor party-platform model's
+// middle case from ./projections/party_series_final.js, with its cautious–
+// as-designed band; null (with the reason) where that model gives no number.
+// The deck's hand-typed party trajectories are gone.
 import { MARK, SOURCES, UNSCORED_SUBTITLE } from "./projections/sources.js";
 import {
   SCOREBOARD,
@@ -42,6 +41,7 @@ import {
   sourceNote,
   healthcareCostSQ,
   bandCell,
+  bandSeries,
   altSeries,
   isParty,
   PARTY_NUMERIC_SHOWN,
@@ -86,7 +86,7 @@ export {
 } from "./projections/fiscal.js";
 export { MARK, UNSCORED_SUBTITLE } from "./projections/sources.js";
 export { LEGACY_CHARGE_ROW } from "./projections/households.js";
-export { PARTY_NUMERIC_SHOWN } from "./projections/scoreboard.js";
+export { PARTY_NUMERIC_SHOWN, PARTY_SOURCE_LINE, PARTY_NO_MODEL } from "./projections/scoreboard.js";
 
 export const PLATFORMS = [
   { key: "cbo", label: "CBO", color: "#8B96AB" },
@@ -168,6 +168,8 @@ function showdownRow(m, h) {
     withheld: cells.map((c) => !!c.withheld),
     tags: cells.map((c) => c.tag),
     band: bandCell(m, "rcl", h),
+    // Cautious–as-designed range per platform (null where none), PLATFORMS order.
+    bands: PLATFORM_KEYS.map((p) => bandCell(m, p, h)),
     notes: m.notes || [],
     source: m.source,
     baselineLabel: m.baselineLabel || "CBO",
@@ -203,13 +205,19 @@ function headlineItem(key, deckRange) {
     note: `${m.label} Yr 20 (Reclaim${rangeWord})${tag} · ${baselineName(m)} ${cboText}`,
   };
 }
+// Yr-20 model range as "+24.5–40.9%" from the scoreboard band (never typed).
+const yr20Range = (key) => {
+  const b = bandCell(metricByKey(key), "rcl", "yr20");
+  if (!b) return null;
+  return `${formatMetric(key, b.low).replace(/[%x]$/, "")}–${formatMetric(key, b.high).replace(/^\+/, "")}`;
+};
 export const SHOWDOWN_HEADLINES = [
   {
     group: "Wages, Earnings & Spending Power",
     items: [
-      headlineItem("wages_cum", "+26–41%"),
+      headlineItem("wages_cum", yr20Range("wages_cum")),
       headlineItem("gdp", "2.0–2.5%"),
-      headlineItem("purchasing", "+26–41%"),
+      headlineItem("purchasing", yr20Range("purchasing")),
       headlineItem("taxrate"),
     ],
   },
@@ -259,11 +267,12 @@ function fiscalSeries(m) {
 const bandText = (b, fmt) => (b ? ` (range ${fmt(b.low)} to ${fmt(b.high)})` : "");
 function fiscalLegend(m, key, baselineLabel) {
   const fmt = fmtOf(key);
-  const entries = PLATFORM_KEYS.filter((p) => !isParty(p) || PARTY_NUMERIC_SHOWN).map((p) => {
+  // Parties appear only where the party model gives a Yr 20 number.
+  const entries = PLATFORM_KEYS.filter((p) => !isParty(p) || (PARTY_NUMERIC_SHOWN && getCell(m, p, "yr20").value != null)).map((p) => {
     const c = getCell(m, p, "yr20");
     const name = p === "cbo" ? baselineLabel : LONG_LABEL[p];
     const text = c.value == null ? MARK.toFill(c.pending) : fmt(c.value);
-    const band = p === "rcl" ? bandText(bandCell(m, "rcl", "yr20"), fmt) : "";
+    const band = p === "cbo" ? "" : bandText(bandCell(m, p, "yr20"), fmt);
     return [p, `${name} ${text}${band}`, c.value];
   });
   const ranked = entries
@@ -278,7 +287,7 @@ function fiscalHeadline(m, key, baselineLabel) {
   const fmt = fmtOf(key);
   const horizons = ["yr20", "yr15", "yr10", "yr5", "yr1"];
   const h = horizons.find((hh) => getCell(m, "rcl", hh).value != null) || "yr20";
-  const parts = PLATFORM_KEYS.filter((p) => !isParty(p) || PARTY_NUMERIC_SHOWN).map((p) => {
+  const parts = PLATFORM_KEYS.filter((p) => !isParty(p) || (PARTY_NUMERIC_SHOWN && getCell(m, p, h).value != null)).map((p) => {
     const c = getCell(m, p, h);
     const band = p === "rcl" ? bandText(bandCell(m, "rcl", h), fmt) : "";
     const name = p === "cbo" ? baselineLabel || PLATFORM_LABEL[p] : PLATFORM_LABEL[p].replace(".", "");
@@ -288,7 +297,8 @@ function fiscalHeadline(m, key, baselineLabel) {
     return { p, v: c.value ?? altBase?.values[h] ?? null, text: `${name} ${text}${band}${c.tag && p === "rcl" ? " †" : ""}` };
   });
   const ranked = parts.filter((x) => x.v != null).sort((a, b) => (m.invert ? a.v - b.v : b.v - a.v)).concat(parts.filter((x) => x.v == null));
-  const partyNote = PARTY_NUMERIC_SHOWN ? "" : " Other platforms: direction grades, not modeled.";
+  const anyParty = parts.some((x) => isParty(x.p));
+  const partyNote = !PARTY_NUMERIC_SHOWN ? " Other platforms: direction grades, not modeled." : anyParty ? " Parties: auditor party-platform model, middle case [estimate]." : " No party number for this metric.";
   return `${HORIZON_LABEL[h].replace("Yr", "Year")} — ${ranked.map((x) => x.text).join(" · ")}.${partyNote}`;
 }
 function fiscalNote(m, key, extra) {
@@ -321,6 +331,8 @@ function buildFiscalMetric(key, cfg) {
     series,
     // Shaded low–high range for the Reclaim series, one entry per horizon.
     band: FISCAL_HORIZONS.map((h) => bandCell(m, "rcl", h)),
+    // The same per platform (cautious–as-designed range for the parties).
+    bands: Object.fromEntries(PLATFORM_KEYS.map((p) => [p, bandSeries(m, p, FISCAL_HORIZONS)])),
     // Second Reclaim path (fiscal charts), sparse.
     alt: altSeries(m, FISCAL_HORIZONS),
     estimate: /estimate/i.test(rclTag),
@@ -345,6 +357,10 @@ const cboCpi = cellValue(metricByKey("inflation"), "cbo", "yr10");
 const pti = metricByKey("housing_pti");
 const debtRcl20 = cellValue(metricByKey("debt"), "rcl", "yr20");
 const debtBand20 = bandCell(metricByKey("debt"), "rcl", "yr20");
+const colRcl10 = cellValue(metricByKey("col"), "rcl", "yr10");
+const colRcl20 = cellValue(metricByKey("col"), "rcl", "yr20");
+const colBand10 = bandCell(metricByKey("col"), "rcl", "yr10");
+const colBand20 = bandCell(metricByKey("col"), "rcl", "yr20");
 
 export const FISCAL_METRICS = {
   debt: buildFiscalMetric("debt", {
@@ -356,13 +372,13 @@ export const FISCAL_METRICS = {
     yMin: 50,
     yMax: 200,
     takeaway: `Debt held by the public: CBO ${formatMetric("debt", cellValue(metricByKey("debt"), "cbo", "yr20"))} of GDP at Year 20; Reclaim estimate ${formatMetric("debt", debtRcl20)} (range ${formatMetric("debt", debtBand20.low)} to ${formatMetric("debt", debtBand20.high)}), final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design — lower than CBO, but rising`,
-    note: "Reclaim Yr-20 target: spending ≤ 20% of GDP (target 18%); the scored path reaches about 20.7% (18.9–22.5%). Interest savings ≈ $40–50B per $1T paid down at current marginal yields ($32–38B at CBO's average effective rate).",
+    note: `Reclaim Yr-20 target: spending ≤ 20% of GDP (target 18%); the scored path reaches about ${formatMetric("spending", cellValue(metricByKey("spending"), "rcl", "yr20"))} (${formatMetric("spending", bandCell(metricByKey("spending"), "rcl", "yr20").low)}–${formatMetric("spending", bandCell(metricByKey("spending"), "rcl", "yr20").high)}). Interest savings ≈ $40–50B per $1T paid down at current marginal yields ($32–38B at CBO's average effective rate). Party lines: auditor party-platform model, middle case; Socialist/DSA debt runs off the top of the chart (about ${Math.round(cellValue(metricByKey("debt"), "soc", "yr20"))}% of GDP at Year 20, clipped in the model, so read it as much worse, not precise).`,
   }),
   healthcare: buildFiscalMetric("healthcare_cost", {
     label: "Healthcare Costs",
     short: "$ / family / yr",
     eyebrow: "Healthcare Cost — Average Family Premium, Employer + Worker",
-    intro: `The average total family premium (employer plus worker) is $28,303 in 2026 (KFF); at CMS's projected 4.57% a year for employer-plan spending per enrollee it reaches about $${Math.round(sqHealthYr20)}K by Year 20 [estimate]. Per Ch 33, Reclaim's state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay and Medicare savings-sharing bring premiums about 3–4% below that path by Year 10 (lever model) and to about $63.7K instead of $69.2K at Year 20 (integrated audit, middle case; range $61.7K–$65.6K) [estimate]. The chapter's 30–40% is a target, not a projection. Other platforms are shown as direction grades from their official platforms.`,
+    intro: `The average total family premium (employer plus worker) is $28,303 in 2026 (KFF); at CMS's projected 4.57% a year for employer-plan spending per enrollee it reaches about $${Math.round(sqHealthYr20)}K by Year 20 [estimate]. Per Ch 33, Reclaim's state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay and Medicare savings-sharing bring premiums to about $40.8K instead of $44.2K at Year 10 (about 7.7% below the path; range $39.6K–$42.0K) and to about $63.7K instead of $69.2K at Year 20 (PAAT-42 final run, middle case; range $61.7K–$65.6K) [estimate]. The chapter's 30–40% is a target, not a projection. The party lines are the auditor party-platform model's middle case for each platform's health planks; Yr 5 is not modeled for them.`,
     chapter: 33,
     yMin: 0,
     yMax: 80,
@@ -373,7 +389,7 @@ export const FISCAL_METRICS = {
     label: "Healthcare % of GDP",
     short: "national health spending, % of GDP",
     eyebrow: "Healthcare — National Health Spending as % of GDP",
-    intro: `National health spending was 18.0% of GDP in 2024 and CMS projects 18.7% in 2026, 19.8% in 2031 and 20.6% in 2034 (about 21.1% by Year 10 if the path continues). The Reclaim lever model on the decided design — state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay with a public-money price ceiling, and Medicare savings-sharing — holds spending about 6.6% below the extended CMS path at Year 10 (range 4.4% to 9.0%): about 19.7% of GDP vs 21.1% (integrated audit, middle case, levers only, no cap) [estimate]. The chapter's 13–15% healthcare share of GDP is a target that would need a 27–34% cut from the 2034 share. Other platforms are shown as direction grades from their official platforms.`,
+    intro: `National health spending was 18.0% of GDP in 2024 and CMS projects 18.7% in 2026, 19.8% in 2031 and 20.6% in 2034 (about 21.1% by Year 10 if the path continues). The Reclaim lever model on the decided design — state opt-in hospital global budgets, price transparency, admin and coding simplification, insurance profit caps and drug-price competition plus the brand-drug reference price, Medicare Advantage coding fix, site-neutral pay with a public-money price ceiling, and Medicare savings-sharing — holds spending about 6.6% below the extended CMS path at Year 10 (range 4.4% to 9.0%): about 19.7% of GDP vs 21.1% (integrated audit, middle case, levers only, no cap) [estimate]. The chapter's 13–15% healthcare share of GDP is a target that would need a 27–34% cut from the 2034 share. The party lines are the auditor party-platform model's middle case at Year 10 (Yr 5 not modeled; Year 20 only as a distance below the CMS path, in the notes).`,
     chapter: 33,
     yMin: 15,
     yMax: 23,
@@ -385,18 +401,18 @@ export const FISCAL_METRICS = {
     short: "cumulative % vs today",
     eyebrow: "Real Wage Growth — Cumulative % vs Today",
     intro:
-      "Under the status quo, CBO's own wage and price projections imply real wages about +0.7% a year: +7.2% over 10 years and +14.6% over 20. Per Ch 17, the recurring Employer Raise Credit, the Workforce Excellence Score, criminal wage-theft enforcement, antitrust against labor cartels, portable benefits, and tax-free profit sharing are estimated to lift real wages about +19% over 10 years (range +15% to +28%) and +30% over 20 years (+26.5% to +41%) — the integrated audit's middle case with its cautious–as-designed range [estimate]. Other platforms are shown as direction grades from their official platforms.",
+      "Under the status quo, CBO's own wage and price projections imply real wages about +0.7% a year: +7.2% over 10 years and +14.6% over 20. Per Ch 17, the recurring Employer Raise Credit, the Workforce Excellence Score, criminal wage-theft enforcement, antitrust against labor cartels, portable benefits, and tax-free profit sharing are estimated to lift real wages about +19% over 10 years (range +13.7% to +26.8%) and +29% over 20 years (+24.5% to +40.9%) — the PAAT-42 final run's middle case with its cautious–as-designed range [estimate]. The party lines are the auditor party-platform model's middle case for each platform's wage planks (Yr 5 not modeled).",
     chapter: 17,
     yMin: 0,
     yMax: 50,
-    takeaway: "Real wages: CBO +14.6% over 20 years; Reclaim estimate +30% (range +26.5% to +41%), integrated middle case",
+    takeaway: "Real wages: CBO +14.6% over 20 years; Reclaim estimate +29% (range +24.5% to +40.9%), PAAT-42 final run, middle case",
     note: "Reclaim trajectory: Ch 17 wage architecture (recurring Employer Raise Credit) + Ch 23 (Seller-Blind Financing reduces cost of living) + Ch 26 (FCT eliminates tax on necessities).",
   }),
   inflation: buildFiscalMetric("inflation", {
     label: "Inflation (CPI)",
     short: "YoY %",
     eyebrow: "Inflation — Year-over-Year CPI-U",
-    intro: `CBO's Feb 2026 projection is ${cboCpi.toFixed(1)}% CPI-U over 2031–36 under stable Fed targeting. Per Ch 18 (Inflation Suppression) and Ch 26 (FCT removes necessities from the tax base), Reclaim's inflation follows the 1%-a-year PCE price-level path (Ch 19), about 1.3% on CPI-U, phased in by about Year 4; housing supply (Ch 24) and energy costs (Ch 40) make it cheaper to hold, and the FCT's one-time price step is looked through. Other platforms are shown as direction grades from their official platforms.`,
+    intro: `CBO's Feb 2026 projection is ${cboCpi.toFixed(1)}% CPI-U over 2031–36 under stable Fed targeting. Per Ch 18 (Inflation Suppression) and Ch 26 (FCT removes necessities from the tax base), Reclaim's inflation follows the 1%-a-year PCE price-level path (Ch 19), about 1.3% on CPI-U, phased in by about Year 4; housing supply (Ch 24) and energy costs (Ch 40) make it cheaper to hold, and the FCT's one-time price step is looked through. The party model has no inflation channel, so no party line is drawn.`,
     chapter: 18,
     yMin: 0,
     yMax: 5,
@@ -418,12 +434,12 @@ export const FISCAL_METRICS = {
     label: "Cost-of-Living Burden",
     short: "essentials as % of income (today = 100)",
     eyebrow: "Cost-of-Living Burden — Essential Costs as a Share of Income (Today = 100)",
-    intro: `Essential costs (BLS Consumer Expenditure Survey, middle fifth) over after-tax income, with the CBO path set to 100. The integrated audit's middle case puts the burden at 98.1 at Year 10 (range 94.7–100.9, so the range crosses 100) and 93.6 at Year 20 (89.6–95.7) [estimate]; Years 1 and 5 are not modeled. The former 40–50% fall had no model behind it. Prices still rise along the 1%-a-year price-level path (Ch 19); the index measures burden, not prices.`,
+    intro: `Essential costs (BLS Consumer Expenditure Survey, middle fifth) over after-tax income, with the CBO path set to 100. The PAAT-42 final run's middle case puts the burden at 96.9 at Year 10 (range 94.4–99.1) and 92.6 at Year 20 (88.9–94.3) [estimate]; Years 1 and 5 are not modeled. The former 40–50% fall had no model behind it. Prices still rise along the 1%-a-year price-level path (Ch 19); the index measures burden, not prices. The party lines are the same index under each platform's planks (auditor party-platform model, middle case; Yr 5 not modeled).`,
     chapter: 18,
     yMin: 80,
     yMax: 110,
-    takeaway: "Cost-of-living burden (CBO path = 100): Reclaim 98.1 at Year 10 (range 94.7–100.9, crosses 100) and 93.6 at Year 20 (89.6–95.7), integrated middle case [estimate]",
-    note: "Other platforms have no household tables and are pending under this definition.",
+    takeaway: "Cost-of-living burden (CBO path = 100): Reclaim 96.9 at Year 10 (range 94.4–99.1) and 92.6 at Year 20 (88.9–94.3), PAAT-42 final run, middle case [estimate]",
+    note: "Party lines: auditor party-platform model, middle case, Year 10 and Year 20 only.",
   }),
   employment: buildFiscalMetric("employment", {
     label: "Employment Rate",
@@ -457,7 +473,7 @@ export const FISCAL_METRICS = {
     yMin: 0,
     yMax: 30,
     takeaway: "Total federal tax rate, middle fifth, all taxes counted: 14.5% today; Reclaim estimate 15.2% at Year 10 (15.0–15.5%, worse) and 11.8% at Year 20 (11.6–12.1%, better), final Dec 4 2026 run, middle case, with the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design",
-    note: "Reclaim trajectory driven by the Survival Deduction (Ch 16), the Federal Consumption Tax (Ch 26), and the two-part Legacy-and-Floor Charge (Ch 32; about 3.5% of GDP from Year 5, falling to about 2% around 2070, split worker/employer like today's payroll tax, first $13,500 of wages exempt). The household rollup counts all three; the auditor's quintile model sizes the charge at about 0.9× today's Social Security tax [estimate]. The $85K P&L table on this page still omits the charge [TO FILL — household amount pending scored model].",
+    note: "Reclaim trajectory driven by the Survival Deduction (Ch 16), the Federal Consumption Tax (Ch 26), and the two-part Legacy-and-Floor Charge (Ch 32; about 3.5% of GDP from Year 5, falling to about 2% around 2070, split worker/employer like today's payroll tax, first $13,500 of wages exempt). The household rollup counts all three; the auditor's quintile model sizes the charge at about 0.9× today's Social Security tax [estimate]. The charge's dollar amount per household is not yet published [TO FILL — household amount pending scored model]. Party lines: the middle fifth's all-in rate under each platform's tax planks (auditor party-platform model, middle case; Yr 5 not modeled).",
   }),
 };
 
@@ -470,7 +486,7 @@ export const HOUSEHOLD_METRIC_ORDER = ["col", "healthcare", "wages", "housing"];
 // Platform render order on the fiscal toggle charts — RCL last so it draws
 // on top of the other lines; CBO/baseline first as the reference floor.
 export const FISCAL_PLATFORMS = ["cbo", "gop", "dem", "lib", "soc", "rcl"];
-// Platforms whose numbers are drawn (parties are direction grades).
+// Platforms whose numbers are drawn (parties only while PARTY_NUMERIC_SHOWN).
 export const DRAWN_PLATFORMS = FISCAL_PLATFORMS.filter((p) => !isParty(p) || PARTY_NUMERIC_SHOWN);
 export const PARTY_PLATFORMS = FISCAL_PLATFORMS.filter((p) => isParty(p));
 
@@ -586,11 +602,13 @@ export const INCOME_BY_HORIZON = Object.fromEntries(
 // ---------------------------------------------------------------------------
 export const TREND_HORIZONS = ATLAS_HORIZONS.map((h) => HORIZON_LABEL[h]);
 
+// Fixed axes so the snapshots compare; a value beyond the axis (Socialist/DSA
+// debt, deficit and spending) is pinned to the edge and labelled off scale.
 const ATLAS_AXES = {
   wage: [0, 3], earn: [50, 145], purchasing: [-25, 50], disc: [12, 50],
-  savings: [-5500, 22000], savings_rate: [3, 17], poverty: [4, 11], assistance: [40, 92],
+  savings: [-5500, 22000], savings_rate: [3, 17], poverty: [0, 14], assistance: [40, 92],
   housing: [-12, 32], smallbiz: [-25, 40], gdp: [0, 4.5], healthcare: [13, 22],
-  debt: [60, 200], deficit: [-2, 12], trust: [10, 50], freedom: [35, 95],
+  debt: [50, 200], deficit: [-2, 14], trust: [10, 50], freedom: [35, 95],
   col: [80, 110], taxrate: [0, 30], spending: [14, 34],
 };
 function atlasMetric(key, labelOverride) {
@@ -610,6 +628,8 @@ function atlasMetric(key, labelOverride) {
     pending: PLATFORM_KEYS.map((p) => ATLAS_HORIZONS.map((h) => getCell(m, p, h).pending)),
     withheld: PLATFORM_KEYS.map((p) => ATLAS_HORIZONS.map((h) => !!getCell(m, p, h).withheld)),
     band: ATLAS_HORIZONS.map((h) => bandCell(m, "rcl", h)),
+    // Per-platform bands in PLATFORM_KEYS order (parties: cautious–as-designed).
+    bands: PLATFORM_KEYS.map((p) => bandSeries(m, p, ATLAS_HORIZONS)),
     estimate: /estimate/i.test(rclTag),
     modelPending: rclVals.slice(1).every((v) => v == null),
     baselinePending: cboVals.slice(1).every((v) => v == null),
@@ -687,12 +707,12 @@ export const ANALYSIS_HEADLINE_STATS = [
   {
     v: `${fmtUsd(Math.round(TF20.net / 100) * 100)}/yr`,
     l: "Net yearly change vs the CBO baseline at Year 20 — typical family (middle fifth, about $91K income) [estimate]",
-    s: `${TYPICAL_FAMILY_LINE} Counts federal taxes (FCT and the Legacy-and-Floor Charge after the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, the wage exemption and the caregiver credit), after-tax wages, the health premium and out-of-pocket health costs (the final Dec 4 2026 run reports the net only); SRA deposits (about $${TF10.sraSavings.toLocaleString()} a year at Year 10) are owned savings and not counted. ${ROLLUP_SOURCE}.`,
+    s: `${TYPICAL_FAMILY_LINE} Counts federal taxes (FCT and the Legacy-and-Floor Charge after the Survival Deduction (design D: $60K per adult, $90K couple cap, +$12K per dependent), its offsets and the Ch 31 Raise Credit final design, the wage exemption and the caregiver credit), after-tax wages, the health premium and out-of-pocket health costs (Year 10: taxes ${fmtUsd(TF10.taxes)}, after-tax wages ${fmtUsd(TF10.wages)}, premium ${fmtUsd(TF10.health)}, out-of-pocket ${fmtUsd(TF10.oop)}; Year 20 components are not stored by the model); SRA deposits (about $${TF10.sraSavings.toLocaleString()} a year at Year 10) are owned savings and not counted. ${ROLLUP_SOURCE}.`,
   },
   {
     v: formatMetric("col", cellValue(metricByKey("col"), "rcl", "yr20")),
-    l: "Cost-of-living burden at Year 20 — essential costs over after-tax income, CBO path = 100 (range 90–96) [estimate]",
-    s: `Integrated audit, middle case: 98 at Year 10 (range 95–101) and 94 at Year 20 (90–96). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.9–9.4%) vs 10.2% today, SPM 11.4% at Year 10 (10.4–12.5%) vs 13.1% — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
+    l: `Cost-of-living burden at Year 20 — essential costs over after-tax income, CBO path = 100 (range ${Math.round(colBand20.low)}–${Math.round(colBand20.high)}) [estimate]`,
+    s: `PAAT-42 final run, middle case: ${formatMetric("col", colRcl10)} at Year 10 (range ${Math.round(colBand10.low)}–${Math.round(colBand10.high)}) and ${formatMetric("col", colRcl20)} at Year 20 (${Math.round(colBand20.low)}–${Math.round(colBand20.high)}). ${PATH_TO_SURPLUS_TEXT} Debt: about ${Math.round(debtRcl20)}% of GDP at Year 20 (range ${Math.round(debtBand20.low)}–${Math.round(debtBand20.high)}%) [estimate]. Poverty 8.9% on the official measure at Year 20 (7.9–9.4%) vs 10.2% today, SPM 11.4% at Year 10 (10.4–12.5%) vs 13.1% — lower, not halved [estimate]. Services are kept, devolved to states, or ended in the published Shrink List order, inside the cap. ${MARK.draft}`,
   },
   {
     v: "$1.42T/yr",

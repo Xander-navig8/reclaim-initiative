@@ -264,6 +264,283 @@
      15803
     ]
    ]
+  },
+  "_parts_source": "household_parts_final.json (PAAT-42 final run detail.household_parts_yr10), rounded to whole dollars; Year 20 components are not stored by the model",
+  "household_parts_yr10": {
+   "cautious": {
+    "taxes": -946,
+    "wages_after_tax": 2198,
+    "premium": 464,
+    "oop": 121,
+    "cdctc": 0
+   },
+   "middle": {
+    "taxes": -673,
+    "wages_after_tax": 3993,
+    "premium": 718,
+    "oop": 182,
+    "cdctc": 0
+   },
+   "design": {
+    "taxes": -446,
+    "wages_after_tax": 6612,
+    "premium": 981,
+    "oop": 247,
+    "cdctc": 0
+   }
+  },
+  "household_parts_yr20": null
+ },
+ "net_worth_final": {
+  "_source": "net_worth_final.json (PAAT-42 final run): Tier 1 SRA balances by income fifth, 2026 $, gross / Social Security PV given up / net",
+  "cautious": {
+   "yr10": [
+    {
+     "fifth": "Lowest",
+     "gross": 1510,
+     "ss_pv_given_up": 1502,
+     "net": 8
+    },
+    {
+     "fifth": "Second",
+     "gross": 5032,
+     "ss_pv_given_up": 5005,
+     "net": 27
+    },
+    {
+     "fifth": "Middle",
+     "gross": 9494,
+     "ss_pv_given_up": 9443,
+     "net": 51
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 16701,
+     "ss_pv_given_up": 16612,
+     "net": 89
+    },
+    {
+     "fifth": "Top",
+     "gross": 36634,
+     "ss_pv_given_up": 36438,
+     "net": 196
+    }
+   ],
+   "yr20": [
+    {
+     "fifth": "Lowest",
+     "gross": 10502,
+     "ss_pv_given_up": 10314,
+     "net": 189
+    },
+    {
+     "fifth": "Second",
+     "gross": 34995,
+     "ss_pv_given_up": 34366,
+     "net": 629
+    },
+    {
+     "fifth": "Middle",
+     "gross": 66021,
+     "ss_pv_given_up": 64835,
+     "net": 1186
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 116141,
+     "ss_pv_given_up": 114055,
+     "net": 2086
+    },
+    {
+     "fifth": "Top",
+     "gross": 254756,
+     "ss_pv_given_up": 250181,
+     "net": 4576
+    }
+   ],
+   "young_family_84k": {
+    "yr10": {
+     "gross": 60078,
+     "ss_pv_given_up": 59664,
+     "net": 414
+    },
+    "yr20": {
+     "gross": 209674,
+     "ss_pv_given_up": 204585,
+     "net": 5089
+    },
+    "retirement_age65": {
+     "gross": 747808,
+     "ss_pv_given_up": 699248,
+     "net": 48560
+    }
+   }
+  },
+  "middle": {
+   "yr10": [
+    {
+     "fifth": "Lowest",
+     "gross": 1619,
+     "ss_pv_given_up": 1562,
+     "net": 57
+    },
+    {
+     "fifth": "Second",
+     "gross": 5395,
+     "ss_pv_given_up": 5204,
+     "net": 190
+    },
+    {
+     "fifth": "Middle",
+     "gross": 10178,
+     "ss_pv_given_up": 9819,
+     "net": 359
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 17905,
+     "ss_pv_given_up": 17273,
+     "net": 632
+    },
+    {
+     "fifth": "Top",
+     "gross": 39274,
+     "ss_pv_given_up": 37888,
+     "net": 1386
+    }
+   ],
+   "yr20": [
+    {
+     "fifth": "Lowest",
+     "gross": 12386,
+     "ss_pv_given_up": 10955,
+     "net": 1431
+    },
+    {
+     "fifth": "Second",
+     "gross": 41273,
+     "ss_pv_given_up": 36505,
+     "net": 4768
+    },
+    {
+     "fifth": "Middle",
+     "gross": 77865,
+     "ss_pv_given_up": 68870,
+     "net": 8995
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 136976,
+     "ss_pv_given_up": 121152,
+     "net": 15824
+    },
+    {
+     "fifth": "Top",
+     "gross": 300458,
+     "ss_pv_given_up": 265748,
+     "net": 34710
+    }
+   ],
+   "young_family_84k": {
+    "yr10": {
+     "gross": 64845,
+     "ss_pv_given_up": 61917,
+     "net": 2928
+    },
+    "yr20": {
+     "gross": 254958,
+     "ss_pv_given_up": 215947,
+     "net": 39010
+    },
+    "retirement_age65": {
+     "gross": 1213236,
+     "ss_pv_given_up": 762343,
+     "net": 450894
+    }
+   }
+  },
+  "design": {
+   "yr10": [
+    {
+     "fifth": "Lowest",
+     "gross": 1762,
+     "ss_pv_given_up": 1649,
+     "net": 113
+    },
+    {
+     "fifth": "Second",
+     "gross": 5871,
+     "ss_pv_given_up": 5495,
+     "net": 376
+    },
+    {
+     "fifth": "Middle",
+     "gross": 11076,
+     "ss_pv_given_up": 10367,
+     "net": 709
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 19484,
+     "ss_pv_given_up": 18237,
+     "net": 1248
+    },
+    {
+     "fifth": "Top",
+     "gross": 42738,
+     "ss_pv_given_up": 40002,
+     "net": 2737
+    }
+   ],
+   "yr20": [
+    {
+     "fifth": "Lowest",
+     "gross": 15018,
+     "ss_pv_given_up": 11956,
+     "net": 3061
+    },
+    {
+     "fifth": "Second",
+     "gross": 50040,
+     "ss_pv_given_up": 39840,
+     "net": 10201
+    },
+    {
+     "fifth": "Middle",
+     "gross": 94406,
+     "ss_pv_given_up": 75161,
+     "net": 19245
+    },
+    {
+     "fifth": "Fourth",
+     "gross": 166075,
+     "ss_pv_given_up": 132220,
+     "net": 33855
+    },
+    {
+     "fifth": "Top",
+     "gross": 364286,
+     "ss_pv_given_up": 290026,
+     "net": 74260
+    }
+   ],
+   "young_family_84k": {
+    "yr10": {
+     "gross": 70989,
+     "ss_pv_given_up": 65203,
+     "net": 5786
+    },
+    "yr20": {
+     "gross": 317579,
+     "ss_pv_given_up": 233435,
+     "net": 84144
+    },
+    "retirement_age65": {
+     "gross": 2080510,
+     "ss_pv_given_up": 866189,
+     "net": 1214321
+    }
+   }
   }
  }
 }
