@@ -27,7 +27,7 @@ const KNOWN_PROBLEMS = [
   "No-bid and committee overlap are legal, and they rise with tenure.",
   "The wealth method isn't conservative yet, so it is off.",
   "Donor scores use recipients' scores, which is partly circular. The map labels them “derived”.",
-  "Checks that could not be run show a dash with the reason, never a 0. Partly run checks (the official-record sweep, which does not cover state courts, and the stock part when only the late-report half could be checked) are marked with an asterisk, so a 0.0 there means none found, not a verified zero.",
+  "Checks that could not be run show a dash with the reason, never a 0. Partly run checks (the stock part when only the late-report half could be checked, or when some disclosure years list only a top-holdings chart) are marked with an asterisk, so a 0.0 there means none found, not a verified zero. The official-record sweep (confirmed Dec 30, 2026) does not cover state courts and the DOJ press-release index is incomplete, so a missed state case is still possible.",
 ];
 
 const RESOLVED_DEC4 = [
@@ -180,9 +180,9 @@ export default function Methodology() {
                 <li>190 members have no readable wealth filing (part W is off anyway).</li>
                 <li>The graded family check covered 560 of 978 members.</li>
                 <li>Lobbying data covers the 4th quarter only.</li>
-                <li>Part H (contract overlap) uses a 2022-26 window for current members. Since Dec 26, 2026 former members are scored on the cycles they served, ranked on the former-member scale with the same joint no-bid cap.</li>
-                <li>Members whose only annual financial disclosures are handwritten paper scans show a dash for the committee-conflict half of the stock part (25 current and 105 former members). The stock cell is marked as a partial check for them.</li>
-                <li>Committee assignments for the 20 members with no roster snapshot during their service were recovered from Clerk lists, roster history and press reports on Dec 26, 2026; two of them hold no committee seat and score 0.</li>
+                <li>Part H (contract overlap) uses a 2022-26 window for current members. Since Dec 30, 2026 former members are scored on the cycles they served, ranked on the former-member scale with the same joint no-bid cap.</li>
+                <li>22 former members show a dash for the committee-conflict half of the stock part: 19 left the Senate before the eFD six-year public window, two have only expired or pre-2015 paper rows on eFD, and one has no House filings in the 2015-26 Clerk index. Their stock cell is marked as a partial check. Paper scans for everyone else were read page by page on Dec 30, 2026; two members (Fleischmann, Vela) are marked partial because some years list only a top-holdings chart.</li>
+                <li>Committee assignments for the 20 members with no roster snapshot during their service were recovered from Clerk lists, roster history and press reports on Dec 30, 2026; two of them hold no committee seat and score 0.</li>
                 <li>Senate paper stock reports before 2012 are OCR estimates.</li>
                 <li>2026 is a partial cycle.</li>
                 <li>The FEC layer keeps only the committees studied. Small donors under $200 are not in it, so totals are floors.</li>

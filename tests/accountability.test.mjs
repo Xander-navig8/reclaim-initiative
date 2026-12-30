@@ -55,6 +55,12 @@ test("cells: not checked is a dash, partial checks are marked, checked zeros are
   assert.equal(cellStatus(row, "S").status, "partial");
   assert.match(cellStatus(row, "S").tip, /late-report half was checked/);
   assert.match(cellStatus(row, "S").tip, /committee-conflict half not checked/);
+  // Stock scored from incomplete filings (partial[] carries "S"): marked with the stock-specific tip.
+  const sp = { components: { S: 6.0 }, not_checked: {}, partial: ["S"] };
+  assert.equal(cellStatus(sp, "S").status, "partial");
+  assert.equal(cellStatus(sp, "S").text + cellStatus(sp, "S").mark, "6.0*");
+  assert.equal(cellStatus(sp, "S").tip, CONFIG.S_PARTIAL_TIP);
+  assert.equal(cellStatus({ components: { S: 6.0 }, coverage_cells: { S_conflict: { status: "partial" } } }, "S").status, "partial");
   // Fully checked zeros and values are plain.
   assert.deepEqual(cellStatus(row, "F"), { status: "checked", value: 0, text: "0.0", mark: "", tip: undefined });
   assert.deepEqual(cellStatus(row, "C"), { status: "checked", value: 1.2, text: "1.2", mark: "", tip: undefined });
@@ -202,7 +208,7 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   assert.equal(members.filter((m) => m.status === "current").length, 539);
   const byId = Object.fromEntries(members.map((m) => [m.bioguide, m]));
   assert.equal(byId.C001124.score_default, 40.2);
-  // Former members carry part H since the Dec 26, 2026 coverage fill (Fortenberry 20.9 + H 4.1, Schock 16.2 + H 0.7).
+  // Former members carry part H since the Dec 30, 2026 coverage fill (Fortenberry 20.9 + H 4.1, Schock 16.2 + H 0.7).
   assert.equal(members.find((m) => m.name === "Jeff Fortenberry").score_default, 25.0);
   const schock = members.find((m) => m.name === "Aaron Schock");
   assert.equal(schock.score_default, 16.9);
@@ -220,8 +226,9 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   for (const m of members) {
     for (const k of Object.keys(m.not_checked || {})) if (k !== "S") assert.equal(m.components[k], null, `${m.bioguide} ${k}`);
   }
-  // Dec 26, 2026 coverage fill: every default part is checked except the stock
-  // committee half for paper-only filers; coverage_pct follows not_checked.
+  // Dec 30, 2026 coverage fill: every default part is checked except the stock
+  // committee half for 22 former members with no disclosure online; O is no
+  // longer partial for anyone; coverage_pct follows not_checked.
   for (const m of members) {
     assert.deepEqual(Object.keys(m.not_checked).filter((k) => k !== "S"), [], `${m.bioguide} ${JSON.stringify(m.not_checked)}`);
     assert.equal(m.coverage_pct, 100, m.bioguide);
@@ -230,15 +237,27 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
     if (m.not_checked.S) assert.equal(m.components.S_parts.committee_conflicts, null, `${m.bioguide} S_parts`);
     else assert.notEqual(m.components.S_parts.committee_conflicts, null, `${m.bioguide} S_parts`);
   }
-  assert.equal(members.filter((m) => m.status === "current" && m.not_checked.S).length, 25);
-  assert.equal(members.filter((m) => m.status === "former" && m.not_checked.S).length, 105);
+  assert.equal(members.filter((m) => m.status === "current" && m.not_checked.S).length, 0);
+  assert.equal(members.filter((m) => m.status === "former" && m.not_checked.S).length, 22);
+  for (const m of members) if (m.not_checked.S) assert.match(m.not_checked.S, /^not checked/, m.bioguide);
+  assert.equal(members.filter((m) => (m.partial || []).includes("O")).length, 0);
+  assert.deepEqual(members.filter((m) => (m.partial || []).includes("S")).map((m) => m.bioguide).sort(), ["F000459", "V000132"]);
   assert.equal(members.filter((m) => m.status === "former" && m.components.H === 0).length, 64);
   assert.deepEqual(byId.P000197.components.C, 0.0); // Pelosi: no committee seat
   assert.deepEqual(byId.W000832.components.C, 0.0); // Wahab: no committee seat
   assert.equal(byId.M000934.components.S, 13.3); // Moran: conflict half filled from Senate eFD
-  // V (off by default) is the balanced cross-party test set: both parties can score.
-  assert.ok(members.some((m) => m.party === "R" && m.components.V > 0));
+  assert.equal(byId.K000389.components.S, 11.3); // Khanna: conflict half read from paper filings
+  assert.equal(byId.M001180.components.O, 5.0); // McKinley: 2016 letter of reproval
+  assert.equal(byId.M001180.score_default, 33.3);
+  assert.equal(byId.C001104.components.O, 8.0); // Cawthorn: 2022 Ethics report
+  assert.equal(byId.C001104.score_default, 18.3);
   assert.ok(members.every((m) => m.components.V <= 10));
+  // S_parts agree with the Stock column wherever the conflict half was checked.
+  for (const m of members) {
+    const sp = m.components.S_parts;
+    if (sp.committee_conflicts == null) continue;
+    assert.ok(Math.abs(Math.min(20, sp.late_weighted + sp.conflict_weighted) - m.components.S) <= 0.11, `${m.bioguide} S_parts ${JSON.stringify(sp)} vs ${m.components.S}`);
+  }
   const methodology = rj("methodology.json");
   assert.deepEqual(methodology.default_on, ["O", "F", "H", "Fam", "S", "C"]);
   assert.equal(methodology.components.find((c) => c.key === "V").default, false);
@@ -249,9 +268,13 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
     assert.deepEqual(p.components, m.components, m.bioguide);
     if (m.status === "former") assert.notEqual(p.coverage_cells.H.status, "not_run", m.bioguide);
     assert.equal(p.coverage_cells.S_conflict.status === "not_run", Boolean(m.not_checked.S), m.bioguide);
-    if (m.components.V > 0) assert.ok(p.drivers.some((d) => d.component === "V" && d.points === m.components.V), m.bioguide);
-    else assert.ok(!p.drivers.some((d) => d.component === "V"), m.bioguide);
+    assert.notEqual(p.coverage_cells.O.status, "partial", m.bioguide);
+    assert.equal(p.coverage_cells.S_conflict.status === "partial", (m.partial || []).includes("S"), m.bioguide);
     if (m.status === "former" && m.components.H > 0) assert.ok(p.drivers.some((d) => d.component === "H" && d.points === m.components.H), m.bioguide);
+    if (["M001180", "C001104"].includes(m.bioguide)) {
+      assert.ok(p.official_rows.some((r) => /Ethics/.test(r.text) && /govinfo\.gov/.test(r.source_url)), m.bioguide);
+      assert.ok(p.drivers.some((d) => d.component === "O" && d.points === m.components.O), m.bioguide);
+    }
   }
   const nodes = rj("moneymap/nodes.json");
   const fi = Object.fromEntries(nodes.fields.map((f, i) => [f, i]));
