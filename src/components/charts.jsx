@@ -480,7 +480,14 @@ export function LineSeries({
   const n = xLabels.length;
 
   const x = (i) => padL + (i / (n - 1)) * innerW;
-  const y = (v) => padT + innerH - ((v - _yMin) / range) * innerH;
+  // Values well beyond a fixed axis (more than 2% of its range) are pinned
+  // to its edge and flagged "off scale" (Socialist/DSA debt passes 200% of
+  // GDP on a 200% axis); the table and tooltip keep the real number. A hair
+  // outside the axis still draws where it falls.
+  const offTol = range * 0.02;
+  const offScale = (v) => (isNum(v) ? (v > _yMax + offTol ? "above" : v < _yMin - offTol ? "below" : null) : null);
+  const clampV = (v) => (offScale(v) ? Math.min(Math.max(v, _yMin), _yMax) : v);
+  const y = (v) => padT + innerH - ((clampV(v) - _yMin) / range) * innerH;
 
   const tickVals = [];
   const step = niceStep(range, 5);
@@ -506,7 +513,7 @@ export function LineSeries({
         let li = -1;
         for (let i = s.values.length - 1; i >= 0; i--) if (isNum(s.values[i])) { li = i; break; }
         if (li < 0) return null;
-        return { si, s, i: li, yv: y(s.values[li]), text: `${s.endLabel || s.label} ${fmtVal(s.values[li])}` };
+        return { si, s, i: li, yv: y(s.values[li]), text: `${s.endLabel || s.label} ${fmtVal(s.values[li])}${offScale(s.values[li]) ? " (off scale)" : ""}` };
       })
       .filter(Boolean)
       .sort((a, b) => a.yv - b.yv);
@@ -561,9 +568,14 @@ export function LineSeries({
         style={{ display: "block", cursor: "crosshair", overflow: "visible" }}
       >
         <defs>
-          <pattern id={`hatch-${patternId}`} patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="8" stroke={T.gold} strokeWidth="2" opacity="0.45" />
-          </pattern>
+          {/* One hatch per banded series, in that series' colour, so a party band never reads as Reclaim's. */}
+          {series.map((s, si) =>
+            s.band ? (
+              <pattern key={si} id={`hatch-${patternId}-${si}`} patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke={s.color} strokeWidth="2" opacity="0.45" />
+              </pattern>
+            ) : null,
+          )}
         </defs>
 
         {tickVals.map((v, i) => (
@@ -611,10 +623,10 @@ export function LineSeries({
           const lower = idxs.slice().reverse().map((i) => `${x(i)},${y(i === anchor ? s.values[i] : s.band.low[i])}`);
           return (
             <g key={`band${si}`}>
-              <polygon points={[...upper, ...lower].join(" ")} fill={s.color} opacity={0.14} />
-              <polygon points={[...upper, ...lower].join(" ")} fill={`url(#hatch-${patternId})`} opacity={0.5} />
-              <polyline points={upper.join(" ")} fill="none" stroke={s.color} strokeWidth={1} strokeDasharray="2 4" opacity={0.7} />
-              <polyline points={lower.join(" ")} fill="none" stroke={s.color} strokeWidth={1} strokeDasharray="2 4" opacity={0.7} />
+              <polygon points={[...upper, ...lower].join(" ")} fill={s.color} opacity={s.highlight ? 0.14 : 0.08} />
+              <polygon points={[...upper, ...lower].join(" ")} fill={`url(#hatch-${patternId}-${si})`} opacity={s.highlight ? 0.5 : 0.3} />
+              <polyline points={upper.join(" ")} fill="none" stroke={s.color} strokeWidth={1} strokeDasharray="2 4" opacity={s.highlight ? 0.7 : 0.45} />
+              <polyline points={lower.join(" ")} fill="none" stroke={s.color} strokeWidth={1} strokeDasharray="2 4" opacity={s.highlight ? 0.7 : 0.45} />
             </g>
           );
         })}
@@ -637,7 +649,17 @@ export function LineSeries({
               {s.values.map((v, i) => {
                 if (!isNum(v)) return null;
                 const active = i === hIdx;
-                return <Marker key={i} shape={s.marker} x={x(i)} y={y(v)} r={active ? (s.highlight ? 6 : 5) : s.highlight ? 4.5 : 3.5} color={s.color} active={active} />;
+                const off = offScale(v);
+                return (
+                  <g key={i}>
+                    <Marker shape={s.marker} x={x(i)} y={y(v)} r={active ? (s.highlight ? 6 : 5) : s.highlight ? 4.5 : 3.5} color={s.color} active={active} />
+                    {off && (
+                      <text x={x(i)} y={off === "above" ? y(v) - 8 : y(v) + 16} fill={s.color} fontSize={11} fontFamily={FONT_MONO} fontWeight={800} textAnchor="middle">
+                        {off === "above" ? "▲" : "▼"} {fmtVal(v)}
+                      </text>
+                    )}
+                  </g>
+                );
               })}
             </g>
           );
@@ -685,7 +707,7 @@ export function LineSeries({
             pointerEvents: "none",
             zIndex: 10,
             minWidth: 160,
-            maxWidth: "min(300px, 92vw)",
+            maxWidth: "min(340px, 92vw)",
             boxShadow: "0 8px 32px rgba(0,0,0,0.5)",
           }}
         >
@@ -696,8 +718,8 @@ export function LineSeries({
             <div key={s._si} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3px 0" }}>
               <Swatch series={s} />
               <span style={{ fontFamily: T.fontSans, fontSize: 13, color: s.highlight ? T.gold : T.textDim, fontWeight: s.highlight ? 800 : 600, flex: 1 }}>
-                {s.label}
-                {s.estimate ? " [estimate]" : ""}
+                {s.tooltipLabel || s.label}
+                {s.estimate ? " [est.]" : ""}
               </span>
               <span style={{ fontFamily: FONT_MONO, fontSize: 13, color: s.highlight ? T.gold : T.text, fontWeight: 800 }}>
                 {isNum(s.values[activeIdx]) ? fmtVal(s.values[activeIdx]) : "pending"}

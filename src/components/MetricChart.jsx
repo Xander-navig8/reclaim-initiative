@@ -1,15 +1,49 @@
 import React from "react";
 import { T } from "../styles/theme.js";
-import { PLATFORMS, PLATFORM_STYLE, DRAWN_PLATFORMS, PARTY_PLATFORMS, PARTY_NUMERIC_SHOWN } from "../data/analysis.js";
+import { PLATFORMS, PLATFORM_STYLE, DRAWN_PLATFORMS, PARTY_PLATFORMS, PARTY_NUMERIC_SHOWN, PARTY_SOURCE_LINE } from "../data/analysis.js";
 import { gradeFor, GRADE_SOURCE } from "../data/projections/party-direction.js";
 import { LineSeries, ChartFigure, ModelPending, DirectionChip, seriesTable } from "./charts.jsx";
 import LinkifyChapters from "./LinkifyChapters.jsx";
 
 const platformOf = (key) => PLATFORMS.find((p) => p.key === key);
+const PARTY_LONG = { gop: "Republican", dem: "Democratic", lib: "Libertarian", soc: "Socialist/DSA" };
+const isParty = (key) => PARTY_PLATFORMS.includes(key);
+
+// Low/high arrays for LineSeries from a per-horizon band list; null when the
+// platform has no band at any horizon.
+function bandArrays(bands) {
+  if (!bands || !bands.some(Boolean)) return null;
+  return { low: bands.map((b) => (b ? b.low : null)), high: bands.map((b) => (b ? b.high : null)) };
+}
+
+// One party series for either chart family: thin dashed line in the party
+// colour with its own marker shape (PLATFORM_STYLE), the cautious–as-designed
+// band, and `sparse` so the line joins the modeled horizons (Today, Yr 10,
+// Yr 20 for non-fiscal metrics) across the unmodeled Yr 1 / Yr 5, which stay
+// null in the table and the tooltip.
+function partySeries(pKey, values, bands) {
+  const platform = platformOf(pKey);
+  const st = PLATFORM_STYLE[pKey];
+  return {
+    key: pKey,
+    label: `${PARTY_LONG[pKey]} (party model)`,
+    tooltipLabel: PARTY_LONG[pKey],
+    endLabel: platform.label.replace(".", ""),
+    color: platform.color,
+    values,
+    dash: st.dash,
+    marker: st.marker,
+    width: st.width,
+    estimate: true,
+    sparse: true,
+    band: bandArrays(bands),
+  };
+}
 
 // Series for one FISCAL_METRICS entry (analysis.js): baseline solid/circle,
 // Reclaim thick dashed/diamond with its model band, any second Reclaim path
-// dotted/ring and sparse. Party platforms are not drawn (direction grades).
+// dotted/ring and sparse, and the four party lines (PARTY_NUMERIC_SHOWN) with
+// their bands. A platform with no number at any horizon is not drawn.
 export function metricLineSeries(metric) {
   const out = [];
   for (const pKey of DRAWN_PLATFORMS) {
@@ -19,6 +53,13 @@ export function metricLineSeries(metric) {
     const isBaseline = pKey === "cbo";
     const values = metric.series.map((d) => d[pKey]);
     if (values.every((v) => v == null)) continue;
+    if (isParty(pKey)) {
+      // Today is shared by every platform; a party with nothing after it
+      // (inflation: no party channel) has no line.
+      if (values.slice(1).every((v) => v == null)) continue;
+      out.push(partySeries(pKey, values, metric.bands?.[pKey]));
+      continue;
+    }
     const band = isReclaim && metric.band && metric.band.some(Boolean)
       ? { low: metric.band.map((b) => (b ? b.low : null)), high: metric.band.map((b) => (b ? b.high : null)) }
       : null;
@@ -55,14 +96,25 @@ export function metricLineSeries(metric) {
   return out.sort((a, b) => (a.key === "rcl") - (b.key === "rcl"));
 }
 
-// Baseline (solid, circle) and Reclaim (dashed, diamond, band) series for a
-// Trend Atlas metric (analysis.js atlasMetric); parties are direction chips.
+// Baseline (solid, circle), the four party lines (dashed, party marker, band)
+// and Reclaim (thick dashed, diamond, band, drawn last) for a Trend Atlas
+// metric (analysis.js atlasMetric). Party horizons the model does not give
+// (Yr 1 / Yr 5 for non-fiscal metrics) stay null.
 export function atlasLineSeries(metric) {
   const out = [];
   const cbo = platformOf("cbo");
   const rcl = platformOf("rcl");
   if (!metric.baselinePending) {
     out.push({ key: "cbo", label: metric.baselineLabel, endLabel: "Baseline", color: cbo.color, values: metric.byPlatform[0], dash: "solid", marker: PLATFORM_STYLE.cbo.marker, width: 2 });
+  }
+  if (PARTY_NUMERIC_SHOWN) {
+    PARTY_PLATFORMS.forEach((pKey) => {
+      const pi = PLATFORMS.findIndex((p) => p.key === pKey);
+      const values = metric.byPlatform[pi];
+      // Today is shared by every platform; a party with nothing after it has no line.
+      if (values.slice(1).every((v) => v == null)) return;
+      out.push(partySeries(pKey, values, metric.bands?.[pi]));
+    });
   }
   if (!metric.modelPending) {
     const band = metric.band.some(Boolean) ? { low: metric.band.map((b) => (b ? b.low : null)), high: metric.band.map((b) => (b ? b.high : null)) } : null;
@@ -71,6 +123,7 @@ export function atlasLineSeries(metric) {
   return out;
 }
 
+// Direction chips: only when the numeric party columns are switched off.
 export function PartyChips({ metricKey, size = "sm" }) {
   if (PARTY_NUMERIC_SHOWN) return null;
   return (
@@ -84,13 +137,17 @@ export function PartyChips({ metricKey, size = "sm" }) {
   );
 }
 
+// The party source line (numeric mode) or the grading note (direction mode).
+export const PARTY_FOOTNOTE = PARTY_NUMERIC_SHOWN ? PARTY_SOURCE_LINE : GRADE_SOURCE;
+
 // A complete FISCAL metric chart: line chart (or the Model-pending empty
-// state), legend, party direction chips, source line, numbers table.
+// state), legend, party lines or chips, source line, numbers table.
 export default function MetricChart({ metric, height = 280, showIntro = false, showNote = true, title }) {
   const xLabels = metric.series.map((d) => d.year);
   const series = metricLineSeries(metric);
   const legend = series.map((s) => ({ ...s, label: s.label }));
   const takeaway = `${metric.takeaway}${metric.estimate ? " [estimate]" : ""}`;
+  const anyParty = series.some((s) => isParty(s.key));
   return (
     <ChartFigure
       title={title}
@@ -103,7 +160,7 @@ export default function MetricChart({ metric, height = 280, showIntro = false, s
         <>
           {showIntro && <p style={{ margin: "0 0 8px", color: T.textDim, fontSize: 13 }}><LinkifyChapters text={metric.intro} accent={T.gold} /></p>}
           {showNote && <LinkifyChapters text={metric.note} accent={T.gold} />}
-          {!PARTY_NUMERIC_SHOWN && <div style={{ marginTop: 6 }}>{GRADE_SOURCE}</div>}
+          {(!PARTY_NUMERIC_SHOWN || anyParty) && <div style={{ marginTop: 6 }}>{PARTY_FOOTNOTE}</div>}
         </>
       }
     >

@@ -16,7 +16,7 @@ import {
   healthcareCostSQ,
 } from "../src/data/projections/scoreboard.js";
 import { tallyWins, findWinners, outcomeTally, cellOutcome } from "../src/data/projections/winners.js";
-import { PARTY_NUMERIC_SHOWN, PARTY_WITHHELD_REASON, modelCentral, bandCell } from "../src/data/projections/scoreboard.js";
+import { PARTY_NUMERIC_SHOWN, PARTY_WITHHELD_REASON, PARTY_NOT_BEFORE_YR10, modelCentral, bandCell } from "../src/data/projections/scoreboard.js";
 import { CBO_GDP_T } from "../src/data/projections/sources.js";
 import { HOUSEHOLD_BASE } from "../src/data/projections/households.js";
 import { IMPACT_STATS } from "../src/data/impact.js";
@@ -143,20 +143,42 @@ test("3. hero / headline / showdown intro / methodology / impact counts equal th
   assert.equal(t.contests, contests);
   assert.equal(t.sharedContests, shared);
   assert.deepEqual(t.outright, outright);
-  // Household rollup §5: S&P 500 off the showdown, party columns withheld →
-  // 21 metrics × 4 horizons = 84 cells, graded Reclaim vs the baseline.
+  // Household rollup §5: S&P 500 off the showdown → 21 metrics × 4 horizons
+  // = 84 cells, graded Reclaim vs the baseline (and, since PAAT-43, Reclaim
+  // vs each party over the same cells).
   assert.equal(SHOWDOWN_METRICS.length, 21);
   assert.ok(!SHOWDOWN_METRICS.some((m) => m.key === "sp500"), "sp500 is off the showdown");
   const o = outcomeTally();
   assert.equal(o.cells, 84, "21 metrics × 4 horizons");
   assert.equal(o.total.win + o.total.tie + o.total.worse + o.total.no_baseline + o.total.untested, 84);
-  // Outcomes and the tie-aware tally agree: a contest exists exactly where
-  // both Reclaim and the baseline have a number.
-  assert.equal(contests, o.total.win + o.total.tie + o.total.worse);
-  assert.equal(outright.rcl, o.total.win);
-  assert.equal(outright.cbo, o.total.worse);
-  assert.equal(shared, o.total.tie);
+  // Per-opponent outcomes equal an independent recount of the rendered rows.
+  for (const opp of ["cbo", "gop", "dem", "lib", "soc"]) {
+    const oi = PIDX[opp];
+    const want = { win: 0, tie: 0, worse: 0, no_baseline: 0, untested: 0 };
+    for (const h of SHOWDOWN_HORIZONS) {
+      for (const row of A.SHOWDOWN[h].metrics) {
+        const r = row.values[PIDX.rcl];
+        const c = row.values[oi];
+        if (!isNum(r)) want.untested++;
+        else if (!isNum(c)) want.no_baseline++;
+        else if (r === c) want.tie++;
+        else want[(row.invert ? r < c : r > c) ? "win" : "worse"]++;
+      }
+    }
+    const got = opp === "cbo" ? o : outcomeTally(SHOWDOWN_METRICS, SHOWDOWN_HORIZONS, opp);
+    assert.deepEqual(got.total, want, `outcomes vs ${opp}`);
+    assert.equal(got.opponent, opp);
+  }
+  // A six-column contest exists wherever at least two platforms have a number:
+  // an outright Reclaim win is a cell it beats the baseline in, or one where the
+  // baseline has no number and it beats every party.
+  assert.ok(outright.rcl <= o.total.win + o.total.no_baseline, "Reclaim cannot win outright a cell it is worse than the baseline in");
   if (!PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) assert.equal(outright[p], 0, `${p} withheld`);
+  if (PARTY_NUMERIC_SHOWN) {
+    assert.ok(outright.rcl > outright.cbo + outright.gop + outright.dem + outright.lib + outright.soc, "Reclaim wins more contests outright than the other five combined");
+    assert.ok(Object.values(A.WIN_COUNTS.opponents).every((x) => x.cells === 84));
+    assert.ok(A.WIN_COUNTS.partySentence.startsWith("Against the party platforms"));
+  }
   // Honest cells: the middle-fifth all-in tax rate is WORSE at Year 10 (15.2 vs 14.5) and better at Year 20 (11.8).
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr10"), "worse");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "taxrate"), "yr20"), "win");
@@ -166,7 +188,7 @@ test("3. hero / headline / showdown intro / methodology / impact counts equal th
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "smallbiz"), "yr20"), "untested");
   assert.equal(cellOutcome(SCOREBOARD.find((m) => m.key === "housing"), "yr20"), "untested");
   const W = A.WIN_COUNTS;
-  assert.match(W.hero, new RegExp(`^Reclaim wins ${outright.rcl} of ${contests} scored contests against the baseline`));
+  assert.match(W.hero, new RegExp(`^Reclaim wins ${outright.rcl} of ${contests} scored contests outright against the CBO baseline and the four party platforms`));
   assert.ok(W.hero.includes(`${shared} contests shared`), W.hero);
   assert.ok(W.hero.includes(`${o.total.untested + o.total.no_baseline} of 84 cells are untested or have no baseline position`), W.hero);
   assert.equal(A.ANALYSIS_HEADLINE_STATS[0].v, `${outright.rcl} of ${contests}`);
@@ -268,7 +290,16 @@ test("5. household advantage = discretionary gap; Yr-20 tax label = sum of bars;
   assert.equal(A.ANALYSIS_HEADLINE_STATS[1].v, "+$8,200/yr");
   assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$4,220 a year at Year 10 (range +$1,836 to +$7,394)"));
   assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("+$8,208 a year at Year 20 (range +$6,054 to +$12,571)"));
-  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "94");
+  // Year 10 components from household_parts_final.json; Year 20 components not stored.
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[1].s.includes("Year 10: taxes −$673, after-tax wages +$3,993, premium +$718, out-of-pocket +$182; Year 20 components are not stored by the model"), A.ANALYSIS_HEADLINE_STATS[1].s);
+  // Cost-of-living headline = the PAAT-42 final run (96.94 / 92.65, shown to one decimal).
+  assert.equal(A.ANALYSIS_HEADLINE_STATS[2].v, "92.6");
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].l.includes("(range 88.9–94.3)"), A.ANALYSIS_HEADLINE_STATS[2].l);
+  assert.ok(A.ANALYSIS_HEADLINE_STATS[2].s.startsWith("PAAT-42 final run, middle case: 96.9 at Year 10 (range 94.4–99.1) and 92.6 at Year 20 (88.9–94.3)."), A.ANALYSIS_HEADLINE_STATS[2].s);
+  assert.equal(A.formatMetric("col", 100), "100");
+  // The Yr-20 range cards quote the final band, never a typed one.
+  const wagesCard = A.SHOWDOWN_HEADLINES[0].items.find((i) => i.key === "wages_cum");
+  assert.equal(wagesCard.stat, "+24.5–40.9%");
 });
 
 // ---------------------------------------------------------------------------
@@ -325,7 +356,11 @@ test("7. every [TO FILL] marker added by the brief is present in the data / page
     "[TO FILL — CBO long-term CPI-U]",
     "[TO FILL — beyond CMS 2034 horizon (20.6% in 2034)]",
     "[TO FILL — CMS path ends 2033; 7.0% (4.6–9.4%) below the extended path]",
-    `[TO FILL — ${PARTY_WITHHELD_REASON}]`,
+    // PAAT-43: party cells the party model leaves empty carry its reason; the withheld marker is gone.
+    `[TO FILL — ${PARTY_NOT_BEFORE_YR10}]`,
+    "[TO FILL — No model of discretionary-income share for Reclaim or any party]",
+    "[TO FILL — Not a measurable outcome; no defined index]",
+    "[TO FILL — Undefined index; use housing_pti and pi_share]",
     "[TO FILL — CBO publishes no small-business projection]",
     "[TO FILL — model pending]",
     "[TO FILL — all-in rate not modeled before Year 10]",
@@ -336,6 +371,7 @@ test("7. every [TO FILL] marker added by the brief is present in the data / page
     "[TO FILL — scored estimate]",
   ];
   for (const m of expected) assert.ok(all.includes(m), `missing marker ${m}`);
+  if (PARTY_NUMERIC_SHOWN) assert.ok(!all.includes(`[TO FILL — ${PARTY_WITHHELD_REASON}]`), "no withheld-party marker once the numeric party columns are on");
   // Every null cell in the table has a reason.
   for (const m of SCOREBOARD) {
     for (const p of PLATFORM_KEYS) {
@@ -375,15 +411,18 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   assert.equal(v("healthcare_cost", "cbo", "yr20"), 69.2);
   assert.equal(Math.round(28.303 * Math.pow(1.0457, 20) * 10) / 10, 69.2);
   // Section 4: Reclaim spending path and the fiscal illustration.
-  // DELTA_integrated (4 Dec 2026), middle case: spending, deficit, debt, wages, trust.
-  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.2, 22.2, 21.5, 21.0, 20.7]);
+  // PAAT-42 final run (reclaim_final_full.json fiscal_path outlays), middle case: 23.23 / 22.21 / 21.68 / 21.25 / 21.17.
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("spending", "rcl", h)), [23.2, 22.2, 21.7, 21.3, 21.2]);
+  assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "spending"), "rcl", h)), [{ low: 20.8, high: 22.5 }, { low: 19.3, high: 23.1 }]);
   // final Dec 4 2026 run (Dec 4 2026) supersedes the integrated Yr 10 / Yr 20 cells; Yr 15 interpolated.
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("deficit", "rcl", h)), [5.4, 1.8, 3.2, 3.7, 4.3]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("debt", "rcl", h)), [101.7, 109.1, 108.6, 111.5, 116.9]);
   assert.deepEqual(A.FISCAL_METRICS.debt.alt, []);
   assert.deepEqual(A.FISCAL_METRICS.debt.band, [null, { low: 105.8, high: 112.0 }, { low: 98.2, high: 117.7 }, { low: 92.0, high: 128.5 }, { low: 86.6, high: 143.9 }]);
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "rcl", h)), [10, 19, 24, 30]);
-  assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "wages_cum"), "rcl", h)), [{ low: 15.0, high: 28.4 }, { low: 26.5, high: 41.3 }]);
+  // Cumulative real wages: PAAT-42 final run 19.03 / 29.17 (13.71–26.78, 24.53–40.91); Yr 15 interpolated.
+  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("wages_cum", "rcl", h)), [10, 19, 24.1, 29.2]);
+  assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "wages_cum"), "rcl", h)), [{ low: 13.7, high: 26.8 }, { low: 24.5, high: 40.9 }]);
+  assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("purchasing", "rcl", h)), [0, 10, 19, 29.2]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "rcl", h)), [0.6, 1.2, 1.8, 2.6]);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("wage", "cbo", h)), [0.8, 0.7, 0.7, 0.7]);
   assert.deepEqual(["today", "yr1", "yr5", "yr10", "yr15", "yr20"].map((h) => v("trust", "cbo", h)), [17, 17, 18, 18, 18, 18]);
@@ -395,14 +434,18 @@ test("baseline (CBO / primary) values match the Feb 2026 files and named sources
   const hc = SCOREBOARD.find((m) => m.key === "healthcare");
   assert.deepEqual(bandCell(hc, "rcl", "yr10"), { low: 19.2, high: 20.1 });
   assert.equal(modelCentral(hc, "yr10"), null, "healthcare no longer derives from a lever-model block");
-  // Party columns are withheld (decision 2) in every view.
+  // Party columns: the party model gives GDP growth at Yr 10 only (Yr 20 stays null, never interpolated).
   if (!PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) assert.equal(v("gdp", p, "yr20"), null);
+  if (PARTY_NUMERIC_SHOWN) for (const p of ["gop", "dem", "lib", "soc"]) { assert.equal(v("gdp", p, "yr20"), null); assert.ok(isNum(v("gdp", p, "yr10"))); }
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("healthcare", "rcl", h)), [18.9, 19.3, 19.7, null]);
-  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 42.7, 53.3, 63.7]);
-  // Effective tax rate = middle fifth, all federal taxes (household rollup); cost burden pending.
+  // Family premium: PAAT-42 final run $40.8K at Yr 10 (39.6–42.0) and $63.7K at Yr 20; Yr 5 lever model, Yr 15 interpolated.
+  assert.deepEqual(["yr5", "yr10", "yr15", "yr20"].map((h) => v("healthcare_cost", "rcl", h)), [34.8, 40.8, 52.3, 63.7]);
+  assert.deepEqual(bandCell(SCOREBOARD.find((m) => m.key === "healthcare_cost"), "rcl", "yr10"), { low: 39.6, high: 42.0 });
+  // Effective tax rate = middle fifth, all federal taxes (household rollup); cost burden = PAAT-42 final run 96.94 / 92.65.
   assert.equal(v("taxrate", "cbo", "today"), 14.5);
   assert.deepEqual(["yr1", "yr5", "yr10", "yr20"].map((h) => v("taxrate", "rcl", h)), [null, null, 15.2, 11.8]);
-  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "rcl", h)), [null, 98.1, 93.6]);
+  assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "rcl", h)), [null, 96.9, 92.6]);
+  assert.deepEqual(["yr10", "yr20"].map((h) => bandCell(SCOREBOARD.find((m) => m.key === "col"), "rcl", h)), [{ low: 94.4, high: 99.1 }, { low: 88.9, high: 94.3 }]);
   assert.deepEqual(["yr5", "yr10", "yr20"].map((h) => v("col", "cbo", h)), [100, 100, 100]);
   // E27: the $85K table's effective-rate row is the all-in middle-fifth rate.
   assert.deepEqual(HOUSEHOLD_BASE.find((b) => b.id === "h85").effRate.rcl, [14.5, null, null, 15.2, 11.8]);

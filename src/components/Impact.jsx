@@ -686,7 +686,7 @@ function HouseholdMetrics() {
         Healthcare, wages, and housing — the three cost-of-living pillars that determine whether your family gets ahead.
       </h3>
       <p style={{ margin: "-8px 0 20px", fontSize: 13, lineHeight: 1.6, color: T.muted, maxWidth: 720 }}>
-        Baseline series are solid; Reclaim estimates are dashed with a shaded range where the model gives one. Metrics with no model yet show "Model pending" instead of a line. Parties appear as direction grades from their official platforms, not as trajectories.
+        Baseline series are solid; Reclaim estimates are dashed with a shaded range where the model gives one. Metrics with no model yet show "Model pending" instead of a line. Party lines are the auditor party-platform model's middle case (thin dashed, each party's marker), drawn where that model gives a number.
       </p>
 
       <div
