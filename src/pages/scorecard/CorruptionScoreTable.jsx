@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { T } from "../../styles/theme.js";
-import { SCORE_NAME, COMPONENT_SHORT, COMPONENT_HEADER, NOT_CHECKED_TIP, PARTIAL_TIP } from "../../data/accountability/config.js";
+import { SCORE_NAME, COMPONENT_SHORT, COMPONENT_HEADER, CELL_LEGEND } from "../../data/accountability/config.js";
 import { useComponentToggles } from "../../data/accountability/prefs.js";
-import { computeScore, fmtScore, orderedComponents } from "../../data/accountability/score.js";
+import { computeScore, fmtScore, orderedComponents, cellStatus } from "../../data/accountability/score.js";
 import { DEFAULT_FILTERS, filterMembers, sortMembers, rankMap, defaultSortDir, isFiltered } from "../../data/accountability/table.js";
 import LazyPhoto from "../../components/accountability/LazyPhoto.jsx";
 import { COMPONENT_TEXT_COLOR } from "../../components/accountability/ComponentBar.jsx";
@@ -207,6 +207,10 @@ export default function CorruptionScoreTable({ members, methodology, committees 
             </tbody>
           </table>
         </div>
+      )}
+
+      {visible.length > 0 && (
+        <p style={{ margin: "10px 0 0", fontSize: 13, lineHeight: 1.5, color: T.muted, fontFamily: T.fontSans }}>{CELL_LEGEND}</p>
       )}
 
       {shown < filtered.length && (
@@ -439,14 +443,17 @@ function Row({ m, rank, compKeys, navigate }) {
       <td style={{ fontFamily: T.fontSans, fontSize: 14, color: T.textDim }}>{m.chamber}</td>
       <td className="cst-num" style={{ fontSize: 17, fontWeight: 800 }}>{fmtScore(m._score)}</td>
       {compKeys.map((k) => {
-        const v = m.components?.[k];
-        const unchecked = v == null; // not checked: a dash with the reason, never 0
-        const half = k === "S" && m.not_checked?.S; // late-report half checked, committee half not
-        const partial = !unchecked && (m.partial || []).includes(k);
-        const tip = unchecked ? m.not_checked?.[k] || NOT_CHECKED_TIP : half ? m.not_checked.S : partial ? PARTIAL_TIP : undefined;
+        const c = cellStatus(m, k);
         return (
-          <td key={k} className="cst-num" title={tip} style={{ fontSize: 14, color: Number(v) > 0 ? T.text : T.muted, cursor: tip ? "help" : undefined }}>
-            {unchecked ? "—" : fmtScore(v)}
+          <td
+            key={k}
+            className={`cst-num cst-cell-${c.status}`}
+            title={c.tip}
+            aria-label={cellLabel(k, c)}
+            style={{ fontSize: 14, color: Number(c.value) > 0 ? T.text : T.muted, cursor: c.tip ? "help" : undefined }}
+          >
+            {c.text}
+            {c.mark && <PartialMark />}
           </td>
         );
       })}
@@ -456,6 +463,23 @@ function Row({ m, rank, compKeys, navigate }) {
         <span title="C: allegation, not scored">C{ev.C ?? 0}</span>
       </td>
     </tr>
+  );
+}
+
+// Component cells: not checked → dash; partial (incomplete sources, or the
+// stock committee half not checked) → the number with a mark, so a stored 0
+// never reads as a verified 0.0. The tooltip says what was and was not checked.
+function cellLabel(k, c) {
+  if (c.status === "unchecked") return `${COMPONENT_SHORT[k]} not checked`;
+  if (c.status === "partial") return `${COMPONENT_SHORT[k]} ${c.text}, partial check`;
+  return undefined;
+}
+
+function PartialMark({ size = 11 }) {
+  return (
+    <span aria-hidden className="cst-mark" style={{ color: T.yellow, fontSize: size, verticalAlign: "top", marginLeft: 1 }}>
+      *
+    </span>
   );
 }
 
@@ -484,11 +508,20 @@ function MobileCard({ m, rank, compKeys }) {
         </div>
       </div>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 10 }}>
-        {compKeys.map((k) => (
-          <span key={k} style={{ fontFamily: T.fontMono, fontSize: 13, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_TEXT_COLOR[k], fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
-            {COMPONENT_SHORT[k]} {m.components?.[k] == null ? "—" : fmtScore(m.components?.[k])}
-          </span>
-        ))}
+        {compKeys.map((k) => {
+          const c = cellStatus(m, k);
+          return (
+            <span
+              key={k}
+              title={c.tip}
+              aria-label={cellLabel(k, c)}
+              style={{ fontFamily: T.fontMono, fontSize: 13, padding: "3px 7px", borderRadius: 4, border: `1px solid ${T.border}`, color: COMPONENT_TEXT_COLOR[k], fontWeight: 700, fontVariantNumeric: "tabular-nums" }}
+            >
+              {COMPONENT_SHORT[k]} {c.text}
+              {c.mark && <PartialMark size={10} />}
+            </span>
+          );
+        })}
         {flags.map((f) => (
           <Pill key={f} color={T.yellow}>{FLAG_LABEL[f] || f}</Pill>
         ))}

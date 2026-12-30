@@ -10,6 +10,22 @@ Snapshot in this folder: generated `2026-12-04T11:07:23-06:00`,
 `method_status = revised_2026-12-04`, FEC bulk of 2026-11-18, scores verified
 byte-identical to the live Money Tree Page data of 2026-11-27.
 
+Coverage fill of 2026-12-30 (`method_status = updated_2026-12-30_coverage_fills`,
+before/after counts in `meta.json → coverage_fill_2026_12_30`): every official-record
+(O) zero was confirmed by an outcomes sweep and is no longer marked partial (McKinley
+and Cawthorn gained House Ethics findings); the 20 unchecked committee-capture cells
+(C) were filled; the stock committee-conflict half (S) was filled for 124 of the 146
+members who lacked it (16 from electronic Senate reports, 108 from filings read page
+by page), leaving 22 former members with no disclosure online as a dash with the
+reason in `not_checked.S`; all 439 former members got a contract-overlap score (H,
+former-member percentile scale, same joint no-bid cap). F, Fam, V, L and W are
+unchanged. `members.json` is the staged live-schema file (it carries two extra
+per-row fields, `staging_applied` and `coverage_notes`); every
+`members/<bioguide>.json` (with a `coverage_fill_2026_12_30` before/after block),
+`moneymap/nodes.json` member scores, `party_compare.json`, `methodology.json` and
+`meta.json` were regenerated together; `moneymap/curated_graded.json` was not
+touched.
+
 ## Layout
 
 ```
