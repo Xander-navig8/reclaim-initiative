@@ -19,7 +19,13 @@ export const REVISION_NOTICE =
 
 // Tooltip for a dash cell when no member-specific reason is on file.
 export const NOT_CHECKED_TIP = "Not checked: this check could not be run for this member, so it is shown as a dash, not as 0.";
-export const PARTIAL_TIP = "Checked, but the sources are incomplete (official record: House OCE/OCC referrals, Senate Ethics letters and DOJ press releases; state courts are not swept). A 0 here means none found, not none exist.";
+export const PARTIAL_TIP = "Partial check: the sources for this check are incomplete, so a 0.0 here means none found in the sources that could be read, not a verified zero.";
+// Tooltip for the Stock cell when the committee-conflict half was scored from incomplete filings.
+export const S_PARTIAL_TIP = "Partial check: the late-report half is complete; for the committee-conflict half some disclosure years list only a brokerage top-holdings chart, not a full holdings list, so the score uses the named holdings found and may be low.";
+// Tooltip for the Stock cell when only the late-report half could be checked.
+export const HALF_CHECKED_TIP = "Partial check: the late-report half was checked and is the number shown; the committee-conflict half was not (no annual disclosure available online), so 0.0 here means no late reports found, not no committee conflicts.";
+// Footnote under the table explaining the cell marks.
+export const CELL_LEGEND = "— not checked (shown as a dash, never 0) · * partial check: 0.0 means none found in the sources that could be read, not a verified zero. Hover a cell for what was and was not checked.";
 
 export const LEGAL_NOTE =
   "Scores measure documented money and conduct patterns from public records (FEC, court, DOJ, House/Senate Ethics, STOCK Act reports, GAO). They are not accusations of crimes. A referral is not a finding; an indictment is an allegation; a gift to a PAC is not a vote on how the PAC later spends it. Found an error? Tell us and we will check the record and correct it.";

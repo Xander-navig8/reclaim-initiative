@@ -63,14 +63,14 @@ export const IMPACT_STATS = [
     byHorizon: {
       yr1:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Architecture beginning. Survival Deduction + CDCTC hit immediately." },
       yr5:  { v: "Model pending", s: "No cost-of-living model yet; CBO publishes no such index. Healthcare admin reforms cutting costs. Energy / housing trajectories compounding." },
-      yr10: { v: "98 (95–101)", s: "vs CBO path = 100 (essential costs over after-tax income, middle fifth). Health spending 19.7% (19.2–20.1%) of GDP vs 21.1% on the CMS path [estimate]." },
-      yr20: { v: "94 (90–96)", s: "vs CBO path = 100. Health spending 7.0% (4.6–9.4%) below the CMS path; mortgage payment share 28.9% (28.9–30.0%) vs 33.0% [estimate]." },
+      yr10: { v: "96.9 (94.4–99.1)", s: "vs CBO path = 100 (essential costs over after-tax income, middle fifth), PAAT-42 final run, middle case. Health spending 19.7% (19.2–20.1%) of GDP vs 21.1% on the CMS path [estimate]." },
+      yr20: { v: "92.6 (88.9–94.3)", s: "vs CBO path = 100, PAAT-42 final run, middle case. Health spending 7.0% (4.6–9.4%) below the CMS path; mortgage payment share 28.7% (28.7–30.4%) vs 33.0% [estimate]." },
     },
   },
   {
     v: "$65–160B/yr",
     l: "Waste and improper payments recovered [estimate]",
-    s: "Waste and improper-payment savings the fiscal model credits (0.2–0.5% of GDP). Federal outlays fall from 23.4% of GDP today to about 20.7% (18.9–22.5%) by Year 20, not 15% [estimate].",
+    s: "Waste and improper-payment savings the fiscal model credits (0.2–0.5% of GDP). Federal outlays fall from 23.4% of GDP today to about 21.2% (19.3–23.1%) by Year 20, not 15% [estimate].",
   },
   {
     l: "Poverty rate — Reclaim trajectory (Supplemental Poverty Measure)",
@@ -87,7 +87,7 @@ export const IMPACT_STATS = [
       yr1:  { v: "60–68", s: "vs CBO 50. Trust in Govt (Pew measure): 17–21% (17% today). Anti-corruption + transparency landing." },
       yr5:  { v: "68–76", s: "vs CBO 50. Trust in Govt (Pew measure): 17–24% vs 17–18% status quo. Privacy, licensing, and structural reforms compounding." },
       yr10: { v: "Not scored", s: "No measurable freedom index. Trust in government 31% (22–43%) vs 18% status quo. Population Branch + VoNC + jury reforms operative [estimate]." },
-      yr20: { v: "Not scored", s: "Trust in government 29% (23–39%) vs 18%. Prime-age employment 83.6% (83.0–84.2%) vs 83.0% CBO. Real wages 29.5% (26.5–41.3%) cumulative vs +14.6% CBO [estimate]." },
+      yr20: { v: "Not scored", s: "Trust in government 29% (23–39%) vs 18%. Prime-age employment 83.6% (83.0–84.2%) vs 83.0% CBO. Real wages +29.2% (24.5–40.9%) cumulative vs +14.6% CBO [estimate]." },
     },
   },
 ];

@@ -102,7 +102,9 @@ test("every rendered chart (role=img) has a non-empty aria-label with a takeaway
       if (!label || label.trim().length < 10) bad.push(`${route}: ${tag.slice(0, 120)}`);
     }
   }
-  assert.ok(total >= 40, `expected many charts, found ${total}`);
+  // Before PAAT-43 the count included the party direction chips (role=img);
+  // the pages now draw about 35 real charts.
+  assert.ok(total >= 30, `expected many charts, found ${total}`);
   assert.deepEqual(bad, [], bad.join("\n"));
 });
 
@@ -151,17 +153,40 @@ test("model-pending metrics render the empty state, not a line", () => {
   assert.doesNotMatch(Object.values(html).join("\n"), /all six platforms/);
 });
 
-test("party columns render as direction chips (not graded until the grading page lands), never as numbers", () => {
+test("party columns render the modeled middle case as numbers (Year 20 grid), blank 'not modeled' where the party model gives none; party lines drawn in the atlas", () => {
   const analysis = html["/analysis"];
   const cells = (analysis.match(/role="cell"/g) || []).length;
-  const chips = (analysis.match(/class="dir-chip dir-pending"/g) || []).length;
   assert.equal(cells, 21 * 6, "21 metric rows × 6 platform cells");
-  assert.ok(chips >= 21 * 4, `one chip per party cell in the showdown grid (${chips})`);
-  // Party cells carry chips, never the deck's numbers: no cell with a party
-  // label and a number inside the grid markup.
-  assert.doesNotMatch(analysis, /role="cell"[^>]*>(GOP|DEM|Lib\.|Soc\.)\s*[+−-]?\d/, "no party numeric value in a grid cell");
-  // Win-count bar renders the five outcome segments as text.
+  // No direction chips anywhere on the page once the numeric columns are on.
+  assert.doesNotMatch(analysis, /class="dir-chip/, "no direction chips");
+  assert.doesNotMatch(analysis, /not graded/);
+  // Year 20 (the default tab): 10 showdown metrics have a party number at
+  // Year 20 (× 4 parties); the 8 unmodeled metrics plus wage, GDP growth and
+  // healthcare % GDP (Yr 10 only in the party model) say "not modeled".
+  const partyCells = (analysis.match(/title="auditor party-platform model, middle case \[estimate\]/g) || []).length;
+  const notModeled = (analysis.match(/>not modeled</g) || []).length;
+  assert.equal(partyCells, 10 * 4, `party numeric cells at Year 20 (${partyCells})`);
+  assert.equal(notModeled, 11 * 4, `8 unmodeled metrics + 3 Yr-10-only metrics × 4 parties (${notModeled})`);
+  assert.match(analysis, /title="auditor party-platform model, middle case \[estimate\]; range /, "party cells carry the cautious–as-designed range on hover");
+  // The Trend Atlas draws party lines: the debt chart carries the Socialist/DSA
+  // off-scale flag, and party colours appear as stroked paths.
+  assert.match(analysis, /off scale/);
+  for (const color of ["#E63946", "#3B82F6", "#A88BC9", "#E07A5F"]) {
+    assert.ok((analysis.match(new RegExp(`<path\\b[^>]*stroke="${color}"`, "g")) || []).length > 0, `party line ${color} drawn`);
+  }
+  // Party source line under the charts and the grid.
+  assert.match(analysis, /auditor party-platform model, Dec 2026, same chains and three cases as the Reclaim integrated model/);
+  // Win-count bars: the baseline bar and the four party bars render their segments as text.
   assert.match(analysis, /Reclaim better than baseline/);
-  assert.match(analysis, /untested \(model pending\)/);
+  assert.match(analysis, /untested \(Reclaim model pending\)/);
   assert.match(analysis, /Reclaim worse/);
+  for (const who of ["Republican", "Democratic", "Libertarian", "Socialist\\/DSA"]) assert.match(analysis, new RegExp(`Reclaim better than ${who}`));
+  // Typical family: Year 10 components are numbers, Year 20 components say not stored.
+  assert.match(analysis, /Out-of-pocket health costs/);
+  assert.match(analysis, /Not stored by the model/);
+  // The dangling "$85K P&L table" references are gone.
+  assert.doesNotMatch(analysis, /\$85K P&amp;L table/);
+  // Modeled SRA net worth by fifth replaces the deck multiples in the headline slot.
+  assert.match(analysis, /Net Worth Added Through the SRA/);
+  assert.match(analysis, /\+\$39,010/);
 });

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, read } from "./helpers.mjs";
-import { computeScore, isDefaultSet, initials } from "../src/data/accountability/score.js";
+import { computeScore, isDefaultSet, initials, cellStatus } from "../src/data/accountability/score.js";
 import { md5Hex, bucketFor } from "../src/data/accountability/md5.js";
 import { parseZip, resolveZip, parseGeoid, candidatesFromShardValue } from "../src/data/accountability/zipLookup.js";
 import { filingUrl, curatedDrawable, decodeEdge, edgeUsd, leanKey } from "../src/data/accountability/moneymap.js";
@@ -37,6 +37,44 @@ test("score: default set shows score_default; toggles recompute as a sum", () =>
   assert.equal(computeScore(row, ["S", "F"]), 24.3); // a default part is off → plain sum
   assert.equal(initials("Henry Cuellar"), "HC");
   assert.equal(initials('Henry C. "Hank" Johnson, Jr.'), "HJ");
+});
+
+test("cells: not checked is a dash, partial checks are marked, checked zeros are plain", () => {
+  const row = {
+    components: { O: 0, F: 0, H: null, Fam: 0, S: 0, C: 1.2 },
+    not_checked: { H: "overlap pipeline scoped to current members", S: "committee-conflict half not checked" },
+    partial: ["O"],
+  };
+  assert.deepEqual(cellStatus(row, "H"), { status: "unchecked", value: null, text: "—", mark: "", tip: "overlap pipeline scoped to current members" });
+  assert.equal(cellStatus({ components: { H: null } }, "H").tip, CONFIG.NOT_CHECKED_TIP);
+  // Partial official-record sweep: the 0 is shown, but marked and explained.
+  assert.equal(cellStatus(row, "O").status, "partial");
+  assert.equal(cellStatus(row, "O").text + cellStatus(row, "O").mark, "0.0*");
+  assert.equal(cellStatus(row, "O").tip, CONFIG.PARTIAL_TIP);
+  // Stock with only the late-report half checked: marked, member reason kept.
+  assert.equal(cellStatus(row, "S").status, "partial");
+  assert.match(cellStatus(row, "S").tip, /late-report half was checked/);
+  assert.match(cellStatus(row, "S").tip, /committee-conflict half not checked/);
+  // Stock scored from incomplete filings (partial[] carries "S"): marked with the stock-specific tip.
+  const sp = { components: { S: 6.0 }, not_checked: {}, partial: ["S"] };
+  assert.equal(cellStatus(sp, "S").status, "partial");
+  assert.equal(cellStatus(sp, "S").text + cellStatus(sp, "S").mark, "6.0*");
+  assert.equal(cellStatus(sp, "S").tip, CONFIG.S_PARTIAL_TIP);
+  assert.equal(cellStatus({ components: { S: 6.0 }, coverage_cells: { S_conflict: { status: "partial" } } }, "S").status, "partial");
+  // Fully checked zeros and values are plain.
+  assert.deepEqual(cellStatus(row, "F"), { status: "checked", value: 0, text: "0.0", mark: "", tip: undefined });
+  assert.deepEqual(cellStatus(row, "C"), { status: "checked", value: 1.2, text: "1.2", mark: "", tip: undefined });
+  // Profiles carry the same facts in coverage_cells instead of partial[] / not_checked.S.
+  const profile = {
+    components: { O: 0, S: 3.1, C: null },
+    not_checked: {},
+    coverage_cells: { O: { status: "partial" }, S_conflict: { status: "not_run", source: "no readable annual disclosure" }, C: { status: "not_run", source: "no roster snapshot" } },
+  };
+  assert.equal(cellStatus(profile, "O").mark, "*");
+  assert.equal(cellStatus(profile, "S").status, "partial");
+  assert.equal(cellStatus(profile, "S").text, "3.1");
+  assert.equal(cellStatus(profile, "C").text, "—");
+  assert.equal(cellStatus(profile, "C").tip, "no roster snapshot");
 });
 
 test("table: search, filters, sort and rank (pure helpers)", () => {
@@ -170,9 +208,10 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   assert.equal(members.filter((m) => m.status === "current").length, 539);
   const byId = Object.fromEntries(members.map((m) => [m.bioguide, m]));
   assert.equal(byId.C001124.score_default, 40.2);
-  assert.equal(members.find((m) => m.name === "Jeff Fortenberry").score_default, 20.9);
+  // Former members carry part H since the Dec 30, 2026 coverage fill (Fortenberry 20.9 + H 4.1, Schock 16.2 + H 0.7).
+  assert.equal(members.find((m) => m.name === "Jeff Fortenberry").score_default, 25.0);
   const schock = members.find((m) => m.name === "Aaron Schock");
-  assert.equal(schock.score_default, 16.2);
+  assert.equal(schock.score_default, 16.9);
   const fort = rj(`members/${members.find((m) => m.name === "Jeff Fortenberry").bioguide}.json`);
   assert.ok(fort.official_rows.some((r) => /reversed/i.test(r.text) && r.source_url));
   const sch = rj(`members/${schock.bioguide}.json`);
@@ -186,6 +225,62 @@ test("data: snapshot acceptance values (skipped when the snapshot is absent)", {
   // A check that was not run is null (a dash), never 0.
   for (const m of members) {
     for (const k of Object.keys(m.not_checked || {})) if (k !== "S") assert.equal(m.components[k], null, `${m.bioguide} ${k}`);
+  }
+  // Dec 30, 2026 coverage fill: every default part is checked except the stock
+  // committee half for 22 former members with no disclosure online; O is no
+  // longer partial for anyone; coverage_pct follows not_checked.
+  for (const m of members) {
+    assert.deepEqual(Object.keys(m.not_checked).filter((k) => k !== "S"), [], `${m.bioguide} ${JSON.stringify(m.not_checked)}`);
+    assert.equal(m.coverage_pct, 100, m.bioguide);
+    assert.notEqual(m.components.H, null, `${m.bioguide} H`);
+    assert.notEqual(m.components.C, null, `${m.bioguide} C`);
+    if (m.not_checked.S) assert.equal(m.components.S_parts.committee_conflicts, null, `${m.bioguide} S_parts`);
+    else assert.notEqual(m.components.S_parts.committee_conflicts, null, `${m.bioguide} S_parts`);
+  }
+  assert.equal(members.filter((m) => m.status === "current" && m.not_checked.S).length, 0);
+  assert.equal(members.filter((m) => m.status === "former" && m.not_checked.S).length, 22);
+  for (const m of members) if (m.not_checked.S) assert.match(m.not_checked.S, /^not checked/, m.bioguide);
+  assert.equal(members.filter((m) => (m.partial || []).includes("O")).length, 0);
+  assert.deepEqual(members.filter((m) => (m.partial || []).includes("S")).map((m) => m.bioguide).sort(), ["F000459", "V000132"]);
+  assert.equal(members.filter((m) => m.status === "former" && m.components.H === 0).length, 64);
+  assert.deepEqual(byId.P000197.components.C, 0.0); // Pelosi: no committee seat
+  assert.deepEqual(byId.W000832.components.C, 0.0); // Wahab: no committee seat
+  assert.equal(byId.M000934.components.S, 13.3); // Moran: conflict half filled from Senate eFD
+  assert.equal(byId.K000389.components.S, 11.3); // Khanna: conflict half read from paper filings
+  assert.equal(byId.M001180.components.O, 5.0); // McKinley: 2016 letter of reproval
+  assert.equal(byId.M001180.score_default, 33.3);
+  assert.equal(byId.C001104.components.O, 8.0); // Cawthorn: 2022 Ethics report
+  assert.equal(byId.C001104.score_default, 18.3);
+  assert.ok(members.every((m) => m.components.V <= 10));
+  // S_parts agree with the Stock column wherever the conflict half was checked.
+  for (const m of members) {
+    const sp = m.components.S_parts;
+    if (sp.committee_conflicts == null) continue;
+    assert.ok(Math.abs(Math.min(20, sp.late_weighted + sp.conflict_weighted) - m.components.S) <= 0.11, `${m.bioguide} S_parts ${JSON.stringify(sp)} vs ${m.components.S}`);
+  }
+  const methodology = rj("methodology.json");
+  assert.deepEqual(methodology.default_on, ["O", "F", "H", "Fam", "S", "C"]);
+  assert.equal(methodology.components.find((c) => c.key === "V").default, false);
+  // Profiles agree with the table rows.
+  for (const m of members) {
+    const p = rj(`members/${m.bioguide}.json`);
+    assert.equal(p.score_default, m.score_default, m.bioguide);
+    assert.deepEqual(p.components, m.components, m.bioguide);
+    if (m.status === "former") assert.notEqual(p.coverage_cells.H.status, "not_run", m.bioguide);
+    assert.equal(p.coverage_cells.S_conflict.status === "not_run", Boolean(m.not_checked.S), m.bioguide);
+    assert.notEqual(p.coverage_cells.O.status, "partial", m.bioguide);
+    assert.equal(p.coverage_cells.S_conflict.status === "partial", (m.partial || []).includes("S"), m.bioguide);
+    if (m.status === "former" && m.components.H > 0) assert.ok(p.drivers.some((d) => d.component === "H" && d.points === m.components.H), m.bioguide);
+    if (["M001180", "C001104"].includes(m.bioguide)) {
+      assert.ok(p.official_rows.some((r) => /Ethics/.test(r.text) && /govinfo\.gov/.test(r.source_url)), m.bioguide);
+      assert.ok(p.drivers.some((d) => d.component === "O" && d.points === m.components.O), m.bioguide);
+    }
+  }
+  const nodes = rj("moneymap/nodes.json");
+  const fi = Object.fromEntries(nodes.fields.map((f, i) => [f, i]));
+  for (const r of nodes.rows) {
+    if (r[fi.type] !== "member") continue;
+    assert.equal(r[fi.score_default], byId[r[fi.id].slice(2)].score_default, r[fi.id]);
   }
   // No surname-only family driver counts in the default score.
   for (const m of members) {

@@ -85,7 +85,7 @@ export default function MemberProfile() {
             {p.revision && p.revision.status !== "unchanged" && (
               <div style={{ marginTop: 16 }}>
                 <Collapsible
-                  title={`What changed on Dec 4, 2026 — was ${fmtScore(p.revision.nov27_published_score)}, now ${fmtScore(p.revision.revised_score)} (${p.revision.delta > 0 ? "+" : ""}${fmtScore(p.revision.delta)})`}
+                  title={`What changed on Dec 4, 2026 — was ${fmtScore(p.revision.nov27_published_score)}, ${laterFill(p) ? `${fmtScore(p.revision.revised_score)} after Dec 4` : `now ${fmtScore(p.revision.revised_score)}`} (${p.revision.delta > 0 ? "+" : ""}${fmtScore(p.revision.delta)})`}
                   count={p.revision.changes?.length}
                 >
                   <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 10, fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
@@ -107,6 +107,8 @@ export default function MemberProfile() {
                 </Collapsible>
               </div>
             )}
+
+            {laterFill(p) && <CoverageFillBlock fill={p.coverage_fill_2026_12_30} />}
 
             <div style={{ marginTop: 28, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: 16, alignItems: "start" }}>
               <ComponentToggles methodology={methodology} compact />
@@ -155,7 +157,7 @@ function Header({ p, enabled, methodology }) {
           {p.chamber === "Senate" ? "U.S. Senator" : "U.S. Representative"} · {p.state} · {years} · {p.finding_status}
         </div>
         <div style={{ marginTop: 18 }}>
-          <ComponentBar components={p.components} enabled={enabled} showLegend methodology={methodology} height={12} />
+          <ComponentBar components={p.components} enabled={enabled} showLegend methodology={methodology} height={12} row={p} />
         </div>
       </div>
       <div style={{ textAlign: "right", minWidth: 160 }}>
@@ -172,6 +174,48 @@ function Header({ p, enabled, methodology }) {
         </div>
       </div>
     </header>
+  );
+}
+
+// The Dec 30, 2026 coverage fill changed this member's published score or one
+// of its parts after the Dec 4 revision (see coverage_fill_2026_12_30).
+function laterFill(p) {
+  const f = p?.coverage_fill_2026_12_30;
+  return Boolean(f && f.components_before_after && Object.keys(f.components_before_after).length > 0);
+}
+
+const FILL_LABEL = {
+  O: "Official record: House Ethics finding added by the Dec 30, 2026 outcomes sweep (see the record below).",
+  H: "Contract overlap scored for former members (former-member scale, joint no-bid cap).",
+  C: "Committee capture filled from Clerk lists, roster history and press reports.",
+  S: "Stock committee-conflict half filled from the member's annual financial disclosures.",
+};
+
+function CoverageFillBlock({ fill }) {
+  const before = fill.score_default_before ?? 0;
+  const after = fill.score_default_after ?? 0;
+  const delta = Math.round((after - before) * 10) / 10;
+  const rows = Object.entries(fill.components_before_after || {});
+  return (
+    <div style={{ marginTop: 10 }}>
+      <Collapsible
+        title={`What changed on Dec 30, 2026 (coverage fill) — was ${fmtScore(before)}, now ${fmtScore(after)} (${delta > 0 ? "+" : ""}${fmtScore(delta)})`}
+        count={rows.length}
+      >
+        <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 10, fontSize: 13, lineHeight: 1.55, color: T.textDim }}>
+          {rows.map(([k, [from, to]]) => (
+            <li key={k}>
+              <span style={{ fontFamily: T.fontMono, fontSize: 13, color: COMPONENT_COLOR[k] || T.yellow }}>{COMPONENT_SHORT[k] || k}</span>{" "}
+              <span style={{ fontFamily: T.fontMono, fontSize: 13, color: T.text }}>
+                {from == null ? "not checked" : fmtScore(from)} → {fmtScore(to)}
+              </span>{" "}
+              — {FILL_LABEL[k] || "Updated in the Dec 30, 2026 coverage fill."}
+            </li>
+          ))}
+        </ul>
+        {fill.note && <div style={{ marginTop: 12, fontSize: 13, color: T.muted, fontFamily: T.fontSans }}>{fill.note}</div>}
+      </Collapsible>
+    </div>
   );
 }
 
@@ -509,7 +553,8 @@ const PATH_WORDS = { sic: "industry code", contract: "$10M+ federal contract", r
 function ConflictCard({ p }) {
   const sc = p.stock_conflict;
   const parts = p.components?.S_parts;
-  const nc = p.not_checked?.S;
+  // Profiles keep the not-checked reason in the coverage cell; table rows keep it in not_checked.S.
+  const nc = p.not_checked?.S || (p.coverage_cells?.S_conflict?.status === "not_run" ? p.coverage_cells.S_conflict.source : null);
   return (
     <div style={{ ...card, padding: 14, fontSize: 13, color: T.textDim, lineHeight: 1.6 }}>
       <div style={{ ...mono, color: T.muted, marginBottom: 8 }}>Stocks tied to the member's committees (part S, second half)</div>
@@ -520,20 +565,24 @@ function ConflictCard({ p }) {
       ) : (
         <>
           <div>
-            <strong style={{ color: T.text }}>{fmtScore(parts.committee_conflicts)}</strong> of 10 points: holdings {fmtScore(sc.hold_pts)} of 7, trades {fmtScore(sc.trade_pts)} of 3 ({sc.conflict_trades} trade{sc.conflict_trades === 1 ? "" : "s"} of matching stocks while on the committee).
+            <strong style={{ color: T.text }}>{fmtScore(parts.committee_conflicts)}</strong> of 10 points
+            {sc.hold_pts != null
+              ? <>: holdings {fmtScore(sc.hold_pts)} of 7, trades {fmtScore(sc.trade_pts)} of 3 ({sc.conflict_trades} trade{sc.conflict_trades === 1 ? "" : "s"} of matching stocks while on the committee).</>
+              : <> from annual financial disclosures 2015-26 read page by page (Dec 30, 2026). The per-stock list for this member was not exported with that fill; the points count every matching holding and trade.</>}
           </div>
           {(sc.top || []).length > 0 && (
             <ul style={{ margin: "8px 0 0", paddingLeft: 18, display: "grid", gap: 6 }}>
               {sc.top.map((t, i) => (
                 <li key={i}>
-                  <strong style={{ color: T.text }}>{t.ticker}</strong> · held {Math.min(...t.years)}–{Math.max(...t.years)} · disclosed up to {t.max_range} · {(t.committee_keys || []).join(", ").replace(/_/g, " ")} via {PATH_WORDS[t.path] || t.path} ({t.why}){" "}
+                  <strong style={{ color: T.text }}>{t.ticker}</strong> · held {Math.min(...t.years)}–{Math.max(...t.years)}{t.max_range ? ` · disclosed up to ${t.max_range}` : t.dollar_years != null ? ` · about ${fmtUsd(t.dollar_years)} in disclosed dollar-years` : ""} · {(t.committee_keys || []).join(", ").replace(/_/g, " ")} via {PATH_WORDS[t.path] || t.path} ({t.why}){" "}
                   {t.url && <ExternalLink href={t.url}>Filing</ExternalLink>}
                 </li>
               ))}
             </ul>
           )}
           <div style={{ fontSize: 13, color: T.muted, marginTop: 6 }}>
-            Top matches shown; the points count all matches. Owning a stock in a regulated industry is legal and common; this shows exposure, not wrongdoing.
+            {p.coverage_cells?.S_conflict?.status === "partial" && <><span style={{ color: T.yellow }}>Partial check:</span> some disclosure years list only a brokerage top-holdings chart, not a full holdings list, so this half may be low. </>}
+            {(sc.top || []).length > 0 && <>Top matches shown; the points count all matches. </>}Owning a stock in a regulated industry is legal and common; this shows exposure, not wrongdoing.
             {p.components?.S_parts?.conflict_weighted != null && (
               <> The Stock column counts {fmtScore(p.components.S_parts.conflict_weighted)} for this half after recency weighting, for a recency-weighted stock total of {fmtScore(p.components?.S)}.</>
             )}
